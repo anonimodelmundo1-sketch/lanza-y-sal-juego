@@ -1,7 +1,7 @@
 # Agente 11: Calendario y honra
 
 ## Misión del gran salto (va primero)
-- [ ] La noche de los pozos. El viento cambia en el acto `barrios`: arrecia, empuja las flechas y el humo (`B.wind`), y a mitad de acto gira. Se anuncia, se ve en el polvo y favorece a un bando distinto cada vez.
+- [x] La noche de los pozos. El viento cambia en el acto `barrios`: arrecia, empuja las flechas y el humo (`B.wind`), y a mitad de acto gira. Se anuncia, se ve en el polvo y favorece a un bando distinto cada vez.
 
 ## Tus archivos (no toques otros)
 - src/26-el-siglo-xiii-de-verdad.js
@@ -14,3 +14,4 @@
 ## Notas
 - Aviso al cambiar de estación (envolviendo daily): caminos, comida y precios de cada estación; la primera vez solo guarda cuál es sin avisar.
 - Honra: `honra()` siempre avisa con el motivo, suba o baje; motivo concreto en las llamadas de su archivo (limosna, diezmo, entierro, despojo, cautivo, ataque sin enemistad...).
+- Viento en barrios (agente 11): al entrar en `barrios` sopla fuerte hacia un lado al azar (favorece a los tuyos o a la Balanza), a mitad de acto (`ns.t>=34`) gira y vuelve a avisar; `B.wind` desvía flechas y polvo.

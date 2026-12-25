@@ -110,3 +110,29 @@ Object.assign(X,{igl:pIgl,pecho(v){S.tw[cur].pe=+v;de(cur,v==0?-4:v==2?5:0);save
 const finM=t=>{for(const b of document.querySelectorAll('#pn [data-a=entie],#pn [data-a=despo]'))b.disabled=true;aviso(t);save()};
 HZ.push(['pal','Palabra de capitán','Gana 40 de honra',()=>hon()>=40,10],['per','Pies de peregrino','Cumple un voto',()=>S.est.per>0,8],['jus','Buen señor','Dicta cinco sentencias',()=>(S.est.jus||0)>=5,12]);
 trasX('igF',()=>{S.est.per=(S.est.per||0)+1});trasX('juz',()=>{S.est.jus=(S.est.jus||0)+1});
+
+/* ---------- la noche de los pozos: el viento cambia en el acto barrios ---------- */
+addEventListener('load',()=>{
+  if(typeof alActo!='function')return;
+  alActo((id,ns)=>{
+    if(id!=='barrios'||!B||ns._v11)return;
+    ns._v11=1;
+    const dir=rnd()<.5?-1:1,hacia=dir>0?'derecha':'izquierda',fav=dir>0?'los tuyos':'la Balanza';
+    B.wind=dir*R(70,110);
+    cartel('El viento arrecia',`Empuja flechas y humo hacia la ${hacia}. Favorece a ${fav}.`);
+    for(let i=0;i<8;i++)parti({x:ns.pozo.x+R(-50,50),y:ns.pozo.y+R(-40,40),z:0,vx:R(-.04,.04),vy:R(.02,.05),vz:R(-.04,.04),t:0,T:R(2.5,5),r:R(.5,1.1),gr:-.04,g:0,c:[.24,.22,.2],al:.35,ro:rnd()});
+  });
+  const vt=battleTick;
+  battleTick=function(dt){
+    vt(dt);
+    try{
+      const ns=B?.ns;
+      if(ns&&ns.id==='barrios'&&!ns._g11&&ns.t>=34){
+        ns._g11=1;B.wind=-B.wind;
+        const hacia=B.wind>0?'derecha':'izquierda',fav=B.wind>0?'los tuyos':'la Balanza';
+        aviso(`El viento gira. Ahora sopla hacia la ${hacia}. Favorece a ${fav}.`);
+        for(let i=0;i<8;i++)parti({x:ns.pozo.x+R(-50,50),y:ns.pozo.y+R(-40,40),z:0,vx:R(-.04,.04),vy:R(.02,.05),vz:R(-.04,.04),t:0,T:R(2.5,5),r:R(.5,1.1),gr:-.04,g:0,c:[.24,.22,.2],al:.35,ro:rnd()});
+      }
+    }catch(e){}
+  };
+});
