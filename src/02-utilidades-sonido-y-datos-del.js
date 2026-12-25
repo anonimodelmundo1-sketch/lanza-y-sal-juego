@@ -60,6 +60,7 @@ SFX.malla=v=>{for(const f of[980,1420,2100,3200])tone(f*R(.93,1.08),R(.09,.2),.0
 SFX.carne=v=>{hiss(.07,.24*v,R(260,420),0,1.1);tone(R(90,120),.1,.12*v,'sine',55);hiss(.04,.1*v,900,.01,1.6)};
 SFX.silba=v=>{hiss(.14,.12*v,R(2600,3800),0,4.5);tone(R(1800,2600),.1,.018*v,'sine',R(1200,1700),0,.01)};
 SFX.cuernoCorto=v=>{for(const[f,w,d]of[[196,0,.2],[262,.03,.24],[196,.22,.32]]){tone(f,d,.055*v,'sawtooth',f*1.01,w,.05);tone(f*2,d,.016*v,'triangle',f*2,w,.05)}};
+SFX.chapo27=v=>{hiss(.2,.12*v,R(900,1400),0,.9);tone(R(170,250),.16,.045*v,'sine',R(85,125));hiss(.1,.06*v,R(2600,3600),.02,2.4)};
 const sLast={};let sndCtx27=null;function snd(k,v=1){const n=performance.now();const p=PAN;PAN=0;if(!(v>.002)||!AC||n-(sLast[k]||0)<55)return;sLast[k]=n;let k2=k;if(sndCtx27){if(k=='madera'&&sndCtx27.blo)k2='escudo';else if(k=='golpe'||k=='metal'||k=='madera')k2=sndCtx27.blo?'escudo':sndCtx27.malla?'malla':'carne';else if(k=='clava'&&sndCtx27.blo)k2='escudo'}DST=PNS[Math.round((p+1)*3)]||OUT;try{SFX[k2]?.(v)}finally{DST=OUT}}
 /* música: modo frigio propio, frases al azar sobre un bordón; tambores en combate */
 const ESC=[0,1,4,5,7,8,10,12,13,16,17,19,20];let mT=1,mD=4,mB=0,dT=0,dI=0;
@@ -178,7 +179,7 @@ function instalaSon27(){
     };w._s27=27;w.p29=dmgTo.p29;dmgTo=w;
   }
   if(typeof battleTick=='function'&&!battleTick._s27){
-    const v=battleTick;battleTick=function(dt0){v(dt0);try{silba27(dt0);cuernoCarga27(dt0)}catch(_){}};battleTick._s27=1;
+    const v=battleTick;battleTick=function(dt0){const antes=(!B||B.sim||!B.ar)?[]:B.ar.filter(a=>!a.f).slice();v(dt0);try{if(B&&B.ar){for(const a of antes){if(!a.f||!B)continue;const enAgua=B.v3?B.T3?.agua?.(a.x,a.y): (typeof agua=='function'?agua(a.x,a.y):false);if(enAgua){const vv=typeof vol=='function'?vol(a):.5;PAN=B.v3?PAN:cl((a.x-(typeof cam!='undefined'?cam.x:0))/(B.w/2||1),-1,1);snd('chapo27',Math.max(.05,vv*.45))}}}}catch(_){}try{silba27(dt0);cuernoCarga27(dt0)}catch(_){}};battleTick._s27=1;
   }
 }
 let silbaT27=0;const silbaV27=new WeakSet();
