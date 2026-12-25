@@ -9,9 +9,9 @@
 
 ## Encargos, por orden
 - [x] Cuando un tendero no tenga más plata, decirlo y señalar otra ciudad donde vender.
-- [ ] Tras vender el botín, un resumen: cuánto has sacado y cuántos días de paga cubre.
+- [x] Tras vender el botín, un resumen: cuánto has sacado y cuántos días de paga cubre.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
 - Avisos de caja vacía (mercado, armero, despojos y corregidor) ahora señalan la ciudad no hostil más cercana donde vender, vía c9Hacia en 37.
-- Aceite hirviendo en 38: calderas por brecha, vuelco al juntarse cinco enemigos; pago de 90 doblas en El Cruce (ace9) o incluido en batalla suelta.
+- Resumen al vender botín (alforjas y despojos): doblas sacadas y días de soldada que cubren, vía aviso en 38.
