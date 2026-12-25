@@ -152,3 +152,4 @@
 - 25/12 23:35 · 23-batalla-viva · opencode/deepseek-v4.1-flash-free#max · Cuando el jugador derriba a varios enemigos seguidos, sus tropas lo vitorean y sube la moral.
 - 25/12 23:35 · 25-mando · kilo/particle-ai/particle-1:free · Al mandar un escuadrón a un barrio, una línea de puntos dorada lo une con el barrio hasta que llega, y el botón de ese barrio se marca mientras va en camino.
 - 25/12 23:35 · 26-historia · kilo/particle-ai/particle-1:free · La vuelta de Yago: al entrar en El Cruce tras la noche (cap.7 en adelante), el aguador comenta lo que pasó en el pozo según `S.hist.nocheDec`; se elige si es guardián del pozo, si cobra tasa a los forasteros o si se alista como infante, y se recuerda en el epílogo.
+- 25/12 23:35 · 27-sonido · kilo/stealth/glyph-cluster · Un toque de cuerno corto cuando empieza una carga de caballería cercana.

@@ -59,6 +59,7 @@ SFX.escudo=v=>{hiss(.08,.38*v,R(520,760),0,1.8);tone(R(150,190),.09,.14*v,'trian
 SFX.malla=v=>{for(const f of[980,1420,2100,3200])tone(f*R(.93,1.08),R(.09,.2),.03*v,'square',f*.96);hiss(.06,.22*v,3600,0,1.2);tone(R(220,280),.06,.05*v,'triangle',160)};
 SFX.carne=v=>{hiss(.07,.24*v,R(260,420),0,1.1);tone(R(90,120),.1,.12*v,'sine',55);hiss(.04,.1*v,900,.01,1.6)};
 SFX.silba=v=>{hiss(.14,.12*v,R(2600,3800),0,4.5);tone(R(1800,2600),.1,.018*v,'sine',R(1200,1700),0,.01)};
+SFX.cuernoCorto=v=>{for(const[f,w,d]of[[196,0,.2],[262,.03,.24],[196,.22,.32]]){tone(f,d,.055*v,'sawtooth',f*1.01,w,.05);tone(f*2,d,.016*v,'triangle',f*2,w,.05)}};
 const sLast={};let sndCtx27=null;function snd(k,v=1){const n=performance.now();const p=PAN;PAN=0;if(!(v>.002)||!AC||n-(sLast[k]||0)<55)return;sLast[k]=n;let k2=k;if(sndCtx27){if(k=='madera'&&sndCtx27.blo)k2='escudo';else if(k=='golpe'||k=='metal'||k=='madera')k2=sndCtx27.blo?'escudo':sndCtx27.malla?'malla':'carne';else if(k=='clava'&&sndCtx27.blo)k2='escudo'}DST=PNS[Math.round((p+1)*3)]||OUT;try{SFX[k2]?.(v)}finally{DST=OUT}}
 /* música: modo frigio propio, frases al azar sobre un bordón; tambores en combate */
 const ESC=[0,1,4,5,7,8,10,12,13,16,17,19,20];let mT=1,mD=4,mB=0,dT=0,dI=0;
@@ -177,7 +178,7 @@ function instalaSon27(){
     };w._s27=27;w.p29=dmgTo.p29;dmgTo=w;
   }
   if(typeof battleTick=='function'&&!battleTick._s27){
-    const v=battleTick;battleTick=function(dt0){v(dt0);try{silba27(dt0)}catch(_){}};battleTick._s27=1;
+    const v=battleTick;battleTick=function(dt0){v(dt0);try{silba27(dt0);cuernoCarga27(dt0)}catch(_){}};battleTick._s27=1;
   }
 }
 let silbaT27=0;const silbaV27=new WeakSet();
@@ -185,6 +186,12 @@ function silba27(dt){
   if(!B||B.sim||!B.ar||!B.ar.length||!AC||!OPT.son)return;const P0=B.u?.find(u=>u.pl&&!u.dead);if(!P0)return;
   silbaT27-=dt||0;if(silbaT27>0)return;
   for(const a of B.ar){if(a.f||silbaV27.has(a)||a.s==P0.side)continue;const dx=P0.x-a.x,dy=P0.y-a.y,d=hyp(dx,dy);if(d>34&&d<120){const vz=(a.vz||0);if(Math.abs((a.z||0)-(P0.mz||0)-48)>70)continue;silbaV27.add(a);silbaT27=.18;PAN=cl((P0.x-a.x)/120,-1,1);snd('silba',.22+(.9-d/120)*.35);break}}
+}
+let cuernoCargaT27=0;
+function cuernoCarga27(dt){
+  if(!B||B.sim||!AC||!OPT.son||B.t<1||B.dep||TC?.on)return;const P0=B.u?.find(u=>u.pl&&!u.dead);if(!P0)return;
+  cuernoCargaT27-=dt||0;if(cuernoCargaT27>0)return;
+  for(const u of B.u){if(u.dead||u.side==P0.side||u.pl||!u.m&&!u.hor)continue;if(!(u.st=='wind')||(u.reh||0)>B.t)continue;const dx=u.x-P0.x,dy=u.y-P0.y,d=hyp(dx,dy);if(d>620||d<120)continue;const sp=hyp(u.vx||0,u.vy||0);if(sp<(u.spd||120)*.7)continue;const dir=Math.atan2((u.vy||0),(u.vx||0));const ang=Math.atan2(-dy,-dx);if(Math.abs(adiff(dir,ang))>.55)continue;cuernoCargaT27=6;PAN=cl(dx/620,-1,1);snd('cuernoCorto',.32+.18*cl((620-d)/500,0,1));break}
 }
 addEventListener('load',instalaSon27);setTimeout(instalaSon27,800);
 
