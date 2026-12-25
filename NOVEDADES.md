@@ -172,3 +172,4 @@
 - 26/12 00:40 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · Tras el turno de los rivales, el panel añade al final una línea con cuántas plazas controlas tú y cuántas lleva el rival más fuerte (w7Res16 en src/32-la-guerra-de-las-seis.js:50).
 - 26/12 00:40 · 17-cortes · kilo/kilo-auto/free · En El Destierro, al elegir el camino, muestra de antemano la fuerza de lo que te espera en cada salida, aunque no lleves el espejo.
 - 26/12 00:40 · 18-malavida · kilo/particle-ai/particle-1:free · En la taberna de los bajos fondos, si la ronda está sobre aviso, aparece «Sobornar al alguacil»: por 45 doblas se olvida y los porcentajes de éxito suben a la vista.
+- 26/12 00:40 · 19-dinero · kilo/reflection/beam-contributor · Al vender mercancía en el mercado, aviso con lo sacado y los días de soldada que cubre.
