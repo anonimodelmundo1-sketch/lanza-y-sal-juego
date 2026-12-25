@@ -171,6 +171,39 @@ function estrellarCarga(u,e){const muro=enMuro(e,u),at=Math.atan2(u.y-e.y,u.x-e.
  letra(u,muro?(u.pl?'¡Contra el muro!':'¡Choca con el muro!'):(u.pl?'¡Contra las picas!':'¡Se estrella!'),u.pl?'#ff9d86':'#ffd9b0');
  e.vx-=Math.cos(at)*40;e.vy-=Math.sin(at)*40;pavorCarga(u,u.x,u.y)}
 
+/* ---------- la fila: puestos estables, relevo de heridos y quiebre por moral ---------- */
+/* el que está herido o agotado en primera línea baja y sube uno fresco de atrás */
+function relevo(){if(!B||B.over)return;const G=new Map();
+ for(const u of B.u){const tk=u.k&&T[u.k];if(u.dead||u.rout||u.pl||u.m||u.hor||u.mur||!tk||tk.rng||tk.hero||tk.jefe||u.n)continue;const q=u.sq||(B.grp[u.side]&&B.grp[u.side][u.g]);if(!q||q.o=='cargar')continue;const key=u.sq||(u.side+'|'+u.g);let L=G.get(key);if(!L)G.set(key,L=[]);L.push(u)}
+ for(const L of G.values()){const n=L.length;if(n<4)continue;L.sort((a,b)=>a.si-b.si);for(const u of L)u.so??=u.id;const nf=Math.max(1,Math.ceil(n/2)),nr=Math.max(1,Math.ceil(n/3));let fi=-1,ri=-1;
+  for(let i=0;i<nf;i++){const u=L[i];if(u.hp<u.max*.6||u.stun>0||(u.fat!=null&&u.fat<34)||u.sta<24){if(fi<0||u.hp/u.max<L[fi].hp/L[fi].max)fi=i}}
+  if(fi<0)continue;
+  for(let i=n-1;i>=n-nr;i--){const u=L[i];if(u.hp>u.max*.82&&!(u.stun>0)&&(u.fat==null||u.fat>55)&&u.sta>45){if(ri<0||u.hp/u.max>L[ri].hp/L[ri].max)ri=i}}
+  if(ri<0||ri<=fi)continue;const a=L[fi],b=L[ri];if((a.rel||0)>B.t-.3||(b.rel||0)>B.t)continue;
+  const t0=a.so;a.so=b.so;b.so=t0;const s0=a.si;a.si=b.si;b.si=s0;a.rel=B.t+(B.v3?2.5:1.8);a.st='idle';a.t=0;a.fin=0;a.rs=0;a.at=null;a.hold=0;a.tg=null;b.cd=Math.min(b.cd,.15);
+  if(!B.sim&&(a.pl||rnd()<.14))letra(a,'¡Relevo!','#ffe2a0')}}
+/* capitán, portaestandarte o compañero con nombre vivo cerca: sostiene a los que lo ven */
+function capCerca(u){const r=B.v3?540:310;for(const o of B.u){if(o==u||o.dead||o.rout||o.side!=u.side)continue;if(!(o.pl||o.n||o.k&&T[o.k]&&(T[o.k].jefe||T[o.k].con=='mando')))continue;if(hyp(o.x-u.x,o.y-u.y)<r)return 1}return 0}
+/* moral con la que cada cual decide si aguanta: su valor, lo que ve, su capitán y la presión del flanco */
+function mQuiebre(u){const t=u.k&&T[u.k]||{};return B.mor[u.side]+(t.p||3)*2.4+(B.wall?.def==u.side?14:0)-(u.mie||0)-(RH()?0:(u.fl||0)*.9)-(u.fat<25?4:0)-(B.fla[u.side]||0)*1.15-(u.espalda||0)+(capCerca(u)?6:0)}
+/* un soldado se rompe: suelta el puesto y corre hacia su borde; los de al lado lo ven y pueden seguirle */
+function seRompe(u){u.rout=1;u.st='idle';u.kd=0;u.rel=0;u.mur=0;u.tg=null;u.sl=null;u.mie=Math.max(u.mie||0,8)}
+function huye(u){if(!u||u.dead||u.pl||u.rout)return false;const t=u.k&&T[u.k];if(!t||t.hero||t.jefe||u.n||LOCO(t.con))return false;seRompe(u);if(B.tp!='arena'&&B.tp!='instruccion')desbandada(u);return true}
+function desbandada(u){const r=B.v3?340:215;let n=0;
+ if(!B.sim&&!(B.hT>B.t)){B.hT=B.t+.65;snd('huida',Math.max(vol(u),.22))}
+ if(!B.sim&&!B['avd'+u.side]){B['avd'+u.side]=1;aviso(u.side?'El enemigo se desbanda':'¡Se desbandan los tuyos!')}
+ for(const o of B.u){if(o==u||o.dead||o.side!=u.side||o.rout||o.pl)continue;const t=o.k&&T[o.k];if(t&&(t.hero||t.jefe||LOCO(t.con))||o.n)continue;const dx=o.x-u.x,dy=o.y-u.y;if(Math.abs(dx)>r*1.3||Math.abs(dy)>r*1.3)continue;const d=hyp(dx,dy),mismo=(o.sq&&o.sq===u.sq)||(o.g==u.g&&o.side==u.side);if(d>(mismo?r*1.3:r))continue;
+  o.fl=Math.min(24,(o.fl||0)+(mismo?8:4));const m=mQuiebre(o)-9;if(m<54&&rnd()<cl((54-m)/54,0,.78)*(mismo?.42:.16)){seRompe(o);n++;if(!B.sim&&n<=2&&rnd()<.55)letra(o,pick(['¡Huyo!','¡Sálvate tú!','¡No aguanto más!']),'#fff3df')}}
+ if(!B.sim&&rnd()<.65)letra(u,pick(['¡Huyo!','¡Se rompen!','¡Atrás!']),'#fff3df')}
+/* cada 0,4 s: la presión del flanco, los que ya no pueden más y los grupos que se deshacen a la vez */
+function quiebre(){if(!B||B.over||B.tp=='arena'||B.tp=='instruccion')return;
+ for(const u of B.u)u.espalda=(u.espalda||0)*.86;
+ B.fla=B.fla.map(v=>v*.9);for(const s of[0,1])if(B.fla[s]>4.5&&!(B.flt[s]>B.t)){B.flt[s]=B.t+20;B.mor[s]-=9;for(const o of B.u)if(o.side==s&&!o.dead&&!o.rout&&!o.pl)o.fl=Math.min(22,(o.fl||0)+5);aviso(s?'Los cogéis por el flanco y se descomponen':'¡Os entran por el flanco!');if(!s)snd('cuerno',.5)}
+ for(const u of B.u){if(u.dead||u.pl||u.rout||!u.k)continue;const t=T[u.k];if(!t||t.hero||t.jefe||u.n||LOCO(t.con))continue;const m=mQuiebre(u);
+  if(m<30&&rnd()<(30-m)/30*.2){huye(u);if(!B['av'+u.side]){B['av'+u.side]=1;aviso(u.side?'El enemigo empieza a romper filas':'Los tuyos vacilan. Usa la arenga')}}
+  else if(m<42&&(u.mie||0)>8&&rnd()<(42-m)/42*.06)huye(u)}
+ for(const s of[0,1]){if(B.mor[s]>=34)continue;const L=B.u.filter(u=>u.side==s&&!u.dead&&!u.rout&&!u.pl&&u.k&&T[u.k]&&!T[u.k].hero&&!T[u.k].jefe&&!u.n&&!LOCO(T[u.k].con));if(L.length<2)continue;const pr=cl((34-B.mor[s])/34,0,1)*cl(L.length/14,.12,.55)*.55;if(rnd()<pr){const u=pick(L);if(huye(u)&&!B['av'+s]){B['av'+s]=1;aviso(s?'El enemigo empieza a romper filas':'Los tuyos vacilan. Usa la arenga')}}}}
+
 function ai(u,dt){const t=T[u.k];u.re-=dt;u.cd-=dt;u.blk=Math.max(0,u.blk-dt);if(u.stun>0){u.stun-=dt;return[0,0]}
  if(u.rout){u.mur=0;const w=B.wall;if(w&&(u.side?1:-1)*(w.x-u.x)>0&&B.v3){const[X,Y]=ruta3(u,u.side?w.x+900:w.x-900,u.y);u.a=Math.atan2(Y-u.y,X-u.x);return[Math.cos(u.a)*u.spd*1.05,Math.sin(u.a)*u.spd*1.05]}u.a=u.side?0:PI;return[(u.side?1:-1)*u.spd*1.06,Math.sin(u.id+B.t)*14]}
  if(u.re<=0||!u.tg||u.tg.dead){u.re=R(.28,.55);u.tg=blancoE(u)}const e=u.tg;if(!e)return[0,0];

@@ -52,6 +52,8 @@ const SFX={
 SFX.galope=v=>{hiss(.1,.34*v,120,0,1.3);tone(64,.16,.2*v,'sine',40,0,.02);hiss(.035,.16*v,R(320,520),0,2)};
 SFX.derribo=v=>{hiss(.14,.42*v,240,0,1.4);tone(96,.16,.2*v,'sine',52);hiss(.09,.2*v,1500,.02,2)};
 SFX.estrellon=v=>{hiss(.22,.55*v,180,0,1.2);tone(74,.3,.34*v,'sawtooth',38);hiss(.16,.3*v,1700,.03,2.2);hiss(.1,.2*v,3200,.06,3)};
+/* huida de un grupo: gritos que se pierden y carreras entre el polvo */
+SFX.huida=v=>{for(let i=0;i<5;i++){const f=R(360,540)-i*24;tone(f,.34,.045*v,'sawtooth',f*.6,i*.07,.05)}hiss(.55,.16*v,780,0,2.2);hiss(.3,.08*v,2300,.12,3)};
 const sLast={};function snd(k,v=1){const n=performance.now();const p=PAN;PAN=0;if(!(v>.002)||!AC||n-(sLast[k]||0)<55)return;sLast[k]=n;DST=PNS[Math.round((p+1)*3)]||OUT;try{SFX[k]?.(v)}finally{DST=OUT}}
 /* música: modo frigio propio, frases al azar sobre un bordón; tambores en combate */
 const ESC=[0,1,4,5,7,8,10,12,13,16,17,19,20];let mT=1,mD=4,mB=0,dT=0,dI=0;
