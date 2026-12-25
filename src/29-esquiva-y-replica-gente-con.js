@@ -120,7 +120,67 @@ function pCol(){show('La última colina',`Récord: ${pl(COL.m,'oleada','oleadas'
 
 {const v=plazaMas;plazaMas=function(i){return(!S.esc&&S.day>=4&&S.est.win>=3?li('Alguien te sigue desde la fuente',`${ESCN[(S.day+i)%7][0]}, doce años y unas botas de otro. Dice que sabe limpiar armas. No sabe`,bt('escN','Tomarlo de escudero',(S.day+i)%7,0,'go')):'')+v(i)}}
 Object.assign(X,{escN(i){if(S.esc)return;const[n,m]=ESCN[+i];S.esc={n,mu:m=='f'?1:0,ba:0,d:S.day};S.co.escud={d:S.day,ko:0};regEsc(S.esc);snd('sube');log(`${n} duerme esta noche con las monturas. Ya tienes escudero`);save();pTown()},escV(k){S.esc.via=k;regEsc(S.esc);snd('sube');save();pComp()},escC(){if(S.coin<300)return;S.coin-=300;S.esc.cab=1;regEsc(S.esc);honra(5);S.fama+=8;S.animo=(S.animo||0)+6;snd('clamor');log(`${S.esc.n} se levanta con espuelas. Hay quien llora y le echa la culpa al humo`);save();pComp()},
- juS(k){if(S.jur)return;S.jur={k,d:S.day};snd('cuerno',.5);honra(3);save();pComp()},juX(){if(S.day-S.jur.d<15)return;S.jur=null;S.juN=S.day+10;log('Un cura te absuelve del juramento y te mira por encima de las gafas que no lleva');save();pComp()},
- agV(){tD='esp';pDiary()},agN(i){if(S.coin<180)return;S.coin-=180;ags()[+i]={d:S.day};snd('moneda');save();pTown()},agO(v){const[i,k]=v.split(','),q=ags()[i];if(!q||q.op||S.coin<AGO[k][1])return;S.coin-=AGO[k][1];q.op={k,d:S.day+AGO[k][2]};snd('pagina');save();pDiary()},
- parl(){const d=S.sit,s=S.tw[cur];if(!d||(d.pa||0)>S.day)return;if(rnd()<parP(s,d)){const o=s.o,p=S.pt.filter(q=>q.k=='lord'&&q.f==o&&!q.dead).sort((a,b)=>hyp(a.x-S.x,a.y-S.y)-hyp(b.x-S.x,b.y-S.y))[0];if(p)for(const k in s.ga)if(!T[k].hero)suma(p.a,k,Math.ceil(s.ga[k].n*.6));honra(5);log(`La guarnición de ${TW[cur].n} sale con sus armas y sus banderas`);tomaSin()}else{d.pa=S.day+2;d.av=pick(['Os contestan desde la muralla con una cabra muerta.','Dicen que lo consultarán con la almohada, y que la almohada es de piedra.','El alcaide escucha hasta el final. Luego cierra la ventana.']);save();pSitio()}},
- zapa(){zapa()},col(){pCol()},colG(){vaCol()},col0(){closeP();S=null;inicio()}});
+  juS(k){if(S.jur)return;S.jur={k,d:S.day};snd('cuerno',.5);honra(3);save();pComp()},juX(){if(S.day-S.jur.d<15)return;S.jur=null;S.juN=S.day+10;log('Un cura te absuelve del juramento y te mira por encima de las gafas que no lleva');save();pComp()},
+  agV(){tD='esp';pDiary()},agN(i){if(S.coin<180)return;S.coin-=180;ags()[+i]={d:S.day};snd('moneda');save();pTown()},agO(v){const[i,k]=v.split(','),q=ags()[i];if(!q||q.op||S.coin<AGO[k][1])return;S.coin-=AGO[k][1];q.op={k,d:S.day+AGO[k][2]};snd('pagina');save();pDiary()},
+  parl(){const d=S.sit,s=S.tw[cur];if(!d||(d.pa||0)>S.day)return;if(rnd()<parP(s,d)){const o=s.o,p=S.pt.filter(q=>q.k=='lord'&&q.f==o&&!q.dead).sort((a,b)=>hyp(a.x-S.x,a.y-S.y)-hyp(b.x-S.x,b.y-S.y))[0];if(p)for(const k in s.ga)if(!T[k].hero)suma(p.a,k,Math.ceil(s.ga[k].n*.6));honra(5);log(`La guarnición de ${TW[cur].n} sale con sus armas y sus banderas`);tomaSin()}else{d.pa=S.day+2;d.av=pick(['Os contestan desde la muralla con una cabra muerta.','Dicen que lo consultarán con la almohada, y que la almohada es de piedra.','El alcaide escucha hasta el final. Luego cierra la ventana.']);save();pSitio()}},
+  zapa(){zapa()},col(){pCol()},colG(){vaCol()},col0(){closeP();S=null;inicio()}});
+
+/* ---------- escudero en la noche de los pozos ---------- */
+addEventListener('load',()=>alActo((id,ns)=>{
+  if(!B?.ns||id!=='antorchas'||B.ns.esc13) return;
+  const pz=B.ns.pozo;
+  const u=alta(['h_escud','jugador',0],0,pz.x+50,pz.y,1);
+  if(!u) return;
+  u.e13=1;
+  u.n=(S&&S.esc&&S.esc.n)||'Martinico';
+  B.ns.esc13=u;
+  u.escState='en_pozo';
+  u.escCD=0;
+  letra(u,`${u.n}: «Voy y vengo del pozo»`,'#ffe2a0');
+}));
+{const v=ai;ai=function(u,dt){
+  if(!u||!u.e13||!B?.ns){return v(u,dt)}
+  const ns=B.ns,p=P;
+  if(u.dead||u.rout){return [0,0]}
+  if(ns.pozo.perdido){return [0,0]}
+  const pz=ns.pozo;
+  if(u.escCD>0) u.escCD-=dt;
+  let need=false;
+  if(p&&!p.dead){
+    if(p.hp < p.max*.65) need=true;
+    if(p.sta < 25) need=true;
+    if(p.bow && (p.arr||0) < 6) need=true;
+    if(!p.es && B.es0) need=true;
+  }
+  if(u.escState==='en_pozo'){
+    if(need && u.escCD<=0){u.escState='yendo';letra(u,`${u.n}: «Voy por agua y vendas»`,'#ffd9b0')}
+    if(u.escState==='en_pozo') return [0,0];
+  }
+  if(u.escState==='yendo'){
+    if(!p||p.dead){u.escState='volviendo';}
+    else if(hyp(u.x-p.x,u.y-p.y)<70){
+      u.escState='entregando';
+    }
+  }
+  if(u.escState==='entregando'){
+    if(p&&!p.dead){
+      if(p.hp < p.max*.65) p.hp=Math.min(p.max,p.hp+p.max*.25);
+      if(p.sta < 25) p.sta=Math.min(p.smax||100,p.sta+35);
+      if(p.bow && (p.arr||0) < 6) p.arr=(p.arr||0)+8;
+      if(!p.es && B.es0){p.es=Object.assign({},B.es0.e);p.A0=B.es0.A;if(!p.hor)p.A=p.A0}
+      letra(p,`${u.n}: «Toma, y no te rindas»`,'#ffe2a0');
+      snd('madera');
+    }
+    u.escState='volviendo';
+  }
+  let tx,ty;
+  if(u.escState==='yendo'){tx=p?p.x:u.x;ty=p?p.y:u.y}
+  else if(u.escState==='volviendo'){tx=pz.x;ty=pz.y}
+  else {tx=u.x;ty=u.y}
+  const dx=tx-u.x,dy=ty-u.y,d=hyp(dx,dy)||1;
+  if(u.escState==='volviendo' && hyp(u.x-pz.x,u.y-pz.y)<60){u.escState='en_pozo';u.escCD=9;letra(u,`${u.n}: «Ya estoy aquí»`,'#a9e0dd');return [0,0]}
+  if(u.escState==='en_pozo') return [0,0];
+  u.a=Math.atan2(dy,dx);
+  const speed=u.spd*(B.v3?1:1);
+  return [Math.cos(u.a)*speed,Math.sin(u.a)*speed];
+}}

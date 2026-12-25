@@ -1,7 +1,7 @@
 # Agente 13: Escudero y juramentos
 
 ## Misión del gran salto (va primero)
-- [ ] La noche de los pozos. El escudero trabaja: va y viene del pozo y te trae flechas, agua y vendas cuando te faltan. Se le ve correr, avisa con una frase y se le puede proteger.
+- [x] La noche de los pozos. El escudero trabaja: va y viene del pozo y te trae flechas, agua y vendas cuando te faltan. Se le ve correr, avisa con una frase y se le puede proteger.
 
 ## Tus archivos (no toques otros)
 - src/29-esquiva-y-replica-gente-con.js
@@ -13,3 +13,4 @@
 
 ## Notas
 - Aviso del escudero en batalla: una vez con menos del 30 % de vida («Venda o retírate») y una vez con menos de 12 de aliento («No esquives ni corras»), con letra sobre el jugador y cuerno.
+- Escudero en La noche de los pozos: figura h_escud que va y viene del pozo trayendo vendas, aliento y flechas cuando faltan; avisa con frases.

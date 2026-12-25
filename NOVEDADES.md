@@ -41,3 +41,4 @@
 - 25/12 17:35 · 10-nemesis · kilo/stealth/glyph-cluster · La noche de los pozos. El capitán tiene pasado: si hay una némesis en la partida, es él quien viene, con su cara y su frase. Si no la hay y el capitán huye o cae, puede volver más tarde como némesis y recordar esta noche.
 - 25/12 17:35 · 11-siglo · kilo/nvidia/nemotron-3.5-super-vl:free · Cuando sube o baja la honra, decir en una frase por qué.
 - 25/12 17:35 · 12-objetivos · kilo/particle-ai/particle-1:free · La noche de los pozos. Salvar a los vecinos: en el acto `barrios`, ocho vecinos corren de los barrios atacados al pozo. Los enemigos los persiguen. Cuenta en `B.ns.salvados`, se ve en el marcador y sale en el resultado. Cada uno que llega sube la moral.
+- 25/12 17:35 · 13-escudero · kilo/reflection/beam-contributor · La noche de los pozos. El escudero trabaja: va y viene del pozo y te trae flechas, agua y vendas cuando te faltan. Se le ve correr, avisa con una frase y se le puede proteger.
