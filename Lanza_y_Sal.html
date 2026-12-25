@@ -235,6 +235,8 @@ const SFX={
 SFX.galope=v=>{hiss(.1,.34*v,120,0,1.3);tone(64,.16,.2*v,'sine',40,0,.02);hiss(.035,.16*v,R(320,520),0,2)};
 SFX.derribo=v=>{hiss(.14,.42*v,240,0,1.4);tone(96,.16,.2*v,'sine',52);hiss(.09,.2*v,1500,.02,2)};
 SFX.estrellon=v=>{hiss(.22,.55*v,180,0,1.2);tone(74,.3,.34*v,'sawtooth',38);hiss(.16,.3*v,1700,.03,2.2);hiss(.1,.2*v,3200,.06,3)};
+/* huida de un grupo: gritos que se pierden y carreras entre el polvo */
+SFX.huida=v=>{for(let i=0;i<5;i++){const f=R(360,540)-i*24;tone(f,.34,.045*v,'sawtooth',f*.6,i*.07,.05)}hiss(.55,.16*v,780,0,2.2);hiss(.3,.08*v,2300,.12,3)};
 const sLast={};function snd(k,v=1){const n=performance.now();const p=PAN;PAN=0;if(!(v>.002)||!AC||n-(sLast[k]||0)<55)return;sLast[k]=n;DST=PNS[Math.round((p+1)*3)]||OUT;try{SFX[k]?.(v)}finally{DST=OUT}}
 /* música: modo frigio propio, frases al azar sobre un bordón; tambores en combate */
 const ESC=[0,1,4,5,7,8,10,12,13,16,17,19,20];let mT=1,mD=4,mB=0,dT=0,dI=0;
@@ -468,16 +470,16 @@ BANDAS.push(['Piratas de la ría',1,{pirata:.5}],['Cuatreros',3,{cuatrero:.4}],[
 /* ---------- jefes con nombre: cada uno, su maña y su botín ---------- */
 const jefeT=(n,x,k)=>Object.assign({n,jefe:1,hero:1,per:1.05,bl:.5,cd:.95,arm:16,spd:104,reach:66,p:12,hp:260,dmg:38,dt:'c'},x,{k:Object.assign({t:'malla',h:2,piel:1},k)});
 Object.assign(T,{
- j_garduna:jefeT('La Garduña',{hp:190,dmg:30,arm:8,spd:130,reach:54,cd:.6,con:'acecha',ven:1,p:9},{t:'cuero',h:0,w:'espada',mujer:1,pelo:'#1d1412',capa:'#2b2230',tin:'#332a3a'}),
- j_molino:jefeT('Ramiro Muela, el Molino',{hp:380,dmg:54,arm:14,spd:84,reach:84,cd:1.5,dt:'g',con:'quiebra',bl:.1},{t:'laminas',h:-1,w:'maza',barba:'#3b2417'}),
- j_tuerta:jefeT('Oria la Tuerta',{hp:200,dmg:46,dt:'p',arm:10,reach:50,cd:1.1,rng:760,am:60,pr:'flecha',con:'veneno'},{t:'cuero',h:1,w:'arco',mujer:1,pelo:'#a34d22'}),
- j_fraile:jefeT('Fray Cenizo',{hp:320,dmg:42,dt:'g',arm:9,reach:70,con:'furia',bl:.3},{t:'cuero',h:-1,w:'mangual',barba:'#8b857f',tin:'#5a5148',capa:'#d8cdb8'}),
- j_centauro:jefeT('El Centauro',{hp:240,dmg:46,dt:'p',arm:20,spd:232,reach:108,m:260,p:15,cd:1.05},{t:'laminas',h:3,w:'lanza',co:0,b:1,capa:'#a11f36'}),
- j_gemela:jefeT('Dos Filos',{hp:230,dmg:40,arm:12,spd:120,reach:72,cd:.62,con:'duelo',bl:.75,per:1.25},{t:'malla',h:1,w:'alfanje',capa:'#c9a24a'}),
- j_corona:jefeT('El Rey Sin Corona',{hp:440,dmg:50,arm:24,spd:108,reach:90,p:20,con:'barre',per:1.15},{t:'laminas',h:3,w:'montante',capa:'#d6a52e',barba:'#3b2417'}),
- j_hielo:jefeT('Ragna Rompequillas',{hp:420,dmg:52,arm:18,spd:112,reach:82,p:20,con:'furia',per:1.1},{t:'malla',h:2,w:'hacha',mujer:1,pelo:'#c89b5a',capa:'#93a6dc'}),
- j_profeta:jefeT('El Profeta de Ceniza',{hp:400,dmg:46,dt:'g',arm:14,spd:104,reach:76,p:20,con:'mando',per:1.05},{t:'laminas',h:-1,w:'maza',barba:'#8b857f',tin:'#d8cdb8',capa:'#e8ddcb'}),
- j_albacea:jefeT('La Albacea',{hp:380,dmg:44,arm:22,spd:118,reach:70,cd:.72,p:20,con:'duelo',ven:1,per:1.25},{t:'laminas',h:4,w:'espada',mujer:1,tin:'#26272e',capa:'#7a1f2d'})});
+ j_garduna:jefeT('La Garduña',{hp:190,dmg:30,arm:8,spd:130,reach:54,cd:.6,con:'acecha',ven:1,p:9,frase:{i:'Ya os tengo en la mira.',c:'No esperaba un corte aquí.'}},{t:'cuero',h:0,w:'espada',mujer:1,pelo:'#1d1412',capa:'#2b2230',tin:'#332a3a'}),
+ j_molino:jefeT('Ramiro Muela, el Molino',{hp:380,dmg:54,arm:14,spd:84,reach:84,cd:1.5,dt:'g',con:'quiebra',bl:.1,frase:{i:'A romper rodillas.',c:'La rueda se ha detenido.'}},{t:'laminas',h:-1,w:'maza',barba:'#3b2417'}),
+ j_tuerta:jefeT('Oria la Tuerta',{hp:200,dmg:46,dt:'p',arm:10,reach:50,cd:1.1,rng:760,am:60,pr:'flecha',con:'veneno',frase:{i:'Desde donde no me ven.',c:'La vista me falla.'}},{t:'cuero',h:1,w:'arco',mujer:1,pelo:'#a34d22'}),
+ j_fraile:jefeT('Fray Cenizo',{hp:320,dmg:42,dt:'g',arm:9,reach:70,con:'furia',bl:.3,frase:{i:'Penitencia os espera.',c:'Perdonad...'}},{t:'cuero',h:-1,w:'mangual',barba:'#8b857f',tin:'#5a5148',capa:'#d8cdb8'}),
+ j_centauro:jefeT('El Centauro',{hp:240,dmg:46,dt:'p',arm:20,spd:232,reach:108,m:260,p:15,cd:1.05,frase:{i:'Ninguna yegua se me escapa.',c:'Caigo... del caballo.'}},{t:'laminas',h:3,w:'lanza',co:0,b:1,capa:'#a11f36'}),
+ j_gemela:jefeT('Dos Filos',{hp:230,dmg:40,arm:12,spd:120,reach:72,cd:.62,con:'duelo',bl:.75,per:1.25,frase:{i:'Uno por cada uno.',c:'También a mí, después de rendirme.'}},{t:'malla',h:1,w:'alfanje',capa:'#c9a24a'}),
+ j_corona:jefeT('El Rey Sin Corona',{hp:440,dmg:50,arm:24,spd:108,reach:90,p:20,con:'barre',per:1.15,frase:{i:'Sin corona, pero con filo.',c:'El trono era de otro.'}},{t:'laminas',h:3,w:'montante',capa:'#d6a52e',barba:'#3b2417'}),
+ j_hielo:jefeT('Ragna Rompequillas',{hp:420,dmg:52,arm:18,spd:112,reach:82,p:20,con:'furia',per:1.1,frase:{i:'Rompequillas no perdona.',c:'El hielo se rompe.'}},{t:'malla',h:2,w:'hacha',mujer:1,pelo:'#c89b5a',capa:'#93a6dc'}),
+ j_profeta:jefeT('El Profeta de Ceniza',{hp:400,dmg:46,dt:'g',arm:14,spd:104,reach:76,p:20,con:'mando',per:1.05,frase:{i:'La ceniza os cubrirá.',c:'No profetizaba esto.'}},{t:'laminas',h:-1,w:'maza',barba:'#8b857f',tin:'#d8cdb8',capa:'#e8ddcb'}),
+ j_albacea:jefeT('La Albacea',{hp:380,dmg:44,arm:22,spd:118,reach:70,cd:.72,p:20,con:'duelo',ven:1,per:1.25,frase:{i:'Vengo por lo que os queda.',c:'Heredero... no soy.'}},{t:'laminas',h:4,w:'espada',mujer:1,tin:'#26272e',capa:'#7a1f2d'})});
 const JEFES={garduna:{l:'ha vaciado tres postas en un mes',u:'u_colmillo',a:{degollador:.4,bandido:.5}},molino:{l:'cobra peaje rompiendo rodillas',u:'u_muela',a:{quebrantahuesos:.3,mangualero:.2,bandido:.4}},tuerta:{l:'mata a los correos desde donde nadie la ve',u:'u_tejo',a:{hondero:.3,arquerolargo:.2,bandido:.4}},fraile:{l:'quema graneros y lo llama penitencia',u:'u_letania',a:{penitente:.4,monje:.25,campesino:.2}},centauro:{l:'roba yeguadas enteras a plena luz',u:'u_cometa',a:{cuatrero:.4,batidor:.3,jabalinero:.15}},gemela:{l:'ha matado a once en duelo, y a dos después de rendirse',u:'u_gemela',a:{espadachin:.35,veterano:.15,bandido:.4}}};
 
 /* ---------- armas y pertrechos ---------- */
@@ -543,10 +545,10 @@ const vel=(x,y)=>[.42,.6,1.12,1,.88,.62][band(hg(x,y))];
 const kindAt=(x,y)=>['oasis','oasis','salar','oasis','duna','roca'][band(hg(x,y))];
 
 /* ---------- luz ---------- */
-const LUZ=[[0,64,78,128],[4.8,70,82,132],[6.2,226,168,150],[7.6,255,226,200],[10,255,248,238],[15,255,250,242],[17.6,255,226,186],[19.2,246,164,122],[20.4,132,108,150],[21.6,70,84,134],[24,64,78,128]];
+const LUZ=[[0,88,112,170],[4.8,96,118,175],[5.8,210,150,130],[6.4,255,200,120],[7.6,255,235,190],[10,255,250,236],[15,255,252,242],[17.2,255,228,170],[18.4,255,185,110],[19.4,240,140,110],[20.6,140,130,175],[21.8,98,118,175],[24,88,112,170]];
 const SOL={kx:.5,ky:.3,a:.35,mul:[255,255,255],n:0};
 function luz(h){h=((h||0)%24+24)%24;let i=0;while(LUZ[i+1][0]<h)i++;const a=LUZ[i],b=LUZ[i+1],t=(h-a[0])/(b[0]-a[0]);SOL.mul=[1,2,3].map(k=>Math.round(mix(a[k],b[k],t)));
- const d=(h-6)/13.5;if(d>0&&d<1){const e=Math.sin(d*PI);SOL.kx=cl(Math.cos(d*PI)*1.25/(.35+e),-1.5,1.5);SOL.ky=mix(.46,.26,e);SOL.a=.42*Math.min(1,e*3+.15)}else{SOL.kx=.55;SOL.ky=.3;SOL.a=.16}
+ const d=(h-6)/13.5;if(d>0&&d<1){const e=Math.sin(d*PI);SOL.kx=cl(Math.cos(d*PI)*1.6/(.28+e),-2.2,2.2);SOL.ky=mix(.52,.22,e);SOL.a=.48*Math.min(1,e*2.2+.28)}else{SOL.kx=.55;SOL.ky=.3;SOL.a=.14}
  SOL.n=h<5?1:h<7?1-(h-5)/2:h<19.4?0:h<21.4?(h-19.4)/2:1;return SOL}
 const rgb=(a,o=1)=>`rgba(${a[0]|0},${a[1]|0},${a[2]|0},${o})`;
 const hex=h=>h[0]!='#'?h.match(/[\d.]+/g).slice(0,3).map(Number):[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
@@ -1272,22 +1274,28 @@ function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.
  /* resorte de impactos */r.vx+=(-r.gx*110-r.vx*13)*dt;r.vz+=(-r.gz*110-r.vz*13)*dt;r.gx=cl(r.gx+r.vx*dt,-.7,.7);r.gz=cl(r.gz+r.vz*dt,-.7,.7);
  const mu=D.mue,W0=cla(D.w),t=V3.t+r.se*40;
  /* ciclo de piernas */const gi0=Math.min(1,Math.abs(r.om)*.16),se=Math.max(s,gi0),f=se<2?.72+.17*se:1.06+(se-2)*.185,st=se<2?.62:mix(.62,.36,cl((se-2)/2.4,0,1)),ru=cl((se-1.9)/1.6,0,1),w=sst(.08,.7,se),T0=se*st/f;if(!m&&!mu)r.fa=frac(r.fa+f*dt*(D.vf<-.2?-1:1)*(se>.06?1:0));const ph=r.fa*TAU,sg=D.vf<-.2?-1:1;
- r.lp+=((s>.1?D.vf/Math.max(s,.4):0)-r.lp)*k(8);const bob=(.018+.03*ru)*Math.cos(ph*2+.6)*w,cro=mix(0,.055,cm)+(D.bl?.05:0)+(D.muro?.05:0)+D.stu*.09,resp=Math.sin(t*1.7)*.006*(1-w);
+ r.lp+=((s>.1?D.vf/Math.max(s,.4):0)-r.lp)*k(8);const bob=(.018+.03*ru)*Math.cos(ph*2+.6)*w,cro=mix(0,.055,cm)+(D.bl?.05:0)+(D.muro?.05:0)+D.stu*.18,resp=Math.sin(t*1.7)*.006*(1-w);
  let pP=m?[0,D.asi||1.56,.0]:[Math.sin(ph)*.018*w*(1-ru),.952-cro-.02*ru+bob,-.01+.03*ru*w],pY=m?0:-.16*cm*(D.esc||W0=='una'?1:.6)*(1-w*.6)+.13*Math.sin(ph)*w*sg,pX=m?.02:.05*ru,pZ=m?0:.045*Math.cos(ph)*w*(1-ru*.4);
  const ya0=D.tw||0,len=m?(D.len||0):.03+.05*cm+.052*Math.max(0,s-1)*Math.max(0,r.lp)-.02*Math.max(0,-D.vf)+(D.q>0?.12:0)*(D.at=='i'||D.at=='d'?1:1.3),ld=m?0:-.03*D.vs;
  /* giro de torso según el golpe */let tw=0,tx=0;const at=r.atk;if(D.q>=0&&D.q<1.6){const e=ease(D.q*1.15),tb={d:[-.62,.5],i:[.55,-.5],a:[-.22,.16],p:[-.62,.34],l:[-.66,.3],k:[-.45,.12],q:[-.4,.3],v:[-.8,.5]}[at]||[0,0];tw=mix(tb[0],tb[1],e);tx=at=='a'?mix(-.2,.34,e):.08*e}else if(D.k>0){const e=ease(D.k*1.6),tb={d:-.62,i:.55,a:-.22,p:-.62,l:-.66,k:-.45,q:-.4,v:-.8}[at]||0;tw=tb*e;tx=at=='a'?-.2*e:0}else if(W0=='arc'||W0=='ven'&&D.ten)tw=mix(-.35,-1.12,r.ten);else if(!m)tw=-.3*cm*(D.esc?1:.55);if(D.bl&&!(D.q>=0&&D.q<1.6))tw=D.esc?-.1:-.25;
  r.tw+=(tw-r.tw)*k(D.q>=0&&D.q<1.2?38:11);r.ag+=(tx-r.ag)*k(16);
  let cY=ya0*(m?1:.8)+r.tw-.1*Math.sin(ph)*w*ru*sg*(D.k>0||D.q>=0?.2:1),cX=len+r.ag+r.gz*.9+D.stu*.34+(D.pit||0)*-.35+resp,cZ=ld+r.gx*-.9;if(D.pat>.02&&!m&&!mu)cX-=.3*D.pat;
+  /* quieto: respira, cambia el peso y mira alrededor, cada cual a su ritmo */const qt=s<.15&&!m&&!mu&&D.q<0&&D.k<=0&&!D.bl&&!D.muro&&!D.pat&&!D.vit;if(qt){const br=Math.sin(t*1.3+r.se)*(.014+.008*Math.sin(t*.7)),pw=Math.sin(t*.9+r.se*2.3)*(.028+.014*Math.cos(t*.5));pP[1]+=br*.7;cX+=br*.5;cZ+=pw*.4;pP[0]+=pw}
  let Rp=rYXZ(pY+ya0*(m?0:.2),pX+len*.35+r.gz*.3,pZ+ld*.5),Rc=rYXZ(cY,cX,cZ),Re=rYXZ((cY+pY)*.5,(cX+pX)*.5,(cZ+pZ)*.5);
  let hI,hD,pI=[.45,-.02,1],pD=[-.45,-.02,1],tI,tD,fI,fDr,HV0=null;
  if(m){tI=[.335,.885,.14];tD=[-.335,.885,.14];const e=D.bot||0;tI[1]+=e*.3;tD[1]+=e*.3;pP[1]+=e;fI=fDr=.12;pI=[.75,.1,.8];pD=[-.75,.1,.8]}
  else{const dx=s>.05?D.vs/s:0,dz=s>.05?D.vf/s:1,Q=[[1,0],[-1,.5]].map(([sd,o])=>{const q=pie(frac((D.vf<-.2?1-r.fa:r.fa)+o),st,T0,.06+.05*se+.13*ru,ru),bx=sd*mix(.1,.075,ru),i0=cm>.5?[sd>0?.12:-.14,sd>0?.15:-.17]:[sd*.105,sd*.03];return{p:[mix(i0[0],bx+q[0]*dx,w),.085+q[1]*w,mix(i0[1]*(D.bl?1.2:1),q[0]*dz-.01+.04*ru,w)],a:q[2]*w*(D.vf<-.2?-.5:1),ap:q[3]}});tI=Q[0].p;tD=Q[1].p;fI=Q[0].a;fDr=Q[1].a;if(V3.paso&&w>.5){const n=(Q[0].ap?1:0)+(Q[1].ap?2:0);if(n&~r.ap)V3.paso(r,s,0);r.ap=n}}
- if(D.pat>.02&&!m&&!mu){const e=D.pat;tD=v3.i(tD,[-.1,.78,.74],e);fDr=mix(fDr,.75,e);pD=v3.i(pD,[-.25,.7,1],e);tI=v3.i(tI,[.1,.085,-.06],e);fI=mix(fI,0,e)}
+ if(D.pat>.02&&!m&&!mu){const e=D.pat;tD=v3.i(tD,[-.1,.78,.74],e);fDr=mix(fDr,.75,e);pD=v3.i(pD,[-.25,.7,1],e);tI=v3.i(tI,[.1,.085,-.06],e);fI=mix(fI,0,e);
+  }
+  if(!mu&&D.stu>0&&w>.3){tI[1]*=1-D.stu*.35;tD[1]*=1-D.stu*.35}
  /* caída */let bz=0;if(mu){const u=mu.t,fz=mu.a||0,e1=ease(u/.62),e2=ease((u-.1)/.72),e3=eO(u/.9),dir=mu.d,A=e2*1.5,ro=mu.ro;const fx=Math.sin(dir),fzz=Math.cos(dir);/* cae hacia (fx,fzz) local */const px=A*fzz,rz=-A*fx;Rp=rYXZ(mu.g*e2,px*1.02,rz);Rc=rYXZ(mu.g*1.4*e2+ro*.15*e2,px*mix(1,1.04,e2)-.12*Math.sin(u*3)*(1-e2),rz*1.02+ro*.1*e2);Re=rYXZ(mu.g*1.2*e2,px,rz);const ha=mix(.93-cro,.13,Math.pow(e1,1.25)),ds=.55*e2;pP=[fx*ds,ha+(mu.y0||0)*Math.max(0,1-(u/.42)*(u/.42))+Math.sin(cl((u-.62)/.3,0,1)*PI)*.035,fzz*ds];tI=v3.i(tI,[-fx*.38*mu.p1+.13+mu.p2*.12,.075,-fzz*.38*mu.p1+.05],e3);tD=v3.i(tD,[-fx*.52*mu.p3-.15,.075,-fzz*.5*mu.p3],e3);if(mu.y0&&u<.42){const h=mu.y0*Math.max(0,1-(u/.42)*(u/.42));tI[1]+=h*.8;tD[1]+=h*.8}pI=v3.i(pI,[.5+mu.p2*.5,.9,fzz*.5],e2);pD=v3.i(pD,[-.6,.8-mu.p2*.5,fzz*.5],e2);fI=mix(fI,-.7+dir*0,e2);fDr=mix(fDr,-.6,e2);bz=e2}
+  /* cae según el golpe y la dirección: cada cual rueda, queda boca arriba o de lado a su manera */if(mu){const u=mu.t,e2=ease((u-.1)/.72),dir=mu.d,fx=Math.sin(dir),fzz=Math.cos(dir),rl=(mu.p1-.5)*1.2*e2,rr=(mu.p2-.5)*1.2*e2,rf=mu.p3*.8*e2;pP[0]+=fx*.1*e2;pP[2]+=fzz*.1*e2;const Rq=rYXZ(rf,rl,rr);Rp=mu9(Rq,Rp);Rc=mu9(Rq,Rc);Re=mu9(Rq,Re)}
  hI=v3.a(pP,ap9(Rp,v3.s(J.caI,J.pel)));hD=v3.a(pP,ap9(Rp,v3.s(J.caD,J.pel)));
  hu(HB.pel,Rp,pP,I9,J.pel);const Pe=v3.a(pP,ap9(Rp,v3.s(J.esp,J.pel)));hu(HB.esp,Re,Pe,I9,J.esp);const Pc=v3.a(Pe,ap9(Re,v3.s(J.pec,J.esp)));hu(HB.pec,Rc,Pc,I9,J.pec);
  for(const[H1,T1,po,fp,c,b1,b2,b3]of[[hI,tI,pI,fI,'I',HB.muI,HB.piI,HB.pieI],[hD,tD,pD,fDr,'D',HB.muD,HB.piD,HB.pieD]]){const[B,C,q]=codo2(H1,T1,LP1,LP2,po),d1=v3.n(v3.s(B,H1)),d2=v3.n(v3.s(C,B));hu(b1,marco(d1,q),H1,BA['p1'+c],J['ca'+c]);hu(b2,marco(d2,q),B,BA['p2'+c],J['ro'+c]);const yf=m?(c=='I'?.35:-.35):mix((c=='I'?.16:-.3)*cm*(1-w),0,w);let Mf;if(bz>.5){const b=marco(d2,q);Mf=[b[0],b[1],b[2],-b[3],-b[4],-b[5],b[6],b[7],b[8]];Mf=[-Mf[0],-Mf[1],-Mf[2],Mf[3],Mf[4],Mf[5],Mf[6],Mf[7],Mf[8]]}else Mf=rYXZ(yf+pY*.5,-fp,0);hu(b3,Mf,C,I9,J['to'+c])}
  /* cabeza: mira al frente aunque el torso gire */const Pn=v3.a(Pc,ap9(Rc,v3.s(J.cue,J.pec))),hy=mu?cY*bz+mu.ro*.5*bz:ya0+(D.mir||0)-r.gx*.3+Math.sin(t*.5)*.12*(1-cm)*(1-w),hx=mu?0:-(D.pit||0)*.8+D.stu*.3+r.gz*.5+.03;let Rn=mu?rYXZ(cY,cX,cZ):rYXZ(mix(cY,hy,.5),mix(cX,hx,.5),cZ*.5),Rh=mu?mu.t>.5?mu9(Rc,rYXZ(mu.ro*.9*bz,.12,mu.ro*.35*bz)):Rc:rYXZ(hy,hx,cZ*.3+(D.w=='arco'||W0=='bal'?.14*r.ten:0));hu(HB.cue,Rn,Pn,I9,J.cue);const Ph=v3.a(Pn,ap9(Rn,v3.s(J.cab,J.cue)));hu(HB.cab,Rh,Ph,I9,J.cab);
+  if(qt){Rh=mu9(Rh,rYXZ(Math.sin(t*.6+r.se)*(.15+.08*Math.sin(t*.4)),Math.cos(t*.8+r.se*1.7)*(.07+.04*Math.cos(t*.3)),0))}
+  if(D.stu>0&&!mu){Rh=mu9(Rh,rYXZ(D.stu*.4,0,0))}
  /* capa: cuelga y ondea con la marcha */r.cap+=((m?.42+.045*Math.min(12,D.vm||0):.05+.085*cl(D.vf,0,5.5))-r.cap)*k(4);{const o=.05*Math.sin(t*3.2+r.se*9)*(1+s*.3),a=mu?0:-r.cap-Math.max(0,cX)*.5+o,P1=v3.a(Pc,ap9(Rc,[0,.13,-.1])),R1=mu9(Rc,rYXZ(0,a*.6,0)),P2=v3.a(P1,ap9(R1,[0,-.45,-.05])),R2=mu9(Rc,rYXZ(0,a*1.35+o*.8,.04*Math.sin(t*2.3)));hu(HB.ca1,R1,P1,I9,[0,1.4,-.1]);hu(HB.ca2,R2,P2,I9,[0,.95,-.15])}
  /* ---- brazos ---- */
  const hoI=v3.a(Pc,ap9(Rc,v3.s(J.hoI,J.pec))),hoD=v3.a(Pc,ap9(Rc,v3.s(J.hoD,J.pec)));
@@ -1600,7 +1608,7 @@ function cargaTick(u,dt){if(!enGalope(u)||(u.cr||0)>B.t)return;const R0=B.v3?38:
 function pavorCarga(u,x,y){if(B.tp=='arena'||B.tp=='instruccion')return;const r=B.v3?300:190;
  for(const e of B.u){if(e.dead||e.side==u.side||e.pl||e.rout||e.m||e.hor||e.mur||(e.pav||0)>B.t)continue;const t=T[e.k];if(!t||t.hero||t.jefe||t.p>3.6||LOCO(t.con))continue;if(t.ac&&e.stun<=0)continue;if(enMuro(e,u))continue;const dx=e.x-x,dy=e.y-y;if(Math.abs(dx)>r||Math.abs(dy)>r||hyp(dx,dy)>r)continue;
   e.pav=B.t+1.6;e.fl=(e.fl||0)+12;const m=B.mor[e.side]-14+t.p*2.4-(e.mie||0)-(e.fat<25?4:0);
-  if(m<60&&rnd()<cl((60-m)/40,0,.9)){e.rout=1;e.st='idle';e.kd=0;if(!B['av'+e.side]){B['av'+e.side]=1;aviso(e.side?'El enemigo empieza a romper filas':'Los tuyos vacilan. Usa la arenga')}}}}
+  if(m<60&&rnd()<cl((60-m)/40,0,.9)){seRompe(e);desbandada(e);if(!B['av'+e.side]){B['av'+e.side]=1;aviso(e.side?'El enemigo empieza a romper filas':'Los tuyos vacilan. Usa la arenga')}}}}
 /* el caballo se empala o se estrella contra el muro: cae, el jinete sale despedido y paga el choque */
 function estrellarCarga(u,e){const muro=enMuro(e,u),at=Math.atan2(u.y-e.y,u.x-e.x);
  if(u.hor)u.hor.hp=Math.min(u.hor.hp,1);else if(u.m)u.hh=Math.min(u.hh,1);
@@ -1612,6 +1620,39 @@ function estrellarCarga(u,e){const muro=enMuro(e,u),at=Math.atan2(u.y-e.y,u.x-e.
  if(!B.sim){snd('estrellon',Math.max(vol(u),.45));snd('relincho',vol(u))}B.shake=Math.max(B.shake,u.pl?13:8);
  letra(u,muro?(u.pl?'¡Contra el muro!':'¡Choca con el muro!'):(u.pl?'¡Contra las picas!':'¡Se estrella!'),u.pl?'#ff9d86':'#ffd9b0');
  e.vx-=Math.cos(at)*40;e.vy-=Math.sin(at)*40;pavorCarga(u,u.x,u.y)}
+
+/* ---------- la fila: puestos estables, relevo de heridos y quiebre por moral ---------- */
+/* el que está herido o agotado en primera línea baja y sube uno fresco de atrás */
+function relevo(){if(!B||B.over)return;const G=new Map();
+ for(const u of B.u){const tk=u.k&&T[u.k];if(u.dead||u.rout||u.pl||u.m||u.hor||u.mur||!tk||tk.rng||tk.hero||tk.jefe||u.n)continue;const q=u.sq||(B.grp[u.side]&&B.grp[u.side][u.g]);if(!q||q.o=='cargar')continue;const key=u.sq||(u.side+'|'+u.g);let L=G.get(key);if(!L)G.set(key,L=[]);L.push(u)}
+ for(const L of G.values()){const n=L.length;if(n<4)continue;L.sort((a,b)=>a.si-b.si);for(const u of L)u.so??=u.id;const nf=Math.max(1,Math.ceil(n/2)),nr=Math.max(1,Math.ceil(n/3));let fi=-1,ri=-1;
+  for(let i=0;i<nf;i++){const u=L[i];if(u.hp<u.max*.6||u.stun>0||(u.fat!=null&&u.fat<34)||u.sta<24){if(fi<0||u.hp/u.max<L[fi].hp/L[fi].max)fi=i}}
+  if(fi<0)continue;
+  for(let i=n-1;i>=n-nr;i--){const u=L[i];if(u.hp>u.max*.82&&!(u.stun>0)&&(u.fat==null||u.fat>55)&&u.sta>45){if(ri<0||u.hp/u.max>L[ri].hp/L[ri].max)ri=i}}
+  if(ri<0||ri<=fi)continue;const a=L[fi],b=L[ri];if((a.rel||0)>B.t-.3||(b.rel||0)>B.t)continue;
+  const t0=a.so;a.so=b.so;b.so=t0;const s0=a.si;a.si=b.si;b.si=s0;a.rel=B.t+(B.v3?2.5:1.8);a.st='idle';a.t=0;a.fin=0;a.rs=0;a.at=null;a.hold=0;a.tg=null;b.cd=Math.min(b.cd,.15);
+  if(!B.sim&&(a.pl||rnd()<.14))letra(a,'¡Relevo!','#ffe2a0')}}
+/* capitán, portaestandarte o compañero con nombre vivo cerca: sostiene a los que lo ven */
+function capCerca(u){const r=B.v3?540:310;for(const o of B.u){if(o==u||o.dead||o.rout||o.side!=u.side)continue;if(!(o.pl||o.n||o.k&&T[o.k]&&(T[o.k].jefe||T[o.k].con=='mando')))continue;if(hyp(o.x-u.x,o.y-u.y)<r)return 1}return 0}
+/* moral con la que cada cual decide si aguanta: su valor, lo que ve, su capitán y la presión del flanco */
+function mQuiebre(u){const t=u.k&&T[u.k]||{};return B.mor[u.side]+(t.p||3)*2.4+(B.wall?.def==u.side?14:0)-(u.mie||0)-(RH()?0:(u.fl||0)*.9)-(u.fat<25?4:0)-(B.fla[u.side]||0)*1.15-(u.espalda||0)+(capCerca(u)?6:0)}
+/* un soldado se rompe: suelta el puesto y corre hacia su borde; los de al lado lo ven y pueden seguirle */
+function seRompe(u){u.rout=1;u.st='idle';u.kd=0;u.rel=0;u.mur=0;u.tg=null;u.sl=null;u.mie=Math.max(u.mie||0,8)}
+function huye(u){if(!u||u.dead||u.pl||u.rout)return false;const t=u.k&&T[u.k];if(!t||t.hero||t.jefe||u.n||LOCO(t.con))return false;seRompe(u);if(B.tp!='arena'&&B.tp!='instruccion')desbandada(u);return true}
+function desbandada(u){const r=B.v3?340:215;let n=0;
+ if(!B.sim&&!(B.hT>B.t)){B.hT=B.t+.65;snd('huida',Math.max(vol(u),.22))}
+ if(!B.sim&&!B['avd'+u.side]){B['avd'+u.side]=1;aviso(u.side?'El enemigo se desbanda':'¡Se desbandan los tuyos!')}
+ for(const o of B.u){if(o==u||o.dead||o.side!=u.side||o.rout||o.pl)continue;const t=o.k&&T[o.k];if(t&&(t.hero||t.jefe||LOCO(t.con))||o.n)continue;const dx=o.x-u.x,dy=o.y-u.y;if(Math.abs(dx)>r*1.3||Math.abs(dy)>r*1.3)continue;const d=hyp(dx,dy),mismo=(o.sq&&o.sq===u.sq)||(o.g==u.g&&o.side==u.side);if(d>(mismo?r*1.3:r))continue;
+  o.fl=Math.min(24,(o.fl||0)+(mismo?8:4));const m=mQuiebre(o)-9;if(m<54&&rnd()<cl((54-m)/54,0,.78)*(mismo?.42:.16)){seRompe(o);n++;if(!B.sim&&n<=2&&rnd()<.55)letra(o,pick(['¡Huyo!','¡Sálvate tú!','¡No aguanto más!']),'#fff3df')}}
+ if(!B.sim&&rnd()<.65)letra(u,pick(['¡Huyo!','¡Se rompen!','¡Atrás!']),'#fff3df')}
+/* cada 0,4 s: la presión del flanco, los que ya no pueden más y los grupos que se deshacen a la vez */
+function quiebre(){if(!B||B.over||B.tp=='arena'||B.tp=='instruccion')return;
+ for(const u of B.u)u.espalda=(u.espalda||0)*.86;
+ B.fla=B.fla.map(v=>v*.9);for(const s of[0,1])if(B.fla[s]>4.5&&!(B.flt[s]>B.t)){B.flt[s]=B.t+20;B.mor[s]-=9;for(const o of B.u)if(o.side==s&&!o.dead&&!o.rout&&!o.pl)o.fl=Math.min(22,(o.fl||0)+5);aviso(s?'Los cogéis por el flanco y se descomponen':'¡Os entran por el flanco!');if(!s)snd('cuerno',.5)}
+ for(const u of B.u){if(u.dead||u.pl||u.rout||!u.k)continue;const t=T[u.k];if(!t||t.hero||t.jefe||u.n||LOCO(t.con))continue;const m=mQuiebre(u);
+  if(m<30&&rnd()<(30-m)/30*.2){huye(u);if(!B['av'+u.side]){B['av'+u.side]=1;aviso(u.side?'El enemigo empieza a romper filas':'Los tuyos vacilan. Usa la arenga')}}
+  else if(m<42&&(u.mie||0)>8&&rnd()<(42-m)/42*.06)huye(u)}
+ for(const s of[0,1]){if(B.mor[s]>=34)continue;const L=B.u.filter(u=>u.side==s&&!u.dead&&!u.rout&&!u.pl&&u.k&&T[u.k]&&!T[u.k].hero&&!T[u.k].jefe&&!u.n&&!LOCO(T[u.k].con));if(L.length<2)continue;const pr=cl((34-B.mor[s])/34,0,1)*cl(L.length/14,.12,.55)*.55;if(rnd()<pr){const u=pick(L);if(huye(u)&&!B['av'+s]){B['av'+s]=1;aviso(s?'El enemigo empieza a romper filas':'Los tuyos vacilan. Usa la arenga')}}}}
 
 function ai(u,dt){const t=T[u.k];u.re-=dt;u.cd-=dt;u.blk=Math.max(0,u.blk-dt);if(u.stun>0){u.stun-=dt;return[0,0]}
  if(u.rout){u.mur=0;const w=B.wall;if(w&&(u.side?1:-1)*(w.x-u.x)>0&&B.v3){const[X,Y]=ruta3(u,u.side?w.x+900:w.x-900,u.y);u.a=Math.atan2(Y-u.y,X-u.x);return[Math.cos(u.a)*u.spd*1.05,Math.sin(u.a)*u.spd*1.05]}u.a=u.side?0:PI;return[(u.side?1:-1)*u.spd*1.06,Math.sin(u.id+B.t)*14]}
@@ -1677,7 +1718,7 @@ function battleTick(dt0){let dt=dt0;if(B.stop>0){B.stop-=dt0;dt*=.12}if(B.over&&
  if(B.esq)tickEsq(dt);
  if((B.ti=(B.ti||0)-dt)<0){B.ti=.4;clasifica();if(B.plan!='x'){jefe();jefe2()}const c0=centro(0),c1=centro(1);for(const s of[0,1])for(const k in B.grp[s]){const q=B.grp[s][k],e=s?c0:c1;if(q.o=='avanzar'&&e){const d=hyp(e[0]-q.x,e[1]-q.y),st=(k=='arc'?380:210)*B.E.fd,pa=B.v3?46:30;if(d>st){q.x+=(e[0]-q.x)/d*pa;q.y+=(e[1]-q.y)/d*pa}else if(k!='arc'&&!s)q.o='cargar',pintaOrd()}}
   cerco();if(B.v3&&B.wall)bajan3();if(B.plan!='x'){if(RH()){miedos();recoge()}alfereces()}
-  if(B.tp!='arena'&&B.tp!='instruccion')for(const u of B.u){if(u.dead||u.pl||u.rout||T[u.k].hero||T[u.k].jefe||LOCO(T[u.k].con))continue;const m=B.mor[u.side]+T[u.k].p*2.4+(B.wall?.def==u.side?14:0)-(u.mie||0)-(u.fat<25?4:0);if(m<30&&rnd()<(30-m)/30*.2){u.rout=1;u.st='idle';if(!B['av'+u.side]){B['av'+u.side]=1;aviso(u.side?'El enemigo empieza a romper filas':'Los tuyos vacilan. Usa la arenga')}}}}
+  quiebre();relevo();}
  for(const u of B.u){if(u.dead)continue;u.reach0??=u.reach;const[gx,gy]=u.pl?B.v3?(TC.on?guiaT(u,dt):player3(u,dt)):player(u,dt):ai(u,dt),m=u.m||u.hor;if(u.dead)continue;if(u.pend&&(u.pend.t-=dt)<=0){const a=u.pend.a;u.pend=null;if(!(u.stun>0&&!u.pl))golpear(...a)}const wt=agua(u.x,u.y)?.58:1,k=1-Math.exp(-dt*(m?2.5:u.stun>0?4:B.v3?7:9));if(m&&B.v3)galope3(u,gx,gy,wt,dt);else{const lf=u.pl||m?1:cojo(u)*(u.fat==null?1:.8+.2*Math.min(1,u.fat/42));u.vx+=(gx*wt*lf-u.vx)*k;u.vy+=(gy*wt*lf-u.vy)*k}const ox=u.x;u.x+=u.vx*dt;u.y+=u.vy*dt;const s=hyp(u.vx,u.vy),ap=u.ph;u.ph+=dt*(m?3+s*.034:1.2+s*.068);u.mv=cl(s/(m?120:52),0,1);if(u.enc>0)u.enc-=dt*1.3;cuerpoU(u,dt,s);if(u.dead)continue;
   if(u.rout&&(u.x<14-B.mg*.96||u.x>B.w-14+B.mg*.96)){u.dead=1;u.huy=1;if(u.r3){sueltaFig(u.r3);u.r3=null}if(u.side)B.rout[u.k]=(B.rout[u.k]||0)+1;refuerzo(u.side);continue}
   u.x=cl(u.x,18-B.mg,B.w-18+B.mg);u.y=cl(u.y,B.v3?18-B.mg:78,B.h-(B.v3?18-B.mg:8));const w=B.wall,gr=B.v3?46:30;if(w&&Math.abs(u.x-w.x)<gr&&!w.gaps.some(q=>u.y>q[0]&&u.y<q[1])){if(Math.abs(ox-w.x)<gr){const q=w.gaps.reduce((a,b)=>Math.min(Math.abs(b[0]-u.y),Math.abs(b[1]-u.y))<Math.min(Math.abs(a[0]-u.y),Math.abs(a[1]-u.y))?b:a);if(Math.min(Math.abs(q[0]-u.y),Math.abs(q[1]-u.y))<16)u.y=cl(u.y,q[0]+2,q[1]-2);else u.x=w.x+(ox<w.x?-gr:gr)}else u.x=w.x+(ox<w.x?-gr:gr);u.vx=0}if(B.v3)suelo3(u,dt);
@@ -1768,13 +1809,13 @@ function desmonta3(){$('gl').hidden=true;if(!V3.bat)return;const b=V3.bat;V3.esc
 function nubes3(gr,n){const g=new THREE.InstancedBufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3]);const A=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4).setUsage(THREE.DynamicDrawUsage),C=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4).setUsage(THREE.DynamicDrawUsage);g.setAttribute('aP',A);g.setAttribute('aC',C);const Q=new THREE.InstancedBufferAttribute(new Float32Array(n),1).setUsage(THREE.DynamicDrawUsage);g.setAttribute('aG',Q);
  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:V3.hojas.humo},uL:{value:new THREE.Color},fD:{value:0},fC:{value:new THREE.Color}},vertexShader:'attribute vec4 aP,aC;attribute float aG;varying vec2 v;varying vec4 c;varying float d,s0;void main(){float a=aP.w*7.3+position.z,s=sin(a),k=cos(a);vec4 p=viewMatrix*vec4(aP.xyz,1.);float z=abs(aP.w);bool f=aC.a<0.;vec2 q=f?position.xy:mat2(k,s,-s,k)*position.xy;if(f)q.y=q.y*1.6+.9;p.xy+=q*z;s0=f?1.:clamp((aP.y+q.y*z-aG)/(z*.7+.02),0.,1.);v=position.xy*.5+.5;c=aC;d=-p.z;gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec2 v;varying vec4 c;varying float d,s0;uniform sampler2D t;uniform vec3 uL,fC;uniform float fD;void main(){vec4 x=texture2D(t,v);if(c.a<0.){float e=smoothstep(1.,.0,length((v-vec2(.5,.35))*vec2(2.4,1.7)))*(.5+x.r*.9);float q=smoothstep(.25,.75,e-v.y*.35);gl_FragColor=vec4(mix(vec3(2.6,.55,.08),vec3(5.,2.6,.8),q)*e*1.6,e*-c.a);}else{vec3 k=c.rgb*uL;float f=1.-exp(-fD*fD*d*d);gl_FragColor=vec4(mix(k*x.r,fC,f),x.a*c.a*s0*smoothstep(.15,.9,d));}if(gl_FragColor.a<.004)discard;\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'});
  const q=new THREE.Mesh(g,m);q.frustumCulled=false;q.renderOrder=8;gr.add(q);return{L:[],A,C,Q,g,m,n}}
-function efectos3(b){b.pa=nubes3(b.g,V3.q.part);
+function efectos3(b){b.pa=nubes3(b.g,V3.q.part);b.pv=creaPolvoVivo3(b);
  /* flechas en vuelo y clavadas */const G1=new Geo(1);gFlecha(G1,0);const gf=G1.fin();gf.deleteAttribute('aSi');gf.deleteAttribute('aSw');gf.translate(0,0,-.72);const G2=new Geo(0);G2.loft([[-.62,.008],[0,.0105],[.68,.009]].map(q=>({p:[0,0,q[0]],a:q[1],w:pw0})),{nr:2,lin:1,ns:6,la:MU.tabla,c:[.95,.85,.7],fre:[0,1,0]});G2.loft([[.68,.012],[.72,.028],[.9,.001]].map(q=>({p:[0,0,q[0]],a:q[1]*.4,b:q[1],w:pw0})),{nr:2,lin:1,ns:5,la:MU.sillar,c:[.55,.56,.6],fre:[0,1,0]});const gv=G2.fin();gv.deleteAttribute('aSi');gv.deleteAttribute('aSw');gv.translate(0,0,-.8);for(const g of[gf]){const l=g.attributes.aLT;for(let i=0;i<l.count;i++){const c=l.getX(i);l.setX(i,c==CU.acero?MU.sillar:MU.tabla);l.setY(i,0)}}
  const mk=(ge,n)=>{const im=new THREE.InstancedMesh(ge,V3.mW,n);im.count=0;im.frustumCulled=false;im.castShadow=true;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);b.g.add(im);return im};b.fl=[mk(gf,90),mk(gv,40)];b.cl=[mk(gf,V3.q.post?260:90),mk(gv,60)];b.ic=[0,0];b.o3=new THREE.Object3D;b.en=[];b.eim=mk(gf,V3.q.post?90:36);
  /* manchas de sangre pegadas al suelo */const gm=new THREE.CircleGeometry(1,9).rotateX(-PI/2),mm=new THREE.MeshStandardMaterial({color:new THREE.Color(.075,.006,.004),roughness:.82,transparent:true,opacity:.8,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});b.ma=new THREE.InstancedMesh(gm,mm,V3.q.post?170:60);b.ma.count=0;b.ma.frustumCulled=false;b.ma.receiveShadow=true;b.ma.renderOrder=1;b.g.add(b.ma);b.im=0;V3.mats.push(mm)}
 const pX=x=>(x-B.w/2)/ME,pZ=y=>(y-B.h/2)/ME,pY=(x,y,h=0)=>(B.T3.alt(x,y)+h)/ME;
 function parti(o){const p=V3.bat?.pa||V3.pa;if(!p)return;if(p.L.length>=p.n)p.L.shift();p.L.push(o)}
-function polvo3(x,y,n,s=1,h=3){if(B?.sim||!V3.bat)return;const c=V3.bat.T.B1.pol,s0=pY(x,y,h)-.04;for(let i=0;i<n;i++)parti({s0,x:pX(x)+R(-.25,.25),y:pY(x,y,h)+rnd()*.12,z:pZ(y)+R(-.25,.25),vx:R(-.7,.7)*s,vy:R(.15,.85)*s,vz:R(-.7,.7)*s,t:0,T:R(.8,1.7)*(.7+s*.4),r:R(.14,.3)*s,g:.95*s,c,al:.34*Math.min(1.2,s),ro:rnd()})}
+function polvo3(x,y,n,s=1,h=3){if(B?.sim||!V3.bat)return;const c=V3.bat.T.B1.pol,s0=pY(x,y,h)-.04;for(let i=0;i<n;i++)parti({s0,x:pX(x)+R(-.25,.25),y:pY(x,y,h)+rnd()*.12,z:pZ(y)+R(-.25,.25),vx:R(-.7,.7)*s,vy:R(.15,.85)*s,vz:R(-.7,.7)*s,t:0,T:R(.8,1.7)*(.7+s*.4),r:R(.14,.3)*s,g:.95*s,c,al:.34*Math.min(1.2,s),ro:rnd()});anotaPolvoVivo3(x,y,Math.min(12,n*s*.6))}
 function sangre3(x,y,h,dx,dy,n){if(B.sim)return;if(!OPT.sangre)return;for(let i=0;i<n;i++)parti({x:pX(x),y:pY(x,y,h),z:pZ(y),vx:dx*R(.4,1.8)+R(-.5,.5),vy:R(.1,1.5),vz:dy*R(.4,1.8)+R(-.5,.5),gr:7,t:0,T:R(.2,.42),r:R(.012,.042),g:.1,c:[.17,.01,.008],al:.8,ro:rnd()})}
 function chispa3(x,y,h,n){if(B.sim)return;for(let i=0;i<n;i++)parti({x:pX(x),y:pY(x,y,h),z:pZ(y),vx:R(-2.6,2.6),vy:R(-.6,2.6),vz:R(-2.6,2.6),gr:9,t:0,T:R(.12,.3),r:R(.008,.02),g:0,c:[14,8,3],al:1,ro:0})}
 function mancha3(x,y,r){const b=V3.bat;if(!b||!OPT.sangre)return;const m=b.ma,o=b.o3,n=m.instanceMatrix.count;const e=20,s1=(B.T3.alt(x+e,y)-B.T3.alt(x-e,y))/(2*e),s2=(B.T3.alt(x,y+e)-B.T3.alt(x,y-e))/(2*e);o.position.set(pX(x),pY(x,y)+.012,pZ(y));o.rotation.set(Math.atan(s2),rnd()*6,-Math.atan(s1));o.scale.set(r*R(.035,.075),1,r*R(.025,.06));o.updateMatrix();m.setMatrixAt(b.im%n,o.matrix);b.im++;m.count=Math.min(n,b.im);m.instanceMatrix.needsUpdate=true}
@@ -1851,7 +1892,7 @@ function clima3(b,dt){const k=B.o.clima;if(k=='lluvia'){if(!b.llu){b.llu=lluvia3
 function batalla3D(dtR){const b=V3.bat,dt=B.dep?dtR:Math.min(.1,Math.max(0,B.t-V3.t0));V3.t0=B.t;V3.t+=dtR;B.cerca=1e9;if(!P.dead)for(const e of B.u)if(e.side&&!e.dead){const d=hyp(e.x-P.x,e.y-P.y);if(d<B.cerca)B.cerca=d}
  if(V3.libre&&!touch&&!panel&&ptr.den&&!TC.on){const m=.13,x=ptr.x/W,q=x<m?-(m-x)/m:x>1-m?(x-1+m)/m:0;V3.a=an3(V3.a+q*dtR*2.8)}camaraB(dtR);cam.x=V3.C[0]*ME+B.w/2;cam.y=V3.C[2]*ME+B.h/2;const T0=V3.tr;T0.empieza();for(const u of B.u)if(!u.dead)posa3(u,dt);posaCaidos(dt);posaSueltos(dt);pintaEst();if(b.pub3.length){par3++;for(const c of b.pub3){if((c.n+par3)%6==0||!c.h){c.h=1;gM=rYXZ(c.p[3],0,0);gP=[c.p[0],c.p[1],c.p[2]];fD=T0.d;fO=c.fi*TW0*4;poseH(c.r,{vf:0,vs:0,w:'',esc:0,k:0,q:-1,stu:0,ten:0,comb:0,vit:c.vit*(B.over?1:.5+.5*Math.sin(V3.t*.6+c.n*2)>.45?1:0)},.1)}T0.pon(c.mk,0,c.fi)}}T0.acaba();
  /* flechas */const cn=[0,0];for(const a of B.ar){if(a.q=='tinaja'){if(dt>0)vuelaT(a);continue}const k=MANO[a.q]?1:0,im=b.fl[k];if(cn[k]>=im.instanceMatrix.count)continue;const l=Math.hypot(a.vx,a.vy,a.vz);ponFlecha(im,cn[k]++,pX(a.x),a.z/ME,pZ(a.y),a.vx/l,a.vz/l,a.vy/l)}for(const k of[0,1]){b.fl[k].count=cn[k];b.fl[k].instanceMatrix.needsUpdate=true}pinta3Maq(b,dtR);{/* estandarte clavado donde has mandado formar */const m=B.mar;if(m&&m.t>B.t){if(!b.mar){b.mar=new THREE.Group;const O=new Geo(0);OBR.asta(O,lugarT(0,0,0),0,0,0,4.4);b.mar.add(mallaObra(O),bandera3(0,3.8,0,'jugador',1.2,0));b.g.add(b.mar)}b.mar.visible=true;b.mar.position.set(pX(m.x),pY(m.x,m.y)-.06,pZ(m.y));b.mar.rotation.y=PI/2-V3.a}else if(b.mar)b.mar.visible=false}pintaHincadas(b);clima3(b,dtR);
- fuego3(b,dtR);partis3(b,dtR);if(TC.on)siguesol(TC.x,b.T.ay(TC.x,TC.z),TC.z,cl(TC.d*.62,19,46),92);else{const pj=V3.px;siguesol(pj[0]+V3.F[0]*9,pj[1]-1,pj[2]+V3.F[2]*9,V3.cal=='alta'?19:17,78)}if(V3.post){const f=V3.post.fin.uniforms;f.hd.value=vinet;f.sat.value=.9-(P.dead?.45:0)-(P.hp<P.max*.25&&!P.dead?.2:0)}pinta3D();if(TC.on)return hudTac(dtR);if(!P.dead&&(V3.nm=(V3.nm||0)+1)%3==0)V3.obj=mira3(P.bow?110:26).e;hud3(dtR)}
+ fuego3(b,dtR);partis3(b,dtR);polvoVivo3(b,dtR);if(TC.on)siguesol(TC.x,b.T.ay(TC.x,TC.z),TC.z,cl(TC.d*.62,19,46),92);else{const pj=V3.px;siguesol(pj[0]+V3.F[0]*9,pj[1]-1,pj[2]+V3.F[2]*9,V3.cal=='alta'?19:17,78)}if(V3.post){const f=V3.post.fin.uniforms;f.hd.value=vinet;f.sat.value=.9-(P.dead?.45:0)-(P.hp<P.max*.25&&!P.dead?.2:0)}pinta3D();if(TC.on)return hudTac(dtR);if(!P.dead&&(V3.nm=(V3.nm||0)+1)%3==0)V3.obj=mira3(P.bow?110:26).e;hud3(dtR)}
 function fuego3(b,dt){const L=b.lu;if(!L.length&&!b.pl.length)return;const C=V3.C,no=V3.L.noc,q=L.filter(l=>l[3]>=2).map(l=>[hyp(l[0]-C[0],l[2]-C[2]),l]).sort((a,c)=>a[0]-c[0]);for(const[d,l]of q.slice(0,14)){if(d>70||rnd()>dt*(l[3]==3?20:11))continue;const e=l[3]==3?1:.42;parti({x:l[0]+R(-.18,.18)*e,y:l[1]+R(-.05,.1),z:l[2]+R(-.18,.18)*e,vx:R(-.1,.1),vy:R(.7,1.4)*e,vz:R(-.1,.1),t:0,T:R(.35,.65),r:R(.2,.32)*e,g:-.22*e,fu:1,c:[1,1,1],al:-.8,ro:0});if(l[3]==3&&rnd()<.25)parti({x:l[0],y:l[1]+.9,z:l[2],vx:R(.1,.35),vy:R(.7,1.1),vz:R(-.1,.2),t:0,T:R(2.2,3.6),r:.25,g:.5,c:[.1,.09,.09],al:.2,ro:rnd()})}
  b.pl.forEach((l,i)=>{const f=1+.16*Math.sin(V3.t*11+i*3)+.1*Math.sin(V3.t*23+i);if(i==0&&!P.dead&&V3.px){l.position.set(V3.px[0]+Math.cos(V3.a)*.4,V3.px[1]+.7,V3.px[2]+Math.sin(V3.a)*.4);l.intensity=4.2*no*f;l.distance=13;return}const c=q[i-1];if(c){l.position.set(c[1][0],c[1][1]+.35,c[1][2]);l.intensity=(c[1][3]==3?34:15)*no*f}else l.intensity=0})}
 function partis3(b,dt){const p=b.pa,A=p.A.array,C=p.C.array;let n=0;for(const o of p.L){o.t+=dt;if(o.t>=o.T)continue;o.x+=o.vx*dt;o.y+=o.vy*dt;o.z+=o.vz*dt;if(o.gr)o.vy-=o.gr*dt;else if(!o.su){const f=Math.exp(-dt*1.6);o.vx*=f;o.vy*=f;o.vz*=f;o.x+=B?.wind?B.wind*dt*.012:0}const k=o.t/o.T,i=n*4;A[i]=o.x;A[i+1]=o.y;A[i+2]=o.z;A[i+3]=Math.max(.004,o.r+o.g*(o.fu?k*o.r*2:Math.sqrt(k)));C[i]=o.c[0];C[i+1]=o.c[1];C[i+2]=o.c[2];const a=o.al*(o.fu?1-k:Math.min(1,k*7)*(1-k));C[i+3]=o.fu?Math.min(-.01,a):a;p.Q.array[n]=o.s0??-1e4;n++}p.L=p.L.filter(o=>o.t<o.T);p.g.instanceCount=n;p.A.needsUpdate=p.C.needsUpdate=p.Q.needsUpdate=true;const u=p.m.uniforms,L=V3.L;u.uL.value.copy(L.luz).multiplyScalar(L.f*.23).addScalar(V3.amb*.42*(1-L.noc*.8));u.fD.value=V3.esc.fog.density;u.fC.value.copy(V3.esc.fog.color)}
@@ -1920,6 +1961,39 @@ async function calienta3(av){preparaMundo();envDia();ponLuz(10,'claro');av(.1);a
 /* baja o sube la resolución interna según el tiempo por cuadro */
 const sinHierba=()=>V3.esc.traverse(o=>{if(o.isInstancedMesh&&(o.material==V3.mH.hierba[0]||o.material==V3.mH.hierba))o.visible=false});
 let rT=0,rN=0,rS=0;function ritmo3(real){if(panel||real>.4)return;rT+=real;rN++;if(rT<1.2)return;const m=rT/rN;rT=rN=0;const e0=V3.escala;if(m>.0265){V3.escala=Math.max(.5,e0*(m>.04?.8:.9));/* si ni así llega, segundo escalón: menos sombras, sin hierba y batallas algo menores */if(e0<=.52&&m>.034&&(V3.apu=(V3.apu||0)+1)>1&&(V3.lent||0)<2){V3.lent=(V3.lent||0)+1;V3.apu=0;if(V3.lent>1)sinHierba()}}else if(m<.0178&&e0<1&&++rS>4){rS=0;V3.escala=Math.min(1,e0*1.08)}if(Math.abs(V3.escala-e0)>.01)tam3D()}
+
+/* ---------- polvo vivo: se acumula donde se pelea y se queda flotando; en calidad baja, menos cantidad ---------- */
+const PV3={cel:110,N:128};
+function calPolvoVivo(){const c=(typeof OPT!='undefined'&&OPT.cal&&OPT.cal!='auto')?OPT.cal:(V3&&V3.cal)||'media';return c=='baja'?{n:40,v:.38}:c=='media'?{n:80,v:.68}:{n:120,v:1}}
+function creaPolvoVivo3(b){const p=nubes3(b.g,PV3.N);p.gw=Math.max(1,Math.ceil(b.w/PV3.cel));p.gh=Math.max(1,Math.ceil(b.h/PV3.cel));p.heat=new Float32Array(p.gw*p.gh);p.acc=0;p.tot=0;V3.mats.push(p.m);return p}
+function anotaPolvoVivo3(x,y,h){const p=V3.bat?.pv;if(!p||!(h>0))return;const i=cl(Math.floor(x/PV3.cel),0,p.gw-1),j=cl(Math.floor(y/PV3.cel),0,p.gh-1);p.heat[j*p.gw+i]=Math.min(28,p.heat[j*p.gw+i]+h)}
+function nacePolvoVivo3(b,p,q,cam){
+ const gw=p.gw,gh=p.gh,h=p.heat,cel=PV3.cel;let tot=0;
+ for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const v=h[j*gw+i];if(v<.12)continue;const dx=pX((i+.5)*cel)-cam[0],dz=pZ((j+.5)*cel)-cam[2];tot+=v*(1+2.2/(1+(dx*dx+dz*dz)*.018))}
+ if(tot<=0)return;
+ let r=rnd()*tot,bi=0,bj=0,buscar=1;
+ for(let j=0;j<gh&&buscar;j++)for(let i=0;i<gw;i++){const v=h[j*gw+i];if(v<.12)continue;const dx=pX((i+.5)*cel)-cam[0],dz=pZ((j+.5)*cel)-cam[2];r-=v*(1+2.2/(1+(dx*dx+dz*dz)*.018));if(r<=0){bi=i;bj=j;buscar=0;break}}
+ const x=cl((bi+.1+rnd()*.8)*cel,10,b.w-10),y=cl((bj+.1+rnd()*.8)*cel,10,b.h-10),gy=pY(x,y),pol=b.T.B1.pol,r0=R(.3,.62);
+ p.L.push({x:pX(x)+R(-12,12)/ME,y:gy+R(.12,.58),z:pZ(y)+R(-12,12)/ME,s0:gy-.08,r:r0,r1:r0*R(1.9,3.1),a:R(.11,.19),T:R(16,30),t:0,vx:R(-.07,.07),vy:R(.012,.045),vz:R(-.07,.07),ph:R(0,TAU),c:[cl(pol[0]*R(.94,1.08),0,1),cl(pol[1]*R(.94,1.08),0,1),cl(pol[2]*R(.94,1.08),0,1)]});
+}
+function polvoVivo3(b,dtR){
+ const p=b.pv;if(!p)return;const dt=Math.min(.1,Math.max(0,dtR)),q=calPolvoVivo(),h=p.heat,gw=p.gw,gh=p.gh,cel=PV3.cel;
+ const dec=Math.exp(-dt/12);let tot=0;
+ for(let k=0;k<h.length;k++){const v=h[k]*dec;h[k]=v;tot+=v}
+ if(B?.u&&dt>0)for(const u of B.u){if(u.dead||u.rout)continue;const pelea=u.st=='wind'||u.st=='hit'||u.blk>0||u.stun>0;if(!pelea)continue;const w=(u.rs ? .12 : 1)*(u.stun>0 ? .65 : 1)*(u.blk>0 ? .8 : 1),i=cl(Math.floor(u.x/cel),0,gw-1),j=cl(Math.floor(u.y/cel),0,gh-1),k=j*gw+i,nv=Math.min(30,h[k]+dt*8*w);tot+=nv-h[k];h[k]=nv}
+ p.tot=tot;
+ if(dt>0&&tot>.7){p.acc+=dt*(2.1+Math.min(11,tot*.13))*q.v;const cam=V3.C||[0,0,0];let ns=0;while(p.acc>=1&&ns<4){p.acc-=1;ns++;if(p.L.length<Math.min(p.n,q.n))nacePolvoVivo3(b,p,q,cam)}if(p.acc>2)p.acc=2}else if(p.acc>0)p.acc=Math.max(0,p.acc-dt*q.v);
+ const A=p.A.array,C=p.C.array,Q=p.Q.array;let n=0;
+ for(const o of p.L){
+  o.t+=dt;if(o.t>=o.T)continue;
+  o.x+=(o.vx+(B?.wind||0)*.012)*dt;o.y+=o.vy*dt;o.z+=o.vz*dt;
+  const crece=1-Math.exp(-o.t*.62),r=o.r+(o.r1-o.r)*crece,ai=Math.min(1,o.t/1.5),ao=cl((o.T-o.t)/(o.T*.3),0,1),a=o.a*ai*ao*(.88+.12*Math.sin(o.ph+o.t*.8)),i=n*4;
+  A[i]=o.x;A[i+1]=o.y+Math.sin(o.ph+o.t*.5)*.045;A[i+2]=o.z;A[i+3]=Math.max(.004,r);
+  C[i]=o.c[0];C[i+1]=o.c[1];C[i+2]=o.c[2];C[i+3]=a;Q[n]=o.s0;n++;
+ }
+ p.L=p.L.filter(o=>o.t<o.T);p.g.instanceCount=n;p.A.needsUpdate=p.C.needsUpdate=p.Q.needsUpdate=true;
+ const u=p.m.uniforms,L=V3.L;u.uL.value.copy(L.luz).multiplyScalar(L.f*.23).addScalar(V3.amb*.42*(1-L.noc*.8));u.fD.value=V3.esc.fog.density;u.fC.value.copy(V3.esc.fog.color);
+}
 </script>
 <script>
 /* Lanza y Sal: estado de la campaña, mundo vivo, historia y sucesos */
@@ -2037,7 +2111,7 @@ function finCombate(p,v){return(win,b,flee)=>{const f=p.fp;mengua(v.al,b.casAl);
   else if(flee){aplicaBajas(b);hurt(S.army,.2);S.safe=8;save();show('Retirada','Rompes el contacto',`<p>Escapas, aunque la retaguardia paga el precio. Quedan ${size(S.army)} contigo.</p><div class="acts">${bt('cerrar','Continuar','',0,'go')}</div>`,false)}else derrota(b)}}
 
 /* ---------- historia: el agua amarga ---------- */
-const GEN={tomasa:{n:'Tomasa Briz «la Zurda»',r:()=>rCo('tomasa')},ede:{n:'Edelmira Sanz, pocera',r:()=>({s:61,mujer:1,vieja:1,piel:2,pelo:'#6b645f',h:0,F:FF('garza')})},ulp:{n:'Maese Ulpiano Reta',r:()=>({s:21,h:-1,barba:'#8b857f',pelo:'#8b857f',piel:1,cic:1,F:FF('balanza')})},conc:{n:'Rosendo Vela, voz de El Cruce',r:()=>({s:88,h:0,piel:2,barba:'#3b2417',F:FF('libre')})}};
+const GEN={tomasa:{n:'Tomasa Briz «la Zurda»',r:()=>rCo('tomasa')},ede:{n:'Edelmira Sanz, pocera',r:()=>({s:61,mujer:1,vieja:1,piel:2,pelo:'#6b645f',h:0,F:FF('garza')})},ulp:{n:'Maese Ulpiano Reta',r:()=>({s:21,h:-1,barba:'#8b857f',pelo:'#8b857f',piel:1,cic:1,F:FF('balanza')})},conc:{n:'Rosendo Vela, voz de El Cruce',r:()=>({s:88,h:0,piel:2,barba:'#3b2417',F:FF('libre')})},aguador:{n:'Yago, aguador de El Cruce',r:()=>({s:41,h:0,piel:1,barba:'#5a3a22',F:FF('libre')})}};
 const rCo=k=>Object.assign({s:Object.keys(CO).indexOf(k)*31+4,F:FF('jugador')},T['h_'+k].k);
 const REYR={garza:{s:3,rey:1,mujer:1,vieja:1,pelo:'#8b857f',h:-1,piel:1},ocre:{s:9,rey:1,h:-1,piel:0},espino:{s:14,mujer:1,vieja:1,h:0,piel:2}};
 const persona=(n,f)=>{let s=7;for(const c of n)s=(s*31+c.charCodeAt(0))%9973;return{n,r:()=>({s,F:FF(f),mujer:MUJ.test(n)?1:0,t:'malla',h:s%3?2:-1})}};
@@ -2049,9 +2123,35 @@ function historiaVictoria(p){const h=S.hist;if(h.c==1&&p.f=='salteador'){h.c=2;s
  if(p.k=='negra'){h.c=4;S.bag.push('nasal:2');save();return['Abrir el cofre del carro',()=>habla(GEN.tomasa,['Doce barriles de sal negra. Y un libro de cuentas.','Aquí están las tres banderas, una debajo de otra. La Balanza les presta para pagar la guerra, les amarga los pozos y luego les vende el agua.','Este libro vale más que tu cabeza. Decide a quién se lo enseñas, porque solo podrás hacerlo una vez.'],[['Guardar el libro',()=>{closeP();log('Nuevo capítulo: El libro de cuentas')}]])]}return null}
 /* devuelve true si la historia toma la palabra al llegar */
 function historiaLlegada(i){const h=S.hist;if(h.c==2&&i==8){habla(GEN.ede,['Bebe si quieres. Ya no mata. Solo te quita las ganas de seguir.','Mi abuela abrió este pozo con las manos. Ahora viene un hombre de negro cada luna y nos vende agua de su cisterna, a dobla el cántaro.','Dice que la culpa es de la Liga. A los de la Liga les dirá que es nuestra.'],[['Pagar agua para la aldea (100 doblas)',()=>{S.coin-=100;S.rel.garza+=10;S.fama+=6;h.agua=1;h.c=3;caravanaNegra();habla(GEN.ede,['Cien doblas son un mes de niños sin fiebre. No lo olvidaré.','El hombre de negro llega siempre por el este, desde Las Eras. Lleva carros tapados y gente que no habla.'],[['Buscaré esos carros',fin3]])},()=>S.coin<100],['Prometer que encontrarás al culpable',()=>{h.c=3;caravanaNegra();habla(GEN.ede,['Promesas. De eso el pozo sí está lleno.','Pero si vas en serio: los carros vienen de Las Eras, tapados, con gente que no habla.'],[['Buscaré esos carros',fin3]])}]]);return true}
- const L={0:'garza',2:'ocre',4:'espino',6:'libre'}[i];if(h.c==4&&L){const q=L=='libre'?GEN.conc:{n:REY[L],r:()=>Object.assign({F:FF(L)},REYR[L])},tx={garza:['Mi firma. Mi propia firma, al lado de la del Síndico. Qué caligrafía tan honrada para una vergüenza así.','La Casa Garza paga sus deudas. Esta la pagará con lanzas.'],ocre:['He sumado estas cifras tres veces y las tres dan lo mismo: idiotas.','La Liga no perdona un mal negocio. Tendrás ballestas cuando las pidas.'],espino:['Rezamos por la lluvia mientras pagábamos a quien envenenaba la tierra.','La Hermandad caminará contigo. Descalza, si hace falta.'],libre:['¿Me lo traes a mí? No tengo ejército, solo un cruce de caminos y mala memoria.','Haremos copias. Que lo lean los arrieros en voz alta en cada mercado. Eso duele más que una lanza.']}[L];
+  if(h.c==1&&!h.aguador&&i==6){escenaAguador();return true}
+  const L={0:'garza',2:'ocre',4:'espino',6:'libre'}[i];if(h.c==4&&L){const q=L=='libre'?GEN.conc:{n:REY[L],r:()=>Object.assign({F:FF(L)},REYR[L])},tx={garza:['Mi firma. Mi propia firma, al lado de la del Síndico. Qué caligrafía tan honrada para una vergüenza así.','La Casa Garza paga sus deudas. Esta la pagará con lanzas.'],ocre:['He sumado estas cifras tres veces y las tres dan lo mismo: idiotas.','La Liga no perdona un mal negocio. Tendrás ballestas cuando las pidas.'],espino:['Rezamos por la lluvia mientras pagábamos a quien envenenaba la tierra.','La Hermandad caminará contigo. Descalza, si hace falta.'],libre:['¿Me lo traes a mí? No tengo ejército, solo un cruce de caminos y mala memoria.','Haremos copias. Que lo lean los arrieros en voz alta en cada mercado. Eso duele más que una lanza.']}[L];
   habla(q,tx,[[`Entregar el libro a ${L=='libre'?'El Cruce':F[L].n}`,()=>{h.lado=L;h.c=5;S.fama+=12;if(L=='libre'){S.rel.libre=60;for(const f of NAC)S.rel[f]=Math.min(100,S.rel[f]+8);S.coin+=150}else{S.rel[L]=Math.min(100,Math.max(S.rel[L],0)+35);S.coin+=400}log('Nuevo capítulo: Hace falta una hueste');save();pTown()}],['Todavía no',()=>pTown()]]);return true}
- if((h.c==5&&listaHueste()||h.c==6)&&i==6){h.c=6;habla(GEN.conc,['Llegas a tiempo y a deshora. Los vigías han visto antorchas al este: vienen por el pozo de El Cruce, el último que queda limpio.',`${h.lado=='libre'?'Los arrieros han dejado las mulas y han cogido las hoces.':'Los tuyos han mandado gente, como prometieron.'} Tenemos la muralla vieja, tres brechas y esta noche.`],[['Defender El Cruce',nochePozos],['Necesito prepararme',()=>pTown()]]);return true}return false}
+  if((h.c==5&&listaHueste()||h.c==6)&&i==6){h.c=6;habla(GEN.conc,['Llegas a tiempo y a deshora. Los vigías han visto antorchas al este: vienen por el pozo de El Cruce, el último que queda limpio.',`${h.lado=='libre'?'Los arrieros han dejado las mulas y han cogido las hoces.':'Los tuyos han mandado gente, como prometieron.'} Tenemos la muralla vieja, tres brechas y esta noche.`],[['Defender El Cruce',nochePozos],['Necesito prepararme',()=>pTown()]]);return true}return false}
+function escenaAguador(){
+  const h=S.hist;
+  habla(GEN.aguador,['Me han reventado los cántaros y la espalda. Tres rufianes, ahí mismo, junto al camino de las norias.','Llevaba agua limpia para El Cruce. Ahora la bebe la tierra.','Si no les paras los pies, mañana volverán por el pozo.'],[
+    ['Curarle las heridas y prometer justicia',()=>{h.aguador='justo';S.fama+=2;S.rel.libre=Math.min(100,S.rel.libre+4);log('Yago se ata un trapo al hombro y te señala el camino');save();peleaAguador()}],
+    ['Darle 20 doblas para cántaros nuevos',()=>{S.coin=Math.max(0,S.coin-20);h.aguador='generoso';S.rel.libre=Math.min(100,S.rel.libre+6);log('Yago esconde las doblas como si quemaran');save();peleaAguador()},()=>S.coin<20],
+    ['Preguntarle qué vio antes de pelear',()=>{h.aguador='astuto';S.fama+=1;save();habla(GEN.aguador,['Vi sal en sus botas. Sal negra, no de cocina. Y hablaban de Pozo Hondo como quien habla de una mina.','Eso es todo lo que sé. El resto te lo cuentan ellos, si les dejas lengua.'],[['Ahora voy a por ellos',peleaAguador]])}]
+  ]);
+}
+function peleaAguador(){
+  const z=DIF[OPT.dif].tam,fa=A_({bandido:Math.round(3*z),hondero:Math.round(2*z),batidor:1}),fp=pw(fa);
+  closeP();
+  startBattle({tipo:'campo',mine:[{a:S.army,f:'jugador',me:1}],foe:[{a:fa,f:'salteador'}],heroes:heroes(),kind:'oasis',hora:cl(S.hr,7,19),clima:climaB(),moral:moralB()+4,end(w,b,fl){
+    cur=6;
+    if(w){
+      const r=victoria(fp,'salteador',b,{});
+      S.hist.c=Math.max(S.hist.c,2);
+      save();
+      show('Junto al camino','Yago respira',r+`<p>Yago recoge un trozo de cántaro y lo mira como si fuera un muerto.</p><p>«En Pozo Hondo pasa algo raro —dice al fin—. El agua amarga y nadie se atreve a decir quién la toca. Pregunta por Edelmira, la pocera. Ella no calla ni dormida.»</p><div class="acts">${bt('op','Ir a Pozo Hondo',opi(()=>{closeP();log('Nuevo capítulo: El pozo que amarga');save()}),0,'go')}${bt('cerrar','Seguir por ahora','',0,'')}</div>`,false);
+    }else if(fl){
+      aplicaBajas(b);hurt(S.army,.15);S.safe=8;save();
+      S.hist.c=Math.max(S.hist.c,2);
+      show('Retirada','El camino de las norias',`<p>Los salteadores se pierden entre los juncos. Yago te mira desde el suelo, sin reproche, que es peor.</p><p>«Pozo Hondo —jadea—. Pregunta allí por el agua. Yo ya no corro más.»</p><div class="acts">${bt('cerrar','Continuar','',0,'go')}</div>`,false);
+    }else derrota(b);
+  }});
+}
 const fin3=()=>{closeP();save();log('Nuevo capítulo: La caravana negra')};
 const apoyo=()=>S.hist.lado&&S.hist.lado!='libre'?[{a:A_({infante:7,[ESP[S.hist.lado]]:5,guardia:3}),f:S.hist.lado}]:[{a:A_({leva:12,arquero:5}),f:'libre'}];
 function nochePozos(){const z=DIF[OPT.dif].tam,fa=A_({sayon:12*z,virote:7*z,bandido:8*z,batidor:3*z,quebrantahuesos:1,tinajero:1,cabecilla:1}),fp=pw(fa);closeP();startBattle({tipo:'defensa',mine:[{a:S.army,f:'jugador',me:1},...apoyo()],foe:[{a:fa,f:'balanza'}],heroes:heroes(),kind:'oasis',hora:22.5,clima:'claro',brecha:'trabuquete',moral:moralB()+6,end(w,b,fl){if(w){S.hist.c=7;S.day++;S.hr=7;const r=victoria(fp*.7,'balanza',b,{rich:1.4});S.fama+=15;save();show('Amanece en El Cruce','El pozo sigue limpio',r+`<div class="acts">${bt('op','Hablar con Rosendo',opi(()=>habla(GEN.conc,['Uno de los sayones habla. Su amo está en Faro Seco, al este de aquí, contando doblas como siempre.','Cuando no hay barco que guiar, un faro solo sirve para vigilar. Ve y apágalo.'],[['A Faro Seco',()=>{closeP();log('Nuevo capítulo: Faro Seco')}]])),0,'go')}</div>`,false)}else if(fl){aplicaBajas(b);hurt(S.army,.2);save();show('El pozo resiste, por ahora','Repliegue',`<p>Los de El Cruce aguantan tras las casas y la Balanza se retira a lamerse las heridas. Volverán. Regresa a El Cruce cuando tengas más gente.</p><div class="acts">${bt('cerrar','Continuar','',0,'go')}</div>`,false)}else derrota(b)}})}
@@ -2294,13 +2394,13 @@ function fotoYo(m,w,h){const hd=PI/2-.55;return foto3('yo'+m+JSON.stringify(S.eq
 const RH=()=>OPT.dif!='facil',ZN={c:'la cabeza',b:'el brazo',p:'la pierna',t:'el costado'};
 /* dónde cae el golpe y cuánto protege la armadura ahí */
 const zonaDe=(e,q,cab)=>{if(cab)return'c';if(q.pat)return't';const m=e.m||e.hor;if(q.fle&&q.z3!=null&&!m)return q.z3<30?'p':rnd()<.3?'b':'t';const z=rnd();return q.alto?z<.45?'b':z<.94?'t':'p':z<.52?'t':z<.78?'b':'p'},armZ={c:1,t:1.12,b:.76,p:.74};
-function hiere(e,d,z,dt,from){if(!RH()||e.dead||B.tp=='instruccion')return;const f=d/e.max;if(f<.14)return;const h=e.her||(e.her={b:0,p:0,s:0});if(z=='p')h.p=Math.min(1,h.p+f*1.5);else if(z=='b')h.b=Math.min(1,h.b+f*1.5);else if(z=='c')e.stun=Math.max(e.stun,.4);
+function hiere(e,d,z,dt,from){if(!RH()||e.dead||B.tp=='instruccion')return;const f=d/e.max;if(f<.14)return;const h=e.her||(e.her={b:0,p:0,s:0,c:0});h.c??=0;if(z=='p')h.p=Math.min(1,h.p+f*1.5);else if(z=='b')h.b=Math.min(1,h.b+f*1.5);else if(z=='c'){e.stun=Math.max(e.stun,.4);h.c=Math.min(1,h.c+f*1.8)}
  if(dt!='g'&&B.tp!='arena'){h.s=Math.min(e.pl?2.4:3,h.s+f*(dt=='p'?4.5:6));h.de={x:from.x,y:from.y,pl:from.pl,bow:from.bow,stun:0}}
- if(e.pl&&f>.16&&!(e.avh>B.t)){e.avh=B.t+3;letra(e,z=='p'?'Cojeas':z=='b'?'Te falla el brazo':z=='c'?'Todo da vueltas':'Sangras','#ff9d86');if(z=='c')vinet=1}}
+ if(e.pl&&f>.16&&!(e.avh>B.t)){e.avh=B.t+3;letra(e,z=='p'?'Cojeas':z=='b'?'Brazo caído':z=='c'?'Visión borrosa':'Sangras','#ff9d86');if(z=='c')vinet=1}}
 /* freno al andar y fuerza al pegar */
 const cojo=u=>1-.4*(u.her?.p||0),flojo=u=>1-.3*(u.her?.b||0),fuelle=u=>u.fat==null?1:.7+.3*Math.min(1,u.fat/42);
 /* cada unidad: sangra, se cansa y recupera el aliento */
-function cuerpoU(u,dt,s){const h=u.her;if(h&&h.s>0&&!B.over){u.hp-=h.s*dt;h.s=Math.max(0,h.s-dt*(u.pl?.035:.17));if(B.v3&&!B.sim&&OPT.sangre&&rnd()<dt*h.s*.9)gota(u.x+R(-6,6),u.y+R(-6,6),R(1,2.2));if(u.hp<=0){die(u,h.de);return}}
+function cuerpoU(u,dt,s){const h=u.her;if(h&&u.pl&&(h.c||0)>0){vinet=Math.max(vinet,(h.c||0)*.6);h.c=Math.max(0,(h.c||0)-dt*.015)}if(h&&h.s>0&&!B.over){u.hp-=h.s*dt;h.s=Math.max(0,h.s-dt*(u.pl?.035:.17));if(B.v3&&!B.sim&&OPT.sangre&&rnd()<dt*h.s*.9)gota(u.x+R(-6,6),u.y+R(-6,6),R(1,2.2));if(u.hp<=0){die(u,h.de);return}}
  if(u.pl){if(u.vend>0){if(u.st!='idle'||u.hold>0||u.blk>0||u.stun>0){u.vend=0;aviso('Sueltas la venda a medio atar')}else if((u.vend-=dt)<=0){u.her.s=0;u.her.p*=.65;u.her.b*=.65;S.ven--;snd('pagina');letra(u,'Herida vendada','#bfe6c4')}}return}
  if(!RH()||u.m)return;const v=s/u.spd,c=1+u.arm*.012+(B.o.clima=='calima'?.2:0)+(B.o.kind=='duna'?.12:0);u.fat=cl((u.fat??100)+dt*(v>.55?-1.05*c:v<.2&&u.st=='idle'?2.1:.25),4,100)}
 /* miedo: lo que cada cual ve a su alrededor pesa tanto como lo que manda el capitán */
@@ -2322,6 +2422,7 @@ function guardaHeridas(){if(!RH()||!P.her)return;const l=lesion();for(const k of
 /* agua: los odres dan para tres días, menos con calor */
 const MAXA=3;let aT=0;function agua1(h,dt){if(!RH())return;aT-=dt;if(aT<0){aT=.4;let b=TW.some(t=>hyp(t.x-S.x,t.y-S.y)<96);for(let i=0;i<8&&!b;i++)b=hg(S.x+Math.cos(i*PI/4)*38,S.y+Math.sin(i*PI/4)*38)<.455;S.cerA=b?1:0}if(S.cerA){if(S.agua<MAXA-.4)snd('patada',.1);S.agua=MAXA;S.sed=0;return}
  S.agua=Math.max(0,S.agua-h/24*(S.hr>11&&S.hr<17?1.7:.85)*(S.wx.k=='calima'?1.35:S.wx.k=='lluvia'?.4:1));if(S.agua<.7&&!S.avA){S.avA=1;log('Los odres suenan a hueco. Busca un pozo o una orilla')}if(S.agua>1)S.avA=0;if(S.agua<=0){S.sed=(S.sed||0)+h;if(S.sed>9){S.sed=0;S.animo=Math.max(-16,(S.animo||0)-5);S.hp=Math.max(12,S.hp-8);hurt(S.army,.045);if(S.sedD!=S.day){S.sedD=S.day;log('La sed tumba a los más flojos. Hace falta agua ya')}}}}
+setTimeout(()=>{if(typeof hudBatalla==='function'){const _hb=hudBatalla;hudBatalla=function(){_hb();if(B&&P&&!P.dead){const h=P.her;if(h){const L=[];if(h.s>0)L.push('Sangras');if((h.p||0)>.12)L.push('cojeas');if((h.b||0)>.12)L.push('brazo caído');if((h.c||0)>.12)L.push('visión borrosa');const el=$('mH');if(el)el.textContent=L.join(', ')}}}}},0);
 </script>
 <script>
 /* Lanza y Sal: el mando. Escuadrones, vista aérea, despliegue y órdenes que viajan */
@@ -2352,7 +2453,7 @@ let tEsq=0;function tickEsq(dt){if(!B.esq)return;tEsq-=dt;const lento0=tEsq<0;if
   /* si va lejos, la fila encara la marcha; al llegar, el frente que pediste */const t=d>420&&q.o!='seguir'?Math.atan2(dy,dx):a;q.pa=an3(q.pa+cl(adiff(t,q.pa),-dt*.9,dt*.9))}}
 function aplicaE(q,o){q.o=o.o;q.cor=o.cor||0;if(o.f)q.f=o.f;if(o.x!=null){q.x=cl(o.x,40,B.w-40);q.y=cl(o.y,40,B.h-40);q.lat=q.y-B.h/2}if(o.ang!=null)q.ang=o.ang;if(o.w!=null)q.w=o.w;q.eg=o.eg;q.car=0;if(o.o=='avanzar'||o.o=='aguantar'&&o.x==null){centraE(q);q.px=q.x;q.py=q.y}if(o.o!='cargar'&&o.x!=null)for(const u of vivE(q))if(u.mur){u.mur=0;u.x-=34}q.ret=o.ret||0}
 /* la orden llega cuando la oyen: cuerno cerca, mensajero lejos */
-function mandaE(q,o){if(B.dep){if(W<760||HV<520)$('tip').hidden=true;if(o.o=='aguantar'&&o.x!=null){aplicaE(q,Object.assign({},o,dentroD(o.x,o.y)));q.px=q.x;q.py=q.y;q.pa=q.ang;q.o0=null;ponE(q)}else{q.o0=o.o;if(o.f)q.f=o.f;q.eg=o.eg;ponE(q)}}else{const d=hyp((q.cx??q.x)-P.x,(q.cy??q.y)-P.y)/ME,r=REAL()?cl(d/38,.2,3.6)*(P.dead?1.7:1):.12;q.pen=Object.assign({t:B.t+r,t0:B.t},o)}TC.ui=0}
+function mandaE(q,o){if(o&&o.x!=null)marcaE(o.x,o.y,o.ang??q.ang);if(B.dep){if(W<760||HV<520)$('tip').hidden=true;if(o.o=='aguantar'&&o.x!=null){aplicaE(q,Object.assign({},o,dentroD(o.x,o.y)));q.px=q.x;q.py=q.y;q.pa=q.ang;q.o0=null;ponE(q)}else{q.o0=o.o;if(o.f)q.f=o.f;q.eg=o.eg;ponE(q)}}else{const d=hyp((q.cx??q.x)-P.x,(q.cy??q.y)-P.y)/ME,r=REAL()?cl(d/38,.2,3.6)*(P.dead?1.7:1):.12;q.pen=Object.assign({t:B.t+r,t0:B.t},o)}TC.ui=0}
 function ponE(q){const L=enPie(q);L.forEach((u,i)=>{u.si=i;u.sn=L.length;if(u.mur)return;const[x,y]=sitioE(q,i,L.length);u.x=cl(x,30,B.w-30);u.y=cl(y,30,B.h-30);u.vx=u.vy=0;u.a=u.hd=q.pa;u.zz=null;suelo3(u,0);if(u.r3){u.r3.ox=null;u.r3.r.ya=PI/2-u.a;u.r3.gh=PI/2-u.a}});q.cx=q.px;q.cy=q.py}
 /* ---------- las órdenes de siempre también mueven los escuadrones ---------- */
 {const oO=ACC.orden,oF=ACC.forma,oG=ACC.grupo;ACC.orden=v=>{if(!B)return;const L=B.sel=='todos'?['inf','arc','cab']:[B.sel];oO(v);if(!B?.esq)return;const Q=B.esq.filter(q=>L.includes(q.t));if(v=='alli'){const m=B.mar;if(!m||m.t<=B.t)return;lineaE(Q,m.x,m.y,Math.atan2(m.y-P.y,m.x-P.x),0)}else for(const q of Q)mandaE(q,{o:v})};
@@ -2379,8 +2480,8 @@ function sueloT(px,py){const c=V3.cam,v=new THREE.Vector3(px/W*2-1,1-py/HV*2,.5)
 function unidadT(px,py,r=26){let b=null,m=r;for(const u of B.u){if(u.dead||u.pl)continue;const p=proy(pX(u.x),pY(u.x,u.y,u.mz||0)+1,pZ(u.y));if(!p)continue;const d=hyp(p[0]-px,p[1]-py);if(d<m){m=d;b=u}}for(const[q,x,y]of TC.ban||[])if(Math.abs(px-x)<24&&Math.abs(py-y)<17)return q;return b}
 /* ---------- ratón y dedos ---------- */
 function eligeT(q,mas){if(mas){TC.sel.has(q)?TC.sel.delete(q):TC.sel.add(q)}else TC.sel=new Set([q]);snd('pagina',.5);TC.ui=0}
-function vaT(px,py,cor){const Q=[...TC.sel];if(!Q.length)return;const u=unidadT(px,py),e=u&&(u.eg0||u.side&&u.g);if(e&&!B.dep){for(const q of Q)mandaE(q,{o:'atacar',eg:e,cor:1});TC.hz={eg:e,t:B.t+1.5};snd('madera',.5);return}const m=sueloT(px,py);if(!m)return;const cx=Q.reduce((a,q)=>a+(q.cx??q.x),0)/Q.length,cy=Q.reduce((a,q)=>a+(q.cy??q.y),0)/Q.length,E=centro(1),d=hyp(m.x-cx,m.y-cy);let a=E?Math.atan2(E[1]-m.y,E[0]-m.x):Q[0].ang;if(B.dep)a=Q[0].ang;if(Q.length==1)mandaE(Q[0],{o:'aguantar',x:m.x,y:m.y,ang:a,w:Q[0].w,cor});else lineaE(Q,m.x,m.y,a,0,'aguantar',cor);TC.gui={x:m.x,y:m.y,t:performance.now()+700};snd('madera',.4);return d}
-function trazaT(d,cor){const Q=[...TC.sel],a=sueloT(d.x0,d.y0),b=sueloT(d.x,d.y);if(!Q.length||!a||!b)return;const w=hyp(b.x-a.x,b.y-a.y);if(w<50)return vaT(d.x,d.y,cor);/* el frente queda a la izquierda del trazo, como quien mira desde la fila */const g0=Math.atan2(b.y-a.y,b.x-a.x)-PI/2;lineaE(Q,(a.x+b.x)/2,(a.y+b.y)/2,g0,w,'aguantar',cor);snd('madera',.5)}
+function vaT(px,py,cor){const Q=[...TC.sel];if(!Q.length)return;const u=unidadT(px,py),e=u&&(u.eg0||u.side&&u.g);if(e&&!B.dep){for(const q of Q)mandaE(q,{o:'atacar',eg:e,cor:1});let mx=0,my=0,mn=0;for(const v of B.u)if(v.side&&!v.dead&&(v.g=='fla'?'inf':v.g)==e){mx+=v.x;my+=v.y;mn++}if(mn)marcaE(mx/mn,my/mn,Q[0].ang,1500);TC.hz={eg:e,t:B.t+1.5};snd('madera',.5);return}const m=sueloT(px,py);if(!m)return;const cx=Q.reduce((a,q)=>a+(q.cx??q.x),0)/Q.length,cy=Q.reduce((a,q)=>a+(q.cy??q.y),0)/Q.length,E=centro(1),d=hyp(m.x-cx,m.y-cy);let a=E?Math.atan2(E[1]-m.y,E[0]-m.x):Q[0].ang;if(B.dep)a=Q[0].ang;if(Q.length==1)mandaE(Q[0],{o:'aguantar',x:m.x,y:m.y,ang:a,w:Q[0].w,cor});else lineaE(Q,m.x,m.y,a,0,'aguantar',cor);TC.gui={x:m.x,y:m.y,t:performance.now()+700};snd('madera',.4);return d}
+function trazaT(d,cor){const Q=[...TC.sel],a=sueloT(d.x0,d.y0),b=sueloT(d.x,d.y);if(!Q.length||!a||!b)return;const w=hyp(b.x-a.x,b.y-a.y);if(w<50)return vaT(d.x,d.y,cor);/* el frente queda a la izquierda del trazo, como quien mira desde la fila */const g0=Math.atan2(b.y-a.y,b.x-a.x)-PI/2;marcaE((a.x+b.x)/2,(a.y+b.y)/2,g0,1900);lineaE(Q,(a.x+b.x)/2,(a.y+b.y)/2,g0,w,'aguantar',cor);snd('madera',.5)}
 function bajaT(e){if(panel)return;try{cv.setPointerCapture(e.pointerId)}catch{}TC.pt.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:e.timeStamp});if(e.pointerType=='touch'){if(TC.pt.size==2){const[a,b]=[...TC.pt.values()];TC.pi={d:hyp(a.x-b.x,a.y-b.y),g:Math.atan2(b.y-a.y,b.x-a.x),z:TC.dq,a:TC.a};TC.di=null}else if(TC.tra&&TC.sel.size)TC.di={x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY};return}
  if(e.button==0)TC.box={x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,mas:e.shiftKey||e.ctrlKey};else if(e.button==2)TC.di={x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY};else if(e.button==1){TC.gir=1;e.preventDefault()}}
 function mueveT(e){const p=TC.pt.get(e.pointerId);if(!p){return}const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(e.pointerType=='touch'){if(TC.pt.size==2&&TC.pi){const[a,b]=[...TC.pt.values()],d=hyp(a.x-b.x,a.y-b.y);TC.dq=cl(TC.pi.z*TC.pi.d/Math.max(20,d),13,100);TC.a=TC.pi.a-adiff(Math.atan2(b.y-a.y,b.x-a.x),TC.pi.g);p.mov=1;return}if(TC.di){TC.di.x=p.x;TC.di.y=p.y;return}if(hyp(p.x-p.x0,p.y-p.y0)>10)p.mov=1;if(p.mov){const k=TC.d*1.05/HV,C=Math.cos(TC.a),s=Math.sin(TC.a);TC.xq+=(C*dy*1.5+s*dx)*k;TC.zq+=(s*dy*1.5-C*dx)*k}return}
@@ -2404,6 +2505,8 @@ function pintaT(){const n=performance.now();if(n<TC.ui)return;TC.ui=n+320;const 
 function anillo(c,u,col,g0){const X=pX(u.x),Z=pZ(u.y),p=proy(X,pY(u.x,u.y,u.mz||0)+.05,Z);if(!p)return;const s=HV/(2*Math.tan(V3.cam.fov*PI/360)*Math.max(4,Math.hypot(X-V3.C[0],Z-V3.C[2],pY(u.x,u.y)-V3.C[1]))),r=(u.m?.95:.52)*s;c.strokeStyle=col;c.lineWidth=g0||1.8;c.beginPath();c.ellipse(p[0],p[1],r,r*.72,0,0,TAU);c.stroke()}
 function pendon(c,x,y,t,n,col,on,mo){c.save();c.translate(x,y);c.fillStyle='rgba(24,10,20,.8)';c.fillRect(-1,8,2,20);c.fillStyle=col;c.strokeStyle=on?'#ffe08a':'rgba(24,10,20,.85)';c.lineWidth=on?3:2;c.beginPath();c.roundRect(-23,-14,46,25,5);c.fill();c.stroke();c.fillStyle='#fff8ea';c.save();c.translate(-19,-11);c.scale(.9,.9);const P2=IP[t]||(IP[t]=new Path2D({inf:'M5 3h10v7c0 4-3 6-5 7-2-1-5-3-5-7z',arc:'M5 1c10 3 10 15 0 18l0-2c7-3 7-11 0-14zM4 2h1v16H4zM1 9h17v1.6H1z',cab:'M4 17c0-6 2-7 2-10l3-4 1 3 6 4-1 3-4-1c0 3 1 3 1 5z'}[t]));c.fill(P2);c.restore();c.font='800 15px "Alegreya Sans",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(n,10,-1);if(mo<2){c.fillStyle=mo<1?'#ff6a55':'#ffc05a';c.beginPath();c.arc(23,-14,5,0,TAU);c.fill()}c.restore()}
 const IP={};
+/* marca de la orden: flecha en el terreno, del color del bando, que se borra sola */
+function marcaE(x,y,a,d=1700){TC.mar=TC.mar||[];const n=performance.now();for(const m of TC.mar)if(m.t>n&&hyp(m.x-x,m.y-y)<70)return;TC.mar.push({x,y,a:a||0,t:n+d,d})}
 function hudTac(dt){const c=cx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,HV);TC.ban=[];const pr=(x,y,h=.08)=>proy(pX(x),pY(x,y)+h,pZ(y));
  if(B.dep){const[,b]=limD();c.strokeStyle='rgba(255,224,138,.85)';c.lineWidth=2.5;c.setLineDash([10,8]);c.beginPath();let on=0;for(let i=0;i<=40;i++){const p=pr(b,60+(B.h-120)*i/40,.2);if(!p){on=0;continue}on?c.lineTo(...p):c.moveTo(...p);on=1}c.stroke();c.setLineDash([])}
  for(const u of B.u){if(u.dead)continue;if(u.pl){anillo(c,u,'#fff3cf',2.4)}else if(u.sq&&TC.sel.has(u.sq))anillo(c,u,u.rout?'#ff8a70':'#ffd76a');else if(u.side&&TC.hz&&TC.hz.t>B.t&&u.g==TC.hz.eg)anillo(c,u,'#ff5a46',2.2)}
@@ -2413,6 +2516,7 @@ function hudTac(dt){const c=cx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W
  /* pendones */for(const g0 of['inf','arc','cab']){const L=B.u.filter(u=>u.side&&!u.dead&&!u.rout&&u.g==g0);if(!L.length)continue;const x=L.reduce((a,u)=>a+u.x,0)/L.length,y=L.reduce((a,u)=>a+u.y,0)/L.length,p=pr(x,y,3.4);if(p){pendon(c,p[0],p[1]-16,g0,B.dep?'?':L.length,'#a8302f',0,B.mor[1]>42?3:B.mor[1]>28?1:0);TC.ban.push([{eg0:g0,side:1,g:g0},p[0],p[1]-16])}}
  for(const q of B.esq){if(!q.n)continue;const x=q.cx??q.x,y=q.cy??q.y,p=pr(x,y,3.4);if(!p)continue;pendon(c,p[0],p[1]-16,q.t,q.n,F.jugador?.c||'#2d6f73',TC.sel.has(q),q.mo);TC.ban.push([{esq0:q,side:0},p[0],p[1]-16])}
  if(!P.dead){const p=pr(P.x,P.y,P.hor?3:2.3);if(p){c.fillStyle='#fff3cf';c.strokeStyle='#24101c';c.lineWidth=2;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[0]-7,p[1]-13);c.lineTo(p[0]+7,p[1]-13);c.closePath();c.fill();c.stroke()}}
+ if(TC.mar&&TC.mar.length){const n=performance.now();TC.mar=TC.mar.filter(m=>m.t>n);const col=F.jugador?.c||'#2d6f73';for(const m of TC.mar){const k=cl((m.t-n)/m.d,0,1),al=cl(k*1.8,0,1),co=Math.cos(m.a),si=Math.sin(m.a),P1=pr(m.x,m.y,.35),P0=pr(m.x-co*150,m.y-si*150,.35),R0=pr(m.x,m.y,.15);if(!P1||!P0)continue;c.save();c.globalAlpha=al;if(R0){c.strokeStyle=col;c.lineWidth=3;c.beginPath();c.ellipse(R0[0],R0[1],Math.max(8,48*(1.7-k)),Math.max(5,31*(1.7-k)),0,0,TAU);c.stroke()}const an=Math.atan2(P1[1]-P0[1],P1[0]-P0[0]);c.lineCap='round';c.strokeStyle='rgba(24,10,20,.72)';c.lineWidth=11;c.beginPath();c.moveTo(...P0);c.lineTo(...P1);c.stroke();c.strokeStyle=col;c.lineWidth=6;c.beginPath();c.moveTo(...P0);c.lineTo(...P1);c.stroke();c.fillStyle=col;c.strokeStyle='rgba(24,10,20,.72)';c.lineWidth=3;c.beginPath();c.moveTo(P1[0]+Math.cos(an)*20,P1[1]+Math.sin(an)*20);c.lineTo(P1[0]-Math.cos(an-.62)*24,P1[1]-Math.sin(an-.62)*24);c.lineTo(P1[0]-Math.cos(an+.62)*24,P1[1]-Math.sin(an+.62)*24);c.closePath();c.fill();c.stroke();c.restore()}}
  if(TC.gui&&TC.gui.t>performance.now()){const p=pr(TC.gui.x,TC.gui.y),k=(TC.gui.t-performance.now())/700;if(p){c.strokeStyle=`rgba(255,215,106,${k})`;c.lineWidth=3;c.beginPath();c.ellipse(p[0],p[1],26*(1.4-k),17*(1.4-k),0,0,TAU);c.stroke()}}
  if(TC.pau){c.fillStyle='rgba(255,248,232,.9)';c.fillRect(W/2-12,HV*.16,8,26);c.fillRect(W/2+4,HV*.16,8,26)}pintaT();hudBatalla()}
 let PRE=null,mandaE0=mandaE;function lineaPre(Q,x,y,a,w){const m=mandaE0;mandaE0=(q,o)=>PRE.push([q,o]);try{lineaE(Q,x,y,a,w)}finally{mandaE0=m}}
@@ -3447,6 +3551,10 @@ function consejo(b){if(!b?.o||!b.tot)return'';const L=[],n0=size(b.o.mine.reduce
 {const v=victoria;victoria=function(fp,foe,b,ex={}){if(b?.cap)(S.vis??={})[b.cap]=1;return v(fp,foe,b,ex)}}
 /* llegas y ya no queda nadie enfrente */
 {const v=ayudaB;ayudaB=function(q,solo){const[id,l]=q.split(',').map(Number),b=S.bat.find(x=>x.id==id);if(b&&!genteB(b,1-l).length&&!(b.m&&!l&&size(muroB(b).ga))){closeP();finBatalla(b,l);log('Cuando llegas, el campo ya es de los tuyos');return}return v(q,solo)}}
+
+/* Líneas de batalla: la fila se abre cuando la golpean de flanco o cae un hombre */
+{const v=flanco;flanco=function(e){v(e);if(e&&e.side==1&&!e.dead&&!e.rout&&B&&B.grp&&B.grp[1]&&B.grp[1].inf&&B.grp[1].inf.f!='disp'){B.grp[1].inf.f='disp';if(!B.sim)aviso('¡Se abre la fila enemiga!')}}}
+{const v=die;die=function(e,from){const era=e&&e.side==1&&!e.pl&&e.g=='inf';v(e,from);if(era&&!B?.sim&&B?.grp?.[1]?.inf&&B.grp[1].inf.f!='disp'){B.grp[1].inf.f='disp';aviso('¡Hueco en la fila!')}}}
 </script>
 <script>
 /* Lanza y Sal: batallas con objetivo, ardides, toques de cuerno, veteranos con nombre, cicatrices, caravanas y crónicas */
@@ -4049,13 +4157,13 @@ Object.assign(T,{
  huidor:{n:'Huidor',hp:76,dmg:29,dt:'c',arm:5,spd:126,reach:58,cd:.8,p:4.3,bl:.2,per:1,con:'cebo',k:{t:'cuero',h:0,w:'alfanje',capa:'#4a4a34'}},
  juramentado:{n:'Juramentado',hp:140,dmg:30,dt:'c',arm:17,spd:96,reach:62,cd:1,p:6.6,sal:13,cu:200,es:140,bl:.65,per:1,con:'tapa',k:{t:'laminas',h:2,w:'espada',s:'redondo',capa:'#22262c'}},
  diestro:{n:'Diestro de esgrima',hp:96,dmg:36,dt:'c',arm:9,spd:112,reach:68,cd:.7,p:6.8,sal:14,cu:210,bl:.75,per:1.25,con:'contra',k:{t:'cuero',h:0,w:'espada',capa:'#8f9aa3'}},
- tornero:{n:'Ballestero de torno',hp:72,dmg:22,dt:'c',arm:12,spd:84,reach:50,cd:5.4,p:5.4,sal:12,cu:170,rng:820,am:82,pr:'virote',per:1,con:'torno',k:{t:'malla',h:2,w:'ballesta'}},
+ tornero:{n:'Ballestero de torno',hp:72,dmg:22,dt:'c',arm:12,spd:84,reach:50,cd:5.4,p:5.4,sal:12,cu:170,rng:820,am:82,pr:'virote',per:1,con:'torno',k:{t:'malla',h:2,w:'ballesta',capa:'#2a2b32'}},
  gritador:{n:'Gritador',hp:102,dmg:30,dt:'g',arm:6,spd:104,reach:64,cd:1,p:5,bl:.15,per:.9,con:'grito',k:{t:'tela',h:-1,w:'maza',barba:'#8a5a34',tin:'#7a4a3a'}},
  carnicero:{n:'Carnicero',hp:118,dmg:32,dt:'c',arm:7,spd:102,reach:62,cd:.9,p:5.8,bl:.15,per:.95,con:'ceba',k:{t:'cuero',h:-1,w:'hacha',barba:'#2a1c14',tin:'#7d1a1a'}},
- j_lenador:jefeT('Sancho Leñador',{hp:300,dmg:50,arm:13,spd:102,reach:78,con:'parte',p:14},{t:'cuero',h:-1,w:'hacha',barba:'#6b2f1c',capa:'#4a4a34'}),
- j_dama:jefeT('La Dama de Olvido',{hp:230,dmg:42,arm:11,spd:122,reach:72,cd:.6,bl:.8,per:1.35,con:'contra',p:15},{t:'malla',h:0,w:'espada',mujer:1,pelo:'#1a1214',capa:'#8f9aa3'}),
- j_vozarron:jefeT('Ginés Vozarrón',{hp:290,dmg:42,dt:'g',arm:15,spd:98,reach:70,con:'grito',p:13},{t:'malla',h:-1,w:'maza',barba:'#d8d0bf',capa:'#7a4a3a'}),
- j_matarife:jefeT('El Matarife',{hp:280,dmg:45,arm:10,spd:108,reach:68,cd:.85,con:'ceba',p:14},{t:'cuero',h:0,w:'hacha',barba:'#2a1c14',capa:'#7d1a1a'})});
+ j_lenador:jefeT('Sancho Leñador',{hp:300,dmg:50,arm:13,spd:102,reach:78,con:'parte',p:14,frase:{i:'A cortar leña humana.',c:'El hacha se embota.'}},{t:'cuero',h:-1,w:'hacha',barba:'#6b2f1c',capa:'#4a4a34'}),
+ j_dama:jefeT('La Dama de Olvido',{hp:230,dmg:42,arm:11,spd:122,reach:72,cd:.6,bl:.8,per:1.35,con:'contra',p:15,frase:{i:'Duelo, si os atrevéis.',c:'Me olvidan... por fin.'}},{t:'malla',h:0,w:'espada',mujer:1,pelo:'#1a1214',capa:'#8f9aa3'}),
+ j_vozarron:jefeT('Ginés Vozarrón',{hp:290,dmg:42,dt:'g',arm:15,spd:98,reach:70,con:'grito',p:13,frase:{i:'¡Escuchadme bien!',c:'La voz se apaga.'}},{t:'malla',h:-1,w:'maza',barba:'#d8d0bf',capa:'#7a4a3a'}),
+ j_matarife:jefeT('El Matarife',{hp:280,dmg:45,arm:10,spd:108,reach:68,cd:.85,con:'ceba',p:14,frase:{i:'Compra venta, ganado muerto.',c:'El matadero cierra.'}},{t:'cuero',h:0,w:'hacha',barba:'#2a1c14',capa:'#7d1a1a'})});
 Object.assign(INFO,{partescudos:'dos golpes suyos y te quedas sin escudo',boleador:'sus bolas se enredan en las piernas: andas a medio paso',huidor:'corre para que lo sigas y se vuelve cuando estás solo',juramentado:'recibe los golpes que van a su señor',diestro:'si golpeas su guardia, contesta al instante; usa patadas o espera',tornero:'dispara poco, y con una vez basta',gritador:'su grito os para un momento a todos los que estéis cerca',carnicero:'cada herida que hace lo pone más fresco'});
 Object.assign(G,{u_lena:{n:'Leña',s:'arma',dmg:64,dt:'c',reach:80,cd:.75,arc:2.1,pr:3000,w:'hacha',st:13,uni:1,rom:2.6},u_olvido:{n:'Olvido',s:'arma',dmg:48,dt:'c',reach:80,cd:.33,arc:2,pr:3400,w:'espada',st:7,uni:1},u_voz:{n:'Yelmo de Vozarrón',s:'casco',v:19,h:2,pr:2600,uni:1},u_mandil:{n:'El Mandil',s:'cuerpo',v:31,pr:3200,t:'cuero',uni:1}});
 Object.assign(JEFES,{lenador:{l:'dejó de cortar árboles porque no gritaban',u:'u_lena',a:{partescudos:.4,bandido:.3}},dama:{l:'reta a duelo a quien le gusta y también a los demás',u:'u_olvido',a:{diestro:.35,huidor:.3}},vozarron:{l:'canta en misa y se oye en la aldea de al lado',u:'u_voz',a:{gritador:.4,bandido:.3,hondero:.1}},matarife:{l:'compra ganado robado y no pregunta de quién era, ni qué era',u:'u_mandil',a:{carnicero:.45,degollador:.2}}});
@@ -4073,6 +4181,12 @@ BANDAS.push(['Los que corren',7,{huidor:.45}],['Leñadores de hombres',11,{parte
 {const v=efectoP;efectoP=function(a,e){v(a,e);if(a.by?.k&&T[a.by.k]?.con=='ata'&&a.q=='flecha'&&!e.dead&&!(e.blk>0&&(e.pl?e.es:e.es>0))){if(e.pl&&!((e.at8||0)>B.t))letra(e,'¡Bolas a las piernas!','#ff9d86');e.at8=B.t+2.4}}}
 function manas8(){for(const u of B.u){if(u.dead||!u.k||u.rout||T[u.k].con!='grito'||u.stun>0||!((u.gr8??=B.t+R(3,8))<B.t))continue;const j=T[u.k].jefe,L=B.u.filter(e=>e.side!=u.side&&!e.dead&&hyp(e.x-u.x,e.y-u.y)<(j?230:165));if(!L.length)continue;u.gr8=B.t+(j?9:15);letra(u,'¡AAAAH!','#ff9d86');snd('arenga',vol(u)*.7);for(const e of L){e.stun=Math.max(e.stun,e.pl?.35:.75);if(!e.pl)e.st='idle'}B.mor[1-u.side]-=1.5}}
 {const v=battleTick;battleTick=function(dt){const b=B;if(b)for(const u of b.u)if(u.at8>b.t){const m=u.m||u.hor?.985:.9;u.vx*=m;u.vy*=m}v(dt);if(!B||B!=b||B.over)return;if((B.t8=(B.t8||0)-dt)<0){B.t8=.5;manas8()}}}
+/* oficios raros: se reconocen por su figura o su color, y la primera vez se explica cómo vencerlos */
+const RAR8=['partescudos','boleador','huidor','juramentado','diestro','tornero','gritador','carnicero'];
+{const v=alta;alta=function(q,s,x,y,tarde){const u=v(q,s,x,y,tarde);if(s&&u.k&&RAR8.includes(u.k)&&!u.f8r){u.f8r=1;const v0=S.est.vr8||(S.est.vr8={});if(!v0[u.k]){v0[u.k]=1;aviso(`${T[u.k].n}: ${INFO[u.k]}`)}}return u}}
+/* jefes con nombre: frase propia al empezar y al caer */
+{const v=jefeInicio;jefeInicio=function(){for(const u of B.u)if(u.side&&u.k&&T[u.k].jefe&&T[u.k].frase&&!u.fi8){u.fi8=1;const fr=T[u.k].frase;if(fr.i)letra(u,fr.i,u.side?'#ffd0c0':'#ffe9b8')}return v()}}
+{const v=die;die=function(e,from){if(e.side&&e.k&&T[e.k].jefe&&T[e.k].frase&&!e.fc8&&T[e.k].frase.c){e.fc8=1;letra(e,T[e.k].frase.c,'#ffd0c0')}return v(e,from)}}
 </script>
 <script>
 /* Lanza y Sal: El Destierro. Un camino distinto cada vez, una compañía prestada y ninguna segunda oportunidad */
