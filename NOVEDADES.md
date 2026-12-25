@@ -27,3 +27,4 @@
 - 25/12 15:02 · 14-linaje · kilo/particle-ai/particle-1:free · La casa fuerte enseña cuál es la siguiente mejora más útil y por qué.
 - 25/12 15:03 · 15-maestros · kilo/particle-ai/particle-1:free · Al aprender una técnica, explicar en qué momento del combate se usa y con qué tecla o botón.
 - 25/12 15:03 · 16-coronas · kilo/particle-ai/particle-1:free · Al empezar, tres frases que expliquen cómo se gana, y una jugada recomendada para el primer turno.
+- 25/12 15:03 · 17-cortes · kilo/particle-ai/particle-1:free · En las pesquisas, un resumen de las pistas encontradas y de quién miente, sin dar la solución.
