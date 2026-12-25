@@ -125,3 +125,4 @@
 - 25/12 22:24 · 23-batalla-viva · kilo/particle-ai/particle-1:free · Los soldados lanzan gritos de guerra, lamentos al caer y alaridos al huir, con letreros cortos y sin saturar (menos en calidad baja).
 - 25/12 22:24 · 25-mando · kilo/particle-ai/particle-1:free · Barra de aguante en cada botón de barrio: baja sola cuando lo atacan, pasa de verde a ámbar y a rojo, y con menos de 30 late en rojo para avisar de que está a punto de caer.
 - 25/12 22:24 · 26-historia · kilo/particle-ai/particle-1:free · Capítulo 3: la caravana negra y su jefe, al que se puede vencer, seguir o comprar. Que se recuerde más tarde.
+- 25/12 22:24 · 27-sonido · kilo/stealth/glyph-cluster · Sonidos distintos para golpe en escudo, en malla y en carne, y para flecha que pasa cerca.

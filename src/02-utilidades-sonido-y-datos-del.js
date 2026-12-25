@@ -54,7 +54,12 @@ SFX.derribo=v=>{hiss(.14,.42*v,240,0,1.4);tone(96,.16,.2*v,'sine',52);hiss(.09,.
 SFX.estrellon=v=>{hiss(.22,.55*v,180,0,1.2);tone(74,.3,.34*v,'sawtooth',38);hiss(.16,.3*v,1700,.03,2.2);hiss(.1,.2*v,3200,.06,3)};
 /* huida de un grupo: gritos que se pierden y carreras entre el polvo */
 SFX.huida=v=>{for(let i=0;i<5;i++){const f=R(360,540)-i*24;tone(f,.34,.045*v,'sawtooth',f*.6,i*.07,.05)}hiss(.55,.16*v,780,0,2.2);hiss(.3,.08*v,2300,.12,3)};
-const sLast={};function snd(k,v=1){const n=performance.now();const p=PAN;PAN=0;if(!(v>.002)||!AC||n-(sLast[k]||0)<55)return;sLast[k]=n;DST=PNS[Math.round((p+1)*3)]||OUT;try{SFX[k]?.(v)}finally{DST=OUT}}
+/* impactos distintos: escudo, malla y carne; y flecha que pasa cerca */
+SFX.escudo=v=>{hiss(.08,.38*v,R(520,760),0,1.8);tone(R(150,190),.09,.14*v,'triangle',90);hiss(.03,.12*v,1800,.01,2)};
+SFX.malla=v=>{for(const f of[980,1420,2100,3200])tone(f*R(.93,1.08),R(.09,.2),.03*v,'square',f*.96);hiss(.06,.22*v,3600,0,1.2);tone(R(220,280),.06,.05*v,'triangle',160)};
+SFX.carne=v=>{hiss(.07,.24*v,R(260,420),0,1.1);tone(R(90,120),.1,.12*v,'sine',55);hiss(.04,.1*v,900,.01,1.6)};
+SFX.silba=v=>{hiss(.14,.12*v,R(2600,3800),0,4.5);tone(R(1800,2600),.1,.018*v,'sine',R(1200,1700),0,.01)};
+const sLast={};let sndCtx27=null;function snd(k,v=1){const n=performance.now();const p=PAN;PAN=0;if(!(v>.002)||!AC||n-(sLast[k]||0)<55)return;sLast[k]=n;let k2=k;if(sndCtx27){if(k=='madera'&&sndCtx27.blo)k2='escudo';else if(k=='golpe'||k=='metal'||k=='madera')k2=sndCtx27.blo?'escudo':sndCtx27.malla?'malla':'carne';else if(k=='clava'&&sndCtx27.blo)k2='escudo'}DST=PNS[Math.round((p+1)*3)]||OUT;try{SFX[k2]?.(v)}finally{DST=OUT}}
 /* música: modo frigio propio, frases al azar sobre un bordón; tambores en combate */
 const ESC=[0,1,4,5,7,8,10,12,13,16,17,19,20];let mT=1,mD=4,mB=0,dT=0,dI=0;
 function pluck(f,v,w=0){tone(f,1.7,v,'triangle',f,w);tone(f*2.003,.7,v*.35,'sine',f*2,w);hiss(.02,v*.7,f*4,w,3)}
@@ -161,6 +166,27 @@ function campana27(){if(!AC||!OPT.son)return;tone(880,.9,.13,'sine',880,0,.01);t
 function tambor27(){if(!AC||!OPT.son)return;let t=0;for(let i=0;i<6;i++){const w=t;tone(56+i*4,.22,.14+i*.03,'sine',40,w);hiss(.09,.1+i*.02,210,w,1.3);t+=.3-.035*i}}
 function pajaros27(){if(!AC||!OPT.son)return;for(let i=0;i<3;i++){const f=R(1900,3000),w=i*.18;tone(f,R(.06,.12),.035,'sine',f*R(1.2,1.4),w)}}
 addEventListener('load',()=>{if(typeof alActo!='function')return;alActo((id,ns)=>{if(!ns)return;const acts=['antorchas','muro','barrios','capitan','amanece'];const ix=acts.indexOf(id);if(ix>=0)nsTension27=ix/4;if(id=='antorchas'&&!ns._bell27){ns._bell27=1;campana27()}if(id=='muro'||id=='barrios'||id=='capitan'){if(!ns['_tambor'+id]){ns['_tambor'+id]=1;tambor27()}}if(id=='amanece'&&!ns._bird27){ns._bird27=1;pajaros27()}amanece27=(id=='amanece')})})
+
+/* impactos: escudo, malla o carne según el blanco; flecha que pasa cerca */
+function instalaSon27(){
+  if(typeof dmgTo=='function'&&dmgTo._s27!==27){
+    const v=dmgTo;const w=function(e,raw,from,q={}){
+      const t=e?.k&&T[e.k]?.k?.t;const fr=e?Math.abs(adiff(Math.atan2((from?.y??0)-e.y,(from?.x??0)-e.x),e.a)):9;
+      const blo=!!(e&&e.blk>0&&fr<1.25&&!q?.pat&&!((e.hueco||0)>B?.t)&&!(q?.dir&&from?.pl&&!e.pl&&e.gd&&e.gd!=q.dir&&(e.es>0)));
+      sndCtx27={blo,malla:t=='malla'||t=='laminas'};try{return v(e,raw,from,q)}finally{sndCtx27=null}
+    };w._s27=27;w.p29=dmgTo.p29;dmgTo=w;
+  }
+  if(typeof battleTick=='function'&&!battleTick._s27){
+    const v=battleTick;battleTick=function(dt0){v(dt0);try{silba27(dt0)}catch(_){}};battleTick._s27=1;
+  }
+}
+let silbaT27=0;const silbaV27=new WeakSet();
+function silba27(dt){
+  if(!B||B.sim||!B.ar||!B.ar.length||!AC||!OPT.son)return;const P0=B.u?.find(u=>u.pl&&!u.dead);if(!P0)return;
+  silbaT27-=dt||0;if(silbaT27>0)return;
+  for(const a of B.ar){if(a.f||silbaV27.has(a)||a.s==P0.side)continue;const dx=P0.x-a.x,dy=P0.y-a.y,d=hyp(dx,dy);if(d>34&&d<120){const vz=(a.vz||0);if(Math.abs((a.z||0)-(P0.mz||0)-48)>70)continue;silbaV27.add(a);silbaT27=.18;PAN=cl((P0.x-a.x)/120,-1,1);snd('silba',.22+(.9-d/120)*.35);break}}
+}
+addEventListener('load',instalaSon27);setTimeout(instalaSon27,800);
 
 var en27=.5,enC27=0,mus27=false;
 function energia27(dt,modo){
