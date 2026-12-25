@@ -14,10 +14,10 @@ const vel=(x,y)=>[.42,.6,1.12,1,.88,.62][band(hg(x,y))];
 const kindAt=(x,y)=>['oasis','oasis','salar','oasis','duna','roca'][band(hg(x,y))];
 
 /* ---------- luz ---------- */
-const LUZ=[[0,64,78,128],[4.8,70,82,132],[6.2,226,168,150],[7.6,255,226,200],[10,255,248,238],[15,255,250,242],[17.6,255,226,186],[19.2,246,164,122],[20.4,132,108,150],[21.6,70,84,134],[24,64,78,128]];
+const LUZ=[[0,88,112,170],[4.8,96,118,175],[5.8,210,150,130],[6.4,255,200,120],[7.6,255,235,190],[10,255,250,236],[15,255,252,242],[17.2,255,228,170],[18.4,255,185,110],[19.4,240,140,110],[20.6,140,130,175],[21.8,98,118,175],[24,88,112,170]];
 const SOL={kx:.5,ky:.3,a:.35,mul:[255,255,255],n:0};
 function luz(h){h=((h||0)%24+24)%24;let i=0;while(LUZ[i+1][0]<h)i++;const a=LUZ[i],b=LUZ[i+1],t=(h-a[0])/(b[0]-a[0]);SOL.mul=[1,2,3].map(k=>Math.round(mix(a[k],b[k],t)));
- const d=(h-6)/13.5;if(d>0&&d<1){const e=Math.sin(d*PI);SOL.kx=cl(Math.cos(d*PI)*1.25/(.35+e),-1.5,1.5);SOL.ky=mix(.46,.26,e);SOL.a=.42*Math.min(1,e*3+.15)}else{SOL.kx=.55;SOL.ky=.3;SOL.a=.16}
+ const d=(h-6)/13.5;if(d>0&&d<1){const e=Math.sin(d*PI);SOL.kx=cl(Math.cos(d*PI)*1.6/(.28+e),-2.2,2.2);SOL.ky=mix(.52,.22,e);SOL.a=.48*Math.min(1,e*2.2+.28)}else{SOL.kx=.55;SOL.ky=.3;SOL.a=.14}
  SOL.n=h<5?1:h<7?1-(h-5)/2:h<19.4?0:h<21.4?(h-19.4)/2:1;return SOL}
 const rgb=(a,o=1)=>`rgba(${a[0]|0},${a[1]|0},${a[2]|0},${o})`;
 const hex=h=>h[0]!='#'?h.match(/[\d.]+/g).slice(0,3).map(Number):[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];

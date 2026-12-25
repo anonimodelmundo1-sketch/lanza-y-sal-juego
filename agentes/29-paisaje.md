@@ -5,7 +5,8 @@
 - src/10-terreno-vegetacion-rocas-y-construcciones.js
 
 ## Encargos, por orden
-- [ ] Amaneceres y atardeceres con luz dorada y sombras largas, y noches azuladas en las que se sigue viendo a las tropas.
+- [x] Amaneceres y atardeceres con luz dorada y sombras largas, y noches azuladas en las que se sigue viendo a las tropas.
 - [ ] La hierba se aplasta o se mancha donde se ha peleado, con un límite para no bajar el rendimiento.
 
 ## Notas
+- Ajustada la paleta de `luz()` y la sombra solar (más dorada al alba/ocaso, sombras más largas con sol bajo y noches azuladas pero visibles).

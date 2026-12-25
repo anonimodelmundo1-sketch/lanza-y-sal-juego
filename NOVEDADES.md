@@ -9,3 +9,4 @@
 - 25/12 14:26 · 25-mando · kilo/particle-ai/particle-1:free · Al dar una orden, que se vea en el terreno: una flecha o marca en el sitio al que van, del color de tu bando, que se borre sola.
 - 25/12 14:27 · 26-historia · kilo/stealth/glyph-cluster · Capítulo 1: escena propia del aguador asaltado junto a El Cruce. Se llega, se habla, se pelea y él da una pista sobre los pozos. Lo que elijas se guarda en la partida.
 - 25/12 14:28 · 28-figuras · kilo/nvidia/nemotron-3.5-super-vl:free · Los soldados quietos no están congelados: respiran, cambian el peso y miran alrededor, cada uno a su ritmo.
+- 25/12 14:29 · 29-paisaje · kilo/stealth/glyph-cluster · Amaneceres y atardeceres con luz dorada y sombras largas, y noches azuladas en las que se sigue viendo a las tropas.
