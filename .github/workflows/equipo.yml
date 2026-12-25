@@ -69,3 +69,19 @@ jobs:
           U="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
           # si alguien ha subido algo mientras tanto, se coloca encima y se reintenta
           for i in 1 2 3; do git push "$U" "HEAD:${GITHUB_REF_NAME}" && exit 0; git fetch -q "$U" "${GITHUB_REF_NAME}" && git rebase -X theirs FETCH_HEAD || git rebase --abort; done; exit 1
+
+  # Cada ronda completa lanza la siguiente tras una pausa, porque GitHub se salta algunos avisos automáticos.
+  # Para parar al equipo: cancela la ronda en marcha y pulsa "Disable workflow" en los tres puntos de esta página.
+  siguiente:
+    needs: [reparto, integrar]
+    if: ${{ !cancelled() && needs.reparto.outputs.matriz != '' && !inputs.agente }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: {actions: write}
+    steps:
+      - env: {TOKEN: '${{ github.token }}'}
+        run: |
+          sleep 900
+          curl -fsS --retry 5 --retry-delay 20 --retry-all-errors -X POST -H "Authorization: Bearer $TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/equipo.yml/dispatches" -d "{\"ref\":\"$GITHUB_REF_NAME\"}"
+          echo 'Siguiente ronda lanzada.'
