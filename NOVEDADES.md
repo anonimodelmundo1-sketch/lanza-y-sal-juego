@@ -90,3 +90,4 @@
 - 25/12 20:17 · 15-maestros · kilo/stealth/glyph-cluster · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 25/12 20:19 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · La noche de los pozos. Récords de la noche: medalla de bronce, plata u oro según barrios en pie, pozo, bajas y tiempo. Se guarda en `localStorage` (`lys-noche`, con try/catch), sale en el resultado y se ve en el botón del menú.
 - 25/12 20:19 · 17-cortes · kilo/kilo-auto/free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- 25/12 20:19 · 18-malavida · kilo/nvidia/nemotron-3.5-lightning:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
