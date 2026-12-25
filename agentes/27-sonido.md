@@ -1,7 +1,7 @@
 # Agente 27: Sonido de guerra
 
 ## Misión del gran salto (va primero)
-- [ ] La noche de los pozos. El sonido de la noche: campana de alarma al empezar, tambores que se acercan antes de cada oleada, música más tensa en cada acto y silencio con pájaros al amanecer. Usa `alActo`.
+- [x] La noche de los pozos. El sonido de la noche: campana de alarma al empezar, tambores que se acercan antes de cada oleada, música más tensa en cada acto y silencio con pájaros al amanecer. Usa `alActo`.
 
 ## Tus archivos (no toques otros)
 - src/02-utilidades-sonido-y-datos-del.js
@@ -11,3 +11,4 @@
 - [ ] Sonidos distintos para golpe en escudo, en malla y en carne, y para flecha que pasa cerca.
 
 ## Notas
+- Misión hecha: campana, tambores, tensión por acto y pájaros al amanecer en src/02.

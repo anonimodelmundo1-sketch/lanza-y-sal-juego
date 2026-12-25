@@ -58,9 +58,11 @@ const sLast={};function snd(k,v=1){const n=performance.now();const p=PAN;PAN=0;i
 /* música: modo frigio propio, frases al azar sobre un bordón; tambores en combate */
 const ESC=[0,1,4,5,7,8,10,12,13,16,17,19,20];let mT=1,mD=4,mB=0,dT=0,dI=0;
 function pluck(f,v,w=0){tone(f,1.7,v,'triangle',f,w);tone(f*2.003,.7,v*.35,'sine',f*2,w);hiss(.02,v*.7,f*4,w,3)}
-function music(dt,modo,int=0){if(windG&&AC){const w=!OPT.son?0:modo=='mapa'?.16+.08*Math.sin(tm*.31):modo=='batalla'?.1:.07;windG.gain.value+=(w-windG.gain.value)*Math.min(1,dt)}
+let nsTension27=0, amanece27=false;
+function music(dt,modo,int=0){if(windG&&AC){let w=!OPT.son?0:modo=='mapa'?.16+.08*Math.sin(tm*.31):modo=='batalla'?.1:.07;if(modo=='batalla'&&B?.ns){if(B.ns.id=='amanece')w=.03;else w=.1+.04*nsTension27}windG.gain.value+=(w-windG.gain.value)*Math.min(1,dt)}
  if(!AC||!OPT.son||!OPT.mus)return;
- if(modo=='batalla'){dT-=dt;if(dT<0){dT=mix(.27,.19,int);const p='x..xx.x.x.xx'[dI%12],g=dI%12==0;if(p=='x'){tone(g?62:R(88,96),.24,g?.3:.17,'sine',38);hiss(.05,g?.14:.07,240)}if(dI%24==0)tone(73.4,3,.035,'sawtooth',73.4,0,.4);if(dI%6==3&&rnd()<.5)hiss(.05,.05,5200);dI++}return}
+ if(modo=='batalla'&&B?.ns&&B.ns.id=='amanece'){if(rnd()<dt*.9){const f=R(1800,3200);tone(f,R(.08,.16),.04,'sine',f*R(1.15,1.35))}return}
+ if(modo=='batalla'){const ii=B?.ns?cl(int+nsTension27*.45,0,1):int;dT-=dt;if(dT<0){dT=mix(.27,.19,ii);const p='x..xx.x.x.xx'[dI%12],g=dI%12==0;if(p=='x'){tone(g?62:R(88,96),.24,g?.3:.17,'sine',38);hiss(.05,g?.14:.07,240)}if(dI%24==0)tone(73.4,3,.035,'sawtooth',73.4,0,.4);if(dI%6==3&&rnd()<.5)hiss(.05,.05,5200);dI++}return}
  mT-=dt;if(mT<0){if(mB<=0){mB=RI(4,9);mT=R(1.4,3.4);if(rnd()<.6){tone(73.4,4.5,.03,'sine',73.4,0,.8);tone(110,4.5,.018,'sine',110,0,.8)}return}mB--;mT=pick([.28,.28,.42,.56,.84]);mD=cl(mD+pick([-2,-1,-1,0,1,1,2]),0,12);if(!mB)mD=pick([0,4,7]);const f=146.8*2**(ESC[mD]/12);pluck(f,.05);if(rnd()<.18)pluck(f*.75,.025,.03)}}
 let tm=0,touch=matchMedia('(pointer:coarse)').matches;
 
@@ -154,3 +156,8 @@ const REY={garza:'Dama Aurelia Garza',ocre:'Síndico Baltasar Roque',espino:'Mad
 const LAIR=[[1200,900],[1850,1130],[640,1140],[2150,900],[1430,480],[2330,1720],[1500,1260]];
 const ROADS=[[0,7],[0,1],[7,6],[8,7],[8,12],[12,4],[4,11],[11,6],[11,5],[5,10],[10,3],[3,2],[2,9],[9,6],[1,9]];
 const MW=4200,MH=2800;
+/* sonido de la noche de los pozos (agente 27) */
+function campana27(){if(!AC||!OPT.son)return;tone(880,.9,.13,'sine',880,0,.01);tone(1320,.7,.06,'sine',1320,.02);tone(660,.5,.05,'triangle',660,.04);hiss(.35,.1,2200,0,1.2)}
+function tambor27(){if(!AC||!OPT.son)return;let t=0;for(let i=0;i<6;i++){const w=t;tone(56+i*4,.22,.14+i*.03,'sine',40,w);hiss(.09,.1+i*.02,210,w,1.3);t+=.3-.035*i}}
+function pajaros27(){if(!AC||!OPT.son)return;for(let i=0;i<3;i++){const f=R(1900,3000),w=i*.18;tone(f,R(.06,.12),.035,'sine',f*R(1.2,1.4),w)}}
+addEventListener('load',()=>{if(typeof alActo!='function')return;alActo((id,ns)=>{if(!ns)return;const acts=['antorchas','muro','barrios','capitan','amanece'];const ix=acts.indexOf(id);if(ix>=0)nsTension27=ix/4;if(id=='antorchas'&&!ns._bell27){ns._bell27=1;campana27()}if(id=='muro'||id=='barrios'||id=='capitan'){if(!ns['_tambor'+id]){ns['_tambor'+id]=1;tambor27()}}if(id=='amanece'&&!ns._bird27){ns._bird27=1;pajaros27()}amanece27=(id=='amanece')})})
