@@ -8,9 +8,10 @@
 
 ## Encargos, por orden
 - [x] Al aprender una técnica, explicar en qué momento del combate se usa y con qué tecla o botón.
-- [ ] Los golpes enlazados se notan: el tercero tiene letrero y sonido propios.
+- [x] Los golpes enlazados se notan: el tercero tiene letrero y sonido propios.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
 - Cada técnica explica al aprenderla (y en «Lo que te han enseñado») cuándo usarla y con qué tecla o botón.
 - Noche de los pozos: en una brecha (B.ns) 8 s cargan un golpe que empuja 3 enemigos, con marca en suelo, aviso y sacudida.
+- El tercer golpe enlazado muestra «¡TRES SEGUIDOS!» en dorado vivo, suena acero+golpe y da una sacudida breve.

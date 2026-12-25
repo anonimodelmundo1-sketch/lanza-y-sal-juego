@@ -62,3 +62,4 @@
 - 25/12 18:58 · 10-nemesis · kilo/kilo-auto/free · Cuando vuelve, recuerda cómo acabó la última pelea y lleva una marca de ella.
 - 25/12 18:58 · 12-objetivos · kilo/kilo-auto/free · Los veteranos con nombre gritan una frase propia al entrar en combate y al caer.
 - 25/12 18:58 · 13-escudero · kilo/reflection/beam-contributor · Al jurar algo, dejar claro qué se gana, qué se pierde y cuántos días quedan.
+- 25/12 18:58 · 15-maestros · kilo/stealth/glyph-cluster · Los golpes enlazados se notan: el tercero tiene letrero y sonido propios.
