@@ -1,6 +1,6 @@
 // Abre el juego en Chrome sin ventana, a tiempo real, y espera el veredicto de vigila.js. NO TOCAR.
 const {spawn}=require('child_process'),fs=require('fs'),os=require('os'),path=require('path');
-const R=path.resolve(__dirname,'..'),D=fs.mkdtempSync(path.join(os.tmpdir(),'lys-')),MAX=(+process.env.MAXIMO||280)*1000;
+const R=path.resolve(__dirname,'..'),D=fs.mkdtempSync(path.join(os.tmpdir(),'lys-')),MAX=(+process.env.MAXIMO||480)*1000;
 const c=spawn('google-chrome',['--headless=new','--no-sandbox','--no-first-run','--mute-audio','--disable-extensions','--disable-background-networking','--allow-file-access-from-files','--enable-unsafe-swiftshader','--window-size=480,270','--user-data-dir='+D,'--remote-debugging-pipe','about:blank'],{detached:true,stdio:['ignore','ignore','ignore','pipe','pipe']});
 let id=0,buf='';const E={},t0=Date.now(),di=t=>{console.log(t);try{process.kill(-c.pid,'SIGKILL')}catch{}setTimeout(()=>{try{fs.rmSync(D,{recursive:true,force:true})}catch{}process.exit(0)},400)};
 const pide=(method,params={},sessionId)=>new Promise((ok,no)=>{const i=++id;E[i]=[ok,no];c.stdio[3].write(JSON.stringify({id:i,method,params,sessionId})+'\0')});

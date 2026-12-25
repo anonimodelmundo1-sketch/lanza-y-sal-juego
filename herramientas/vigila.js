@@ -9,7 +9,7 @@ if(/^#(prueba|foto-)/.test(location.hash)){
  const fin=(ok,q)=>{const p=document.createElement('pre');p.id='resultado-prueba';p.textContent='\nRESULTADO '+(ok?'BIEN':'FALLO')+' - '+q+'\n'+V.map(x=>'PASO '+x).join('\n')+'\n'+E.slice(0,12).map(x=>'ERROR '+x).join('\n')+'\nFIN-PRUEBA\n';document.body.innerHTML='';document.body.appendChild(p)};
  const menu=()=>espera(()=>{const m=document.querySelector('#menu');return m&&!m.hidden},'menú',100000);
  /* hace avanzar el combate de verdad, sin depender de lo rápido que vaya el ordenador */
- const juega=async seg=>{const b=B;if(!b)return;b.dep=0;const h=b.t+seg;for(let i=0;i<seg*60&&B==b&&!b.over&&b.t<h;i++){battleTick(.033);if(i%15==14)await pausa(0)}await pausa(300)};
+ const juega=async seg=>{const b=B;if(!b)return;b.dep=0;const h=b.t+seg;const d=drawBattle;drawBattle=()=>{};/* sin dibujar va mucho más rápido; al final se dibuja de verdad */try{for(let i=0;i<seg*60&&B==b&&!b.over&&b.t<h;i++){battleTick(.033);if(i%60==59)await pausa(0)}}finally{drawBattle=d}await pausa(300)};
  const ganar=async()=>{await pausa(2500);if(B)endBattle(true,false);await espera(()=>!B,'fin de batalla',15000);await pausa(500)};
  /* pasa diálogos y batallas del comienzo, sean los que sean, hasta quedarse quieto en el mapa */
  const alMapa=async()=>{let quieto=0,n=0,bat=0;while(quieto<6){if(++n>150)throw Error('la campaña nueva no llega al mapa');if(mode=='batalla'){bat++;await ganar();quieto=0;continue}if(panel){const b=document.querySelector('#pn [data-a=op]:not([disabled])');b?b.click():closeP();quieto=0}else if(mode=='mapa')quieto++;await pausa(300)}return bat};
@@ -21,6 +21,12 @@ if(/^#(prueba|foto-)/.test(location.hash)){
   const b=await alMapa();V.push('campaña nueva, '+b+' batallas de comienzo');if(!S||!(S.hist.c>=1))throw Error('la historia no avanza tras el comienzo');
   if(FO){await pausa(3000);return}
   for(const a of ['comp','equipo','diario','guerra','ayuda','ajustes']){q='panel '+a;pulsa('#bar [data-a='+a+']');await pausa(250);if(!panel)throw Error('no se abre el panel '+a);closeP();await pausa(100)}V.push('paneles del mapa');
+  /* ciudades, noches y días de campaña: aquí se ven los fallos que no salen en una batalla */
+  const cierra=async()=>{for(let i=0;i<20&&(panel||B);i++){if(B){await ganar();continue}const b=document.querySelector('#pn [data-a=op]:not([disabled])');b?b.click():closeP();await pausa(30)}};
+  for(let i=0;i<TW.length;i+=2){q='ciudad '+TW[i].n;S.x=TW[i].x;S.y=TW[i].y;cur=i;pTown();await pausa(30);const n=[...document.querySelectorAll('#pn [data-a=tab]')].map(b=>b.dataset.v);for(const v of n){q='ciudad '+TW[i].n+', pestaña '+v;X.tab(v);await pausa(20);const t=document.querySelector('#pn').innerText;if(/undefined|NaN|\[object/.test(t))throw Error('texto roto en pantalla')}await cierra()}
+  V.push('ciudades');
+  for(let d=0;d<40;d++){q='pasar el día '+S.day;S.day++;daily();guerraTick(12);guerraTick(12);await cierra();if(!S||mode!='mapa')throw Error('la campaña se corta')}
+  V.push('cuarenta días de campaña');
   q='guardar y cargar';save();if(!load(ranura))throw Error('la partida guardada no se puede leer');V.push('guardar y cargar');
   fin(!E.length,E.length?'hay errores de JavaScript':'menú, batalla, campaña nueva, paneles y guardado funcionan');
  }catch(e){E.push(e.message);if(!FO)fin(false,'se rompe en: '+q)}})();
