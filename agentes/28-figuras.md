@@ -5,7 +5,12 @@
 - src/09-posturas-y-movimiento-cada-figura.js
 
 ## Encargos, por orden
-- [ ] Los soldados quietos no están congelados: respiran, cambian el peso y miran alrededor, cada uno a su ritmo.
-- [ ] Al caer, cada soldado cae de forma distinta según el golpe y la dirección.
+- [x] Los soldados quietos no están congelados: respiran, cambian el peso y miran alrededor, cada uno a su ritmo.
+- [x] Al caer, cada soldado cae de forma distinta según el golpe y la dirección.
+- [x] Un soldado aturdido camina encorvado y con la cabeza gacha tras recibir un golpe.
+- [ ] Los arqueros apuntan con el arco al enemigo mientras avanzan y lo sostienen antes de soltar.
 
 ## Notas
+- Soldados quietos: respiro, cambio de peso y mirada alrededor, cada uno a su ritmo (r.se).
+- Caídas: cada cual rueda, queda boca arriba o de lado según la dirección del golpe (mu.d) y su p1,p2,p3.
+- Aturdido: joroba más (D.stu*.18), arrastra el pie al caminar (w>.3) y cuelga la cabeza (D.stu*.4).
