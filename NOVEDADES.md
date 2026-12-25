@@ -168,3 +168,4 @@
 - 26/12 00:40 · 09-dotes · kilo/nvidia/nemotron-3.5-super-vl:free · La noche de los pozos. Al superar cada acto, un premio que se nota y depende de cómo haya ido: sin barrios perdidos, los tuyos recuperan aliento; si los derribas tú, tu próximo golpe carga antes. Que se vea sobre las tropas y se diga en una frase, sin parar la batalla.
 - 26/12 00:40 · 10-nemesis · kilo/kilo-auto/free · Cuando una némesis cae derrotada, su nombre se tacha en rojo sobre el suelo hasta el final de la batalla.
 - 26/12 00:40 · 12-objetivos · kilo/particle-ai/particle-1:free · Guía dorada del objetivo: una marca dorada flota sobre el jefe enemigo, la viajera o la salida, con su nombre o los que faltan por salir.
+- 26/12 00:40 · 15-maestros · kilo/stealth/glyph-cluster · Desafío del maestro: tras cinco técnicas, el maestro te reta a una revancha en arena; si ganas, tu nombre lleva el título «el Maestro» y recibes un arma única.
