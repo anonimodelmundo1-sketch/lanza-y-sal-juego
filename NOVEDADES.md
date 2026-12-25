@@ -178,3 +178,4 @@
 - 26/12 00:40 · 22-motor · kilo/kilo-auto/free · Al escapar un grupo, sus fugados vuelven a la línea si el mando sigue en pie y el bando no está diezmado; se ve un grito, la vuelta y el sello de vuelta.
 - 26/12 00:40 · 23-batalla-viva · kilo/particle-ai/particle-1:free · Cuando cae el caudillo enemigo, su tropa pierde el ánimo, se acobarda y hasta huye, mientras los tuyos lo celebran a gritos.
 - 26/12 00:40 · 24-heridas · kilo/nvidia/nemotron-3.5-lightning:free · Herida grave: cuando te hieren de cabeza o de brazo, suena un quejido, la figura se tambalea y un aviso corto dice qué te pasa y que te vendas quedándote quieto.
+- 26/12 00:40 · 25-mando · kilo/nvidia/nemotron-3.5-super-vl:free · Al ordenar un barrio, cartel breve que dice adónde va el escuadrón («¡Al Horno, escuadrón!»), solo la primera vez que se elige ese destino.

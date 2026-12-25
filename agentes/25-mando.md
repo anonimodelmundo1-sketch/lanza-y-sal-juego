@@ -11,8 +11,11 @@
 - [x] Los soldados responden a la orden con una voz o gesto, y si no pueden cumplirla lo dicen («¡Nos rodean!»).
 - [x] Barra de aguante en cada botón de barrio: baja sola cuando lo atacan, pasa de verde a ámbar y a rojo, y con menos de 30 late en rojo para avisar de que está a punto de caer.
 - [x] Al mandar un escuadrón a un barrio, una línea de puntos dorada lo une con el barrio hasta que llega, y el botón de ese barrio se marca mientras va en camino.
+- [x] Al ordenar un barrio, cartel breve que dice adónde va el escuadrón («¡Al Horno, escuadrón!»), solo la primera vez que se elige ese destino.
+- [ ] Cuando un barrio cae, su botón se tacha como perdido y aparece un aviso («El Horno ha caído»).
 
 ## Notas
+- Cartel al ordenar barrio: '¡Al X, escuadrón!' (cartel, solo al elegir destino nuevo); botón tachado y aviso 'X ha caído' cuando el barrio se pierde.
 - Flecha de orden en el terreno (color del bando, aro que se abre y se borra sola) al mandar, trazar frente o atacar.
 - Voz al mandar en mandaE: respuesta según orden (¡A ellos!, ¡Avanzamos!, ¡Firme!, ¡Voy!, ¡Al ataque!) o «¡Nos rodean!» si hay más enemigos cerca que amigos.
 - Botones de barrio con barra de aguante (verde/ámbar/rojo) que late en rojo cuando el barrio baja de 30.
