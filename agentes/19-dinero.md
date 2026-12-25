@@ -8,8 +8,9 @@
 - src/38-el-dinero-sale-de-alguna.js
 
 ## Encargos, por orden
-- [ ] Cuando un tendero no tenga más plata, decirlo y señalar otra ciudad donde vender.
+- [x] Cuando un tendero no tenga más plata, decirlo y señalar otra ciudad donde vender.
 - [ ] Tras vender el botín, un resumen: cuánto has sacado y cuántos días de paga cubre.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
+- Avisos de caja vacía (mercado, armero, despojos y corregidor) ahora señalan la ciudad no hostil más cercana donde vender, vía c9Hacia en 37.
