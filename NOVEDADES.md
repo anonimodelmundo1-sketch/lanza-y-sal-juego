@@ -55,3 +55,4 @@
 - 25/12 17:35 · 29-paisaje · kilo/reflection/beam-contributor · La noche de los pozos. Los barrios existen: tres grupos de casas con ventanas encendidas detrás de cada brecha (sitios en `B.ns.bar`, usa `OBR.casa`), sin estorbar el paso. En el acto `amanece`, el cielo pasa de noche a alba en unos segundos.
 - 25/12 17:35 · 31-noche · kilo/particle-ai/particle-1:free · Un pozo de piedra que se vea en 3D detrás de los tuyos, con hogueras a los lados y en cada barrio.
 - 25/12 18:58 · 02-mapa · kilo/nvidia/nemotron-3.5-super-vl:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- 25/12 18:58 · 03-ciudades · kilo/kilo-auto/free · Que los puestos y puertas con los que se puede hablar o comprar se vean con un farol o cartel desde lejos.
