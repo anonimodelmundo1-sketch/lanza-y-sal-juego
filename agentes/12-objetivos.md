@@ -7,8 +7,9 @@
 - src/28-batallas-con-objetivo-ardides-toques.js
 
 ## Encargos, por orden
-- [ ] El objetivo de la batalla se anuncia grande al empezar y luego queda pequeño arriba, con su progreso.
+- [x] El objetivo de la batalla se anuncia grande al empezar y luego queda pequeño arriba, con su progreso.
 - [ ] Los veteranos con nombre gritan una frase propia al entrar en combate y al caer.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
+- 12: el objetivo sale en un cartel grande 5 s al empezar y queda bajo la barra de tropas con barra de progreso, valor y segundos/vida.
