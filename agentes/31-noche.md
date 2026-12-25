@@ -1,5 +1,10 @@
 # Agente 31: La noche de los pozos, la base
 
+## Fallos vistos al jugar (van los primeros)
+- [ ] Se gana sin tocar nada, tres veces de tres, y con 29 enemigos aún en pie. Al caer el capitán, los que quedan deben huir a la vista antes del final, y un jugador que no hace nada tiene que perder barrios y la batalla. Los barrios deben correr peligro de verdad desde el acto `muro`.
+- [ ] Los carteles se quedan encima del resultado al terminar. Vacía la cola y escóndelos en `endBattle`. Y si se juntan varios, que no salga «Arden los barrios» cuando ya está amaneciendo.
+- [ ] En el marcador, los barrios salen como «100 · 100 · 100»: pon el nombre de cada uno y resalta el que están atacando.
+
 ## Misión del gran salto (va primero)
 - [x] Construye la base de «La noche de los pozos»: una batalla de noche por actos, en la que el resto del equipo enganchará sus piezas. Tiene que cumplir todo el contrato del apartado «El gran salto» de AGENTS.md y los puntos de «Qué tiene que hacer», aquí debajo.
 
