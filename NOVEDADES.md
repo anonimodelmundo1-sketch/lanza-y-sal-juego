@@ -132,3 +132,4 @@
 - 25/12 22:24 · 31-noche · kilo/particle-ai/particle-1:free · Rebato en pantalla: cuando un barrio o el pozo tienen más enemigos al lado que defensores, su hoguera se aviva y el marcador señala cuál corre prisa con una franja parpadeante; al perderse, la hoguera se apaga.
 - 25/12 23:35 · 01-ayuda · kilo/kilo-auto/free · Al abrir un apartado, su título se resalta en dorado y los cerrados se atenúan.
 - 25/12 23:35 · 03-ciudades · kilo/reflection/beam-contributor · Al anochecer, cada farol proyecta un halo cálido en el suelo que parpadea con la llama.
+- 25/12 23:35 · 04-mercenarios · kilo/upstage/solar-mini-4-5-free · A los 25 segundos de `barrios` y para toda la batalla, los cuervos mercenarios del barrio faltan en el recuento o se pasan al enemigo: el jugador debe saber quién se marcha y cuándo.

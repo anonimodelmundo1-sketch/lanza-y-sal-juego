@@ -2,7 +2,10 @@
 
 ## Misión del gran salto (va primero)
 - [x] La noche de los pozos. En el acto `barrios` llega por detrás, a los 25 segundos, una compañía de seis jinetes o veteranos a tu bando, con nombre, cuerno y `cartel`. Entra al galope hacia el barrio más atacado.
-- [ ] A los 25 segundos de `barrios` y para toda la batalla, los cuervos mercenarios del barrio faltan en el recuento o se pasan al enemigo: el jugador debe saber quién se marcha y cuándo.
+- [x] A los 25 segundos de `barrios` y para toda la batalla, los cuervos mercenarios del barrio faltan en el recuento o se pasan al enemigo: el jugador debe saber quién se marcha y cuándo.
+
+## Notas
+- [x] Antes de que una compañía se marche, el capitán avisa un día antes (log detallado y reposo del humor de un 6) para que el jugador tenga la elección de renovar o despedir antes del momento en que se marchan.
 
 ## Tus archivos (no toques otros)
 - src/18-companias-mercenarias-se-contratan-por.js
