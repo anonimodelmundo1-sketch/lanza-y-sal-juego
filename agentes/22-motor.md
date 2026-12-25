@@ -13,9 +13,13 @@
 - [x] Al desbandarse un grupo, la cámara tiembla un momento y los soldados cercanos se quedan un instante parados.
 - [x] Al salir del campo, los huidos dejan una nube de polvo y su arma caída; el enemigo deja de perseguirlos.
 
+- [x] Al escapar un grupo, sus fugados vuelven a la línea si el mando sigue en pie y el bando no está diezmado; se ve un grito, la vuelta y el sello de vuelta.
+- [ ] El relevo deja al que baja con una pausa y al que sube entra en formación con su arma; se nota que la fila se repone.
+
 ## Notas
 - 22-motor: `quiebre()` y `relevo()` ya se llaman cada 0,4 s en `battleTick`; el pavor de carga usa `seRompe()` + `desbandada()`, con huida visible, sonido y contagio a los vecinos. Comprobación: RESULTADO BIEN.
 - 22-motor: En `B.ns`, al caer un barrio sus defensores cercanos repliegan al pozo y rehacen frente (`_rb22` en `ai`); al vencer (`B.over`+`B.win`) suena cuerno y, si no hay calma, hay 0,5 s de cámara lenta. Comprobación: RESULTADO BIEN.
 - 22-motor: Golpe por la espalda (`fr>2.2`) suma moral `espalda`, muestra letrero «¡Por la espalda!» y aviso, y hace dudar un momento al grupo atacado (aturdidos/parados y sin blanco). Comprobación: RESULTADO BIEN.
 - 22-motor: Al vencer (batalla normal y La noche de los pozos) suena cuerno y hay 0,5 s de cámara lenta si `OPT.lentaV!==false` y no hay `prefers-reduced-motion`; ajuste «Cámara lenta al vencer» en Ajustes. Comprobación: RESULTADO BIEN.
 - 22-motor: Al huir del campo, los huidos dejan nube de polvo y arma caída en el suelo, y los enemigos dejan de perseguirlos. Comprobación: RESULTADO BIEN.
+- 22-motor: Los fugados vuelven a la línea tras unos segundos si el mando vive y el bando no está diezmado (`_rv22` en `seRompe`/`ai`); grito, letrero y +2 de moral. Comprobación: RESULTADO BIEN.
