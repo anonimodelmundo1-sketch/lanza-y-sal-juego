@@ -1,12 +1,12 @@
 name: Equipo de agentes
 on:
   schedule:
-    - cron: '23 2 * * *'
+    - cron: '23 1,9,17 * * *'
   workflow_dispatch:
     inputs:
       cuantos: {description: 'Cuántos agentes (1 a 20)', default: '1'}
       agente: {description: 'O el número de uno solo', default: ''}
-      minutos: {description: 'Minutos por agente (máximo 40)', default: '20'}
+      minutos: {description: 'Minutos por agente (máximo 40)', default: '30'}
 permissions: {}
 concurrency: {group: equipo, cancel-in-progress: false}
 jobs:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v6
         with: {persist-credentials: false}
       - id: e
-        env: {CUANTOS: "${{ inputs.cuantos || '2' }}", AGENTE: '${{ inputs.agente }}', RONDA: '${{ github.run_number }}'}
+        env: {CUANTOS: "${{ inputs.cuantos || '20' }}", AGENTE: '${{ inputs.agente }}', RONDA: '${{ github.run_number }}'}
         run: node herramientas/elige.js
   agente:
     needs: reparto
@@ -37,7 +37,7 @@ jobs:
       - if: strategy.job-index == 0
         run: curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path | tail -1
         continue-on-error: true
-      - env: {DEEPSEEK: "${{ strategy.job-index == 0 && '1' || '0' }}", AGENTE: '${{ matrix.agente }}', MINUTOS: "${{ inputs.minutos || '20' }}"}
+      - env: {DEEPSEEK: "${{ strategy.job-index == 0 && '1' || '0' }}", AGENTE: '${{ matrix.agente }}', MINUTOS: "${{ inputs.minutos || '30' }}"}
         run: bash herramientas/turno.sh "$AGENTE" "$MINUTOS"
       - if: always()
         uses: actions/upload-artifact@v6
