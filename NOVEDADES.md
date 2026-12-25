@@ -183,3 +183,4 @@
 - 26/12 00:40 · 27-sonido · kilo/reflection/beam-contributor · Un chapoteo suave cuando una flecha cae al agua.
 - 26/12 00:40 · 28-figuras · opencode/deepseek-v4.1-flash-free#max · Al ver huir al enemigo, los tuyos se giran hacia los que se van y los señalan con el arma entre gritos.
 - 26/12 00:40 · 29-paisaje · kilo/particle-ai/particle-1:free · En la noche de los pozos, la luna asoma por encima de la muralla con su halo, baña las tres brechas de azul y se oculta al amanecer, cuando el sol nace por el este.
+- 26/12 00:40 · 30-gente · kilo/upstage/solar-mini-4-5-free · Si el pozo baja de la mitad, los vecinos que queden dejan su calle y corren a defenderlo gritando «¡Al pozo!».

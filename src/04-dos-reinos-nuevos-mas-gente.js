@@ -125,13 +125,20 @@ addEventListener('load',()=>{
     for(let i=0;i<8;i++){
       const z=B.ns.bar[bar[i]];
       const u=alta([armi[bar[i]],'jugador',0],0,z.x+R(-45,45),cl(z.y+R(-40,40),100,B.h-100),1);
-      if(u){u.home30=[z.x,z.y];u.bar30=bar[i];u.nom30=nom30[i];u.barNom30=z.n}
+      if(u){u.home30=[z.x,z.y];u.origen30=[z.x,z.y];u.bar30=bar[i];u.nom30=nom30[i];u.barNom30=z.n}
     }
     aviso('Los vecinos salen a sus calles: hoz, horca y maza, cada cual defiende su barrio.');
   });
   const VEC30=['vec_hoz','vec_horca','vec_maza'],_ai30=ai;
   ai=function(u,dt){
-    if(B?.ns&&VEC30.includes(u.k)&&u.home30&&!u.dead&&!u.rout){
+    if(B?.ns&&VEC30.includes(u.k)&&(u.ahorro30>B.t||u.home30)&&!u.dead&&!u.rout){
+      if(u.ahorro30>B.t){
+        if(B.ns.pozo&&!B.ns.pozo.perdido){u.ahorro30=0;u.home30=u.origen30}
+        const h=B.ns.pozo;
+        if(hyp(u.x-h.x,u.y-h.y)>110){const a=Math.atan2(h.y-u.y,h.x-u.x);u.a=a;return[Math.cos(a)*u.spd,Math.sin(a)*u.spd]}
+        const tg=blancoE(u);
+        if(tg&&hyp(tg.x-u.x,tg.y-u.y)<u.reach+60)u.tg=tg;else return[0,0];
+      }
       const e=u.tg,h=u.home30;
       if(e&&(e.dead||e.rout||hyp(e.x-h[0],e.y-h[1])>(u.fur30>B.t?600:360)))u.tg=null;
       if(!u.tg){
@@ -162,6 +169,14 @@ addEventListener('load',()=>{
         if(!(o.grito30>B.t)){o.grito30=B.t+3;letra(o,'¡Por '+e.nom30.split(' ')[0]+'!','#ffd0a0')}
       }
       if(hay&&!(B.ns.ven30>B.t)){B.ns.ven30=B.t+6;aviso('Los vecinos de '+e.barNom30+' juran vengarle.')}
+      /* el pozo ya cae: los que quedan dejan su calle y corren a él gritando */
+      if(B.ns.pozo&&B.ns.pozo.perdido&&!(B.ns.pozoz30>B.t)){
+        B.ns.pozoz30=B.t+6;
+        for(const o of B.u)if(o!=e&&!o.dead&&!o.rout&&o.k&&VEC30.includes(o.k)&&o.bar30!=null&&B.ns.bar[o.bar30]&&!B.ns.bar[o.bar30].perdido&&o.home30&&hyp(o.x-o.home30[0],o.y-o.home30[1])<700){
+          o.ahorro30=1;o.bar30=null;o.base30=null;o.nom30='';o.barNom30='';o.tg=B.ns.pozo;
+          if(!(o.grito30>B.t)){o.grito30=B.t+3;letra(o,'¡Al pozo!','#ffd0a0')}
+        }
+      }
     }
     return _die30(e,from);
   };
