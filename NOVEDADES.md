@@ -16,3 +16,4 @@
 - 25/12 14:59 · 03-ciudades · kilo/particle-ai/particle-1:free · Los vecinos dicen frases distintas de día, de noche y si hay guerra cerca. Al menos 12 frases nuevas.
 - 25/12 15:00 · 04-mercenarios · kilo/particle-ai/particle-1:free · En la ficha de cada compañía, comparar en una frase su precio y su fuerza con tu propia tropa.
 - 25/12 15:00 · 05-automatico · kilo/particle-ai/particle-1:free · Al acabar, un resumen de tres líneas: qué decidió la batalla, quién destacó y qué se perdió.
+- 25/12 15:00 · 06-guerra · kilo/particle-ai/particle-1:free · Panel de guerra: arriba, una frase que diga quién va ganando, por qué se pelea y qué puedes hacer tú hoy.
