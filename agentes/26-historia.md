@@ -8,9 +8,10 @@
 
 ## Encargos, por orden
 - [x] Capítulo 1: escena propia del aguador asaltado junto a El Cruce. Se llega, se habla, se pelea y él da una pista sobre los pozos. Lo que elijas se guarda en la partida.
-- [ ] Capítulo 2: el pozo envenenado de Pozo Hondo, con dos testigos que se contradicen y una decisión del jugador.
+- [x] Capítulo 2: el pozo envenenado de Pozo Hondo, con dos testigos que se contradicen y una decisión del jugador.
 - [ ] Capítulo 3: la caravana negra y su jefe, al que se puede vencer, seguir o comprar. Que se recuerde más tarde.
 
 ## Notas
 - Cap.1: al entrar en El Cruce (cap.1, una vez) aparece Yago; tres opciones guardan `S.hist.aguador` (justo/generoso/astuto) y llevan a batalla contra salteadores; al ganar/huir da pista de Pozo Hondo y abre cap.2.
 - Noche de los pozos: amanecer distinto según `S.hist.noche` (todo salvado, barrio perdido, pozo envenenado); cada caso ofrece decisión guardada en `S.hist.nocheDec`, que se recuerda con Rosendo, en los refuerzos de Faro Seco y en Ulpiano y el epílogo.
+- Cap.2: en Pozo Hondo, Edelmira y Nuño se contradicen sobre el agua; el jugador elige a quién creer (o buscar pruebas), queda en `S.hist.pozoDec` y luego decide pagar o prometer; de ahí sale la pista de Las Eras y el cap.3.
