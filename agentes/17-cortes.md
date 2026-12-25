@@ -9,9 +9,10 @@
 
 ## Encargos, por orden
 - [x] En las pesquisas, un resumen de las pistas encontradas y de quién miente, sin dar la solución.
-- [ ] En El Destierro, al morir, enseñar hasta dónde llegaste y qué ganas para la próxima vez.
+- [x] En El Destierro, al morir, enseñar hasta dónde llegaste y qué ganas para la próxima vez.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
 - Pesquisas: el Diario y la lista de sospechosos muestran un resumen con las pistas apuntadas, las que faltan y si alguna de las encontradas es mentira (sin nombrar al culpable).
 - Noche de los pozos: en `antorchas` salen dos pistas (llave del mozo y olor a brea en el portillo); en `muro` se abre el portillo y salen 4 cuchillos; si los matas a todos se revela que el traidor era Nuño, mozo del pozo.
+- El Destierro: al morir se muestran la jornada llegada (1 a 21), las completadas, batallas, derribos y el legado ganado, con las mejoras ya alcanzables; LEG.m es la jornada máxima alcanzada.
