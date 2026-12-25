@@ -11,11 +11,11 @@
 - [x] Atacar por la espalda hunde la moral de verdad: letrero «¡Por la espalda!» y el grupo atacado duda un momento.
 - [x] Al caer el último enemigo, medio segundo de cámara lenta y un toque de cuerno. Con ajuste para quitarlo, y sin él si el sistema pide menos movimiento.
 - [x] Al desbandarse un grupo, la cámara tiembla un momento y los soldados cercanos se quedan un instante parados.
-- [ ] Al salir del campo, los huidos dejan una nube de polvo y su arma caída; el enemigo deja de perseguirlos.
+- [x] Al salir del campo, los huidos dejan una nube de polvo y su arma caída; el enemigo deja de perseguirlos.
 
 ## Notas
 - 22-motor: `quiebre()` y `relevo()` ya se llaman cada 0,4 s en `battleTick`; el pavor de carga usa `seRompe()` + `desbandada()`, con huida visible, sonido y contagio a los vecinos. Comprobación: RESULTADO BIEN.
 - 22-motor: En `B.ns`, al caer un barrio sus defensores cercanos repliegan al pozo y rehacen frente (`_rb22` en `ai`); al vencer (`B.over`+`B.win`) suena cuerno y, si no hay calma, hay 0,5 s de cámara lenta. Comprobación: RESULTADO BIEN.
 - 22-motor: Golpe por la espalda (`fr>2.2`) suma moral `espalda`, muestra letrero «¡Por la espalda!» y aviso, y hace dudar un momento al grupo atacado (aturdidos/parados y sin blanco). Comprobación: RESULTADO BIEN.
 - 22-motor: Al vencer (batalla normal y La noche de los pozos) suena cuerno y hay 0,5 s de cámara lenta si `OPT.lentaV!==false` y no hay `prefers-reduced-motion`; ajuste «Cámara lenta al vencer» en Ajustes. Comprobación: RESULTADO BIEN.
-- 22-motor: Al desbandarse un grupo, la cámara tiembla y los vecinos se quedan un instante parados. Comprobación: RESULTADO BIEN.
+- 22-motor: Al huir del campo, los huidos dejan nube de polvo y arma caída en el suelo, y los enemigos dejan de perseguirlos. Comprobación: RESULTADO BIEN.

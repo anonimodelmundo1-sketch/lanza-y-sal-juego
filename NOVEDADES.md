@@ -148,3 +148,4 @@
 - 25/12 23:35 · 18-malavida · kilo/upstage/solar-mini-4-5-free · Cuando los tres sacos terminan recuperados o perdidos, un cartel lo resume: «La noche se lleva lo suyo».
 - 25/12 23:35 · 19-dinero · kilo/stealth/glyph-cluster · Al entrar en una ciudad llevando despojos, avisar que se pueden vender en la fragua.
 - 25/12 23:35 · 20-caminos · kilo/nvidia/nemotron-3.5-super-vl:free · La noche de los pozos. Cada oleada tiene carácter: con `alActo`, suma en `antorchas`, `muro` y `barrios` dos o tres oficios raros de tu archivo, distintos cada noche, y presenta al más peligroso con su nombre y cómo se le gana.
+- 25/12 23:35 · 22-motor · kilo/reflection/beam-contributor · Al salir del campo, los huidos dejan una nube de polvo y su arma caída; el enemigo deja de perseguirlos.
