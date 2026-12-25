@@ -63,3 +63,4 @@
 - 25/12 18:58 · 12-objetivos · kilo/kilo-auto/free · Los veteranos con nombre gritan una frase propia al entrar en combate y al caer.
 - 25/12 18:58 · 13-escudero · kilo/reflection/beam-contributor · Al jurar algo, dejar claro qué se gana, qué se pierde y cuántos días quedan.
 - 25/12 18:58 · 15-maestros · kilo/stealth/glyph-cluster · Los golpes enlazados se notan: el tercero tiene letrero y sonido propios.
+- 25/12 18:58 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · Tras el turno de los rivales, un resumen corto de lo que han hecho y a quién amenazan.
