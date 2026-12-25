@@ -161,3 +161,36 @@ function campana27(){if(!AC||!OPT.son)return;tone(880,.9,.13,'sine',880,0,.01);t
 function tambor27(){if(!AC||!OPT.son)return;let t=0;for(let i=0;i<6;i++){const w=t;tone(56+i*4,.22,.14+i*.03,'sine',40,w);hiss(.09,.1+i*.02,210,w,1.3);t+=.3-.035*i}}
 function pajaros27(){if(!AC||!OPT.son)return;for(let i=0;i<3;i++){const f=R(1900,3000),w=i*.18;tone(f,R(.06,.12),.035,'sine',f*R(1.2,1.4),w)}}
 addEventListener('load',()=>{if(typeof alActo!='function')return;alActo((id,ns)=>{if(!ns)return;const acts=['antorchas','muro','barrios','capitan','amanece'];const ix=acts.indexOf(id);if(ix>=0)nsTension27=ix/4;if(id=='antorchas'&&!ns._bell27){ns._bell27=1;campana27()}if(id=='muro'||id=='barrios'||id=='capitan'){if(!ns['_tambor'+id]){ns['_tambor'+id]=1;tambor27()}}if(id=='amanece'&&!ns._bird27){ns._bird27=1;pajaros27()}amanece27=(id=='amanece')})})
+
+var en27=.5,enC27=0,mus27=false;
+function energia27(dt,modo){
+  let t=modo=='batalla'?0:.5;
+  if(modo=='batalla'&&B&&!B.over){
+    if(enC27<=0){
+      enC27=.2;
+      const u=B.u||[];
+      for(let i=0;i<u.length;i++){const q=u[i];if(!q.dead&&!q.rout&&q.st=='wind'&&!q.rs){t=.9;break}}
+      if(t<.5&&B.n&&B.n[0]&&B.n[1])t=.2;
+    }
+  }
+  en27+=(t-en27)*Math.min(1,dt*(t>en27?3:2.2));
+  enC27-=dt;
+}
+function mus27v(v){return v*(.3+.7*en27)}
+function instalarMusica27(){
+  if(typeof music!='function'||music.m27)return;
+  const m0=music;
+  music=function(dt,modo,int=0){
+    energia27(dt,modo);
+    const t0=tone,p0=pluck,h0=hiss;
+    tone=function(f,d,v,ty,f2,w,at){return t0(f,d,mus27?mus27v(v):v,ty,f2,w,at)};
+    pluck=function(f,v,w){return p0(f,mus27?mus27v(v):v,w)};
+    hiss=function(d,v,fr,w,q){return h0(d,mus27?mus27v(v):v,fr,w,q)};
+    const viejo=mus27;mus27=true;
+    try{return m0(dt,modo,int)}finally{tone=t0;pluck=p0;hiss=h0;mus27=viejo}
+  };
+  music.m27=true;
+}
+instalarMusica27();
+addEventListener('load',instalarMusica27);
+setInterval(instalarMusica27,1000);

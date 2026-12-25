@@ -97,3 +97,4 @@
 - 25/12 20:19 · 23-batalla-viva · kilo/reflection/beam-contributor · Los estandartes caen con su portador y otro soldado puede recogerlo, con un letrero.
 - 25/12 20:19 · 24-heridas · kilo/particle-ai/particle-1:free · En la noche de los pozos, los heridos que llegan al pozo se curan de verdad: vuelven a la fila con la lanza y se avisa en pantalla; el resultado cuenta los que volvieron al combate.
 - 25/12 20:19 · 26-historia · kilo/particle-ai/particle-1:free · Capítulo 2: el pozo envenenado de Pozo Hondo, con dos testigos que se contradicen y una decisión del jugador.
+- 25/12 20:19 · 27-sonido · kilo/kilo-auto/free · La música sube cuando chocan las líneas y baja al ganar o perder, sin cortes bruscos.
