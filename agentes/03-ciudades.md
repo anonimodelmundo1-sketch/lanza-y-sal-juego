@@ -11,9 +11,9 @@
 - [x] Que los puestos y puertas con los que se puede hablar o comprar se vean con un farol o cartel desde lejos.
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [x] Los vecinos que pasean por la ciudad saludan al cruzarse: sale un bocadillo «¡Buenos!» sobre su cabeza.
-- [ ] Al anochecer, cada farol proyecta un halo cálido en el suelo que parpadea con la llama.
+- [x] Al anochecer, cada farol proyecta un halo cálido en el suelo que parpadea con la llama.
 
 ## Notas
 - 03-ciudades: `chisme()` ahora elige entre 6 frases de día, 6 de noche y 5 de guerra cercana (por dueño en guerra); 17 frases nuevas. Comprobado BIEN.
 - 03-ciudades: faroles junto a cada puesto del mercado y a la puerta de la ciudad, visibles desde lejos. Comprobado BIEN.
-- 03-ciudades: los vecinos caminantes saludan al cruzarse con un bocadillo «¡Buenos!» sobre la cabeza. Comprobado BIEN.
+- 03-ciudades: halos aditivos en el suelo bajo cada farol, visibles de noche y parpadeando con la llama. Comprobado BIEN.

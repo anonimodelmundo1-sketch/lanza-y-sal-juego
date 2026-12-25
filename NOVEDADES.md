@@ -131,3 +131,4 @@
 - 25/12 22:24 · 30-gente · kilo/nvidia/nemotron-3.5-super-vl:free · La noche de los pozos. Los vecinos pelean: en el acto `barrios` salen ocho con hoces, horcas y mazas de panadero, vestidos según su barrio, y cada uno defiende su calle. Pegan poco, pero animan a los soldados que tienen cerca.
 - 25/12 22:24 · 31-noche · kilo/particle-ai/particle-1:free · Rebato en pantalla: cuando un barrio o el pozo tienen más enemigos al lado que defensores, su hoguera se aviva y el marcador señala cuál corre prisa con una franja parpadeante; al perderse, la hoguera se apaga.
 - 25/12 23:35 · 01-ayuda · kilo/kilo-auto/free · Al abrir un apartado, su título se resalta en dorado y los cerrados se atenúan.
+- 25/12 23:35 · 03-ciudades · kilo/reflection/beam-contributor · Al anochecer, cada farol proyecta un halo cálido en el suelo que parpadea con la llama.
