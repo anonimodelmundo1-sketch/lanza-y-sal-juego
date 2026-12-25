@@ -115,3 +115,4 @@
 - 25/12 22:24 · 12-objetivos · kilo/reflection/beam-contributor · Cuando el objetivo de la batalla está a punto de cumplirse, el marcador de arriba parpadea en dorado y suena un aviso corto.
 - 25/12 22:24 · 13-escudero · kilo/stealth/glyph-cluster · En La noche de los pozos, el escudero avisa en pantalla cuando cae un barrio y cuando aparece o cae el Cabeza.
 - 25/12 22:24 · 14-linaje · kilo/nvidia/nemotron-3.5-lightning:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- 25/12 22:24 · 15-maestros · kilo/reflection/beam-contributor · Maestría visible: cada técnica aprendida dibuja un sello dorado alrededor del jugador en batalla y cuenta X/8; al llegar a cuatro, aviso «Maestro consumado» y los golpes cargados pegan un 8 % más.
