@@ -12,8 +12,10 @@
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [x] Los vecinos que pasean por la ciudad saludan al cruzarse: sale un bocadillo «¡Buenos!» sobre su cabeza.
 - [x] Al anochecer, cada farol proyecta un halo cálido en el suelo que parpadea con la llama.
+- [x] Cuando un vecino saluda, se detiene un instante y alza la mano.
+- [ ] Al entrar por la puerta de la ciudad suena una campana y se ve el estandarte ondear.
 
 ## Notas
 - 03-ciudades: `chisme()` ahora elige entre 6 frases de día, 6 de noche y 5 de guerra cercana (por dueño en guerra); 17 frases nuevas. Comprobado BIEN.
 - 03-ciudades: faroles junto a cada puesto del mercado y a la puerta de la ciudad, visibles desde lejos. Comprobado BIEN.
-- 03-ciudades: halos aditivos en el suelo bajo cada farol, visibles de noche y parpadeando con la llama. Comprobado BIEN.
+- 03-ciudades: vecino que saluda se detiene un instante (v=0). Comprobado BIEN.

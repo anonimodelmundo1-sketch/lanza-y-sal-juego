@@ -159,3 +159,4 @@
 - 25/12 23:35 · 31-noche · kilo/particle-ai/particle-1:free · Las casas de los barrios: cada barrio tiene su casa de piedra y teja junto a la hoguera (en 3D y en 2D); si el barrio cae, la casa arde con llamas y humo hasta el alba.
 - 26/12 00:40 · 01-ayuda · kilo/stealth/glyph-cluster · Al final de la Ayuda se verá una nota fija «Recuerda» con las teclas básicas (WASD, Espacio, Esc) para no perderse.
 - 26/12 00:40 · 02-mapa · kilo/particle-ai/particle-1:free · Con `S.hist.c==6` de noche, el mapa marca las tres brechas de El Cruce con un portón rojo que palpita y su nombre, y bajo el nombre de El Cruce corre la cuenta atrás «Al alba: X h Y min».
+- 26/12 00:40 · 03-ciudades · kilo/kilo-auto/free · Cuando un vecino saluda, se detiene un instante y alza la mano.
