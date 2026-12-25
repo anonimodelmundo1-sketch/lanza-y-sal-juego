@@ -13,7 +13,7 @@
 - [x] Duelo del Cabeza: un aro en el suelo avisa del sitio y del momento en que cae cada uno de sus tres golpes, y al cambiar a torbellino sale un cartel que lo dice.
 - [x] Cuando el Cabeza cae, sus hombres sueltan las armas e hincan la rodilla, y él queda tendido en medio del corro.
 - [x] Antes de cada ronda del torneo, un cartel anuncia al rival que espera (con su retrato), su estilo de pelea y la paga.
-- [ ] En la riña del foso, cada tres tumbados el público ruge y al llegar a catorce sale un cartel de gloria.
+- [x] En la riña del foso, cada tres tumbados el público ruge y al llegar a catorce sale un cartel de gloria.
 
 ## Notas
 - El reto a duelo abre una ficha del rival con su retrato, su estilo de pelea y un consejo concreto antes de desenvainar.
@@ -23,3 +23,4 @@
 - En el duelo del Cabeza un aro de color se cierra en el suelo durante el aviso de cada golpe (dorado el torbellino, rojo la carga) y al cambiar a media vida sale el cartel «¡Cambio de baile!».
 - Cuando el Cabeza cae, sus hombres sueltan las armas, se arrodillan y él queda tendido en el centro del corro; si el jugador lo vence a solas, los demás se rinden.
 - Antes de cada ronda del torneo sale una ficha con el retrato del rival más peligroso, la lista de tropas que te esperan, su estilo y la paga de la ronda.
+- En la riña del foso, cada tres tumbados el público ruge (letrero y clamor) y al llegar a catorce sale el cartel de «¡Gloria en el foso!».

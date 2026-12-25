@@ -164,3 +164,4 @@
 - 26/12 00:40 · 05-automatico · kilo/reflection/beam-contributor · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 26/12 00:40 · 06-guerra · kilo/upstage/solar-mini-4-5-free · Cuando una plaza amiga cae en segundo plano, el aviso dice si el camino hacia El Cruce se corta y cuál es la plaza amiga más cercana.
 - 26/12 00:40 · 07-asedios · kilo/stealth/glyph-cluster · Cuando una piedra del trabuquete cae en el suelo, deja un cráter humeante que sigue soltando vapor unos segundos.
+- 26/12 00:40 · 08-caudillo · kilo/particle-ai/particle-1:free · En la riña del foso, cada tres tumbados el público ruge y al llegar a catorce sale un cartel de gloria.
