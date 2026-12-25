@@ -1,47 +1,46 @@
 name: Equipo de agentes
 on:
   schedule:
-    - cron: '23 1,9,17 * * *'
+    - cron: '23 0,6,12,18 * * *'
   workflow_dispatch:
     inputs:
-      cuantos: {description: 'Cuántos agentes (1 a 20)', default: '1'}
-      agente: {description: 'O el número de uno solo', default: ''}
-      minutos: {description: 'Minutos por agente (máximo 40)', default: '30'}
+      agente: {description: 'Vacío para todos, o números: 7, o 3,5, o 21-30', default: ''}
 permissions: {}
-concurrency: {group: equipo, cancel-in-progress: false}
+concurrency: {group: "${{ github.event_name == 'schedule' && 'equipo' || github.run_id }}", cancel-in-progress: false}
 jobs:
   reparto:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions: {contents: read}
-    outputs: {agentes: '${{ steps.e.outputs.agentes }}'}
+    outputs: {matriz: '${{ steps.e.outputs.matriz }}'}
     steps:
       - uses: actions/checkout@v6
         with: {persist-credentials: false}
       - id: e
-        env: {CUANTOS: '${{ inputs.cuantos }}', AGENTE: '${{ inputs.agente }}', RONDA: '${{ github.run_number }}'}
+        env: {AGENTE: '${{ inputs.agente }}', RONDA: '${{ github.run_number }}'}
         run: |
-          # Público: los 20 agentes. Privado: solo 2, porque los minutos gratis de GitHub se acaban.
+          # Público: todos los agentes. Privado: solo 2, porque los minutos gratis de GitHub se acaban.
           V=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "https://github.com/$GITHUB_REPOSITORY" || true)
-          [ -n "$CUANTOS" ] || { [ "$V" = 200 ] && CUANTOS=20 || CUANTOS=2; }
-          echo "visibilidad: $V, agentes: $CUANTOS"; export CUANTOS; node herramientas/elige.js
+          [ "$V" = 200 ] || export CUANTOS=2
+          echo "visibilidad: $V"; node herramientas/elige.js
   agente:
     needs: reparto
     runs-on: ubuntu-latest
+    name: '${{ matrix.agente }}'
     timeout-minutes: 45
     permissions: {contents: read}
     strategy:
       fail-fast: false
-      max-parallel: 2
-      matrix: {agente: '${{ fromJSON(needs.reparto.outputs.agentes) }}'}
+      max-parallel: 5
+      matrix: '${{ fromJSON(needs.reparto.outputs.matriz) }}'
     steps:
       - uses: actions/checkout@v6
         with: {persist-credentials: false}
       - run: npm install -g --no-fund --no-audit @kilocode/cli@7.11.3
-      - if: strategy.job-index == 0
+      - if: startsWith(matrix.modelo, 'opencode/')
         run: curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path | tail -1
         continue-on-error: true
-      - env: {DEEPSEEK: "${{ strategy.job-index == 0 && '1' || '0' }}", AGENTE: '${{ matrix.agente }}', MINUTOS: "${{ inputs.minutos || '30' }}"}
+      - env: {MODELO: '${{ matrix.modelo }}', AGENTE: '${{ matrix.agente }}', MINUTOS: '${{ matrix.minutos }}'}
         run: bash herramientas/turno.sh "$AGENTE" "$MINUTOS"
       - if: always()
         uses: actions/upload-artifact@v6
@@ -50,7 +49,8 @@ jobs:
     needs: [reparto, agente]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+    concurrency: {group: integrar, cancel-in-progress: false}
     permissions: {contents: write}
     steps:
       - uses: actions/checkout@v6
@@ -60,6 +60,6 @@ jobs:
       - run: |
           if [ -f /tmp/cambios/registro.txt ]; then mkdir -p "/tmp/c2/$UNICO"; mv /tmp/cambios/*.* "/tmp/c2/$UNICO/"; mv /tmp/c2/* /tmp/cambios/; fi
           bash herramientas/integrar.sh /tmp/cambios
-        env: {UNICO: '${{ fromJSON(needs.reparto.outputs.agentes)[0] }}'}
+        env: {UNICO: '${{ fromJSON(needs.reparto.outputs.matriz).include[0].agente }}'}
       - env: {TOKEN: '${{ github.token }}'}
         run: git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" "HEAD:${GITHUB_REF_NAME}"
