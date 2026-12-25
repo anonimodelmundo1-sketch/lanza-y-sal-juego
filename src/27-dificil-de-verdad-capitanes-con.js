@@ -99,3 +99,7 @@ function consejo(b){if(!b?.o||!b.tot)return'';const L=[],n0=size(b.o.mine.reduce
 {const v=victoria;victoria=function(fp,foe,b,ex={}){if(b?.cap)(S.vis??={})[b.cap]=1;return v(fp,foe,b,ex)}}
 /* llegas y ya no queda nadie enfrente */
 {const v=ayudaB;ayudaB=function(q,solo){const[id,l]=q.split(',').map(Number),b=S.bat.find(x=>x.id==id);if(b&&!genteB(b,1-l).length&&!(b.m&&!l&&size(muroB(b).ga))){closeP();finBatalla(b,l);log('Cuando llegas, el campo ya es de los tuyos');return}return v(q,solo)}}
+
+/* Líneas de batalla: la fila se abre cuando la golpean de flanco o cae un hombre */
+{const v=flanco;flanco=function(e){v(e);if(e&&e.side==1&&!e.dead&&!e.rout&&B&&B.grp&&B.grp[1]&&B.grp[1].inf&&B.grp[1].inf.f!='disp'){B.grp[1].inf.f='disp';if(!B.sim)aviso('¡Se abre la fila enemiga!')}}}
+{const v=die;die=function(e,from){const era=e&&e.side==1&&!e.pl&&e.g=='inf';v(e,from);if(era&&!B?.sim&&B?.grp?.[1]?.inf&&B.grp[1].inf.f!='disp'){B.grp[1].inf.f='disp';aviso('¡Hueco en la fila!')}}}
