@@ -325,3 +325,43 @@ function muro(p){const w=B.wall,[a,b]=p,h=46,X=w.x-29;if(!p.c){const q=2,c0=mkc(
   if(w.br=='trabuquete')for(let i=0;i<16;i++){const x=-8+r()*74,y=L-2+r()*12,s=3+r()*7;c.fillStyle=lg(c,x,y-s,x,y+s,'#d8b08c','#7b5446');c.beginPath();c.ellipse(x,y,s,s*.7,r(),0,TAU);c.fill()}p.c=c0}
  cx.drawImage(p.c,X-24,a-h-14,110,b-a+h+60)}
 function escalas(q){for(const s of[-1,1]){const X=B.wall.x+s*30,m=(q[0]+q[1])/2;cx.strokeStyle='#5b3a23';cx.lineWidth=3;for(const y of[-10,10]){cx.beginPath();cx.moveTo(X+s*18,m+y+8);cx.lineTo(X-s*16,m+y-34);cx.stroke()}cx.lineWidth=2;for(let i=0;i<6;i++){const t=i/6;cx.beginPath();cx.moveTo(X+s*18-s*34*t,m-2-42*t);cx.lineTo(X+s*18-s*34*t,m+18-42*t);cx.stroke()}}}
+/* 22-motor: noche de los pozos (repliegue a barrios caídos) y cámara lenta al vencer */
+{
+ const _ai22=ai;
+ ai=function(u,dt){
+  if(B?.ns&&u._rb22){
+   const p=B.ns.pozo,dx=p.x-u.x,dy=(p.y+(u._ry22||0))-u.y,d=hyp(dx,dy)||1;
+   const en=B.ns._en22;
+   if(en)u.a=Math.atan2(en.y-u.y,en.x-u.x);
+   if(d>=72){u.a=Math.atan2(dy,dx);return[Math.cos(u.a)*u.spd*.9,Math.sin(u.a)*u.spd*.9]}
+   u._rb22=2;
+   if(en&&hyp(en.x-u.x,en.y-u.y)<140)return _ai22(u,dt);
+   u.vx*=.75;u.vy*=.75;return[0,0];
+  }
+  return _ai22(u,dt);
+ };
+ const _bt22=battleTick;
+ battleTick=function(dt){
+  _bt22(dt);
+  const b=B;if(!b||!b.ns)return;
+  const ns=b.ns;
+  if((ns._e22=(ns._e22||0)-dt)<=0){ns._e22=.35;let en=null,bd=1e9;for(const o of b.u){if(!o.side||o.dead||o.rout)continue;const d=hyp(o.x-ns.pozo.x,o.y-ns.pozo.y);if(d<bd){bd=d;en=o}}ns._en22=en}
+  for(let i=0;i<ns.bar.length;i++){
+   const z=ns.bar[i];
+   if(z.perdido&&!z._r22){
+    z._r22=1;let n=0;
+    for(const u of b.u){
+     if(u.dead||u.side||u.pl||u.rout||u.m||u.hor||u.mur)continue;
+     if(hyp(u.x-z.x,u.y-z.y)>340)continue;
+     u._rb22=1;u.tg=null;u.sl=null;u.st='idle';u.cd=0;u._ry22=((n%5)-2)*26;n++;
+    }
+    if(n>0)aviso('¡'+z.n+' cae! Repliegue al pozo');
+   }
+  }
+  if(!ns._v22&&b.over>0&&b.win){
+   ns._v22=1;
+   if(!b._cu22){b._cu22=1;snd('cuerno',.72)}
+   if(!calm){b.stop=Math.max(b.stop||0,.5);b.over=Math.max(b.over,.72)}
+  }
+ };
+}

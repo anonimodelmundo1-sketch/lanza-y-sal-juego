@@ -1,7 +1,7 @@
 # Agente 22: Moral, relevos y huida
 
 ## Misión del gran salto (va primero)
-- [ ] La noche de los pozos. Al perderse un barrio, sus defensores se repliegan en orden hacia el pozo y rehacen la fila allí, de frente al enemigo. Al caer el último enemigo, medio segundo de cámara lenta y cuerno, salvo si el sistema pide menos movimiento.
+- [x] La noche de los pozos. Al perderse un barrio, sus defensores se repliegan en orden hacia el pozo y rehacen la fila allí, de frente al enemigo. Al caer el último enemigo, medio segundo de cámara lenta y cuerno, salvo si el sistema pide menos movimiento.
 
 ## Tus archivos (no toques otros)
 - src/11-motor-de-batalla.js
@@ -13,3 +13,4 @@
 
 ## Notas
 - 22-motor: `quiebre()` y `relevo()` ya se llaman cada 0,4 s en `battleTick`; el pavor de carga usa `seRompe()` + `desbandada()`, con huida visible, sonido y contagio a los vecinos. Comprobación: RESULTADO BIEN.
+- 22-motor: En `B.ns`, al caer un barrio sus defensores cercanos repliegan al pozo y rehacen frente (`_rb22` en `ai`); al vencer (`B.over`+`B.win`) suena cuerno y, si no hay calma, hay 0,5 s de cámara lenta. Comprobación: RESULTADO BIEN.
