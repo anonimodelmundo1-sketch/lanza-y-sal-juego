@@ -66,7 +66,7 @@ const HU14={
  conde:{n:'Guardia del conde muerto',m:'venganza',d:32,p:56,a:{conde:.6,torrero:.2,virotero:.2},f:'«El conde murió. La orden de no dejar pasar a nadie, no.»',r:'obj'}};
 function parte14(){const f=hyp(S.x-1500,S.y-1000)>1500?6:0,d=S.day+f,K=Object.keys(HU14).filter(k=>HU14[k].d<=d),c=k=>S.pt.filter(p=>p.h14==k).length,m=Math.min(...K.map(c)),J=K.filter(k=>c(k)==m),k=pick(J),H0=HU14[k],L=LAIR.filter(l=>hyp(l[0]-S.x,l[1]-S.y)>330),[x,y]=pick(L.length?L:LAIR),fu=H0.p*(1+Math.min(2.8,Math.max(0,S.day-H0.d)/24))*DIF[OPT.dif].tam*(fac9()||S.day<5?1:1.25)*R(.75,1.3);P0({k:'bandido',f:'salteador',h14:k,d13:S.day,n:H0.n,x:x+R(-140,140),y:y+R(-140,140),hx:x,hy:y,n:`${H0.n} · busca ${H0.m}`,a:deTropas(fu,H0.a)})}
 function gente14(n){if(!S?.pt)return;let k=0;S.pt=S.pt.filter(p=>!(p.h14&&!p.bt&&S.day-(p.d13||0)>12&&k<3&&hyp(p.x-S.x,p.y-S.y)>420&&++k));for(let i=S.pt.filter(p=>p.h14).length,j=0;i<(fac9()?34:46)&&j<n;i++,j++)parte14()}
-{const v=daily;daily=function(){v();if(S)gente14(6)}}
+{const v=daily;daily=function(){v();if(S)gente14(6);let encontrado=false;for(const i of Object.keys(S.tw).map(Number).filter(k=>S.tw[k].k!='c'&&S.tw[k].quem<=S.day)){if(hyp(S.tw[i].x-S.x,S.tw[i].y-S.y)<200){const s=S.tw[i];if(s.quem_por){letra(S.pt[0],'Los vecinos de '+TW[i].n+' cuentan que la aldea fue quemada por '+s.quem_por+'. '+s.quem_motivo,'#f0ad4e');encontrado=true;break}}}}}
 {const v=newState;newState=function(...a){const r=v(...a);if(S?.pt)gente14(fac9()?18:26);return r}}
 {const v=party;party=function(p,dt,h){return v(p,p.h14?dt*(HU14[p.h14]?.v||1):dt,h)}}
 /* a la cabeza va el mejor de cada partida, y no siempre a caballo */

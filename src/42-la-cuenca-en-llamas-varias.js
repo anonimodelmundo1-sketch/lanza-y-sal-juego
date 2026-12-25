@@ -22,7 +22,7 @@ function hueste15(){const vi=hues15().map(p=>p.h15),K=Object.keys(HS15).filter(k
 function presa15(p){if(S.cris||quem15()+hues15().filter(q=>q.ob>=0).length>=ald15*.3)return-1;const L=TW.map((t,i)=>i).filter(i=>TW[i].k!='c'&&!(S.tw[i].quem>S.day)&&!hues15().some(q=>q!=p&&q.ob==i)).sort((a,b)=>hyp(TW[a].x-p.x,TW[a].y-p.y)-hyp(TW[b].x-p.x,TW[b].y-p.y));return L.length?L[Math.min(L.length-1,RI(0,2))]:-1}
 {const v=party;party=function(p,dt,h){const H=p.h15&&HS15[p.h15];if(!H||p.bt||p.dead||!cao15())return v(p,dt,h);const d=lej15(p),sp=74*(H.v||1)*estV();
  if(S.safe<=0&&d<250&&d>.1&&pw(p.a)>ppow()*.45&&!(S.mis>S.day)){p.per=(p.per||0)+h;if(p.per<16){step(p,S.x,S.y,sp*1.12,dt);return}if(p.per>30)p.per=0}
- if(p.sq15>0){p.sq15-=h;if(p.sq15<=0){const i=p.ob,s=S.tw[i];p.ob=-1;p.dsc=R(8,20);s.quem=S.day+RI(4,7);s.rec=0;s.q=null;for(const k of Object.keys(p.a).slice(0,3))suma(p.a,k,1);cronica(`${p.n} reduce ${TW[i].n} a cenizas`,TW[i].x,TW[i].y,[s.o])}return}
+ if(p.sq15>0){p.sq15-=h;if(p.sq15<=0){const i=p.ob,s=S.tw[i];p.ob=-1;p.dsc=R(8,20);s.quem=S.day+RI(4,7);s.rec=0;s.q=null;for(const k of Object.keys(p.a).slice(0,3))suma(p.a,k,1);s.quem_por=p.f||'desconocido';s.quem_motivo=HS15[p.h15]?.m||'venganza';cronica(`${p.n} reduce ${TW[i].n} a cenizas`,TW[i].x,TW[i].y,[s.o])}return}
  if(p.dsc>0){p.dsc-=h;return}
  if(!(p.ob>=0)||S.tw[p.ob].quem>S.day){p.ob=presa15(p);if(p.ob<0)return v(p,dt,h);cronica(`${p.n} marcha sobre ${TW[p.ob].n}`,p.x,p.y,[S.tw[p.ob].o])}
  const t=TW[p.ob];if(step(p,t.x+16,t.y+36,sp*.8,dt)){p.sq15=8;cronica(`${p.n} está saqueando ${t.n}`,t.x,t.y,[S.tw[p.ob].o])}}}
