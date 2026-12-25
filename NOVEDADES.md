@@ -86,3 +86,4 @@
 - 25/12 20:16 · 11-siglo · kilo/nvidia/nemotron-3.5-super-vl:free · La noche de los pozos. El viento cambia en el acto `barrios`: arrecia, empuja las flechas y el humo (`B.wind`), y a mitad de acto gira. Se anuncia, se ve en el polvo y favorece a un bando distinto cada vez.
 - 25/12 20:17 · 12-objetivos · kilo/particle-ai/particle-1:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 25/12 20:17 · 13-escudero · kilo/kilo-auto/free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- 25/12 20:17 · 14-linaje · kilo/nvidia/nemotron-3.5-lightning:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.

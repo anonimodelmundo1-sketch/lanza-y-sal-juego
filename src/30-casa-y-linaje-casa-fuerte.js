@@ -15,7 +15,7 @@ function casaFunda(i){if(S.casa||S.coin<600)return;S.coin-=600;S.casa={i,b:{muro
 function mejora7(){const c=S.casa,b=c.b,L=Object.keys(CAS).filter(k=>b[k]<3);if(!L.length)return null;const ga=size(c.ga),cc=casaCap();
  const p={muro:c.at?100:24+b.muro*3,barr:ga>=cc-1?85-b.barr*5:16+b.barr*4,patio:10+8*Object.keys(c.ga).filter(k=>T[k].up?.length).length+b.patio*3,fragua:38+b.fragua*4,cuadra:24+b.cuadra*4,capilla:30+b.capilla*4,granero:14+b.granero*3,arca:36+b.arca*4};
  const k=L.sort((x,y)=>p[y]-p[x])[0];
- const por={muro:c.at?'Vienen a por ella: la cerca decide cuánta ventaja tienen los tuyos al defender':'Cada nivel de la cerca da ventaja a quien defiende la casa',
+ const por={muro:c.at?'Vienen a por ella: la cerca decide cuánta ventaja tienen los tuyos al defender':'Cada nivel de la cerca da ventaja a quien defiende la casa (+4 moral por nivel en batalla)',
   barr:`En casa caben ${cc} y ya se guardan ${ga}: sin dormitorio no entra nadie más`,
   patio:'Los que viven aquí ascienden de nivel sin pisar una batalla',
   fragua:'Toda tu tropa pega un 2 % más por nivel',
