@@ -48,8 +48,10 @@ function jefe3(){if(!B.grp[1]?.inf||['x','muralla','guarida'].includes(B.plan)||
  if(d<430&&(r>1.75||B.mor[0]<42)&&!B.apt){B.apt=1;for(const k in g1){g1[k].o='cargar';g1[k].ret=0}B.plan='rayo';B.ra=1;return}
  /* si va perdiendo y le queda gente por llegar, se repliega sobre ella una vez */
  if(!B.rep&&r<.62&&B.rs[1].length>5&&B.t>14&&E.length>5){B.rep=B.t+7;B.plan='repliegue';g1.inf.o='aguantar';g1.inf.f='muro';g1.inf.ret=1;g1.inf.x=B.w-700*(q>1?1:.5);g1.inf.y=a[1];g1.arc.o='aguantar';g1.arc.x=B.w-560*(q>1?1:.5);g1.arc.y=a[1];g1.cab.o='aguantar';g1.cab.x=g1.inf.x;g1.cab.y=a[1]+420*q;dice('Se repliegan en orden hacia su segunda línea');return}
- if(B.plan=='repliegue'&&B.t>B.rep){g1.inf.ret=0;ponPlan('avance');g1.inf.o='cargar'}
- /* tiradores vuestros sin nadie cerca: la caballería va directa */
+if(B.plan=='repliegue'&&B.t>B.rep){g1.inf.ret=0;ponPlan('avance');g1.inf.o='cargar'}
+if(!B.repCambio&&r<.5&&B.mor[0]<50&&E.length<B.n[1]*1.5){B.repCambio=B.t+3;B.plan='repliegue';g1.inf.o='aguantar';g1.inf.f='muro';g1.inf.ret=1;g1.inf.x=B.w-500*(q>1?1:.5);g1.inf.y=a[1];g1.arc.o='aguantar';g1.arc.x=B.w-400*(q>1?1:.5);g1.cab.o='aguantar';g1.cab.x=g1.inf.x;g1.cab.y=a[1]+360*q;dice('Orden de retirada: a la segunda línea');return}
+if(!B.reservaLanzada&&B.rs[1].length>=5&&B.t>B.t0+12){B.reservaLanzada=1;for(const u of B.u)if(!u.side&&!u.dead&&u.g=='cab')u.g='fla';g1.cab.o='cargar';dice('Sacan la reserva');return}
+/* tiradores vuestros sin nadie cerca: la caballería va directa */
  if(!(B.opo>B.t-14)&&E.filter(u=>u.g=='cab').length>=2){const L=M.filter(u=>u.g=='arc'),G0=M.filter(u=>u.g!='arc');if(L.length>=3){const x=L.reduce((s,u)=>s+u.x,0)/L.length,y=L.reduce((s,u)=>s+u.y,0)/L.length;if(!G0.some(u=>hyp(u.x-x,u.y-y)<300*q)){B.opo=B.t+16;g1.cab.o='cargar';dice('¡Van a por los arqueros!')}}}
  /* guarda a sus arqueros si le entran caballos por detrás */
  if(A1.length>=3&&!g1.fla&&!(B.esc>B.t)){const x=A1.reduce((s,u)=>s+u.x,0)/A1.length,y=A1.reduce((s,u)=>s+u.y,0)/A1.length,C=M.filter(u=>(u.m||u.hor)&&hyp(u.x-x,u.y-y)<620*q);if(C.length>=2){const I=E.filter(u=>u.g=='inf').sort((m,n)=>hyp(m.x-x,m.y-y)-hyp(n.x-x,n.y-y)).slice(0,Math.ceil(E.length*.2));if(I.length>2){I.forEach(u=>u.g='fla');g1.fla={o:'aguantar',f:'muro',x:x-60,y};B.esc=B.t+14}}}else if(B.esc&&B.esc<B.t&&g1.fla){g1.fla.o='cargar'}}
