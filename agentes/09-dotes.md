@@ -7,8 +7,9 @@
 - src/24-dotes-forja-amistades-emboscadas-banquetes.js
 
 ## Encargos, por orden
-- [ ] Cada dote dice con números o con un ejemplo qué cambia. Señalar cuáles encajan con tu arma actual.
+- [x] Cada dote dice con números o con un ejemplo qué cambia. Señalar cuáles encajan con tu arma actual.
 - [ ] La forja compara el arma antes y después de mejorarla, con lo que sube en verde.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
+- Cada dote explica su efecto con cifras o ejemplo; las que van con el arma o montura llevas se marcan en verde azulado («Encaja con tu…»).
