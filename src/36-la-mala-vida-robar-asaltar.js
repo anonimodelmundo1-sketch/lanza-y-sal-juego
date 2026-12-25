@@ -66,7 +66,8 @@ function sacar18(ns){
       for(const r of saq18){
         if(r.done)continue;
         const u=r.u;
-        if(u.dead){r.done=1;if(r.grab){if(u.huy){aviso(`El saco de ${r.bar.n} se pierde en la noche.`);}else{aviso(`Recuperas el saco de ${r.bar.n}.`);}}continue;}
+        if(u.dead){r.done=1;if(r.grab){S.coin=Math.round(S.coin+r.loot);aviso(`Recuperas el saco de ${r.bar.n}: ${pl(r.loot,'dobla','doblas')}.`);}continue;}
+        if(r.grab){if(u.x<0||u.x>B.w||u.y<0||u.y>B.h){r.done=1;aviso(`El saco de ${r.bar.n} se pierde en la noche.`);}continue;}
         if(!r.grab){
           const d=hyp(u.x-r.bar.x,u.y-r.bar.y);
           if(d<65){r.grab=1;u.spd=u.spd*.5;u.rout=1;u.tg=null;letra(u,'Saco','#f7c766');aviso(`Llevan el saco de ${r.bar.n}.`);}
