@@ -4,7 +4,8 @@ const RH=()=>OPT.dif!='facil',ZN={c:'la cabeza',b:'el brazo',p:'la pierna',t:'el
 const zonaDe=(e,q,cab)=>{if(cab)return'c';if(q.pat)return't';const m=e.m||e.hor;if(q.fle&&q.z3!=null&&!m)return q.z3<30?'p':rnd()<.3?'b':'t';const z=rnd();return q.alto?z<.45?'b':z<.94?'t':'p':z<.52?'t':z<.78?'b':'p'},armZ={c:1,t:1.12,b:.76,p:.74};
 function hiere(e,d,z,dt,from){if(!RH()||e.dead||B.tp=='instruccion')return;const f=d/e.max;if(f<.14)return;const h=e.her||(e.her={b:0,p:0,s:0,c:0});h.c??=0;if(z=='p')h.p=Math.min(1,h.p+f*1.5);else if(z=='b')h.b=Math.min(1,h.b+f*1.5);else if(z=='c'){e.stun=Math.max(e.stun,.4);h.c=Math.min(1,h.c+f*1.8)}
  if(dt!='g'&&B.tp!='arena'){h.s=Math.min(e.pl?2.4:3,h.s+f*(dt=='p'?4.5:6));h.de={x:from.x,y:from.y,pl:from.pl,bow:from.bow,stun:0}}
- if(e.pl&&f>.16&&!(e.avh>B.t)){e.avh=B.t+3;letra(e,z=='p'?'Cojeas':z=='b'?'Brazo caído':z=='c'?'Visión borrosa':'Sangras','#ff9d86');if(z=='c')vinet=1}}
+ if(e.pl&&f>.16&&!(e.avh>B.t)){e.avh=B.t+3;letra(e,z=='p'?'Cojeas':z=='b'?'Brazo caído':z=='c'?'Visión borrosa':'Sangras','#ff9d86');if(z=='c')vinet=1}
+if(z=='b'){snd('quejido',.3);e.stun=Math.max(e.stun,.5);letra(e,'Te hieren en el brazo, quédate quieto para vendarte','#ff9d86');aviso('Te hieren en el brazo, quédate quieto para vendarte')}else if(z=='c'){snd('quejido',.3);e.stun=Math.max(e.stun,.5);letra(e,'Te hieren en la cabeza, quédate quieto para vendarte','#ff9d86');aviso('Te hieren en la cabeza, quédate quieto para vendarte')}}
 /* freno al andar y fuerza al pegar */
 const cojo=u=>1-.4*(u.her?.p||0),flojo=u=>1-.3*(u.her?.b||0),fuelle=u=>u.fat==null?1:.7+.3*Math.min(1,u.fat/42);
 /* cada unidad: sangra, se cansa y recupera el aliento */
