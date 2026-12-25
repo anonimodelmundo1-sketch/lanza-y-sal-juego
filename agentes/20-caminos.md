@@ -11,8 +11,9 @@
 ## Encargos, por orden
 - [x] Cada partida del mapa enseña qué busca antes de pelear: comida, venganza, peaje.
 - [x] Al pasar junto a una aldea quemada, los vecinos cuentan quién fue y dan un motivo para perseguirlo.
-- [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
 - Las partidas h14 y h15 llevan su motivo en el nombre del mapa («· busca …») y el diálogo previo lo enseña en negrita con «Busca: …». `comprobar.sh` en BIEN. Aldea quemada: al pasar junto, los vecinos informan quién fue y el motivo para perseguirlo.
 - Noche de los pozos: entran 2-3 oficios raros distintos cada noche en antorchas, muro y barrios (renegado, gigante, sangrehermana, freire, martillador, hachero, caballero ladrón, guardia del conde), y el más peligroso se presenta con cartel (nombre y cómo se le gana). `comprobar.sh` en BIEN.
+- Mejora nota: el más peligroso lleva etiqueta roja «¡Peligro!» sobre su figura en combate y, al caer, aviso con su nombre y cómo se le gana. `comprobar.sh` en BIEN.
