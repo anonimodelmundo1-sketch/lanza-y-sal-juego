@@ -270,3 +270,33 @@ addEventListener('load',()=>{
   const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=7&&h.nocheDec&&!h.yagoDec26){escenaYago26();return true}return false};
   const d=dichoUlpiano;dichoUlpiano=function(){const e=yagoEco26();return d()+(e?' '+e:'')};
 });
+
+/* ---------- los pozos de la Cuenca, después del epílogo ---------- */
+function escenaPozos26(i){
+  const h=S.hist,k=h.yagoDec26,vec={n:'Un vecino del pozo',r:()=>({s:70+i,h:0,piel:2,barba:'#5a3a22',F:FF('libre')})};
+  const tx=k=='tasa'?
+    ['En El Cruce el aguador cobra tasa hasta al forastero que se acerca con sed. El de allí cobra a los de fuera, así que aquí cobro yo a los de paso.',
+     'Veinte doblas por los odres llenos. La tropa bebe y yo como, que el agua no es gratis para nadie.']
+    :k=='soldado'?
+    ['El aguador de El Cruce colgó el carro y se alistó con la lanza. Su cuñado me llenó los cántaros con una sola condición: dar de beber a quien pasa.',
+     'Llena los odres, capitán. Por Yago y por los que aún no conocen el mar, el agua de este pozo no se cobra.']
+    :['En El Cruce el aguador guarda el brocal y reparte el agua por horas. Vine a aprender cómo lo hace y ya lleno las cubas del barrio sin vaciar la noria.',
+      'Al que lleva tu bandera no le cobro. Llena los odres, que el agua que corre también se reparte.'];
+  const hecho=()=>{h.pozos26=h.pozos26||{};h.pozos26[i]=1;save()};
+  const llenar=k=='tasa'?()=>{S.coin-=20;S.agua=MAXA;hecho();log('Llenas los odres en el pozo por veinte doblas');habla(vec,['Los odres pesan y la bolsa menos. Así está el mundo.'],[['Seguir camino',closeP]])}
+    :()=>{S.agua=MAXA;if(k=='soldado')S.rel.libre=Math.min(100,(S.rel.libre||0)+3);else S.fama+=2;hecho();log('Llenas los odres gratis junto al pozo');habla(vec,['Agua limpia y sin cuenta. Que no se diga que en la Cuenca no queda gente.'],[['Seguir camino',closeP]])};
+  habla(vec,tx,[
+    [k=='tasa'?'Pagar 20 doblas por los odres llenos':'Llenar los odres',llenar,k=='tasa'?()=>S.coin<20:null],
+    ['Seguir camino',closeP]
+  ]);
+}
+addEventListener('load',()=>{
+  const v=mapTick;mapTick=function(dt){
+    const h=S?.hist;
+    if(!panel&&!B&&S&&mode=='mapa'&&h&&h.c>=9&&h.yagoDec26&&typeof POZOS02!=='undefined'){
+      const L=h.pozos26||{};
+      for(let i=0;i<POZOS02.length;i++)if(!L[i]&&hyp(POZOS02[i][0]-S.x,POZOS02[i][1]-S.y)<64){waiting=false;dest=null;S.mv=0;return escenaPozos26(i)}
+    }
+    v(dt);
+  };
+});

@@ -179,3 +179,4 @@
 - 26/12 00:40 · 23-batalla-viva · kilo/particle-ai/particle-1:free · Cuando cae el caudillo enemigo, su tropa pierde el ánimo, se acobarda y hasta huye, mientras los tuyos lo celebran a gritos.
 - 26/12 00:40 · 24-heridas · kilo/nvidia/nemotron-3.5-lightning:free · Herida grave: cuando te hieren de cabeza o de brazo, suena un quejido, la figura se tambalea y un aviso corto dice qué te pasa y que te vendas quedándote quieto.
 - 26/12 00:40 · 25-mando · kilo/nvidia/nemotron-3.5-super-vl:free · Al ordenar un barrio, cartel breve que dice adónde va el escuadrón («¡Al Horno, escuadrón!»), solo la primera vez que se elige ese destino.
+- 26/12 00:40 · 26-historia · kilo/particle-ai/particle-1:free · Los pozos de la Cuenca: al pasar por un pozo del mapa después del epílogo, un vecino cuenta cómo le fue con la decisión de El Cruce y ofrece llenar odres gratis o vender agua a la tropa según `S.hist.yagoDec26`.
