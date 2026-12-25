@@ -7,8 +7,9 @@
 - src/29-esquiva-y-replica-gente-con.js
 
 ## Encargos, por orden
-- [ ] El escudero avisa una vez cuando estés malherido o sin aliento, con una frase útil.
+- [x] El escudero avisa una vez cuando estés malherido o sin aliento, con una frase útil.
 - [ ] Al jurar algo, dejar claro qué se gana, qué se pierde y cuántos días quedan.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
+- Aviso del escudero en batalla: una vez con menos del 30 % de vida («Venda o retírate») y una vez con menos de 12 de aliento («No esquives ni corras»), con letra sobre el jugador y cuerno.
