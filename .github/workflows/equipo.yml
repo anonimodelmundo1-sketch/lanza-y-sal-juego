@@ -1,12 +1,12 @@
 name: Equipo de agentes
 on:
   schedule:
-    - cron: '23 */3 * * *'
+    - cron: '23 */2 * * *'
   workflow_dispatch:
     inputs:
       agente: {description: 'Vacío para todos, o números: 7, o 3,5, o 21-30', default: ''}
 permissions: {}
-concurrency: {group: "${{ github.event_name == 'schedule' && 'equipo' || github.run_id }}", cancel-in-progress: false}
+concurrency: {group: "${{ !inputs.agente && 'equipo' || github.run_id }}", cancel-in-progress: false}
 jobs:
   reparto:
     runs-on: ubuntu-latest
@@ -15,7 +15,7 @@ jobs:
     outputs: {matriz: '${{ steps.e.outputs.matriz }}'}
     steps:
       - uses: actions/checkout@v6
-        with: {persist-credentials: false}
+        with: {persist-credentials: false, ref: '${{ github.ref_name }}'}
       - id: e
         env: {AGENTE: '${{ inputs.agente }}', RONDA: '${{ github.run_number }}'}
         run: |
@@ -35,7 +35,7 @@ jobs:
       matrix: '${{ fromJSON(needs.reparto.outputs.matriz) }}'
     steps:
       - uses: actions/checkout@v6
-        with: {persist-credentials: false}
+        with: {persist-credentials: false, ref: '${{ github.ref_name }}'}
       - run: npm install -g --no-fund --no-audit @kilocode/cli@7.11.3
       - if: startsWith(matrix.modelo, 'opencode/')
         run: curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path | tail -1
