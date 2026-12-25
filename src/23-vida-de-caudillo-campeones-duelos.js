@@ -287,3 +287,17 @@ function tickCap08(dt){
  };
 }
 addEventListener('load',()=>alActo((id,ns)=>{if(id=='capitan')empiezaCap08(ns)}));
+
+/* ---------- antes de cada ronda del torneo: el rival, su estilo y la paga ---------- */
+const ESTTOR08={infante:'Lanza y escudo: aguanta su primera embestida y contesta.',guardia:'Lancero en formación: no le entres de frente, rodéalo.',espadachin:'Espada y escudo: espera su amago y respóndele al abrir la guarda.',hombrearmas:'Coraza y maza: cánsale el brazo y busca la corva.',mandoblero:'Montante que siega en arco: entra por el costado mientras carga.',doncella:'Danza y escudo: escurridiza como anguila; pisa firme y espera a que se canse.',veterano:'Veterano curtido: amaga, cámbiale de lado y castiga su paso atrás.',t_campeon:'El campeón de la plaza: espada y adarga, de esgrima paciente; no corras y respóndele cuando abra la guarda.'};
+{
+ const v08=ronda;
+ ronda=function(n,gan){
+  if(typeof B!=='undefined'&&B||typeof S==='undefined'||!TW[cur])return v08(n,gan);
+  const f=TORN[Math.min(n,5)-1][1];
+  const L=Object.entries(f).sort((a,b)=>(T[b[0]].p||0)-(T[a[0]].p||0));
+  const jefe=L[0][0],lista=L.map(([k,c])=>c>1?`${c} × ${T[k].n}`:T[k].n).join(', ');
+  show(`Ronda ${n}: ${T[jefe].n}`,`Torneo de ${TW[cur].n}`,
+   `<div class="dlg"><canvas width="220" height="260" data-ic="u|${jefe}|salteador"></canvas><div><p class="lead">Te esperan: <b>${lista}</b>.</p><p><b>Su estilo:</b> ${ESTTOR08[jefe]||estDuelo(jefe)[0]}.</p><p class="mute">Paga de la ronda: ${pl(TPR[n-1],'dobla','doblas')}. Si caes no hay muerte, pero vuelves a casa sin la palma.</p></div></div><div class="acts">${bt('op','Salir a la arena',opi(()=>v08(n,gan)),0,'go')}${bt('volver','Retirarse con lo ganado')}</div>`,false);
+ };
+}
