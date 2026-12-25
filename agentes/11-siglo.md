@@ -1,5 +1,8 @@
 # Agente 11: Calendario y honra
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. El viento cambia en el acto `barrios`: arrecia, empuja las flechas y el humo (`B.wind`), y a mitad de acto gira. Se anuncia, se ve en el polvo y favorece a un bando distinto cada vez.
+
 ## Tus archivos (no toques otros)
 - src/26-el-siglo-xiii-de-verdad.js
 

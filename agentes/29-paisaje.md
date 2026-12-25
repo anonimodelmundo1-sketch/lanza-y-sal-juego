@@ -1,5 +1,8 @@
 # Agente 29: Paisaje y luz
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Los barrios existen: tres grupos de casas con ventanas encendidas detrás de cada brecha (sitios en `B.ns.bar`, usa `OBR.casa`), sin estorbar el paso. En el acto `amanece`, el cielo pasa de noche a alba en unos segundos.
+
 ## Tus archivos (no toques otros)
 - src/05-terreno-luz-figuras-retratos-y.js
 - src/10-terreno-vegetacion-rocas-y-construcciones.js

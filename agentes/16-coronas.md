@@ -1,5 +1,8 @@
 # Agente 16: La Guerra de las Seis Coronas
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Récords de la noche: medalla de bronce, plata u oro según barrios en pie, pozo, bajas y tiempo. Se guarda en `localStorage` (`lys-noche`, con try/catch), sale en el resultado y se ve en el botón del menú.
+
 ## Tus archivos (no toques otros)
 - src/32-la-guerra-de-las-seis.js
 

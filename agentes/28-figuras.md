@@ -1,5 +1,8 @@
 # Agente 28: Figuras y movimiento
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. El capitán de la Balanza se reconoce de lejos: armadura negra y oro propia, capa, yelmo con balanza y más altura. Al ganar, los tuyos levantan las armas y se abrazan en vez de quedarse quietos.
+
 ## Tus archivos (no toques otros)
 - src/07-cuerpos-armaduras-armas-y-caballos.js
 - src/09-posturas-y-movimiento-cada-figura.js

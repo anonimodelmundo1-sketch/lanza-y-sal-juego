@@ -1,5 +1,8 @@
 # Agente 26: Primera hora de historia
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Antes y después: la historia cambia según `S.hist.noche` ({b: barrios en pie, p: pozo limpio}). Escribe la escena del amanecer para cada caso (todo salvado, un barrio perdido, pozo envenenado) con una decisión que se recuerde en capítulos posteriores.
+
 ## Tus archivos (no toques otros)
 - src/13-estado-de-la-campana-mundo.js
 

@@ -1,5 +1,8 @@
 # Agente 25: Mandar tropas
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Órdenes por barrio: cuatro botones pequeños (Horno, Arrieros, Huertas, Pozo) que mandan allí al escuadrón más cercano, con su tecla y una marca en el suelo. El que está atacado parpadea. Que funcione también con el dedo.
+
 ## Tus archivos (no toques otros)
 - src/17-el-mando-escuadrones-vista-aerea.js
 

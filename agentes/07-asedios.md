@@ -1,5 +1,8 @@
 # Agente 7: Asedios a la vista
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. El trabuquete es una amenaza de verdad en el acto `muro`: antes de cada piedra se marca en el suelo dónde va a caer, da tiempo a apartarse y tumba a quien pilla. Si sales a romperlo, `cartel` y sube la moral de los tuyos.
+
 ## Tus archivos (no toques otros)
 - src/21-la-guerra-a-la-vista.js
 

@@ -1,5 +1,8 @@
 # Agente 22: Moral, relevos y huida
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Al perderse un barrio, sus defensores se repliegan en orden hacia el pozo y rehacen la fila allí, de frente al enemigo. Al caer el último enemigo, medio segundo de cámara lenta y cuerno, salvo si el sistema pide menos movimiento.
+
 ## Tus archivos (no toques otros)
 - src/11-motor-de-batalla.js
 

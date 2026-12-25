@@ -1,5 +1,8 @@
 # Agente 12: Batallas con objetivo
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Salvar a los vecinos: en el acto `barrios`, ocho vecinos corren de los barrios atacados al pozo. Los enemigos los persiguen. Cuenta en `B.ns.salvados`, se ve en el marcador y sale en el resultado. Cada uno que llega sube la moral.
+
 ## Tus archivos (no toques otros)
 - src/28-batallas-con-objetivo-ardides-toques.js
 

@@ -1,5 +1,8 @@
 # Agente 18: La mala vida
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Saqueadores: en el acto `barrios`, tres ladrones van a por los barrios, salen con sacos a la espalda y huyen más lentos. Si los alcanzas recuperas el botín y se dice de quién era.
+
 ## Tus archivos (no toques otros)
 - src/36-la-mala-vida-robar-asaltar.js
 

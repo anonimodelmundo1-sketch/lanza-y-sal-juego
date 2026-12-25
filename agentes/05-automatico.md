@@ -1,5 +1,8 @@
 # Agente 5: El combate automático
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Crónica de la noche: apunta en `B.ns.cron` lo que pasa en cada acto (barrio perdido, capitán muerto, quién derribó más) y enséñalo en el panel del resultado como un relato de cinco líneas con hora. Envuelve `show` desde tu archivo.
+
 ## Tus archivos (no toques otros)
 - src/19-combate-automatico-es-la-misma.js
 

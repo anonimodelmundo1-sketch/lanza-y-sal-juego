@@ -1,5 +1,8 @@
 # Agente 8: Vida de caudillo
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. El capitán (`B.ns.cap`, acto `capitan`) reta al jugador: los suyos abren un corro, él tiene tres golpes propios que se ven venir y cambia de forma de pelear a media vida. Si el jugador lo vence a solas, los demás se rinden.
+
 ## Tus archivos (no toques otros)
 - src/23-vida-de-caudillo-campeones-duelos.js
 

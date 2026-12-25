@@ -1,5 +1,8 @@
 # Agente 20: Caminos y gente
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Cada oleada tiene carácter: con `alActo`, suma en `antorchas`, `muro` y `barrios` dos o tres oficios raros de tu archivo, distintos cada noche, y presenta al más peligroso con su nombre y cómo se le gana.
+
 ## Tus archivos (no toques otros)
 - src/39-mucha-mas-gente-mala-veintisiete.js
 - src/41-despensa-de-campana-y-caminos.js

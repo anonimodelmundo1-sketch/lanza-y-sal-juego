@@ -1,0 +1,27 @@
+# Agente 31: La noche de los pozos, la base
+
+## Misión del gran salto (va primero)
+- [ ] Construye la base de «La noche de los pozos»: una batalla de noche por actos, en la que el resto del equipo enganchará sus piezas. Tiene que cumplir todo el contrato del apartado «El gran salto» de AGENTS.md y los puntos de «Qué tiene que hacer», aquí debajo.
+
+## Tus archivos (no toques otros)
+- src/43-la-noche-de-los-pozos.js
+
+## Encargos, por orden
+- [ ] Un pozo de piedra que se vea en 3D detrás de los tuyos, con hogueras a los lados y en cada barrio.
+- [ ] Que quien no haga nada pierda y quien pelee bien gane: ajusta el tamaño de las oleadas y lo rápido que caen los barrios. De tres a cinco minutos por partida.
+
+## Qué tiene que hacer
+1. Botón «La noche de los pozos» en el menú, con `data-a="noche"`, delante de `#menu [data-a=rapida]`, y la acción `X.noche`. Copia cómo lanza su batalla `X.qgo` y añade `noche:1`, `sinD:1`, `tipo:'defensa'`, `brecha:'trabuquete'` y `hora:22.5`.
+2. En la campaña, la batalla de `nochePozos()` también es esta: detéctala envolviendo `startBattle`.
+3. `B.ns` se crea en el primer `battleTick`. Los tres barrios van detrás de las tres brechas (`B.wall.gaps`) y el pozo, detrás de los tuyos.
+4. `pasaActo()` avanza al acto siguiente, mete su oleada con `alta`, llama a `cartel` y a las funciones apuntadas con `alActo(f)`. Se pasa de acto cuando queda poca oleada o pasa demasiado tiempo. La prueba también llama a `pasaActo()` sola, cuatro veces, hasta `amanece`.
+5. Las oleadas que faltan esperan en `B.rs[1]`: así el juego no da la batalla por ganada antes de tiempo. Envuelve `refuerzo` para que las muertes no las hagan entrar.
+6. Un barrio o el pozo pierden `v` cuando hay más enemigos que defensores a su lado. Al llegar a 0: `perdido`, un cartel y un golpe a la moral de los tuyos (`B.mor[0]`).
+7. En `capitan` entra el jefe (`B.ns.cap`). Si cae, se pasa a `amanece` y se gana con `acabaB(true)`.
+8. `cartel(título, frase)`: rótulo grande centrado, unos tres segundos, en cola. Crea el elemento y su estilo desde tu archivo.
+9. Una línea pequeña debajo de `#fM` con el acto y el estado de los barrios y el pozo.
+10. Al acabar: `S.hist.noche={b:barrios en pie, p:1 o 0}` en la campaña, y un resultado con barrios, pozo, derribados y bajas.
+
+Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, por ejemplo, pueden estar cogidos.
+
+## Notas

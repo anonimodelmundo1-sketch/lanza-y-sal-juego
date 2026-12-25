@@ -1,5 +1,8 @@
 # Agente 21: Líneas de batalla
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Los atacantes piensan: en cada oleada buscan la brecha con menos defensores, gritan a cuál van («¡Por las Huertas!») y cargan juntos en cuña cinco segundos después. Si cierras esa brecha, cambian a otra.
+
 ## Tus archivos (no toques otros)
 - src/03-enemigos-con-oficio-propio-tropas.js
 - src/27-dificil-de-verdad-capitanes-con.js

@@ -1,5 +1,8 @@
 # Agente 10: El enemigo que vuelve
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. El capitán tiene pasado: si hay una némesis en la partida, es él quien viene, con su cara y su frase. Si no la hay y el capitán huye o cae, puede volver más tarde como némesis y recordar esta noche.
+
 ## Tus archivos (no toques otros)
 - src/25-nemesis-guardia-propia-golpes-maestros.js
 

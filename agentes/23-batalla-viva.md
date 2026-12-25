@@ -1,5 +1,8 @@
 # Agente 23: Una batalla con vida
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Fuego: los enemigos llevan antorchas que se ven venir desde lejos en la oscuridad, y un barrio perdido arde con llamas, humo y pavesas hasta el final. Con calidad baja (`OPT.cal`), la mitad.
+
 ## Tus archivos (no toques otros)
 - src/12-la-batalla-en-pantalla-une.js
 

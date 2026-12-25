@@ -1,5 +1,8 @@
 # Agente 4: Las compañías mercenarias
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. En el acto `barrios` llega por detrás, a los 25 segundos, una compañía de seis jinetes o veteranos a tu bando, con nombre, cuerno y `cartel`. Entra al galope hacia el barrio más atacado.
+
 ## Tus archivos (no toques otros)
 - src/18-companias-mercenarias-se-contratan-por.js
 

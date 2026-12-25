@@ -1,5 +1,8 @@
 # Agente 3: Pasear por las ciudades
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Paseando por El Cruce con `S.hist.c` en 5 o 6, los vecinos levantan barricadas y te piden ayuda. Eliges qué barrio reforzar, se guarda en `S.hist.prep` (0, 1 o 2) y esa noche ese barrio empieza con `v` 150 y una barricada anunciada con `cartel`.
+
 ## Tus archivos (no toques otros)
 - src/15-pasear-por-ciudades-y-aldeas.js
 

@@ -1,5 +1,8 @@
 # Agente 15: Maestros de armas
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Guardar una brecha: si aguantas ocho segundos dentro de una brecha, cargas un golpe de brecha que empuja a tres enemigos hacia atrás. Aviso claro, marca en el suelo y sacudida al soltarlo.
+
 ## Tus archivos (no toques otros)
 - src/31-maestros-de-armas-golpes-enlazados.js
 

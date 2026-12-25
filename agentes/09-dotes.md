@@ -1,5 +1,8 @@
 # Agente 9: Dotes y forja
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Al superar cada acto, un premio que se nota y depende de cómo haya ido: sin barrios perdidos, los tuyos recuperan aliento; si los derribas tú, tu próximo golpe carga antes. Que se vea sobre las tropas y se diga en una frase, sin parar la batalla.
+
 ## Tus archivos (no toques otros)
 - src/24-dotes-forja-amistades-emboscadas-banquetes.js
 

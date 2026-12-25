@@ -1,5 +1,8 @@
 # Agente 14: Casa y linaje
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Edelmira, la pocera, está de pie junto al pozo toda la noche: figura propia, una frase distinta en cada acto, y los tuyos que pelean a su lado aguantan más. Si se pierde el pozo, se va con los vecinos.
+
 ## Tus archivos (no toques otros)
 - src/30-casa-y-linaje-casa-fuerte.js
 

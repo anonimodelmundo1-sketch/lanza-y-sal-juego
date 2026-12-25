@@ -1,5 +1,8 @@
 # Agente 17: Cortes y pesquisas
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Un traidor: en el acto `muro` alguien abre el portillo y cuatro cuchillos salen junto al pozo. Antes hay dos pistas en pantalla para quien esté atento. Si los paras, se descubre quién era.
+
 ## Tus archivos (no toques otros)
 - src/33-cortes-pesquisas-costumbres-de-la.js
 - src/35-el-destierro-un-camino-distinto.js

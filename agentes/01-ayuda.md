@@ -1,5 +1,8 @@
 # Agente 1: La Ayuda
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. En la pausa de esta batalla, un cuadro «Cómo va la noche»: un croquis con las tres brechas, los barrios y el pozo, cada uno con su estado en color, y dos frases sobre qué corre más prisa ahora.
+
 ## Tus archivos (no toques otros)
 - src/22-mapa-en-pantalla-paneles-controles.js
 

@@ -1,5 +1,8 @@
 # Agente 24: Heridas que cuentan
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Heridos en el suelo: algunos de los tuyos caen heridos en vez de muertos y se arrastran. Si te quedas dos segundos a su lado, se levantan y van al pozo a curarse. Letrero corto y cuenta en el resultado.
+
 ## Tus archivos (no toques otros)
 - src/16-realismo-heridas-por-zonas-sangre.js
 

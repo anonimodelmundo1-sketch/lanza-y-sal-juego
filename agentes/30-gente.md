@@ -1,5 +1,8 @@
 # Agente 30: Enemigos con carácter
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. Los vecinos pelean: en el acto `barrios` salen ocho con hoces, horcas y mazas de panadero, vestidos según su barrio, y cada uno defiende su calle. Pegan poco, pero animan a los soldados que tienen cerca.
+
 ## Tus archivos (no toques otros)
 - src/04-dos-reinos-nuevos-mas-gente.js
 - src/34-otros-ocho-oficios-de-matar.js

@@ -1,5 +1,8 @@
 # Agente 2: El mapa de la Cuenca
 
+## Misión del gran salto (va primero)
+- [ ] La noche de los pozos. En la campaña, con `S.hist.c==6`, el mapa enseña la amenaza: columnas de antorchas que bajan de noche hacia El Cruce, humo sobre los pozos y un rótulo con lo que te falta para defenderlo.
+
 ## Tus archivos (no toques otros)
 - src/14-mapa-de-la-cuenca-y.js
 
