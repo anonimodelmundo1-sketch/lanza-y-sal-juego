@@ -1,7 +1,7 @@
 # Agente 20: Caminos y gente
 
 ## Misión del gran salto (va primero)
-- [ ] La noche de los pozos. Cada oleada tiene carácter: con `alActo`, suma en `antorchas`, `muro` y `barrios` dos o tres oficios raros de tu archivo, distintos cada noche, y presenta al más peligroso con su nombre y cómo se le gana.
+- [x] La noche de los pozos. Cada oleada tiene carácter: con `alActo`, suma en `antorchas`, `muro` y `barrios` dos o tres oficios raros de tu archivo, distintos cada noche, y presenta al más peligroso con su nombre y cómo se le gana.
 
 ## Tus archivos (no toques otros)
 - src/39-mucha-mas-gente-mala-veintisiete.js
@@ -15,3 +15,4 @@
 
 ## Notas
 - Las partidas h14 y h15 llevan su motivo en el nombre del mapa («· busca …») y el diálogo previo lo enseña en negrita con «Busca: …». `comprobar.sh` en BIEN. Aldea quemada: al pasar junto, los vecinos informan quién fue y el motivo para perseguirlo.
+- Noche de los pozos: entran 2-3 oficios raros distintos cada noche en antorchas, muro y barrios (renegado, gigante, sangrehermana, freire, martillador, hachero, caballero ladrón, guardia del conde), y el más peligroso se presenta con cartel (nombre y cómo se le gana). `comprobar.sh` en BIEN.
