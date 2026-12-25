@@ -49,7 +49,7 @@ jobs:
     needs: [reparto, agente]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 100
     concurrency: {group: integrar, cancel-in-progress: false}
     permissions: {contents: write}
     steps:
@@ -62,4 +62,7 @@ jobs:
           bash herramientas/integrar.sh /tmp/cambios
         env: {UNICO: '${{ fromJSON(needs.reparto.outputs.matriz).include[0].agente }}'}
       - env: {TOKEN: '${{ github.token }}'}
-        run: git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" "HEAD:${GITHUB_REF_NAME}"
+        run: |
+          U="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          # si alguien ha subido algo mientras tanto, se coloca encima y se reintenta
+          for i in 1 2 3; do git push "$U" "HEAD:${GITHUB_REF_NAME}" && exit 0; git fetch -q "$U" "${GITHUB_REF_NAME}" && git rebase -X theirs FETCH_HEAD || git rebase --abort; done; exit 1
