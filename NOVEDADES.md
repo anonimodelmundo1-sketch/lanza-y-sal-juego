@@ -137,3 +137,4 @@
 - 25/12 23:35 · 06-guerra · kilo/nvidia/nemotron-3.5-super-vl:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 25/12 23:35 · 07-asedios · kilo/kilo-auto/free · Al aparecer la marca roja del trabuquete, saltan chispas del suelo y el anillo se ensancha con un pulso visible.
 - 25/12 23:35 · 08-caudillo · kilo/particle-ai/particle-1:free · Antes de cada ronda del torneo, un cartel anuncia al rival que espera (con su retrato), su estilo de pelea y la paga.
+- 25/12 23:35 · 09-dotes · kilo/nvidia/nemotron-3.5-lightning:free · Cada dote dice con números o con un ejemplo qué cambia. Señalar cuáales encajan con tu arma actual.
