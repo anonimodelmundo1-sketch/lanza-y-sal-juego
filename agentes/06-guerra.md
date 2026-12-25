@@ -1,7 +1,7 @@
 # Agente 6: La guerra entre banderas
 
 ## Misión del gran salto (va primero)
-- [ ] La noche de los pozos. El reino al que diste el libro (`S.hist.lado`) cumple su palabra: en el acto `muro` llegan ocho de los suyos con sus colores y un noble con nombre que grita su lema. En la batalla suelta, elige uno al azar.
+- [x] La noche de los pozos. El reino al que diste el libro (`S.hist.lado`) cumple su palabra: en el acto `muro` llegan ocho de los suyos con sus colores y un noble con nombre que grita su lema. En la batalla suelta, elige uno al azar.
 
 ## Tus archivos (no toques otros)
 - src/20-la-guerra-estrategia-de-las.js
@@ -13,3 +13,4 @@
 
 ## Notas
 - 25/12: resumenGuerra() encabeza el panel con el bando que gana, la causa de cada guerra y una orden concreta para hoy (hueste, campaña, cerco o defensa). Comprobado BIEN.
+- 25/12: en el acto muro de La noche de los pozos llegan ocho de la facción del libro (o una al azar en batalla suelta) con un noble nombrado que grita su lema sobre su figura. Comprobado BIEN.
