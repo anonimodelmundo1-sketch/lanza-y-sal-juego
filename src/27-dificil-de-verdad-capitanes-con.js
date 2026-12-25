@@ -105,3 +105,13 @@ function consejo(b){if(!b?.o||!b.tot)return'';const L=[],n0=size(b.o.mine.reduce
 /* Líneas de batalla: la fila se abre cuando la golpean de flanco o cae un hombre */
 {const v=flanco;flanco=function(e){v(e);if(e&&e.side==1&&!e.dead&&!e.rout&&B&&B.grp&&B.grp[1]&&B.grp[1].inf&&B.grp[1].inf.f!='disp'){B.grp[1].inf.f='disp';if(!B.sim)aviso('¡Se abre la fila enemiga!')}}}
 {const v=die;die=function(e,from){const era=e&&e.side==1&&!e.pl&&e.g=='inf';v(e,from);if(era&&!B?.sim&&B?.grp?.[1]?.inf&&B.grp[1].inf.f!='disp'){B.grp[1].inf.f='disp';aviso('¡Hueco en la fila!')}}}
+/* Rodeo: con ventaja numérica abre los brazos; si lo cercan, cierra filas en muro */
+function rodeo21(){if(!B?.grp?.[1]?.inf||['x','muralla','guarida'].includes(B.plan))return;if(!['campo','defensa','caravana'].includes(B.tp)||tacD()<.5)return;if(B.t<(B.rd21||0))return;B.rd21=B.t+1.6;
+ const g1=B.grp[1],E=B.u.filter(u=>u.side&&!u.dead&&!u.rout),M=B.u.filter(u=>!u.side&&!u.dead&&!u.rout),a=centro(1),b=centro(0);if(!E.length||!M.length||!a||!b)return;
+ const D=Math.max(1,hyp(b[0]-a[0],b[1]-a[1])),fx=(b[0]-a[0])/D,fy=(b[1]-a[1])/D,lx=-fy,ly=fx,thr=B.v3?280:170;let iL=0,iR=0;for(const u of M){const rx=u.x-a[0],ry=u.y-a[1],lat=rx*lx+ry*ly,fw=rx*fx+ry*fy;if(fw<80&&Math.abs(lat)>thr){if(lat<0)iL++;else iR++}}
+ const cerco=Math.min(iL,iR)>=2&&iL+iR>=Math.max(4,M.length*.25);
+ if(cerco){if(!B.rd21d){B.rd21d=1;B.rd21p=B.plan}B.rd21x=B.t+4;if(B.plan!='defensa'){B.plan='defensa';B.pl0='defensa'}g1.inf.o='aguantar';g1.inf.f='muro';g1.inf.x=a[0];g1.inf.y=a[1];g1.arc.o='aguantar';g1.arc.x=a[0]+(b[0]-a[0])*.12;g1.arc.y=a[1]+(b[1]-a[1])*.1;if(B.t>(B.rd21v||0)){B.rd21v=B.t+10;aviso('¡Los rodeáis! El enemigo cierra filas en muro');if(!B.sim)snd('cuerno',.4)}return}
+ if(B.rd21d&&B.t>B.rd21x){B.rd21d=0;B.rd21v=0;const p=B.rd21p;if(B.plan=='defensa'&&p&&p!='defensa'&&['avance','pinza','hostiga','reserva','senuelo','yunque','rayo'].includes(p))ponPlan(p)}
+ const ventaja=E.length>=Math.max(6,M.length+3)&&E.length>=M.length*1.25;
+ if(ventaja&&B.plan!='pinza'&&B.t>(B.rd21c||0)&&E.filter(u=>u.g=='inf').length>=8){ponPlan('pinza');B.rd21c=B.t+18;aviso('¡Son más que vosotros! Abren los brazos para rodearos');if(!B.sim)snd('cuerno',.5)}}
+{const v=jefe3;jefe3=function(){v();rodeo21()}}

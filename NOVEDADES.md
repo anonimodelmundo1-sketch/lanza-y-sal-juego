@@ -92,3 +92,4 @@
 - 25/12 20:19 · 17-cortes · kilo/kilo-auto/free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 25/12 20:19 · 18-malavida · kilo/nvidia/nemotron-3.5-lightning:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 25/12 20:19 · 19-dinero · kilo/reflection/beam-contributor · Tras vender el botín, un resumen: cuánto has sacado y cuántos días de paga cubre.
+- 25/12 20:19 · 21-lineas · kilo/particle-ai/particle-1:free · La IA intenta rodearte si tiene más gente, y se defiende si tú la rodeas.
