@@ -40,3 +40,43 @@ function malD(){const m=mal8(),g=m.gu,no=TW.every(t=>hyp(t.x-S.x,t.y-S.y)>120);l
  for(const r of m.re)h+=li(`Rehén: ${r.n}`,`Piden por él ${pl(r.v,'dobla','doblas')}. Respuesta, el día ${r.d}`,'');if(m.t>=80&&g&&!m.rey)h+=li('El convoy de la sal','El golpe que nadie ha dado',bt('m8c','Darlo','',!no,'go'));return h+'<p class="mute">Cada delito sube tu temor y el precio por tu cabeza. El precio baja solo muy despacio. En las ciudades, los bajos fondos venden perdones.</p>'}
 Object.assign(X,{m8f(i){fondos8(+i)},m8a(){closeP();acecha8()},m8c(){gran8()},m8p(i){i=+i;const m=mal8(),o=nT8(i),me=ppow(),g9=pw(S.tw[i].ga)+4;if(me<g9){aviso('Son más que vosotros, y lo saben');return}const n=Math.round(RI(35,70)+m.t*.6);m.v['a'+i]=S.day+20;del8(o,2,18,5);m.ap=Math.max(0,m.ap-6);if(rnd()<.18-m.t/800){const a=deHombres(RI(12,22),{campesino:.7,leva:.3});return show('Se han hartado',TW[i].n,`<p class="lead">Salen con horcas y hoces. El cura va delante, con un candelabro.</p><div class="ops">${op8('Pelear con ellos',()=>lid8(a,o,r=>{honra(-8);show('Silencio',TW[i].n,r+bv8(),false)},{ley:1}))}${op8('Marcharse',()=>{m.t=Math.max(0,m.t-4);save();closeP()},0,'go')}</div>`,false)}S.coin+=n;log(`${TW[i].n} paga ${pl(n,'dobla','doblas')} de protección`);snd('moneda');save();pTown()},m8r(i){if(S.coin<60)return;const m=mal8();S.coin-=60;m.ap=Math.min(60,m.ap+8);honra(3);log(`Repartes en ${TW[+i].n}. Nadie te ha visto nunca por allí`);save();pTown()},m8g(){const m=mal8();if(m.gu||S.coin<250)return;S.coin-=250;m.gu={x:S.x,y:S.y,n:1,ga:A_({bandido:4})};log(`Guarida fundada ${don8(m.gu)}`);save();pDiary()},m8t(){const g=mal8().gu;let q=cap()-size(S.army);for(const k of Object.keys(g.ga)){const c=Math.min(q,g.ga[k].n);if(c>0){suma(S.army,k,c);g.ga[k].n-=c;q-=c}if(!g.ga[k].n)delete g.ga[k]}save();pDiary()},m8m(){const g=mal8().gu,c=g.n*350;if(S.coin<c||g.n>2)return;S.coin-=c;g.n++;save();pDiary()},m8d(){S.hr+=8;S.safe=10;S.hp=Math.min(maxHp(),S.hp+maxHp()*.4);save();closeP()}});
 HZ.push(['del8','Mala gente','Comete quince delitos',()=>(S.est.del8||0)>=15,8,1],['asa8','La bolsa o la vida','Da diez golpes en el camino',()=>(S.est.asa8||0)>=10,14,1],['rey8','Rey del camino','Roba el convoy de la sal',()=>!!S.est.rey8,30,1]);
+
+/* La noche de los pozos: saqueadores de barrios (agente 18) */
+const saq18=[];saq18.spawneado=0;
+function limpiar18(){for(const r of saq18){if(!r.done){r.done=1;if(r.u&&!r.u.dead)r.u.dead=1;}}}
+function sacar18(ns){
+  if(saq18.spawneado||!B.wall)return;
+  const gaps=B.wall.gaps||[[B.h*.3,B.h*.42],[B.h*.46,B.h*.58],[B.h*.62,B.h*.74]];
+  ns.bar.slice(0,3).forEach((bar,i)=>{
+    const g=gaps[i%gaps.length]||gaps[0];
+    const x=cl(B.wall.x+(B.v3?330:200)+R(0,60),40,B.w-40);
+    const y=cl((g[0]+g[1])/2+R(-30,30),40,B.h-40);
+    const u=alta(['cortabolsas','balanza',0],1,x,y,1);
+    if(!u)return;
+    saq18.push({u,bar,loot:RI(60,140),grab:0,done:0});
+  });
+  saq18.spawneado=1;
+  aviso('Saqueadores entran por las brechas con los sacos a cuestas.');
+}
+{
+  const vt=battleTick;
+  battleTick=function(dt){
+    if(B?.ns&&B.ns.id==='barrios'&&!B.over){
+      for(const r of saq18){
+        if(r.done)continue;
+        const u=r.u;
+        if(u.dead){r.done=1;if(r.grab){if(u.huy){aviso(`El saco de ${r.bar.n} se pierde en la noche.`);}else{aviso(`Recuperas el saco de ${r.bar.n}.`);}}continue;}
+        if(!r.grab){
+          const d=hyp(u.x-r.bar.x,u.y-r.bar.y);
+          if(d<65){r.grab=1;u.spd=u.spd*.5;u.rout=1;u.tg=null;letra(u,'Saco','#f7c766');aviso(`Llevan el saco de ${r.bar.n}.`);}
+          else{u.x+=(r.bar.x-u.x)/d*u.spd*dt*.55;u.y+=(r.bar.y-u.y)/d*u.spd*dt*.55;}
+        }
+      }
+    }
+    vt(dt);
+  };
+}
+addEventListener('load',()=>alActo((id,ns)=>{
+  if(id==='barrios')sacar18(ns);
+  else if(B?.ns&&B.ns.id!=='barrios')limpiar18();
+}));

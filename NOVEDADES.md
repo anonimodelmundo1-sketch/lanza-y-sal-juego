@@ -45,3 +45,4 @@
 - 25/12 17:35 · 14-linaje · kilo/upstage/solar-mini-4-5-free · Cada hijo tiene un rasgo que se nota al crecer, contado en una frase.
 - 25/12 17:35 · 15-maestros · kilo/stealth/glyph-cluster · La noche de los pozos. Guardar una brecha: si aguantas ocho segundos dentro de una brecha, cargas un golpe de brecha que empuja a tres enemigos hacia atrás. Aviso claro, marca en el suelo y sacudida al soltarlo.
 - 25/12 17:35 · 17-cortes · kilo/stealth/glyph-cluster · La noche de los pozos. Un traidor: en el acto `muro` alguien abre el portillo y cuatro cuchillos salen junto al pozo. Antes hay dos pistas en pantalla para quien esté atento. Si los paras, se descubre quién era.
+- 25/12 17:35 · 18-malavida · kilo/nvidia/nemotron-3.5-super-vl:free · La noche de los pozos. Saqueadores: en el acto `barrios`, tres ladrones van a por los barrios, salen con sacos a la espalda y huyen más lentos. Si los alcanzas recuperas el botín y se dice de quién era.
