@@ -77,9 +77,11 @@ const h24={cuenta:0,w:[]},HER24='her24';
           h.curado=1;
           h24.cuenta++;
           ns.curado24=(ns.curado24||0)+1;
-          u.dead=1;u.hp=0;
+          delete u[HER24];
+          u.hp=u.max;u.stun=0;u.kd=0;u.rout=0;
           h24.w.splice(i,1);
-          aviso('Un herido llega al pozo y se cura');
+          letra(u,'¡Curado! Vuelvo a la fila','#bfe6c4');
+          aviso('Un herido llega al pozo y vuelve a la fila');
         }else{
           u.x+=dx/d*36*dt;u.y+=dy/d*36*dt;u.vx=0;u.vy=0;
         }

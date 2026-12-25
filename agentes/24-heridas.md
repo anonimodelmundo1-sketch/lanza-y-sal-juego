@@ -9,8 +9,12 @@
 ## Encargos, por orden
 - [x] La herida se nota en el combate según dónde sea: cojera, brazo caído, visión borrosa en los bordes. Con un letrero corto que diga qué te pasa.
 - [x] Tras la batalla, contar qué heridas quedan y cómo se curan antes.
+- [x] En la noche de los pozos, los heridos que llegan al pozo se curan de verdad: vuelven a la fila con la lanza y se avisa en pantalla; el resultado cuenta los que volvieron al combate.
+- [ ] Herida grave: cuando te hieren de cabeza o de brazo, suena un quejido, la figura se tambalea y un aviso corto dice qué te pasa y que te vendas quedándote quieto.
 
 ## Notas
 - Acumulo herida de cabeza (her.c) y mantengo visión borrosa en bordes; HUD mH lista cojeas/brazo caído/visión borrosa.
 - Noche de los pozos: her24 herido en suelo (40 % de caídas amigas no mortales), letra al caer, 2 s junto al jugador para levantarse y llevarlo al pozo; aviso y cuenta en el resultado final.
 - Resultado de la noche de los pozos: her24fin muestra 'Te quedan: cojeas (N días) y brazo herido (N días)' tras la batalla.
+- Comprobado RESULTADO BIEN: heridas en combate, fin de batalla y noche de los pozos funcionan; encargos ya marcados [x].
+- Noche de los pozos: al llegar al pozo el herido ya no desaparece, se cura (vida llena, sano) y vuelve a la fila; letra y aviso, y el contador del resultado sube.

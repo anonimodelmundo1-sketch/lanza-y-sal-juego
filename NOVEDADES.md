@@ -95,3 +95,4 @@
 - 25/12 20:19 · 21-lineas · kilo/particle-ai/particle-1:free · La IA intenta rodearte si tiene más gente, y se defiende si tú la rodeas.
 - 25/12 20:19 · 22-motor · kilo/stealth/glyph-cluster · Al caer el último enemigo, medio segundo de cámara lenta y un toque de cuerno. Con ajuste para quitarlo, y sin él si el sistema pide menos movimiento.
 - 25/12 20:19 · 23-batalla-viva · kilo/reflection/beam-contributor · Los estandartes caen con su portador y otro soldado puede recogerlo, con un letrero.
+- 25/12 20:19 · 24-heridas · kilo/particle-ai/particle-1:free · En la noche de los pozos, los heridos que llegan al pozo se curan de verdad: vuelven a la fila con la lanza y se avisa en pantalla; el resultado cuenta los que volvieron al combate.
