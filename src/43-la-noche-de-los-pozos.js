@@ -84,8 +84,73 @@ function pinta31() {
   const e = document.getElementById('ns31');
   if (!e || !B?.ns) return;
   const ns = B.ns;
-  const est = (n, z) => `${n} ${z.perdido ? 'perdido' : Math.ceil(z.v) + (z.at ? ' ¡atacado!' : '')}`;
-  e.textContent = [NOM31[ns.id] || ns.id, ...ns.bar.map(z => est(z.n, z)), est('Pozo', ns.pozo)].join(' · ');
+  const est = (n, z) => {
+    const cls = z.perdido ? 'pz31' : z.at ? 'rb31' : '';
+    const v = z.perdido ? 'perdido' : Math.ceil(z.v);
+    return `<span class="${cls}">${n} ${v}</span>`;
+  };
+  e.innerHTML = [`<span class="ac31">${NOM31[ns.id] || ns.id}</span>`, ...ns.bar.map(z => est(z.n, z)), est('Pozo', ns.pozo)].join(' · ');
+}
+
+function estadoFuego31(x, y) {
+  const b = B, f = b?.ns31fue;
+  if (!f || !b.ns) return null;
+  for (const p of f.pozo) if (Math.abs(p[0] - x) < 3 && Math.abs(p[1] - y) < 3) return b.ns.pozo;
+  for (let i = 0; i < f.bar.length; i++) {
+    const p = f.bar[i];
+    if (Math.abs(p[0] - x) < 3 && Math.abs(p[1] - y) < 3) return b.ns.bar[i];
+  }
+  return null;
+}
+
+/* rebato: la hoguera del barrio o del pozo se aviva cuando lo aprietan y se apaga si cae */
+function rebate31(dt) {
+  const b = B, ns = b?.ns, f = b?.ns31fue;
+  if (!ns || !f) return;
+  const zonas = [{ fps: f.pozo, z: ns.pozo }, ...f.bar.map((p, i) => ({ fps: [p], z: ns.bar[i] }))];
+  if (!b.v3) {
+    for (const l of b.lz || []) {
+      for (const { fps, z } of zonas) for (const p of fps) {
+        if (Math.abs(l[0] - p[0]) < 3 && Math.abs(l[1] - (p[1] - 8)) < 3) {
+          l[2] = z.perdido ? 0 : z.at ? 330 + Math.sin((ns.t || 0) * 13) * 45 : 210;
+        }
+      }
+    }
+  }
+  if (b.ns31lu) {
+    f.pozo.forEach((p, i) => { if (b.ns31lu[i]) b.ns31lu[i][3] = ns.pozo.perdido ? 0 : 3; });
+    f.bar.forEach((p, i) => { if (b.ns31lu[2 + i]) b.ns31lu[2 + i][3] = ns.bar[i].perdido ? 0 : 3; });
+    if (!b.sim) {
+      for (const { fps, z } of zonas) {
+        if (z.perdido || !z.at) continue;
+        for (const p of fps) if (rnd() < dt * 36) {
+          parti({
+            x: pX(p[0]) + R(-.55, .55), y: pY(p[0], p[1]) + .55, z: pZ(p[1]) + R(-.55, .55),
+            vx: R(-.25, .25), vy: R(1.1, 2.3), vz: R(-.25, .25),
+            t: 0, T: R(.35, .7), r: R(.28, .5), g: -.2, fu: 1, c: [1, 1, 1], al: -.8, ro: 0
+          });
+        }
+      }
+    }
+  }
+}
+
+/* la hoguera se enciende más en el mapa 2D cuando la atacan y desaparece si el barrio cae */
+{
+  const v = fuego;
+  fuego = function (x, y) {
+    const z = estadoFuego31(x, y);
+    if (!z) return v(x, y);
+    if (z.perdido) return;
+    if (!z.at) return v(x, y);
+    if (typeof cx == 'undefined' || !cx) return v(x, y);
+    cx.save();
+    cx.translate(x, y - 4);
+    cx.scale(1.6, 1.6);
+    cx.translate(-x, -(y - 4));
+    v(x, y);
+    cx.restore();
+  };
 }
 
 function ola31(id) {
@@ -132,6 +197,7 @@ function deco31(b) {
   for (const z of s.bar) fue.push([z.x - 60, z.y + 150]);
   for (const [x, y] of fue) b.dec.push([x, y, 'hoguera', 0, 1.15]);
   b.dec.push([s.px, s.py, 'pozo31', 0, 1.25]);
+  b.ns31fue = { pozo: fue.slice(0, 2), bar: s.bar.map((z, i) => fue[2 + i]), todos: fue };
   return { s, fue };
 }
 
@@ -269,6 +335,7 @@ function pasaActo() {
     if (ns.sky31 <= 0) { ns.sky31 = 1.35; cielo31(ns); }
     ns.dt += dt;
     if (ns.dt >= .6) { ns.dt = 0; dano31(); }
+    rebate31(dt);
     if (ns.id == 'capitan' && ns.cap && !ns.capDown && (ns.cap.dead || ns.cap.hp <= 0 || ns.cap.rout || !B.u.includes(ns.cap))) {
       ns.capDown = 1;
       aviso(ns.cap.dead || ns.cap.hp <= 0 ? 'El Cabeza de la Balanza ha caído' : 'El Cabeza de la Balanza huye');
@@ -294,7 +361,13 @@ function pasaActo() {
     let s = null;
     if (B && B.o && B.o.noche && b && b.wall && !b.ar) s = deco31(b);
     const r = v(b, T0, G0);
-    if (s) { try { pozo3D31(G0, T0, b); } catch (e) {} }
+    if (s) {
+      try { pozo3D31(G0, T0, b); } catch (e) {}
+      if (r) {
+        const fs = r.filter(l => l[3] === 3);
+        if (fs.length >= 5) b.ns31lu = fs.slice(-5);
+      }
+    }
     return r;
   };
 }
@@ -412,7 +485,7 @@ X.noche = function () {
 {
   const s = document.createElement('style');
   s.id = 'ns31css';
-  s.textContent = `#cartel31{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);max-width:min(720px,92vw);padding:14px 26px 16px;text-align:center;background:rgba(28,12,22,.8);color:#fdf5ec;border:1px solid rgba(247,199,102,.55);border-radius:10px;box-shadow:0 8px 24px rgba(10,3,8,.45);pointer-events:none;z-index:45;opacity:0;transition:opacity .25s;display:none}#cartel31 b{display:block;font:700 clamp(26px,5vw,46px)/1.05 "Grenze Gotisch",serif;color:#f7c766;text-shadow:0 2px 8px rgba(0,0,0,.55)}#cartel31 i{display:block;margin-top:6px;font-style:normal;font-size:clamp(13px,2vw,17px);color:#f3e2d2}#ns31{font-size:12px;font-weight:600;line-height:1.35;color:#e6cfc4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:600px){#ns31{font-size:11px}}`;
+  s.textContent = `#cartel31{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);max-width:min(720px,92vw);padding:14px 26px 16px;text-align:center;background:rgba(28,12,22,.8);color:#fdf5ec;border:1px solid rgba(247,199,102,.55);border-radius:10px;box-shadow:0 8px 24px rgba(10,3,8,.45);pointer-events:none;z-index:45;opacity:0;transition:opacity .25s;display:none}#cartel31 b{display:block;font:700 clamp(26px,5vw,46px)/1.05 "Grenze Gotisch",serif;color:#f7c766;text-shadow:0 2px 8px rgba(0,0,0,.55)}#cartel31 i{display:block;margin-top:6px;font-style:normal;font-size:clamp(13px,2vw,17px);color:#f3e2d2}#ns31{font-size:12px;font-weight:600;line-height:1.35;color:#e6cfc4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ns31 .ac31{color:#f7c766}#ns31 .rb31{padding:0 4px;border-radius:3px;color:#fff;background:linear-gradient(180deg,rgba(255,120,60,.2),rgba(255,110,60,.7));animation:rb31 .7s steps(2,end) infinite}#ns31 .pz31{opacity:.5;text-decoration:line-through}@keyframes rb31{50%{background:rgba(255,200,110,.9);box-shadow:0 0 6px rgba(255,150,70,.9)}}@media(max-width:600px){#ns31{font-size:11px}}`;
   document.head.append(s);
   const p = document.createElement('div');
   p.id = 'cartel31';
