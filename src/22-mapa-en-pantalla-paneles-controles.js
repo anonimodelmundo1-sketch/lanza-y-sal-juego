@@ -86,6 +86,27 @@ function pHelp(){show('Ayuda','Lo que hay que saber para sobrevivir en la Cuenca
  <h3>La guerra</h3><p>El botón <b>Guerra</b> enseña quién va ganando, los sitios y las huestes. Donde veas dos espadas cruzadas hay una batalla en marcha: acércate y elige bando. Una ciudad cercada cae en pocos días si nadie rompe el cerco. Si sirves a una bandera, te llamarán a filas, y en palacio puedes proponer el siguiente objetivo.</p><p>Si no quieres pelear tú, <b>Enviar a la tropa sin ti</b> juega la misma batalla vista como un mapa: puedes dar órdenes, tocar retirada o entrar a mitad. En los asaltos, los trabuquetes disparan de verdad. Si te defiendes, sal a por ellos.</p>${usar3D()?'<h3>Las ciudades</h3><p>En la plaza de cualquier lugar, <b>Pasear</b> te deja andar por sus calles. Habla con <kbd>E</kbd> o tocando a la gente: saben de precios, guaridas y guerras.</p>':''}
  <h3>Prosperar</h3><p>Empieza con partidas de tres a seis salteadores, la arena y los encargos. Compra sal en Torregarza y véndela en Cal Viva o Peñarrosa. Un taller tarda alrededor de un mes en pagarse. Para asaltar una ciudad lleva unas 30 personas bien entrenadas, o construye un trabuquete y espera.</p><div class="acts">${mode=='mapa'?bt('entrena','Entrenar con Tomasa'):''}${bt('ajustes','Ajustes')}</div>`,true,pHelp)}
 
+/* Ayuda en apartados plegables */
+{
+ const pHelpV=pHelp;
+ pHelp=function(){
+  pHelpV();
+  const e=$('pn').querySelector('.in');
+  if(!e)return;
+  const SEC={'En el mapa':'mapa','Tierras nuevas':'ciudades','Moverte y mirar':'combate','Combatir':'combate','Golpear':'combate','Defenderte':'combate','El enemigo piensa':'combate','Pelear contra gente que piensa':'combate','Encargos de guerra, ardides y toques':'ordenes','Golpes enlazados y maestros':'combate','Casa, familia y años':'ciudades','Los tuyos':'ciudades','De noche':'ciudades','La Tabla y los libros':'ciudades','El Destierro':'ciudades','Batallas campales':'ordenes','La Cuenca en llamas':'ordenes','Despensa y caminos':'dinero','De dónde sale el dinero':'dinero','Las cosas cuestan':'dinero','La mala vida':'ciudades','Te observan':'combate','Pesquisas, Cortes y costumbres':'ciudades','Guerra de las Seis Coronas':'ordenes','Esquiva, réplica y todo lo demás':'combate','Heridas':'combate','Hazte un nombre':'combate','Dotes, forja y amistades':'ciudades','Golpe maestro y némesis':'combate','Vivir en 1248':'ciudades','Guardia, mina y pretendientes':'ciudades','Tu reino':'ciudades','Campamento':'ordenes','Mercenarios':'ordenes','La guerra':'ordenes','Las ciudades':'ciudades','Prosperar':'dinero'};
+  const P={mapa:[],combate:[],ordenes:[],dinero:[],ciudades:[]};
+  let cur=null,acts='';
+  for(const n of [...e.children]){
+   if(n.tagName=='H3')cur=SEC[n.textContent.trim()]||'ciudades';
+   if(!cur)continue;
+   if(n.classList.contains('acts')&&n.querySelector('[data-a=ajustes]')){acts=n.outerHTML;continue}
+   P[cur].push(n.outerHTML)
+  }
+  const sec=(t,k,o)=>`<details class="hp-d"${o?' open':''}><summary>${t}</summary><div class="hp-c">${P[k].join('')}</div></details>`;
+  e.innerHTML=`<style>#pn .hp{display:grid;gap:2px}#pn .hp-d{border:1px solid rgba(43,21,38,.4);border-radius:6px;background:rgba(43,21,38,.05);overflow:hidden}#pn .hp summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:2px 10px;font:700 17px/1 "Grenze Gotisch","Alegreya Sans",serif;color:var(--ink)}#pn .hp summary::-webkit-details-marker{display:none}#pn .hp summary::after{content:"+";font:700 18px/1 "Alegreya Sans",sans-serif}#pn .hp-d[open]>summary{background:var(--teal);color:var(--salt)}#pn .hp-d[open]>summary::after{content:"−"}#pn .hp-c{padding:4px 8px 6px;display:grid;gap:4px}#pn .hp-c h3{font-size:19px;margin:2px 0 0}#pn .hp-c p{max-width:none;font-size:15px;line-height:1.3}#pn .hp-c .acts{display:flex;flex-wrap:wrap;gap:6px}#pn .hp-c .acts:empty{display:none}@media(min-height:600px){#pn .hp{gap:6px}#pn .hp summary{padding:6px 12px;font-size:19px}#pn .hp-c{padding:8px 12px 10px;gap:8px}#pn .hp-c h3{font-size:23px}#pn .hp-c p{font-size:16px;line-height:1.4}}</style><div class="hp">${sec('Mapa','mapa',1)}${sec('Combate','combate')}${sec('Órdenes','ordenes')}${sec('Dinero y comida','dinero')}${sec('Ciudades','ciudades')}</div>${acts}`
+ }
+}
+
 /* ---------- lugares ---------- */
 let tab='plaza',cur=0;
 function enterTown(i){cur=i;tab='plaza';S.x=TW[i].x;S.y=TW[i].y+86;for(const q of S.q){if(q.to==i&&q.k=='carta')done(q);if(q.to==i&&q.k=='prov'&&S.g[q.g]>=q.c){S.g[q.g]-=q.c;done(q)}}S.q=S.q.filter(q=>!q.ok);save();if(historiaLlegada(i))return;pTown()}

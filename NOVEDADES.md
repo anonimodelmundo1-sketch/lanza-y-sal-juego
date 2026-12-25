@@ -11,3 +11,4 @@
 - 25/12 14:28 · 28-figuras · kilo/nvidia/nemotron-3.5-super-vl:free · Los soldados quietos no están congelados: respiran, cambian el peso y miran alrededor, cada uno a su ritmo.
 - 25/12 14:29 · 29-paisaje · kilo/stealth/glyph-cluster · Amaneceres y atardeceres con luz dorada y sombras largas, y noches azuladas en las que se sigue viendo a las tropas.
 - 25/12 14:31 · 30-gente · kilo/nvidia/nemotron-3.5-super-vl:free · Cada oficio raro se reconoce de lejos por su figura o su color, y la primera vez que sale se explica en una frase cómo vencerlo.
+- 25/12 14:59 · 01-ayuda · opencode/deepseek-v4.1-flash-free#max · Reordenar `pHelp` en apartados plegables (Mapa, Combate, Órdenes, Dinero y comida, Ciudades). El primero abierto y los demás cerrados. Al abrir la Ayuda se ven los cinco títulos sin desplazarse.
