@@ -65,3 +65,4 @@
 - 25/12 18:58 · 15-maestros · kilo/stealth/glyph-cluster · Los golpes enlazados se notan: el tercero tiene letrero y sonido propios.
 - 25/12 18:58 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · Tras el turno de los rivales, un resumen corto de lo que han hecho y a quién amenazan.
 - 25/12 18:58 · 17-cortes · kilo/kilo-auto/free · En El Destierro, al morir, enseñar hasta dónde llegaste y qué ganas para la próxima vez.
+- 25/12 18:58 · 18-malavida · kilo/nvidia/nemotron-3.5-lightning:free · Al subir de rango como bandolero, un letrero y una ventaja que se note.
