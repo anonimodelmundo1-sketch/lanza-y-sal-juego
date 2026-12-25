@@ -70,3 +70,27 @@ Object.assign(INFO,{campesino:'muchos, baratos y con poca fe',alabardero:'corta 
 PROPIA.garza.push('sargento','alabardero','caballero');PROPIA.ocre.push('hombrearmas','balpaves','mandoblero');PROPIA.espino.push('almogavar','arquerolargo','mangualero');
 {const v=refF;refFx=(f,d)=>{const q=v(f,d),L=PROPIA[f];q[L[2]]=(q[L[2]]||0)+RI(0,2)+d*2;q[L[3]]=(q[L[3]]||0)+(d>.2?RI(0,1)+d*2:0);q[L[4]]=(q[L[4]]||0)+(d>.7?d*1.3:0);return q}}
 BANDAS.push(['Campesinos alzados',1,{campesino:.75}],['Compañía rota',14,{hombrearmas:.14,ballestero:.16,mangualero:.14}],['Bandoleros de la sierra',10,{almogavar:.3,arponero:.1}],['Segundones sin tierra',20,{sargento:.16,mandoblero:.12,espadachin:.12}]);
+
+/* Noche de los pozos: cada oleada ataca la brecha con menos defensores */
+addEventListener('load',()=>{
+  if(typeof ola31!='function')return;
+  const NOM=['Horno','Molino','Fuente'],v=ola31;
+  ola31=function(id){
+    const ns=B?.ns,saved=B.wall&&B.wall.gaps;let elegido=-1;
+    if(ns&&ns.bar&&saved&&saved.length){
+      let me=1e9;
+      for(let i=0;i<ns.bar.length&&i<saved.length;i++){
+        const z=ns.bar[i];if(z.perdido)continue;
+        let d=0;
+        for(const u of B.u)if(!u.side&&!u.dead&&!u.rout&&hyp(u.x-z.x,u.y-z.y)<320)d++;
+        if(d<me){me=d;elegido=i;}
+      }
+    }
+    if(elegido<0)return v(id);
+    B.wall.gaps=[saved[elegido]];
+    let r;
+    try{r=v(id);}finally{B.wall.gaps=saved;}
+    aviso('¡Por el '+NOM[elegido]+'!');
+    return r;
+  };
+});
