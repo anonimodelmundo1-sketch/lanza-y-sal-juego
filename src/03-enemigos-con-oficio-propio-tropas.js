@@ -74,7 +74,7 @@ BANDAS.push(['Campesinos alzados',1,{campesino:.75}],['Compañía rota',14,{homb
 /* Noche de los pozos: cada oleada ataca la brecha con menos defensores */
 addEventListener('load',()=>{
   if(typeof ola31!='function')return;
-  const NOM=['Horno','Molino','Fuente'],v=ola31;
+  const NOM=['Horno','Arrieros','Huertas'],v=ola31;
   ola31=function(id){
     const ns=B?.ns,saved=B.wall&&B.wall.gaps;let elegido=-1;
     if(ns&&ns.bar&&saved&&saved.length){

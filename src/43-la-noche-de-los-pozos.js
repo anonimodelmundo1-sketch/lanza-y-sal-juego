@@ -53,8 +53,8 @@ function pinta31() {
   const e = document.getElementById('ns31');
   if (!e || !B?.ns) return;
   const ns = B.ns;
-  const b = ns.bar.map(z => z.perdido ? '—' : Math.round(z.v)).join(' · ');
-  e.textContent = `${NOM31[ns.id] || ns.id} · barrios ${b} · pozo ${ns.pozo.perdido ? 0 : Math.round(ns.pozo.v)}`;
+  const est = (n, z) => `${n} ${z.perdido ? 'perdido' : Math.ceil(z.v) + (z.at ? ' ¡atacado!' : '')}`;
+  e.textContent = [NOM31[ns.id] || ns.id, ...ns.bar.map(z => est(z.n, z)), est('Pozo', ns.pozo)].join(' · ');
 }
 
 function ola31(id) {
@@ -84,11 +84,12 @@ function ola31(id) {
 function sitio31(b) {
   const w = b.wall;
   const gaps = w ? w.gaps : [[b.h * .3, b.h * .42], [b.h * .46, b.h * .58], [b.h * .62, b.h * .74]];
-  const bx = w ? w.x + (b.v3 ? 560 : 330) : b.w - 420;
-  const px = w ? w.x - (b.v3 ? 560 : 520) : b.w * .2;
+  /* los barrios y el pozo, dentro de la muralla: del lado que se defiende */
+  const bx = w ? w.x - (b.v3 ? 300 : 200) : b.w * .3;
+  const px = w ? w.x - (b.v3 ? 740 : 620) : b.w * .12;
   return {
     gaps, bx, px, py: b.h / 2,
-    bar: gaps.slice(0, 3).map((q, i) => ({ x: bx + (i - 1) * 30, y: (q[0] + q[1]) / 2 }))
+    bar: gaps.slice(0, 3).map(q => ({ x: bx, y: (q[0] + q[1]) / 2 }))
   };
 }
 
@@ -97,7 +98,7 @@ function deco31(b) {
   b.nsdeco31 = 1;
   const s = sitio31(b);
   const fue = [[s.px - 86, s.py + 46], [s.px + 86, s.py + 46]];
-  for (const z of s.bar) fue.push([z.x + 36, z.y + 48], [z.x - 36, z.y - 48]);
+  for (const z of s.bar) fue.push([z.x - 60, z.y + 150]);
   for (const [x, y] of fue) b.dec.push([x, y, 'hoguera', 0, 1.15]);
   b.dec.push([s.px, s.py, 'pozo31', 0, 1.25]);
   return { s, fue };
@@ -122,10 +123,10 @@ function pozo3D31(G0, T0, b) {
 function creaNs31() {
   const b = B, s0 = sitio31(b);
   const px = s0.px;
-  const nom = ['El Horno', 'El Molino', 'La Fuente'];
+  const nom = ['Horno', 'Arrieros', 'Huertas'];
   const bar = s0.gaps.slice(0, 3).map((q, i) => ({
     n: nom[i] || ('Barrio ' + (i + 1)),
-    x: s0.bx + (i - 1) * 30,
+    x: s0.bx,
     y: (q[0] + q[1]) / 2,
     v: 100,
     perdido: false
@@ -167,19 +168,20 @@ function dano31() {
   for (const z of ns.bar) {
     if (z.perdido) continue;
     const ex = cuenta(z.x, z.y);
+    z.at = ex > 0 ? 1 : 0;
     if (ex > 0) {
       z.v = Math.max(0, z.v - ex * 1.3);
       if (z.v <= 0) {
         z.perdido = true;
         B.mor[0] = Math.max(0, B.mor[0] - 14);
-        cartel('Se pierde ' + z.n, 'Ya no queda nada que defender allí.');
-        aviso(z.n + ' ha caído');
+        cartel('Barrio perdido: ' + z.n, 'Ya no queda nada que defender allí.');
       }
     }
   }
   const pz = ns.pozo;
   if (!pz.perdido && ns.acto >= 2) {
     const ex = cuenta(pz.x, pz.y);
+    pz.at = ex > 0 ? 1 : 0;
     if (ex > 0) {
       pz.v = Math.max(0, pz.v - ex * 1.5);
       if (pz.v <= 0) {
@@ -198,6 +200,7 @@ function pasaActo() {
   ns.acto++;
   ns.id = ACTS31[ns.acto];
   ns.t = 0;
+  cq31 = cq31.slice(-1);/* que no salgan carteles de actos ya pasados */
   ola31(ns.id);
   const c = CART31[ns.id];
   if (c && ns.id != 'amanece') cartel(c[0], c[1]);
@@ -231,15 +234,21 @@ function pasaActo() {
     if (ns.ui <= 0) { ns.ui = .25; pinta31(); }
     ns.dt += dt;
     if (ns.dt >= .6) { ns.dt = 0; dano31(); }
-    if (ns.id == 'capitan' && ns.cap && !ns.capDown && (ns.cap.dead || ns.cap.hp <= 0)) {
+    if (ns.id == 'capitan' && ns.cap && !ns.capDown && (ns.cap.dead || ns.cap.hp <= 0 || ns.cap.rout || !B.u.includes(ns.cap))) {
       ns.capDown = 1;
-      aviso('El Cabeza de la Balanza ha caído');
+      aviso(ns.cap.dead || ns.cap.hp <= 0 ? 'El Cabeza de la Balanza ha caído' : 'El Cabeza de la Balanza huye');
       pasaActo();
+      return;
+    }
+    /* sin ti y con cuatro de los tuyos en pie, la noche está perdida */
+    if (P.dead && B.u.filter(u => !u.side && !u.pl && !u.dead && !u.rout).length <= 4) {
+      aviso('No queda quien defienda El Cruce');
+      acabaB(false);
       return;
     }
     if (ns.id != 'amanece') {
       const en = B.u.filter(u => u.side && !u.dead && !u.rout && !u.m).length;
-      if ((ns.id == 'capitan' && ns.t > 75) || (ns.id != 'capitan' && (ns.t > 46 || (en === 0 && ns.t > 14)))) pasaActo();
+      if (ns.id != 'capitan' && (ns.t > 46 || (en === 0 && ns.t > 14))) pasaActo();
     }
   };
 }
@@ -320,6 +329,26 @@ function pasaActo() {
   };
 }
 
+/* al terminar no queda ningún cartel encima del resultado */
+{
+  const v = endBattle;
+  endBattle = function (w, fl) {
+    cq31 = []; clearTimeout(ct31); cvis31 = 0;
+    const p = document.getElementById('cartel31');
+    if (p) { p.style.opacity = '0'; p.style.display = 'none'; }
+    return v(w, fl);
+  };
+}
+
+/* esta noche no hay palmeras del lado de los defensores: tapaban la cámara al empezar */
+{
+  const v = palmas;
+  palmas = function (G0, L) {
+    if (B?.o?.noche && B.wall) L = L.filter(l => l[0] > pX(B.wall.x + 150));
+    if (L.length) v(G0, L);
+  };
+}
+
 X.noche = function () {
   ranura = 0;
   newState({ name: form.name || 'Capitán', org: 'jinete', piel: form.piel, pelo: form.pelo, mujer: form.mujer, barba: form.barba ? form.pelo : 0 });
@@ -339,8 +368,8 @@ X.noche = function () {
       const down = Object.values(b.down || {}).reduce((a, x) => a + x, 0);
       const cas = Object.values(b.cas || {}).reduce((a, x) => a + x, 0);
       S = null; inicio();
-      show(w ? 'La noche pasa' : fl ? 'Retirada en la noche' : 'La noche os traga', 'La noche de los pozos',
-        `<div class="res"><div><b>${bar}</b>barrios en pie</div><div><b>${pz}</b>pozo</div><div><b>${b.kills || 0}</b>derribados</div><div><b>${down + cas}</b>bajas</div></div><div class="acts">${bt('noche', 'Repetir', '', 0, 'go')}${bt('rapida', 'Cambiar')}${bt('cerrar', 'Volver al inicio')}</div>`);
+      show(w ? 'Victoria: El Cruce resiste' : fl ? 'Retirada en la noche' : 'Derrota: cae El Cruce', 'La noche de los pozos',
+        `<div class="res"><div><b>${bar} de 3</b>barrios en pie</div><div><b>${pz ? 'Limpio' : 'Perdido'}</b>el pozo</div><div><b>${b.kills || 0}</b>derribados por ti</div><div><b>${down}</b>enemigos caídos</div><div><b>${cas}</b>bajas propias</div></div><div class="acts">${bt('noche', 'Repetir', '', 0, 'go')}${bt('rapida', 'Cambiar')}${bt('cerrar', 'Volver al inicio')}</div>`);
     }
   });
 };
