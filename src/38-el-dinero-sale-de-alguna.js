@@ -26,3 +26,35 @@ const camH10=i=>TW[i].k!='c'?'':li('El cambista',`${S.ban10?`Te guarda ${pl(S.ba
 {const v=X.venderP;X.venderP=function(){const c=S.coin,m=cj9(cur);v();if(fac9())return;const p=S.coin-c;if(TW[cur].k!='c')S.tw[cur].cj9=Math.max(0,m-p);if(p>m){S.coin=c+m;log(`El corregidor solo tenía ${pl(m,'dobla','doblas')} y se las ha gastado todas. ${c9Hacia(p,cur)}`)}pTown()}}
 {const v=daily;daily=function(){v();if(!S)return;cobra10();const d=S.dp10;if(d?.c&&!fac9()&&rnd()<.03){d.c--;log('Uno de los caballos sin dueño se suelta por la noche')}}}
 Object.assign(X,{d10v(i){const d=dp10(),p=vd10(),c=cj9(+i),n=Math.min(p,c);if(n<1)return;const f=n/p;S.coin+=n;S.tw[+i].cj9-=n;d.v*=1-f;d.w*=1-f;if(d.v<4)d.v=d.w=0;snd('moneda');save();pTown()},d10a(){const d=dp10(),t=Object.entries(S.army).reduce((a,[k,u])=>a+u.n*T[k].p,0)||1,ne=(100-eqT9())/100*t*6,u=Math.min(d.v,ne),f=u/(d.v||1);S.eqT9=Math.min(100,eqT9()+u/(t*6)*100);d.v*=1-f;d.w*=1-f;if(d.v<4)d.v=d.w=0;snd('metal',.6);save();pTown()},d10c(i){const d=dp10();if(!d.c||cj9(+i)<VC10)return;d.c--;S.coin+=VC10;S.tw[+i].cj9-=VC10;snd('moneda');save();pTown()},b10(n){n=+n;if(S.coin<n)return;S.coin-=n;S.ban10=(S.ban10||0)+Math.round(n*.97);snd('moneda');save();pTown()},b10s(){const n=Math.min(200,S.ban10||0);S.ban10-=n;S.coin+=n;snd('moneda');save();pTown()}});
+/* aceite hirviendo en las brechas de la noche de los pozos */
+function aceite19Tick(dt){
+  if(!B||B.over||!B.ns||!B.wall||!B.wall.gaps)return;
+  if(!B.caldera19){
+    B.caldera19=B.wall.gaps.map((g,i)=>({i,tipped:false,x:B.wall.x,y:(g[0]+g[1])/2,r:74}));
+    B.aceite19Activo=!!(B.o&&B.o.quick)||(!!S&&!!(S.hist&&S.hist.aceite19));
+  }
+  if(!B.aceite19Activo)return;
+  for(const c of B.caldera19){
+    if(c.tipped)continue;
+    const L=B.u.filter(u=>u.side&&!u.dead&&!u.rout&&hyp(u.x-c.x,u.y-c.y)<c.r);
+    if(L.length<5)continue;
+    c.tipped=true;
+    for(const u of B.u){
+      if(!u.side||u.dead)continue;
+      const d=hyp(u.x-c.x,u.y-c.y);
+      if(d>150)continue;
+      const dmg=d<80?48:26;
+      u.hp-=dmg;
+      u.stun=Math.max(u.stun||0,.95);
+      const a=Math.atan2(u.y-c.y,u.x-c.x);
+      u.vx+=Math.cos(a)*230;u.vy+=Math.sin(a)*230;
+      if(!B.sim)letra(u,'¡Aceite!','#ffb070');
+      if(u.hp<=0)die(u,{x:c.x,y:c.y,stun:0});
+    }
+    if(!B.sim){polvo(c.x,c.y,B.v3?18:13,'#dde7ea',1.7);aviso('Vuelcan el aceite hirviendo en una brecha')}
+    snd('rompe',.85);
+    B.mor[1]=Math.max(0,(B.mor[1]||0)-6);
+  }
+}
+{const v=battleTick;battleTick=function(dt){v(dt);try{aceite19Tick(dt)}catch(e){}}}
+

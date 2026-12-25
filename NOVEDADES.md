@@ -66,3 +66,4 @@
 - 25/12 18:58 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · Tras el turno de los rivales, un resumen corto de lo que han hecho y a quién amenazan.
 - 25/12 18:58 · 17-cortes · kilo/kilo-auto/free · En El Destierro, al morir, enseñar hasta dónde llegaste y qué ganas para la próxima vez.
 - 25/12 18:58 · 18-malavida · kilo/nvidia/nemotron-3.5-lightning:free · Al subir de rango como bandolero, un letrero y una ventaja que se note.
+- 25/12 18:58 · 19-dinero · kilo/reflection/beam-contributor · La noche de los pozos. Aceite hirviendo: cada brecha tiene una caldera. La primera vez que cinco enemigos se juntan en ella, los defensores la vuelcan: vapor, gritos, daño y retroceso. En la campaña se paga antes en El Cruce; en la batalla suelta va incluida.
