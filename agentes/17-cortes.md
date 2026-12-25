@@ -14,9 +14,13 @@
 - [x] En El Destierro, en cada jornada mostrar el avance (jornada X de 21, mejor marca y pena) y, al caer, las reliquias que llevabas.
 - [x] En las pesquisas, al abrir el Diario añadir una línea que resuma qué rasgos del asesino quedan confirmados por las pistas apuntadas que no mienten (sin nombrar sospechosos).
 
+- [x] En El Destierro, al elegir el camino, muestra de antemano la fuerza de lo que te espera en cada salida, aunque no lleves el espejo.
+- [ ] En las pesquisas, al apuntar una pista, que el Diario avise si la ciudad ya tiene las cuatro y si la investigación se puede cerrar hoy.
+
 ## Notas
 - Pesquisas: el Diario y la lista de sospechosos muestran un resumen con las pistas apuntadas, las que faltan y si alguna de las encontradas es mentira (sin nombrar al culpable).
 - Noche de los pozos: en `antorchas` salen dos pistas (llave del mozo y olor a brea en el portillo); en `muro` se abre el portillo y salen 4 cuchillos; si los matas a todos se revela que el traidor era Nuño, mozo del pozo.
 - El Destierro: al morir se muestran la jornada llegada (1 a 21), las completadas, batallas, derribos y el legado ganado, con las mejoras ya alcanzables; LEG.m es la jornada máxima alcanzada.
 - Acusación de pesquisas: cada sospechoso muestra ahora cuántos de sus rasgos cuadran con las pistas apuntadas, para no tener que recordarlo de memoria (una pista puede ser mentira, así que no revela al culpable).
 - Pesquisas: el Diario muestra los rasgos confirmados por las pistas veraces apuntadas.
+- El Destierro: al elegir el camino, cada salida ya muestra la fuerza de lo que te espera frente a tus figuras, aunque no lleves el espejo.

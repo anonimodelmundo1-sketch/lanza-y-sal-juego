@@ -170,3 +170,4 @@
 - 26/12 00:40 · 12-objetivos · kilo/particle-ai/particle-1:free · Guía dorada del objetivo: una marca dorada flota sobre el jefe enemigo, la viajera o la salida, con su nombre o los que faltan por salir.
 - 26/12 00:40 · 15-maestros · kilo/stealth/glyph-cluster · Desafío del maestro: tras cinco técnicas, el maestro te reta a una revancha en arena; si ganas, tu nombre lleva el título «el Maestro» y recibes un arma única.
 - 26/12 00:40 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · Tras el turno de los rivales, el panel añade al final una línea con cuántas plazas controlas tú y cuántas lleva el rival más fuerte (w7Res16 en src/32-la-guerra-de-las-seis.js:50).
+- 26/12 00:40 · 17-cortes · kilo/kilo-auto/free · En El Destierro, al elegir el camino, muestra de antemano la fuerza de lo que te espera en cada salida, aunque no lleves el espejo.
