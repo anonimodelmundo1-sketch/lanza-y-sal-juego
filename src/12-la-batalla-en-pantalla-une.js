@@ -49,7 +49,7 @@ function clavada3(a){if(a.q=='tinaja')return arde(a.x,a.y,a.s);if(B.sim)return;c
 V3.paso=(r,s,q)=>{if(mode=='paseo'){if(!q&&PS.yo&&r==PS.yo.r)snd('paso',.5+Math.min(.5,s*.12));return}if(!V3.bat||!r.wx)return;if(q){if(s>3){/* al galope levanta más polvo y los cascos suenan más fuerte cuanto más cerca están */const g=cl((s-4.5)/4,0,1);polvo3(r.wx,r.wy,1,(.8+s*.06)*(1+g*.45),1+g*.55);if(g>.25&&rnd()<.5)polvo3(r.wx,r.wy,1,.65+s*.07,1.2);if(rnd()<.8)snd('casco',r.vo*(.55+.45*cl(s/9,0,1)))}}else if(s>2.4&&rnd()<.4)polvo3(r.wx,r.wy,1,.5)};
 /* ---------- la carga se siente venir: polvo, temblor y cascos que crecen al acercarse (2D y 3D) ---------- */
 {const v=battleTick;let cgP=0,cgD=0;
- battleTick=function(dt0){v(dt0);if(!B||B.sim||B.over||!dt0)return;
+ battleTick=function(dt0){v(dt0);try{estandartesTick23(dt0)}catch(e){}if(!B||B.sim||B.over||!dt0)return;
   const v3=!!B.v3,R0=v3?1300:860;let fmax=0,vm=0,kn=0;cgD-=dt0;const d2=cgD<=0;if(d2)cgD=.075;
   for(const u of B.u){if(u.dead||u.rout||!enGalope(u))continue;const dx=cam.x-u.x,dy=cam.y-u.y,d=hyp(dx,dy)||1,k=cl(1-d/R0,0,1);if(k<=0)continue;const sp=hyp(u.vx,u.vy),hacia=cl((u.vx*dx+u.vy*dy)/(d*Math.max(1,sp)),-1,1),ac=hacia>0?.6+.4*hacia:.6+.25*hacia,prop=u.pl?.55:1,vel=u.m?cl(sp/(u.spd||1),0,1.1):cl(sp/((u.hor?.spd||1)*(v3?1.32:1)),0,1.1);kn++;
    const golpe=k*k*vel*ac*prop;if(golpe>fmax){fmax=golpe;vm=k*(.5+.5*vel)*ac*prop}
@@ -245,5 +245,66 @@ function fuego23(dt){
     }
   }
 }
+/* (agent 23 estandartes) */
+function caeEstandarte23(e){
+  if(!B||!e) return;
+  B.estCaidos=B.estCaidos||[];
+  const item={x:e.x,y:e.y,side:e.side,f:e.f||'libre',mesh:null,picked:false};
+  if(!B.sim && V3.bat){
+    const b=V3.bat;
+    const g0=new THREE.Group;
+    const O=new Geo(0);
+    OBR.asta(O,lugarT(0,0,0),0,0,0,3.5);
+    g0.add(mallaObra(O),bandera3(0,3,0,item.f,.9,0));
+    g0.position.set(pX(e.x),pY(e.x,e.y),pZ(e.y));
+    g0.rotation.set(1.2,0,0);
+    b.g.add(g0);
+    item.mesh=g0;
+  }
+  B.estCaidos.push(item);
+}
+function estandartesTick23(dt){
+  if(!B||B.over) return;
+  const drops=B.estCaidos; if(!drops||!drops.length) return;
+  for(const d of drops){
+    if(d.picked) continue;
+    let best=null,bd=1e9;
+    for(const u of B.u){
+      if(u.dead||u.rout||u.side!==d.side) continue;
+      if(u._est23) continue;
+      if(u.k&&T[u.k]&&T[u.k].con=='mando') continue;
+      const dist=hyp(u.x-d.x,u.y-d.y);
+      if(dist<90 && dist<bd){ bd=dist; best=u; }
+    }
+    if(best){
+      d.picked=true;
+      d.carrier=best;
+      best._est23=true;
+      best._estF=d.f;
+      if(d.mesh && V3.bat){ try{V3.bat.g.remove(d.mesh)}catch(e){} d.mesh=null; }
+      B.mor[best.side]=Math.min(110,(B.mor[best.side]||0)+6);
+      if(!B.sim){ try{letra(best,'¡Estandarte alzado!','#ffe2a0')}catch(e){}; try{aviso(best.side?'Recogen su estandarte':'¡Recogen el estandarte!')}catch(e){} }
+    }
+  }
+}
+function pintaEst23(){
+  const b=V3.bat; if(!b||!B) return;
+  for(const u of B.u){
+    if(u.dead||u.pl||!u._est23) continue;
+    if(!u.est3){
+      const g0=new THREE.Group,O=new Geo(0);
+      OBR.asta(O,lugarT(0,0,0),0,0,0,3.5);
+      g0.add(mallaObra(O),bandera3(0,3,0,u._estF||u.f,.9,0));
+      b.g.add(u.est3=g0);
+      (b.ests=b.ests||[]).push(u);
+    }
+    const a=PI/2-u.a,c=Math.cos(a),s=Math.sin(a);
+    u.est3.visible=!(u.r3&&u.r3.fi<0);
+    u.est3.position.set(pX(u.x)-s*.32,pY(u.x,u.y,u.mz||0)+.02,pZ(u.y)-c*.32);
+    u.est3.rotation.set(.05,PI/2-(TC.on?TC.a:V3.a),0);
+  }
+}
+{const v=pintaEst;pintaEst=function(){v();try{pintaEst23()}catch(e){}};}
+{const v=die;die=function(e,from){const was=e&&e.dead;const r=v(e,from);try{if(!was && e && e.dead && B && (((e.k&&T[e.k]&&T[e.k].con=='mando')||e._est23))){if(e._est23)e._est23=false;caeEstandarte23(e,from);}}catch(err){}return r;};}
 const batalla3D23=batalla3D;
 batalla3D=function(dtR){try{fuego23(Math.min(.1,Math.max(0,dtR||0)))}catch(e){}return batalla3D23(dtR)};
