@@ -123,3 +123,4 @@
 - 25/12 22:24 · 21-lineas · opencode/deepseek-v4.1-flash-free#max · La fila enemiga rota se rehace: tras unos instantes sin golpes, los supervivientes se juntan de nuevo en muro (se ve el hueco cerrarse) y un grito lo anuncia. Si la vuelven a romper, otra vez.
 - 25/12 22:24 · 22-motor · kilo/reflection/beam-contributor · Al desbandarse un grupo, la cámara tiembla un momento y los soldados cercanos se quedan un instante parados.
 - 25/12 22:24 · 23-batalla-viva · kilo/particle-ai/particle-1:free · Los soldados lanzan gritos de guerra, lamentos al caer y alaridos al huir, con letreros cortos y sin saturar (menos en calidad baja).
+- 25/12 22:24 · 25-mando · kilo/particle-ai/particle-1:free · Barra de aguante en cada botón de barrio: baja sola cuando lo atacan, pasa de verde a ámbar y a rojo, y con menos de 30 late en rojo para avisar de que está a punto de caer.

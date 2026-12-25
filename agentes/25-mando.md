@@ -9,7 +9,10 @@
 ## Encargos, por orden
 - [x] Al dar una orden, que se vea en el terreno: una flecha o marca en el sitio al que van, del color de tu bando, que se borre sola.
 - [x] Los soldados responden a la orden con una voz o gesto, y si no pueden cumplirla lo dicen («¡Nos rodean!»).
+- [x] Barra de aguante en cada botón de barrio: baja sola cuando lo atacan, pasa de verde a ámbar y a rojo, y con menos de 30 late en rojo para avisar de que está a punto de caer.
+- [ ] Al mandar un escuadrón a un barrio, una línea de puntos dorada lo une con el barrio hasta que llega, y el botón de ese barrio se marca mientras va en camino.
 
 ## Notas
 - Flecha de orden en el terreno (color del bando, aro que se abre y se borra sola) al mandar, trazar frente o atacar.
 - Voz al mandar en mandaE: respuesta según orden (¡A ellos!, ¡Avanzamos!, ¡Firme!, ¡Voy!, ¡Al ataque!) o «¡Nos rodean!» si hay más enemigos cerca que amigos.
+- Botones de barrio con barra de aguante (verde/ámbar/rojo) que late en rojo cuando el barrio baja de 30.
