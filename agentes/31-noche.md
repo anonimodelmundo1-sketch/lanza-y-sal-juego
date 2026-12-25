@@ -1,7 +1,7 @@
 # Agente 31: La noche de los pozos, la base
 
 ## Misión del gran salto (va primero)
-- [ ] Construye la base de «La noche de los pozos»: una batalla de noche por actos, en la que el resto del equipo enganchará sus piezas. Tiene que cumplir todo el contrato del apartado «El gran salto» de AGENTS.md y los puntos de «Qué tiene que hacer», aquí debajo.
+- [x] Construye la base de «La noche de los pozos»: una batalla de noche por actos, en la que el resto del equipo enganchará sus piezas. Tiene que cumplir todo el contrato del apartado «El gran salto» de AGENTS.md y los puntos de «Qué tiene que hacer», aquí debajo.
 
 ## Tus archivos (no toques otros)
 - src/43-la-noche-de-los-pozos.js
@@ -25,3 +25,4 @@
 Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, por ejemplo, pueden estar cogidos.
 
 ## Notas
+- Base de «La noche de los pozos» hecha: botón en el menú, cinco actos con oleadas, carteles en cola, barrios y pozo que se pierden, jefe final y resultado; pasa la prueba completa.
