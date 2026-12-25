@@ -8,8 +8,8 @@
 
 ## Encargos, por orden
 - [x] Al dar una orden, que se vea en el terreno: una flecha o marca en el sitio al que van, del color de tu bando, que se borre sola.
-- [ ] Los soldados responden a la orden con una voz o gesto, y si no pueden cumplirla lo dicen («¡Nos rodean!»).
+- [x] Los soldados responden a la orden con una voz o gesto, y si no pueden cumplirla lo dicen («¡Nos rodean!»).
 
 ## Notas
 - Flecha de orden en el terreno (color del bando, aro que se abre y se borra sola) al mandar, trazar frente o atacar.
-- Noche de los pozos: barra lateral Horno/Arrieros/Huertas/Pozo con teclas F1-F4 y puntero táctil; manda al escuadrón más cercano con marca en el suelo y parpadea el atacado.
+- Voz al mandar en mandaE: respuesta según orden (¡A ellos!, ¡Avanzamos!, ¡Firme!, ¡Voy!, ¡Al ataque!) o «¡Nos rodean!» si hay más enemigos cerca que amigos.

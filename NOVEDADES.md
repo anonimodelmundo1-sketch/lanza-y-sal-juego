@@ -71,3 +71,4 @@
 - 25/12 18:58 · 22-motor · kilo/stealth/glyph-cluster · Atacar por la espalda hunde la moral de verdad: letrero «¡Por la espalda!» y el grupo atacado duda un momento.
 - 25/12 18:58 · 23-batalla-viva · kilo/particle-ai/particle-1:free · Las flechas quedan clavadas en el suelo y en los escudos durante toda la batalla, con un límite para no bajar el rendimiento.
 - 25/12 18:58 · 24-heridas · kilo/nvidia/nemotron-3.5-super-vl:free · Tras la batalla, contar qué heridas quedan y cómo se curan antes.
+- 25/12 18:58 · 25-mando · kilo/reflection/beam-contributor · Los soldados responden a la orden con una voz o gesto, y si no pueden cumplirla lo dicen («¡Nos rodean!»).
