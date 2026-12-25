@@ -239,3 +239,34 @@ const CEV={
  lope:[['El pozo que me mandaron cegar. Había once personas. Las conté por las voces.','El oficial que dio la orden sigue en Almagra. Come bien. Duerme bien.'],[['Haremos que se sepa',()=>{S.rel.ocre-=8;S.fama+=10;S.sk.monta++;return'Lope dicta once nombres y los clavas en la puerta de cada posada. Fama +10, Monta +1. A la Liga no le hace gracia.'}],['Déjalo ir, Lope',()=>{S.co.lope.pz=1;S.sk.vigor++;return'Tarda mucho en contestar. «Lo intento cada noche.» Desde entonces duerme un poco más. Vigor +1.'}]]],
  casilda:[['He revisado las cuentas. Alguien de la compañía sisa: tres doblas al día, siempre tres.','Sé quién es. Manda el dinero a su madre.'],[['Subirle la paga tres doblas',()=>{S.animo=6;S.sk.trato++;return'Casilda lo apunta como «gastos de higiene moral». Trato +1.'}],['Que lo devuelva',()=>{S.coin+=60;return'Vuelven 60 doblas a la caja. También vuelve el silencio en la cena.'}]]]};
 addEventListener('load',()=>{const v=encounter;encounter=function(p){if(p.k=='negra'&&S.hist.c==3&&!S.hist.negra&&!p.cv)return escenaCaravana(p);return v(p)}});
+
+/* ---------- la vuelta de Yago, aguador ---------- */
+function escenaYago26(){
+  const h=S.hist,nd=h.nocheDec,ag=h.aguador;
+  const pre=ag=='justo'?'Me curaste el hombro y me juraste justicia. La justicia llegó en forma de sayones muertos.':ag=='generoso'?'Tus veinte doblas me compraron este carro. Sigue rodando, mira.':ag=='astuto'?'Te dije lo de la sal negra y acerté. Por eso vengo a ti y no al concejo.':'';
+  const tx={
+    abierto:'Con el pozo abierto no vendo un cántaro ni a forasteros. Tengo carro, tengo oficio y no tengo sed que apagar. Dime qué hago conmigo.',
+    tasa:'El pozo ya tiene dueño y tasa. Yo sé llenar cántaros sin que corra más agua de la cuenta. Dime si cobro yo o cobra otro.',
+    acoger:'Duermen tantos junto al pozo que el cubo ya no llega a todos. Yo puedo repartirlo por turnos, sin puñaladas.',
+    hondo:'Se fueron los del barrio a Pozo Hondo y el pozo de aquí quedó sin quien entienda de norias. Yo entiendo.',
+    muralla:'Medio barrio apila piedras por un cántaro. Si el agua se cobra, que sea una vez y con cuenta clara; yo llevo la cuenta.',
+    'agua-hondo':'Las cubas de Pozo Hondo entran bien. Pongo codo y boca de noria para que no se derrame un trago.',
+    cisterna:'La cisterna de la Balanza dura lo que dure el recibo. Yo sé de pozos, no de cisternas ajenas.',
+    aljibes:'Con dos dedos de agua por familia, el que reparte tiene que tener la mano firme. Yo la tengo.'
+  }[nd]||'El pozo de El Cruce me dio de comer veinte años. Quiero seguir en él, pero no como antes.';
+  habla(GEN.aguador,[...(pre?[pre]:[]),tx],[
+    ['Nombrarlo guardián del pozo',()=>eligeYago26('guarda','El concejo te da la llave y una vara. Yago pone una tablilla en el brocal: horas de agua para cada casa.')],
+    ['Que cobre tasa a los forasteros',()=>eligeYago26('tasa','Yago instala un cepo junto al brocal. Los de fuera pagan; los de casa, a medias. La bolsa pesa más y las miras, menos.',()=>{S.coin+=60;S.rel.libre=Math.max(-100,(S.rel.libre||0)-4)})],
+    ['Que coja la lanza',()=>eligeYago26('soldado','Yago deja el carro a su cuñado y se alista. Parte leña mojada como quien llena cántaros: despacio y sin que sobre un golpe.',()=>suma(S.army,'infante')),()=>size(S.army)>=cap()]
+  ]);
+}
+function eligeYago26(k,txt,fn){
+  S.hist.yagoDec26=k;if(fn)fn();else{S.fama+=6;S.rel.libre=Math.min(100,(S.rel.libre||0)+6)}save();
+  log({guarda:'Yago guarda el pozo de El Cruce',tasa:'Yago cobra el agua de fuera',soldado:'Yago deja el carro y se alista'}[k]);
+  habla(GEN.aguador,[txt],[['Seguir camino',closeP]]);
+}
+const yagoEco26=()=>({guarda:'En El Cruce el brocal tiene guardián: un aguador que reparte el agua por horas y no por bolsas.',tasa:'En El Cruce el agua de fuera paga tasa; el aguador que la cobra no se sonríe al darla.',soldado:'Tu aguador cambió el carro por la lanza; dicen que golpea como quien parte leña mojada.'}[S?.hist?.yagoDec26]||'');
+addEventListener('load',()=>{
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=7&&h.nocheDec&&!h.yagoDec26){escenaYago26();return true}return false};
+  const d=dichoUlpiano;dichoUlpiano=function(){const e=yagoEco26();return d()+(e?' '+e:'')};
+});
