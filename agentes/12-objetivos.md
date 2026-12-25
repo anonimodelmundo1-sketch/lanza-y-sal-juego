@@ -8,9 +8,9 @@
 
 ## Encargos, por orden
 - [x] El objetivo de la batalla se anuncia grande al empezar y luego queda pequeño arriba, con su progreso.
-- [ ] Los veteranos con nombre gritan una frase propia al entrar en combate y al caer.
+- [x] Los veteranos con nombre gritan una frase propia al entrar en combate y al caer.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
 - 12: el objetivo sale en un cartel grande 5 s al empezar y queda bajo la barra de tropas con barra de progreso, valor y segundos/vida.
-- 12: en «barrios», ocho vecinos corren a las brechas y al pozo; los enemigos cercanos los persiguen, cada llegada da +4 de moral, se ve `vecinos X/8` en el marcador y en el resultado.
+- 12: veteranos gritan frase propia al entrar (VFE) y al caer (VFC); guardadas en S.vt fr/fc.
