@@ -55,16 +55,16 @@ BANDAS.push(['Piratas de la ría',1,{pirata:.5}],['Cuatreros',3,{cuatrero:.4}],[
 /* ---------- jefes con nombre: cada uno, su maña y su botín ---------- */
 const jefeT=(n,x,k)=>Object.assign({n,jefe:1,hero:1,per:1.05,bl:.5,cd:.95,arm:16,spd:104,reach:66,p:12,hp:260,dmg:38,dt:'c'},x,{k:Object.assign({t:'malla',h:2,piel:1},k)});
 Object.assign(T,{
- j_garduna:jefeT('La Garduña',{hp:190,dmg:30,arm:8,spd:130,reach:54,cd:.6,con:'acecha',ven:1,p:9},{t:'cuero',h:0,w:'espada',mujer:1,pelo:'#1d1412',capa:'#2b2230',tin:'#332a3a'}),
- j_molino:jefeT('Ramiro Muela, el Molino',{hp:380,dmg:54,arm:14,spd:84,reach:84,cd:1.5,dt:'g',con:'quiebra',bl:.1},{t:'laminas',h:-1,w:'maza',barba:'#3b2417'}),
- j_tuerta:jefeT('Oria la Tuerta',{hp:200,dmg:46,dt:'p',arm:10,reach:50,cd:1.1,rng:760,am:60,pr:'flecha',con:'veneno'},{t:'cuero',h:1,w:'arco',mujer:1,pelo:'#a34d22'}),
- j_fraile:jefeT('Fray Cenizo',{hp:320,dmg:42,dt:'g',arm:9,reach:70,con:'furia',bl:.3},{t:'cuero',h:-1,w:'mangual',barba:'#8b857f',tin:'#5a5148',capa:'#d8cdb8'}),
- j_centauro:jefeT('El Centauro',{hp:240,dmg:46,dt:'p',arm:20,spd:232,reach:108,m:260,p:15,cd:1.05},{t:'laminas',h:3,w:'lanza',co:0,b:1,capa:'#a11f36'}),
- j_gemela:jefeT('Dos Filos',{hp:230,dmg:40,arm:12,spd:120,reach:72,cd:.62,con:'duelo',bl:.75,per:1.25},{t:'malla',h:1,w:'alfanje',capa:'#c9a24a'}),
- j_corona:jefeT('El Rey Sin Corona',{hp:440,dmg:50,arm:24,spd:108,reach:90,p:20,con:'barre',per:1.15},{t:'laminas',h:3,w:'montante',capa:'#d6a52e',barba:'#3b2417'}),
- j_hielo:jefeT('Ragna Rompequillas',{hp:420,dmg:52,arm:18,spd:112,reach:82,p:20,con:'furia',per:1.1},{t:'malla',h:2,w:'hacha',mujer:1,pelo:'#c89b5a',capa:'#93a6dc'}),
- j_profeta:jefeT('El Profeta de Ceniza',{hp:400,dmg:46,dt:'g',arm:14,spd:104,reach:76,p:20,con:'mando',per:1.05},{t:'laminas',h:-1,w:'maza',barba:'#8b857f',tin:'#d8cdb8',capa:'#e8ddcb'}),
- j_albacea:jefeT('La Albacea',{hp:380,dmg:44,arm:22,spd:118,reach:70,cd:.72,p:20,con:'duelo',ven:1,per:1.25},{t:'laminas',h:4,w:'espada',mujer:1,tin:'#26272e',capa:'#7a1f2d'})});
+ j_garduna:jefeT('La Garduña',{hp:190,dmg:30,arm:8,spd:130,reach:54,cd:.6,con:'acecha',ven:1,p:9,frase:{i:'Ya os tengo en la mira.',c:'No esperaba un corte aquí.'}},{t:'cuero',h:0,w:'espada',mujer:1,pelo:'#1d1412',capa:'#2b2230',tin:'#332a3a'}),
+ j_molino:jefeT('Ramiro Muela, el Molino',{hp:380,dmg:54,arm:14,spd:84,reach:84,cd:1.5,dt:'g',con:'quiebra',bl:.1,frase:{i:'A romper rodillas.',c:'La rueda se ha detenido.'}},{t:'laminas',h:-1,w:'maza',barba:'#3b2417'}),
+ j_tuerta:jefeT('Oria la Tuerta',{hp:200,dmg:46,dt:'p',arm:10,reach:50,cd:1.1,rng:760,am:60,pr:'flecha',con:'veneno',frase:{i:'Desde donde no me ven.',c:'La vista me falla.'}},{t:'cuero',h:1,w:'arco',mujer:1,pelo:'#a34d22'}),
+ j_fraile:jefeT('Fray Cenizo',{hp:320,dmg:42,dt:'g',arm:9,reach:70,con:'furia',bl:.3,frase:{i:'Penitencia os espera.',c:'Perdonad...'}},{t:'cuero',h:-1,w:'mangual',barba:'#8b857f',tin:'#5a5148',capa:'#d8cdb8'}),
+ j_centauro:jefeT('El Centauro',{hp:240,dmg:46,dt:'p',arm:20,spd:232,reach:108,m:260,p:15,cd:1.05,frase:{i:'Ninguna yegua se me escapa.',c:'Caigo... del caballo.'}},{t:'laminas',h:3,w:'lanza',co:0,b:1,capa:'#a11f36'}),
+ j_gemela:jefeT('Dos Filos',{hp:230,dmg:40,arm:12,spd:120,reach:72,cd:.62,con:'duelo',bl:.75,per:1.25,frase:{i:'Uno por cada uno.',c:'También a mí, después de rendirme.'}},{t:'malla',h:1,w:'alfanje',capa:'#c9a24a'}),
+ j_corona:jefeT('El Rey Sin Corona',{hp:440,dmg:50,arm:24,spd:108,reach:90,p:20,con:'barre',per:1.15,frase:{i:'Sin corona, pero con filo.',c:'El trono era de otro.'}},{t:'laminas',h:3,w:'montante',capa:'#d6a52e',barba:'#3b2417'}),
+ j_hielo:jefeT('Ragna Rompequillas',{hp:420,dmg:52,arm:18,spd:112,reach:82,p:20,con:'furia',per:1.1,frase:{i:'Rompequillas no perdona.',c:'El hielo se rompe.'}},{t:'malla',h:2,w:'hacha',mujer:1,pelo:'#c89b5a',capa:'#93a6dc'}),
+ j_profeta:jefeT('El Profeta de Ceniza',{hp:400,dmg:46,dt:'g',arm:14,spd:104,reach:76,p:20,con:'mando',per:1.05,frase:{i:'La ceniza os cubrirá.',c:'No profetizaba esto.'}},{t:'laminas',h:-1,w:'maza',barba:'#8b857f',tin:'#d8cdb8',capa:'#e8ddcb'}),
+ j_albacea:jefeT('La Albacea',{hp:380,dmg:44,arm:22,spd:118,reach:70,cd:.72,p:20,con:'duelo',ven:1,per:1.25,frase:{i:'Vengo por lo que os queda.',c:'Heredero... no soy.'}},{t:'laminas',h:4,w:'espada',mujer:1,tin:'#26272e',capa:'#7a1f2d'})});
 const JEFES={garduna:{l:'ha vaciado tres postas en un mes',u:'u_colmillo',a:{degollador:.4,bandido:.5}},molino:{l:'cobra peaje rompiendo rodillas',u:'u_muela',a:{quebrantahuesos:.3,mangualero:.2,bandido:.4}},tuerta:{l:'mata a los correos desde donde nadie la ve',u:'u_tejo',a:{hondero:.3,arquerolargo:.2,bandido:.4}},fraile:{l:'quema graneros y lo llama penitencia',u:'u_letania',a:{penitente:.4,monje:.25,campesino:.2}},centauro:{l:'roba yeguadas enteras a plena luz',u:'u_cometa',a:{cuatrero:.4,batidor:.3,jabalinero:.15}},gemela:{l:'ha matado a once en duelo, y a dos después de rendirse',u:'u_gemela',a:{espadachin:.35,veterano:.15,bandido:.4}}};
 
 /* ---------- armas y pertrechos ---------- */
