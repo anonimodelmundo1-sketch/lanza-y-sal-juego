@@ -24,3 +24,4 @@
 - 25/12 15:01 · 11-siglo · kilo/particle-ai/particle-1:free · Al cambiar de estación, un aviso corto con lo que cambia: caminos, comida y precios.
 - 25/12 15:02 · 12-objetivos · kilo/particle-ai/particle-1:free · El objetivo de la batalla se anuncia grande al empezar y luego queda pequeño arriba, con su progreso.
 - 25/12 15:02 · 13-escudero · kilo/particle-ai/particle-1:free · El escudero avisa una vez cuando estés malherido o sin aliento, con una frase útil.
+- 25/12 15:02 · 14-linaje · kilo/particle-ai/particle-1:free · La casa fuerte enseña cuál es la siguiente mejora más útil y por qué.

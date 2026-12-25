@@ -12,10 +12,22 @@ const CAS={muro:['Cerca y torre',260,'Los tuyos la defienden con ventaja'],barr:
 const casaN=()=>S?.casa?Object.values(S.casa.b).reduce((a,x)=>a+x,0):0,cB=k=>S?.casa?.b[k]||0,casaCap=()=>8+cB('barr')*9,casaP=()=>TW[S.casa.i],enCasa=()=>S.casa&&hyp(S.x-casaP().x,S.y-casaP().y)<130;
 const costeC=k=>Math.round(CAS[k][1]*(1+cB(k)*.9)/10)*10,rentaC=()=>casaN()*4+cB('arca')*12-Math.round(Object.entries(S.casa.ga).reduce((a,[k,u])=>a+(T[k].sal||4)*u.n,0)*.35);
 function casaFunda(i){if(S.casa||S.coin<600)return;S.coin-=600;S.casa={i,b:{muro:0,barr:0,patio:0,fragua:0,cuadra:0,capilla:0,granero:0,arca:0},ga:{},g:0,d:S.day,px:S.day+RI(16,24)};S.fama+=5;snd('madera');log(`Compras cuatro paredes y un pozo a las afueras de ${TW[i].n}. Es tu casa`);save();pCasa()}
+function mejora7(){const c=S.casa,b=c.b,L=Object.keys(CAS).filter(k=>b[k]<3);if(!L.length)return null;const ga=size(c.ga),cc=casaCap();
+ const p={muro:c.at?100:24+b.muro*3,barr:ga>=cc-1?85-b.barr*5:16+b.barr*4,patio:10+8*Object.keys(c.ga).filter(k=>T[k].up?.length).length+b.patio*3,fragua:38+b.fragua*4,cuadra:24+b.cuadra*4,capilla:30+b.capilla*4,granero:14+b.granero*3,arca:36+b.arca*4};
+ const k=L.sort((x,y)=>p[y]-p[x])[0];
+ const por={muro:c.at?'Vienen a por ella: la cerca decide cuánta ventaja tienen los tuyos al defender':'Cada nivel de la cerca da ventaja a quien defiende la casa',
+  barr:`En casa caben ${cc} y ya se guardan ${ga}: sin dormitorio no entra nadie más`,
+  patio:'Los que viven aquí ascienden de nivel sin pisar una batalla',
+  fragua:'Toda tu tropa pega un 2 % más por nivel',
+  cuadra:'Viajas un 3 % más rápido por nivel',
+  capilla:'Da 2 de moral por nivel, y aquí te curan antes',
+  granero:'Guarda grano para ti cada semana',
+  arca:'Cobras 12 doblas más al día y lees más deprisa'}[k];
+ return{k,por}}
 function pCasa(){const c=S.casa,t=casaP(),ga=size(c.ga);let h=`<p class="lead">${casaN()<4?'Cuatro paredes, un pozo y un perro que ya estaba.':casaN()<12?'Hay humo en la chimenea y alguien discute por una gallina. Va siendo una casa.':'Los viajeros preguntan de quién es. Eso antes no pasaba.'}</p><p>Guardan la casa ${ga?`${ga} de ${casaCap()}: ${listArmy(c.ga)}`:'el perro y la buena voluntad'}. Cuentas de la casa: ${rentaC()>=0?'+':'−'}${Math.abs(rentaC())} al día.${c.at?` <b class="bad">${c.at.n} viene hacia aquí con ${size(c.at.a)}. Llega ${c.at.d-S.day<=1?'mañana':`en ${c.at.d-S.day} días`}.</b>`:''}</p>`;
  if(c.g>0)h+=li('Grano en el granero',`${pl(c.g,'fardo','fardos')} guardados para ti`,bt('c7g','Cargarlo'));
  h+=li('Dormir en tu cama','Recuperas la vida, la mitad de los heridos y el buen humor',bt('c7d','Descansar hasta mañana'));
- h+=familiaH();h+='<h3>Obras</h3>'+Object.entries(CAS).map(([k,z])=>li(`${z[0]}${cB(k)?', nivel '+cB(k):''}`,z[2],cB(k)>=3?'<b>Terminado</b>':bt('c7o',`${cB(k)?'Ampliar':'Construir'} (${costeC(k)} doblas)`,k,S.coin<costeC(k)))).join('');
+ h+=familiaH();const m7=mejora7();h+='<h3>Obras</h3>'+(m7?`<p class="lead"><b>Lo que más te conviene ahora: ${CAS[m7.k][0]}${cB(m7.k)?', nivel '+cB(m7.k):''}.</b> ${m7.por}. Cuesta ${costeC(m7.k)} doblas.</p>`:'<p class="mute">No queda nada que construir: la casa está terminada.</p>')+Object.entries(CAS).map(([k,z])=>li(`${z[0]}${cB(k)?', nivel '+cB(k):''}`,z[2]+(m7?.k===k?' · lo más útil ahora':''),cB(k)>=3?'<b>Terminado</b>':bt('c7o',`${cB(k)?'Ampliar':'Construir'} (${costeC(k)} doblas)`,k,S.coin<costeC(k)))).join('');
  h+='<h3>Quién se queda</h3><p class="mute">Cobran un tercio de la soldada y defienden la casa si vienen a por ella.</p>'+(Object.keys(T).filter(k=>S.army[k]||c.ga[k]).map(k=>li(T[k].n,`contigo ${S.army[k]?.n||0}, en casa ${c.ga[k]?.n||0}`,bt('c7a','Dejar 1',k+',1',!S.army[k]||ga>=casaCap())+bt('c7a','Dejar 5',k+',5',!S.army[k]||ga>=casaCap())+bt('c7t','Llevar 1',k+',1',!c.ga[k]||size(S.army)>=cap())+bt('c7t','Llevar 5',k+',5',!c.ga[k]||size(S.army)>=cap()),'u|'+k)).join('')||'<p>No hay nadie a quien dejar.</p>');
  show('Tu casa',`Junto a ${t.n}`,h,true,pCasa,'t|'+c.i)}
 const pasaT=(a,b,k,n)=>{n=Math.min(n,a[k]?.n||0);const h=a[k]?.h||0;for(let i=0;i<n;i++)quita(a,k);if(n)suma(b,k,n);if(a[k])a[k].h=Math.min(h,a[k].n);return n};

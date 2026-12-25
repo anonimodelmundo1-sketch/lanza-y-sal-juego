@@ -7,8 +7,9 @@
 - src/30-casa-y-linaje-casa-fuerte.js
 
 ## Encargos, por orden
-- [ ] La casa fuerte enseña cuál es la siguiente mejora más útil y por qué.
+- [x] La casa fuerte enseña cuál es la siguiente mejora más útil y por qué.
 - [ ] Cada hijo tiene un rasgo que se nota al crecer, contado en una frase.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
+- Panel de casa: marca la obra más útil según defensa, capacidad y estado, con su motivo y coste.
