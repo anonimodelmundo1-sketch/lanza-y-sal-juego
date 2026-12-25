@@ -80,9 +80,24 @@ addEventListener('load',()=>{
   bt0(dt);
   if(B?.ns){const ns=B.ns;asegCron05(ns);ns.t05=(ns.t05||0)+dt;cron05Tick();if(B.over&&B.o?.noche&&!ns._cron05fin){ns._cron05fin=1;cron05Cierra(ns,!!B.win);}}
  };
- const sw=typeof show=='function'?show:null;
- if(sw)show=function(t,s,h,...z){
-  try{if(B?.ns?.cron&&/resultado|victoria|derrota|amanece|cruce/i.test(String(t)+' '+String(s))){cron05Cierra(B.ns,!!B.win);h=cron05Html(B.ns.cron)+h}else if(!B?.ns&&cron05Ult&&/resultado|victoria|derrota|amanecer|cruce/i.test(String(t)+' '+String(s))){h=cron05Html(cron05Ult)+h}}catch(e){}
-  return sw(t,s,h,...z);
- };
+  const sw=typeof show=='function'?show:null;
+  if(sw)show=function(t,s,h,...z){
+   try{if(B?.ns?.cron&&/resultado|victoria|derrota|amanece|cruce/i.test(String(t)+' '+String(s))){cron05Cierra(B.ns,!!B.win);h=cron05Html(B.ns.cron)+h}else if(!B?.ns&&cron05Ult&&/resultado|victoria|derrota|amanecer|cruce/i.test(String(t)+' '+String(s))){h=cron05Html(cron05Ult)+h}}catch(e){}
+   return sw(t,s,h,...z);
+  };
+  setTimeout(()=>{
+   if(typeof hudBatalla!='function')return;
+   const hb05=hudBatalla;let bar05=null,la05=null,lb05=null;
+   const fuerza05=side=>{let s=0;const U=B.u;for(let i=0;i<U.length;i++){const u=U[i];if(u.side==side&&!u.dead&&!u.rout)s+=(T[u.k]?.p||1)*u.hp/(u.max||1)}const R=B.rs?.[side]||[];for(let i=0;i<R.length;i++)s+=(T[R[i][0]]?.p||1)*(R[i][1]??1);return s};
+   hudBatalla=function(){
+    hb05();
+    if(!B)return;
+    const fa=fuerza05(0),fb=fuerza05(1),tot=Math.max(1,fa+fb),pa=100*fa/tot;
+    const u=$('fU');if(u){u.style.width=pa+'%';u.style.background='#6ea8dc';u.parentElement.style.background='#c96558'}
+    if(!bar05){const f=$('force');if(f&&!f.querySelector('.fz05')){bar05=document.createElement('div');bar05.className='fz05';bar05.style.cssText='display:flex;justify-content:space-between;font-size:11px;line-height:1.2;margin-top:2px;opacity:.92';la05=document.createElement('span');lb05=document.createElement('span');la05.style.color='#a9d4ff';lb05.style.color='#f2b0a6';lb05.style.textAlign='right';bar05.append(la05,lb05);f.appendChild(bar05)}}
+    if(!la05||!lb05){const f=$('force');if(f){la05=f.querySelector('.fz05 span');lb05=f.querySelector('.fz05 span:last-child')}}
+    if(la05)la05.textContent='Tu fuerza '+Math.round(fa);
+    if(lb05)lb05.textContent=Math.round(fb)+' su fuerza';
+   };
+  },0);
 });
