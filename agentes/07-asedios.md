@@ -11,10 +11,10 @@
 - [x] Los campamentos de sitio tienen hogueras y humo de noche, y crecen con los días de cerco.
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [x] Al romperse un trabuquete, su carcasa chamuscada sigue humeando y soltando brasas unos segundos, visible en la batalla.
-- [ ] Los campamentos de sitio, al anochecer, muestran un resplandor naranja en las hogueras que se ve desde lejos en el mapa.
+- [x] Los campamentos de sitio, al anochecer, muestran un resplandor naranja en las hogueras que se ve desde lejos en el mapa.
 ## Notas
 - La piedra del trabuquete al dar en el muro deja cráteres oscuros con grietas, lanza cascotes que botan y una nube de polvo de piedra; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - El trabuquete avisa en el suelo con un anillo rojo unos segundos antes del disparo y, al romperlo, suena cartel y sube la moral; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Los campamentos de sitio encienden hogueras con llamas y humo oscuro al anochecer, y cada día de cerco suman una hoguera y una tienda más; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Al caer una piedra cercana sale aviso "¡Piedra al aire! ¡Apartaos!"; al iniciar batalla con trabuquetes se avisa de buscar la marca y derribarlos, y al romperlo los aliados cercanos vitorean; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
-- Al romperse un trabuquete, su carcasa chamuscada humea y suelta brasas que se apagan poco a poco; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- Al anochecer los campamentos de sitio pintan un halo naranja sobre su posición en el mapa, que crece con la noche; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).

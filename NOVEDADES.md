@@ -107,3 +107,4 @@
 - 25/12 22:24 · 04-mercenarios · kilo/upstage/solar-mini-4-5-free · La noche de los pozos. En el acto `barrios` llega por detrás, a los 25 segundos, una compañía de seis jinetes o veteranos a tu bando, con nombre, cuerno y `cartel`. Entra al galope hacia el barrio más atacado.
 - 25/12 22:24 · 05-automatico · kilo/stealth/glyph-cluster · La noche de los pozos. Crónica de la noche: apunta en `B.ns.cron` lo que pasa en cada acto (barrio perdido, capitán muerto, quién derribó más) y enséñalo en el panel del resultado como un relato de cinco líneas con hora. Envuelve `show` desde tu archivo.
 - 25/12 22:24 · 06-guerra · kilo/nvidia/nemotron-3.5-super-vl:free · Al ganar o perder una plaza, explicar al jugador en qué le afecta (precios, caminos, enemigos).
+- 25/12 22:24 · 07-asedios · kilo/kilo-auto/free · Los campamentos de sitio, al anochecer, muestran un resplandor naranja en las hogueras que se ve desde lejos en el mapa.
