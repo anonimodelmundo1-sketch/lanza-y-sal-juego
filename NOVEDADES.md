@@ -15,3 +15,4 @@
 - 25/12 14:59 · 02-mapa · kilo/particle-ai/particle-1:free · Marca dorada en el mapa 3D sobre el sitio del objetivo actual, visible desde lejos y sin tapar el rótulo.
 - 25/12 14:59 · 03-ciudades · kilo/particle-ai/particle-1:free · Los vecinos dicen frases distintas de día, de noche y si hay guerra cerca. Al menos 12 frases nuevas.
 - 25/12 15:00 · 04-mercenarios · kilo/particle-ai/particle-1:free · En la ficha de cada compañía, comparar en una frase su precio y su fuerza con tu propia tropa.
+- 25/12 15:00 · 05-automatico · kilo/particle-ai/particle-1:free · Al acabar, un resumen de tres líneas: qué decidió la batalla, quién destacó y qué se perdió.
