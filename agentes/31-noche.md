@@ -1,6 +1,7 @@
 # Agente 31: La noche de los pozos, la base
 
 ## Fallos vistos al jugar (van los primeros)
+- [ ] Se gana con 4 de los tuyos contra 31 enemigos y el jugador muerto, sin haber tocado nada. Si el jugador cae y quedan pocos de los tuyos, la noche se pierde. El resultado debe decir claro si has ganado o perdido.
 - [ ] Se gana sin tocar nada, tres veces de tres, y con 29 enemigos aún en pie. Al caer el capitán, los que quedan deben huir a la vista antes del final, y un jugador que no hace nada tiene que perder barrios y la batalla. Los barrios deben correr peligro de verdad desde el acto `muro`.
 - [ ] Los carteles se quedan encima del resultado al terminar. Vacía la cola y escóndelos en `endBattle`. Y si se juntan varios, que no salga «Arden los barrios» cuando ya está amaneciendo.
 - [ ] En el marcador, los barrios salen como «100 · 100 · 100»: pon el nombre de cada uno y resalta el que están atacando.

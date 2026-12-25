@@ -1,5 +1,8 @@
 # Agente 29: Paisaje y luz
 
+## Fallos vistos al jugar (van los primeros)
+- [ ] En la noche de los pozos, a veces una palmera enorme queda pegada al jugador al empezar y tapa media pantalla. Deja libre de árboles, rocas y casas la zona donde empieza el jugador, el pozo y el camino a las tres brechas.
+
 ## Misión del gran salto (va primero)
 - [x] La noche de los pozos. Los barrios existen: tres grupos de casas con ventanas encendidas detrás de cada brecha (sitios en `B.ns.bar`, usa `OBR.casa`), sin estorbar el paso. En el acto `amanece`, el cielo pasa de noche a alba en unos segundos.
 
