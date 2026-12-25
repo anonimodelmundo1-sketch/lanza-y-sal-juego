@@ -99,3 +99,29 @@ function ponerShow24(){
     return v(t,s,h,...z);
   };
 }
+/* Tras la batalla: las heridas que quedan y los días que tardan en curar */
+{
+  const v = endBattle;
+  endBattle = function(win, flee){
+    let her = null;
+    if (RH() && P && P.her){
+      const b = P.her.b||0, p = P.her.p||0, cu = curaL();
+      if (b > .12 || p > .12) her = {b, p, cu};
+    }
+    const r = v(win, flee);
+    if (her){
+      const box = document.querySelector('#pn .res');
+      if (box){
+        const L = [];
+        if (her.p > .12) L.push(`cojeas (${pl(Math.ceil(her.p/her.cu),'día','días')})`);
+        if (her.b > .12) L.push(`brazo herido (${pl(Math.ceil(her.b/her.cu),'día','días')})`);
+        if (L.length){
+          const d = document.createElement('div');
+          d.innerHTML = `<div class="her24fin"><b>Te quedan:</b> ${L.join(' y ')}.</div>`;
+          box.append(d);
+        }
+      }
+    }
+    return r;
+  };
+}
