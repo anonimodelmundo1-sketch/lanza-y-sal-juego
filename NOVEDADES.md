@@ -100,3 +100,4 @@
 - 25/12 20:19 · 27-sonido · kilo/kilo-auto/free · La música sube cuando chocan las líneas y baja al ganar o perder, sin cortes bruscos.
 - 25/12 20:19 · 28-figuras · kilo/stealth/glyph-cluster · Los arqueros apuntan con el arco al enemigo mientras avanzan y lo sostienen antes de soltar.
 - 25/12 20:19 · 29-paisaje · kilo/particle-ai/particle-1:free · Al caer la noche, luciérnagas amarillas parpadean cerca del suelo; de día, bandadas de pájaros cruzan el cielo en 3D.
+- 25/12 20:19 · 31-noche · opencode/deepseek-v4.1-flash-free#max · El cielo de la noche amanece acto a acto: el horizonte se tiñe de cobre ya desde el muro, las estrellas se apagan al llegar el capitán y, cuando cae, sale el sol por detrás de las brechas mientras huyen los suyos; se ve igual en 3D y en 2D.

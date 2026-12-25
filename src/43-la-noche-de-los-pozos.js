@@ -14,8 +14,39 @@ const OLEAS31 = {
   barrios: [['batidor', 4], ['sayon', 4], ['bandido', 4], ['tinajero', 2], ['virote', 3]],
   capitan: [['sayon', 4], ['virote', 3], ['guardia', 3]]
 };
+/* la noche se acorta: cada acto es un tramo de la madrugada, del cielo cerrado al alba */
+const ALBA31 = {
+  antorchas: [4.1, 4.6],
+  muro: [4.6, 5.05],
+  barrios: [5.05, 5.5],
+  capitan: [5.5, 5.98],
+  amanece: [6.08, 6.32]
+};
 const FNS31 = [];
 let cq31 = [], cvis31 = 0, ct31 = 0;
+
+function hora31(ns) {
+  const a = ALBA31[ns.id] || ALBA31.antorchas;
+  return mix(a[0], a[1], cl(ns.t / 55, 0, 1));
+}
+
+/* el cielo y la luz de la batalla pasan del azul de la noche al cobre del alba */
+function cielo31(ns, fuerza) {
+  if (!B) return;
+  const h = hora31(ns), lim = B.v3 ? .015 : .07;
+  if (!fuerza && ns.h31 != null && Math.abs(h - ns.h31) < lim) return;
+  ns.h31 = h;
+  if (B.v3) {
+    if (typeof ponLuz != 'function' || typeof V3 == 'undefined' || !V3.ok || !V3.esc) return;
+    try { ponLuz(h, B.o.clima || 'claro', { env: false, nubes: .46, sue: B.T3?.B1?.sue }); } catch (e) {}
+  } else {
+    try {
+      luz(h);
+      const w = Math.round(B.w * .72);
+      B.bg = fondo(w, B.ar ? 'arena' : B.o.kind, h, B.tp == 'asalto' ? B.o.foe?.[0]?.f : B.tp == 'defensa' ? 'libre' : null);
+    } catch (e) {}
+  }
+}
 
 function alActo(f) {
   if (typeof f != 'function') return;
@@ -142,6 +173,7 @@ function creaNs31() {
     ui: 0
   };
   b.ns = ns;
+  cielo31(ns, 1);
   for (const id of ['muro', 'barrios', 'capitan']) {
     for (const [k, n] of OLEAS31[id]) for (let i = 0; i < n; i++) b.rs[1].push([k, 'balanza', 0]);
   }
@@ -200,6 +232,7 @@ function pasaActo() {
   ns.acto++;
   ns.id = ACTS31[ns.acto];
   ns.t = 0;
+  cielo31(ns, 1);
   cq31 = cq31.slice(-1);/* que no salgan carteles de actos ya pasados */
   ola31(ns.id);
   const c = CART31[ns.id];
@@ -232,6 +265,8 @@ function pasaActo() {
     ns.t += dt;
     ns.ui -= dt;
     if (ns.ui <= 0) { ns.ui = .25; pinta31(); }
+    ns.sky31 = (ns.sky31 || 0) - dt;
+    if (ns.sky31 <= 0) { ns.sky31 = 1.35; cielo31(ns); }
     ns.dt += dt;
     if (ns.dt >= .6) { ns.dt = 0; dano31(); }
     if (ns.id == 'capitan' && ns.cap && !ns.capDown && (ns.cap.dead || ns.cap.hp <= 0 || ns.cap.rout || !B.u.includes(ns.cap))) {
