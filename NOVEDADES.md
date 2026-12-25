@@ -7,3 +7,4 @@
 - 25/12 14:25 · 23-batalla-viva · opencode/deepseek-v4.1-flash-free#max · El polvo se acumula donde se pelea y se queda flotando; con calidad baja (`OPT.cal`), menos cantidad.
 - 25/12 14:26 · 24-heridas · kilo/reflection/beam-contributor · La herida se nota en el combate según dónde sea: cojera, brazo caído, visión borrosa en los bordes. Con un letrero corto que diga qué te pasa.
 - 25/12 14:26 · 25-mando · kilo/particle-ai/particle-1:free · Al dar una orden, que se vea en el terreno: una flecha o marca en el sitio al que van, del color de tu bando, que se borre sola.
+- 25/12 14:27 · 26-historia · kilo/stealth/glyph-cluster · Capítulo 1: escena propia del aguador asaltado junto a El Cruce. Se llega, se habla, se pelea y él da una pista sobre los pozos. Lo que elijas se guarda en la partida.
