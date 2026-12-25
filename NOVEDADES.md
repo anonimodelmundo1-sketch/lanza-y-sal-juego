@@ -6,3 +6,4 @@
 - 25/12 14:25 · 22-motor · kilo/particle-ai/particle-1:free · Ya existen `relevo`, `capCerca`, `mQuiebre` y las funciones de huida, pero están a medias. Compruébalas enteras, conéctalas a la batalla si algo no se llama, y haz que un grupo que huye se vea, se oiga (`snd('huida')`) y arrastre a los de al lado.
 - 25/12 14:25 · 23-batalla-viva · opencode/deepseek-v4.1-flash-free#max · El polvo se acumula donde se pelea y se queda flotando; con calidad baja (`OPT.cal`), menos cantidad.
 - 25/12 14:26 · 24-heridas · kilo/reflection/beam-contributor · La herida se nota en el combate según dónde sea: cojera, brazo caído, visión borrosa en los bordes. Con un letrero corto que diga qué te pasa.
+- 25/12 14:26 · 25-mando · kilo/particle-ai/particle-1:free · Al dar una orden, que se vea en el terreno: una flecha o marca en el sitio al que van, del color de tu bando, que se borre sola.
