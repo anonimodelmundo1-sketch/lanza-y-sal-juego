@@ -88,6 +88,44 @@ function decorado(b,T0,G0){const q=seeded((rnd()*1e6)|0),w=b.w,h=b.h,m=v=>v/ME,P
    else if(W1.br=='trabuquete'||hw<2.4){for(let i=0;i<(V3.q.post?60:26);i++){const X=x+(q()-.5)*7*(.4+q()),Zz=c+(q()-.5)*hw*2.5,e=.18+q()*.5;O.caja(0,0,0,e*1.6,e,e*1.1,{la:MU.sillar,c:[.95,.93,.9],den:.5,w:pw0,tr:(()=>{const M=rYXZ(q()*6,(q()-.5)*1.4,(q()-.5)*1.4),P=[X,T0.ay(X,Zz)+e*.16,Zz];return p=>v3.a(ap9(M,p),P)})()})}for(const k of[-1,1])for(let i=0;i<5;i++){const e=1.1-i*.15;OBR.caja(O,lugarT(x+(q()-.5)*.3,0,c+k*(hw+.1-i*.34)),0,-1,0,gr*(.9+q()*.2),1+H1*(.86-i*.19)+q()*.3,.5,MU.sillar,[.96,.95,.93],.32)}}
    else{/* puerta forzada por el ariete */for(const k of[-1,1])OBR.torre(O,x,0,c+k*(hw+2.3),0,{an:4.6,al:H1+4,C});const T1=lugarT(x,0,c);OBR.caja(O,T1,0,H1+.9,0,gr+.8,1.7,hw*2+.4,MU.sillar,[1.02,1.02,1.02],.4);O.sup(14,1,(u,v)=>{const a=u*PI,r=hw+.02;return[x+(v-.5)*(gr+.8),H1-1.1+Math.sin(a)*2.05,c-Math.cos(a)*r]},{la:MU.sillar,w:pw0,ru:3,rv:.8});for(const k of[-1,1]){const M=rYXZ(.35*k,-1.48,.12*k),P=[x+de*(2.6+k*.8),.22,c+k*1.4];O.caja(0,1.5,0,2.4,3,.14,{la:MU.tabla,c:[.6,.5,.42],den:.6,w:pw0,tr:p=>v3.a(ap9(M,p),P)})}G0.add(bandera3(x,H1+9.2,c-hw-2.3,f0,1.6,-.6),bandera3(x,H1+9.2,c+hw+2.3,f0,1.6,-.5))}}
   /* barrio detrás de la muralla */const nx=V3.q.post?5:3;for(let i=0;i<nx;i++)for(let j=-6;j<=6;j++){const X=x+de*(m(980)+i*10.5+q()*3),Zz=j*10.8+(q()-.5)*4;if(Math.abs(Zz)<m(h)/2-3&&X*de<m(w)/2*1-4&&(q()<.55||Math.abs(Zz)<9))continue;OBR.casa(O,X,al(X,Zz),Zz,(q()*4|0)*PI/2+(q()-.5)*.2,q,{C:q()<.4?C:null})}
+  /* barrios de El Cruce: tres grupos de casas con ventanas encendidas junto a cada brecha */
+  if(b.wall){const gaps=b.wall.gaps||[],bx=b.wall.x+(V3.q.post?560:560),baseGaps=gaps.length?gaps.slice(0,3):[[b.h*.3,b.h*.42],[b.h*.46,b.h*.58],[b.h*.62,b.h*.74]];for(let gi=0;gi<baseGaps.length;gi++){const g0=baseGaps[gi],cy=(g0[0]+g0[1])/2;for(let k=0;k<3;k++){const X=PX(bx+(gi-1)*30+(k-1)*11),Zz=PZ0(cy+(k%2?9:-9)*.9),ro=(k*.8+gi*.4)+(q()-.5)*.35;OBR.casa(O,X,al(X,Zz),Zz,ro,q,{C:q()<.5?C:null})}}}
+
+let amanece29Timer=null;
+function amanece29(){
+  if(amanece29Timer) return;
+  const t0=performance.now(), dur=2400;
+  const step=()=>{
+    const k=Math.min(1,(performance.now()-t0)/dur);
+    const h=22.5+k*8;
+    if(V3 && V3.L && V3.uC){
+      const L=horaLuz(h);
+      V3.L=L;
+      const u=V3.uC;
+      u.uCen.value.copy(L.cen);
+      u.uHor.value.copy(L.hor);
+      u.uBri.value.copy(L.bri);
+      u.uDir.value.copy(L.dir);
+      V3.u.uNoc.value=L.noc;
+      u.uNub.value=.42;
+      u.uCal.value=0;
+      const sue=V3.bat?.T?.B1?.sue||[.42,.31,.22];
+      u.uSue.value.set(...sue).multiplyScalar(mix(1,.16,L.noc));
+      for(const l of (V3.sol||[])){l.color.copy(L.luz);l.intensity=L.f}
+      V3.exp=L.exp;
+      if(!V3.q.post && V3.r) V3.r.toneMappingExposure=V3.exp;
+      V3.amb=L.amb*(L.noc>.5?.95:1);
+      for(const m of (V3.mats||[])) m.envMapIntensity=V3.amb;
+      const f=V3.esc?.fog;
+      if(f){f.color.copy(L.hor).lerp(L.cen,.12).multiplyScalar(.94);f.density=.0021}
+    }
+    if(k<1) amanece29Timer=requestAnimationFrame(step); else amanece29Timer=null;
+  };
+  step();
+}
+addEventListener('load',()=>{try{if(typeof alActo==='function')alActo((id,ns)=>{if(id==='amanece')amanece29();});}catch(e){}});
+  /* barrios de El Cruce: tres grupos de casas con ventanas encendidas junto a cada brecha */
+  if(b.wall){const gaps=b.wall.gaps||[],bx=b.wall.x+(V3.q.post?560:560),baseGaps=gaps.length?gaps.slice(0,3):[[b.h*.3,b.h*.42],[b.h*.46,b.h*.58],[b.h*.62,b.h*.74]];for(let gi=0;gi<baseGaps.length;gi++){const g0=baseGaps[gi],cy=(g0[0]+g0[1])/2;for(let k=0;k<3;k++){const X=PX(bx+(gi-1)*30+(k-1)*11),Zz=PZ0(cy+(k%2?9:-9)*.9),ro=(k*.8+gi*.4)+(q()-.5)*.35;OBR.casa(O,X,al(X,Zz),Zz,ro,q,{C:q()<.5?C:null})}}}
   /* alcázar al fondo */{const X=x+de*(m(w-W1.x)+34),T1=[X,al(X,0),0];for(const[a,c,e]of[[0,-13,11],[0,13,11],[9,0,17],[-4,0,8]])OBR.torre(O,T1[0]+de*a,T1[1],c,0,{an:e>12?9:6.4,al:e,C,ban:f0});OBR.caja(O,lugarT(...T1),de*4,-1,0,12,9,24,MU.sillar,[1,1,1],.4);G0.add(bandera3(T1[0]+de*9,T1[1]+21.6,0,f0,2.6,-.4))}}
  if(b.ar&&b.tp!='paseo'){/* palenque con gradas */const X=m(w)/2+.6,Z=m(h)/2+.4,V=[[-X,-Z],[X,-Z],[X,Z],[-X,Z]];for(let i=0;i<4;i++){const a=V[i],c=V[(i+1)%4];OBR.valla(O,[a[0],al(...a),a[1]],[c[0],al(...c),c[1]],1.25)}
   if(b.tp=='arena'){const P=[];for(const[s,ej]of[[1,0],[-1,0],[1,1],[-1,1]]){const L=(ej?m(h):m(w))*.94,o0=(ej?X:Z)+1.4;for(let k=0;k<4;k++){const T1=ej?lugarT(s*(o0+k*.95+.5),0,0,PI/2):lugarT(0,0,s*(o0+k*.95+.5));OBR.caja(O,T1,0,-.5,0,L,1.05+k*.55,.98,MU.tabla,[.9-.05*k,.84-.05*k,.76-.05*k],.6);const n=Math.floor(L/.82);for(let i=0;i<n;i++)if(q()<.72){const u=-L/2+.5+i*(L-1)/(n-1);P.push(ej?[s*(o0+k*.95+.62),.55+k*.55,u,s>0?-PI/2:PI/2]:[u,.55+k*.55,s*(o0+k*.95+.62),s>0?PI:0])}}
