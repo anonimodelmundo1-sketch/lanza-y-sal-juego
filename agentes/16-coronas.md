@@ -1,7 +1,7 @@
 # Agente 16: La Guerra de las Seis Coronas
 
 ## Misión del gran salto (va primero)
-- [ ] La noche de los pozos. Récords de la noche: medalla de bronce, plata u oro según barrios en pie, pozo, bajas y tiempo. Se guarda en `localStorage` (`lys-noche`, con try/catch), sale en el resultado y se ve en el botón del menú.
+- [x] La noche de los pozos. Récords de la noche: medalla de bronce, plata u oro según barrios en pie, pozo, bajas y tiempo. Se guarda en `localStorage` (`lys-noche`, con try/catch), sale en el resultado y se ve en el botón del menú.
 
 ## Tus archivos (no toques otros)
 - src/32-la-guerra-de-las-seis.js
@@ -14,3 +14,4 @@
 ## Notas
 - Resumen tras el turno rival: panel con tomas de tus plazas, ataques rechazados o perdidos, y coronas rivales con ejércitos en tus fronteras (w7Res16 en src/32-la-guerra-de-las-seis.js:50).
 - Primer turno: panel con las tres reglas de victoria y jugada recomendada (calcula el mejor ataque vecino según la fuerza).
+- Récords de La noche de los pozos: medalla bronce/plata/oro según barrios en pie, pozo, bajas y tiempo, guardada en `lys-noche` (try/catch), visible en el resultado y en el botón del menú (final de src/32-la-guerra-de-las-seis.js).

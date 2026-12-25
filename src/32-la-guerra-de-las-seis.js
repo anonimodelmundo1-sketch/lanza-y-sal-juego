@@ -72,3 +72,13 @@ Object.assign(X,{w7(){pCor()},w7n(f){if(COR[f])w7N(f)},w7c(){W7=w7L();w7s=null;w
  w7r(v){const[k,n0]=v.split(','),q=W7.tw[w7s],n=+n0,c=cos7(W7.me,k)*n;if(q.o!=W7.me||W7.oro[W7.me]<c||(q.r||0)+n>cup7(w7s))return;W7.oro[W7.me]-=c;suma(q.a,k,n);q.r=(q.r||0)+n;snd('moneda',.5);w7G();pW7()},
  w7t(f){const c=w7P(f);if(W7.oro[W7.me]<c)return;W7.neg=W7.t;const p=cl(.5+(plz(W7.me).length-plz(f).length)*.05-(W7.rot||0)*.15,.1,.85);if(rnd()<p){W7.oro[W7.me]-=c;W7.pz[[W7.me,f].sort().join('-')]=W7.t+3;w7D(`Tregua con ${cN(f)}: tres estaciones`);snd('sube',.5)}else{W7.oro[W7.me]-=Math.round(c*.3);w7D(`${COR[f][0]} se queda con los regalos y manda de vuelta al mensajero`);snd('cae',.4)}w7G();pW7()}});
 {const b=document.createElement('button');b.dataset.a='w7';b.textContent='Guerra de las Seis Coronas';document.querySelector('#menu [data-a=rapida]').before(b)}
+let uN16=null;
+const med16=(bar,pz,cas,t)=>{if(bar===3&&pz===1&&cas<=3&&t<150)return'oro';if(bar>=2&&pz===1&&cas<=7)return'plata';if(bar>=1||pz===1)return'bronce';return null};
+const nom16=m=>({oro:'oro',plata:'plata',bronce:'bronce'}[m]||'');
+const val16=m=>({oro:3,plata:2,bronce:1}[m]||0);
+const guard16=(m,r)=>{try{let g=null;try{g=JSON.parse(localStorage.getItem('lys-noche')||'null')}catch{}if(!g||val16(m)>val16(g.m)){g=g||{};g.m=m;g.bar=r.bar;g.pz=r.pz;g.cas=r.cas;g.t=r.t;localStorage.setItem('lys-noche',JSON.stringify(g))}bot16()}catch{}};
+const bot16=()=>{const b=document.querySelector('button[data-a="noche"]');if(!b)return;try{const g=JSON.parse(localStorage.getItem('lys-noche')||'null');b.textContent=nom16(g?g.m:'')?`La noche de los pozos · ${nom16(g.m)}`:'La noche de los pozos'}catch{}};
+const ve16=endBattle;
+endBattle=function(w,fl){if(B?.ns){const ns=B.ns,bar=ns.bar.filter(z=>!z.perdido).length,pz=ns.pozo.perdido?0:1,cas=Object.values(B.cas||{}).reduce((a,x)=>a+x,0),t=ns.t,m=med16(bar,pz,cas,t);uN16={bar,pz,cas,t,m};if(m)guard16(m,uN16)}return ve16(w,fl)};
+const inicio16=()=>{const vs=show;show=function(t,s,h,x){if(s==='La noche de los pozos'&&uN16){const r=uN16;uN16=null;const m=nom16(r.m);let g=null;try{g=JSON.parse(localStorage.getItem('lys-noche')||'null')}catch{}h+=m?`<p class="lead">Medalla de ${m} de la noche.</p>`:'<p class="lead">Sin medalla esta noche.</p>';h+=`<p class="mute">${r.bar} barrios en pie, ${r.pz?'pozo limpio':'pozo perdido'}, ${r.cas} bajas, ${Math.round(r.t)} s. Récord: ${nom16(g?g.m:'')||'—'}.</p>`}return vs(t,s,h,x)};bot16()};
+if(document.readyState==='complete')inicio16();else addEventListener('load',inicio16);
