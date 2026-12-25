@@ -372,3 +372,37 @@ function anotaRacha23(e){
 {const v=die;die=function(e,from){const antes=e&&e.dead;const r=v(e,from);try{
   if(!antes&&e&&e.dead&&from&&from.pl&&B&&!B.sim&&!B.over&&e.side&&(!P||e.side!==P.side))anotaRacha23(e);
 }catch(err){}return r;};}
+
+const CAIDO23=['¡Cayó su caudillo!','¡Sin jefe!','¡Desfallecen!','¡Se rinden!'];
+function caeCaudillo23(e){
+  if(!B||B.sim||B.over||!e||e.pl||!e.k||!T[e.k])return;
+  const t=T[e.k];
+  if(!t.jefe&&!t.hero)return;
+  if(B._cap23)return;
+  B._cap23=1;
+  const s=e.side,lado=P?P.side:e.side===0?1:0;
+  B.mor[s]=Math.max(0,(B.mor[s]||0)-18);
+  B.mor[lado]=Math.min(110,(B.mor[lado]||0)+10);
+  const R0=620*(B.E?.fd||1),low=cal23()==='baja',tuyos=[],enem=[];
+  for(const u of B.u){
+    if(u.dead)continue;
+    const d=hyp(u.x-e.x,u.y-e.y);
+    if(u.side===s&&!u.rout&&d<R0)enem.push(u);
+    else if(u.side!==s&&!u.rout&&!u.pl&&d<R0)tuyos.push(u);
+  }
+  const cuantos=low?2:3;
+  for(let k=0;k<cuantos&&tuyos.length;k++){
+    const u=tuyos.splice((rnd()*tuyos.length)|0,1)[0];
+    try{letra(u,CAIDO23[(rnd()*CAIDO23.length)|0],'#ffe2a0')}catch(err){}
+  }
+  for(const u of enem){
+    u.mie=(u.mie||0)+6;
+    if(B.mor[s]<42&&enem.length&&rnd()<(low?.16:.28)){try{huye(u)}catch(err){}}
+  }
+  try{aviso(s===0?'¡Cae vuestro caudillo! La tropa flaquea':'¡Cae el caudillo enemigo! Su tropa se descorazona')}catch(err){}
+  try{snd(s===0?'cae':'cuerno',s===0?.7:.55)}catch(err){}
+  try{if(s!==0)snd('clamor',.32)}catch(err){}
+}
+{const v=die;die=function(e,from){const antes=e&&e.dead;const r=v(e,from);try{
+  if(!antes&&e&&e.dead&&B&&!B.sim&&!B.over)caeCaudillo23(e);
+}catch(err){}return r;};}

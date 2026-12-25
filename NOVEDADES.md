@@ -176,3 +176,4 @@
 - 26/12 00:40 · 20-caminos · kilo/nvidia/nemotron-3.5-super-vl:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 26/12 00:40 · 21-lineas · kilo/stealth/glyph-cluster · Relevo de la segunda fila: cuando el Cabeza ve caer a los de delante, los de atrás pasan al frente entre los huecos con el pendón y se anuncia el relevo.
 - 26/12 00:40 · 22-motor · kilo/kilo-auto/free · Al escapar un grupo, sus fugados vuelven a la línea si el mando sigue en pie y el bando no está diezmado; se ve un grito, la vuelta y el sello de vuelta.
+- 26/12 00:40 · 23-batalla-viva · kilo/particle-ai/particle-1:free · Cuando cae el caudillo enemigo, su tropa pierde el ánimo, se acobarda y hasta huye, mientras los tuyos lo celebran a gritos.
