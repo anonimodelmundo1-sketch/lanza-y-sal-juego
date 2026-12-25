@@ -1,7 +1,7 @@
 # Agente 8: Vida de caudillo
 
 ## Misión del gran salto (va primero)
-- [ ] La noche de los pozos. El capitán (`B.ns.cap`, acto `capitan`) reta al jugador: los suyos abren un corro, él tiene tres golpes propios que se ven venir y cambia de forma de pelear a media vida. Si el jugador lo vence a solas, los demás se rinden.
+- [x] La noche de los pozos. El capitán (`B.ns.cap`, acto `capitan`) reta al jugador: los suyos abren un corro, él tiene tres golpes propios que se ven venir y cambia de forma de pelear a media vida. Si el jugador lo vence a solas, los demás se rinden.
 
 ## Tus archivos (no toques otros)
 - src/23-vida-de-caudillo-campeones-duelos.js
@@ -14,3 +14,4 @@
 ## Notas
 - El reto a duelo abre una ficha del rival con su retrato, su estilo de pelea y un consejo concreto antes de desenvainar.
 - Antes de apuntarse al torneo se ve cada ronda con sus rivales (por tropa y número), sus doblas y que la quinta da además la pieza de la armería.
+- El Cabeza de la Balanza reta en su acto: sus hombres forman un corro quieto, él avisa con letrero de «¡La Balanza cae!», «¡Quita de en medio!» y «¡Que nadie se acerque!», y a media vida acelera y barre en torbellino; si cae, los suyos se rinden.

@@ -145,3 +145,112 @@ Object.assign(REYR,{jarl:REYR.jarl||REYR.ocre,kanato:REYR.kanato||REYR.garza});
 /* «de el» y «a el» se contraen */
 const contrae=t=>typeof t=='string'?t.replace(/\b([dD]e|[aA]) el (reino|Reino)\b/g,(m,a,c)=>(a[0]=='d'?'del ':a[0]=='D'?'Del ':a=='a'?'al ':'Al ')+c):t;
 {const v=log;log=function(t){v(contrae(t))}}{const v=show;show=function(t,s,h,...z){v(t,contrae(s),contrae(h),...z)}}
+
+const MOV08=[
+ {t:'¡La Balanza cae!',col:'#ffb37a',w:1.05,r:155,d:30,aoe:0,dash:0,cd:5.2},
+ {t:'¡Quita de en medio!',col:'#ff9d86',w:.9,r:120,d:26,aoe:0,dash:1,cd:6},
+ {t:'¡Que nadie se acerque!',col:'#f7c766',w:1.15,r:205,d:20,aoe:1,dash:0,cd:6.8}
+];
+function empiezaCap08(ns){
+ const c=ns.cap;
+ if(!c||ns.cap08)return;
+ const p0=P&&!P.dead?P:null,d=p0?hyp(p0.x-c.x,p0.y-c.y):0;
+ const cx=p0&&d>24&&d<430?(p0.x+c.x)/2:c.x,cy=p0&&d>24&&d<430?(p0.y+c.y)/2:c.y;
+ const r=Math.max(120,Math.min(220,d/2+70));
+ const L=B.u.filter(u=>u.side==1&&!u.dead&&!u.rout&&u!==c);
+ L.forEach((u,i)=>{
+  const a=i/L.length*PI*2+.4;
+  u.x=cl(cx+Math.cos(a)*r,18,B.w-18);
+  u.y=cl(cy+Math.sin(a)*r,18,B.h-18);
+  u.vx=0;u.vy=0;
+  u.a=Math.atan2(cy-u.y,cx-u.x);
+  u.stun=999;u.st='idle';u.tg=null;
+  u.dmg08=u.dmg;u.dmg=0;u.corro08=1;
+ });
+ ns.cap08={cd:1.8,move:-1,cast:0,f2:0,hecho:0};
+ cartel('El Cabeza te reta','Los suyos abren un corro. Tú y él, a solas.');
+}
+function eligeMov08(c,s){
+ if(!P||P.dead)return -1;
+ const d=hyp(P.x-c.x,P.y-c.y);
+ const L=(s.f2?[2,1,0]:[0,1]).filter(i=>{const m=MOV08[i];return m.dash?d<440:d<=m.r+90});
+ return L.length?pick(L):-1;
+}
+function golpea08(c,m){
+ if(!B||c.dead)return;
+ if(m.dash&&P&&!P.dead){
+  const dx=P.x-c.x,dy=P.y-c.y,D=hyp(dx,dy)||1,st=Math.min(Math.max(0,D-42),230);
+  if(st>0){c.x=cl(c.x+dx/D*st,24,B.w-24);c.y=cl(c.y+dy/D*st,24,B.h-24)}
+  c.a=Math.atan2(P.y-c.y,P.x-c.x);
+ }
+ snd('tajo',.75);
+ if(m.aoe){
+  for(const u of B.u){
+   if(u.dead||u.rout||u.side)continue;
+   if(hyp(u.x-c.x,u.y-c.y)<=m.r)dmgTo(u,m.d,c,{dt:'c',qb:1});
+  }
+ }else{
+  let tg=null,bd=m.r;
+  for(const u of B.u){
+   if(u.dead||u.rout||u.side)continue;
+   const d=hyp(u.x-c.x,u.y-c.y);
+   if(d<=bd){bd=d;tg=u}
+  }
+  if(tg)dmgTo(tg,m.d,c,{dt:'c',qb:1});
+ }
+ B.shake=Math.max(B.shake||0,m.aoe?7:5);
+}
+function tickCap08(dt){
+ const ns=B?.ns;
+ if(!ns||ns.id!='capitan')return;
+ const s=ns.cap08,c=ns.cap;
+ if(!s||!c||s.hecho)return;
+ if(!c.dead&&c.hp>0){
+  if(!s.f2&&c.hp<=c.max*.5){
+   s.f2=1;c.dmg*=1.28;c.spd*=1.14;c.reach+=12;c.arm+=2;c.cd=Math.min(c.cd,.2);
+   letra(c,'¡Cambio de baile!','#ffcf7a');
+   aviso('El Cabeza suelta el hacha: ahora gira y barre como un torbellino');
+   s.move=-1;s.cd=.7;
+  }
+  if(P&&!P.dead){c.tg=P;c.re=Math.max(c.re,.35)}
+  if(s.move<0){
+   s.cd-=dt;
+   if(s.cd<=0){
+    const i=eligeMov08(c,s);
+    if(i>=0){s.move=i;s.cast=MOV08[i].w;letra(c,MOV08[i].t,MOV08[i].col)}
+    else s.cd=.35;
+   }
+  }else{
+   s.cast-=dt;
+   if(s.cast<=0){
+    const m=MOV08[s.move];s.move=-1;s.cd=(s.f2?.72:1)*m.cd;
+    if(!B.over)golpea08(c,m);
+   }
+  }
+ }else if(c.dead){
+  s.hecho=1;
+  let n=0;
+  for(const u of B.u){
+   if(u.dead||u.side!=1||u===c)continue;
+   u.rout=1;u.stun=Math.min(u.stun||0,.2);u.dmg=u.dmg08??u.dmg;
+   if(n++<3)letra(u,pick(['¡Nos rendimos!','¡Basta!','¡Tira el arma!']),'#f7c766');
+  }
+  aviso('El Cabeza cae: los suyos tiran las armas y se rinden');
+ }
+}
+{
+ const v=dmgTo;
+ dmgTo=function(e,raw,from,q){
+  if(e&&e.corro08)return false;
+  if(e&&B?.ns?.id=='capitan'&&e===B.ns.cap&&B.ns.cap08&&!B.ns.cap08.hecho&&from&&!from.pl)return false;
+  return v(e,raw,from,q);
+ };
+}
+{
+ const v=battleTick;
+ battleTick=function(dt){
+  v(dt);
+  tickCap08(dt);
+ };
+}
+addEventListener('load',()=>alActo((id,ns)=>{if(id=='capitan')empiezaCap08(ns)}));
