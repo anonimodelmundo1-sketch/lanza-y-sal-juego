@@ -140,3 +140,4 @@
 - 25/12 23:35 · 09-dotes · kilo/nvidia/nemotron-3.5-lightning:free · Cada dote dice con números o con un ejemplo qué cambia. Señalar cuáales encajan con tu arma actual.
 - 25/12 23:35 · 10-nemesis · kilo/reflection/beam-contributor · Cuando una némesis vuelve a por ti, su figura lleva su nombre y su motivo de rencor sobre la cabeza durante toda la batalla.
 - 25/12 23:35 · 11-siglo · kilo/particle-ai/particle-1:free · Las fiestas dan lo que dicen: al llegar el santo sale un aviso con lo ganado en números (ánimo, fama, grano, doblas) y la lista de fiestas que vienen anuncia el premio de cada una.
+- 25/12 23:35 · 12-objetivos · kilo/reflection/beam-contributor · Al morir un veterano, su nombre queda en la crónica de la batalla y aparece una cruz pequeña donde cayó.
