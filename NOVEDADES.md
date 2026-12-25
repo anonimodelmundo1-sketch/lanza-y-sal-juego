@@ -43,3 +43,4 @@
 - 25/12 17:35 · 12-objetivos · kilo/particle-ai/particle-1:free · La noche de los pozos. Salvar a los vecinos: en el acto `barrios`, ocho vecinos corren de los barrios atacados al pozo. Los enemigos los persiguen. Cuenta en `B.ns.salvados`, se ve en el marcador y sale en el resultado. Cada uno que llega sube la moral.
 - 25/12 17:35 · 13-escudero · kilo/reflection/beam-contributor · La noche de los pozos. El escudero trabaja: va y viene del pozo y te trae flechas, agua y vendas cuando te faltan. Se le ve correr, avisa con una frase y se le puede proteger.
 - 25/12 17:35 · 14-linaje · kilo/upstage/solar-mini-4-5-free · Cada hijo tiene un rasgo que se nota al crecer, contado en una frase.
+- 25/12 17:35 · 15-maestros · kilo/stealth/glyph-cluster · La noche de los pozos. Guardar una brecha: si aguantas ocho segundos dentro de una brecha, cargas un golpe de brecha que empuja a tres enemigos hacia atrás. Aviso claro, marca en el suelo y sacudida al soltarlo.
