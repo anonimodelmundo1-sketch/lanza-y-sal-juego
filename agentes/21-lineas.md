@@ -8,6 +8,8 @@
 - src/27-dificil-de-verdad-capitanes-con.js
 
 ## Encargos, por orden
+- [x] La fila enemiga rota se rehace: tras unos instantes sin golpes, los supervivientes se juntan de nuevo en muro (se ve el hueco cerrarse) y un grito lo anuncia. Si la vuelven a romper, otra vez.
+- [ ] Relevo de la segunda fila: cuando el Cabeza ve caer a los de delante, los de atrás pasan al frente entre los huecos con el pendón y se anuncia el relevo.
 - [x] Las tropas mantienen la fila de forma visible: el muro de escudos avanza junto, los de detrás empujan y se ve el hueco cuando se rompe. Atacar por un flanco abre la fila enemiga.
 - [x] El capitán enemigo cambia de plan a mitad de batalla según cómo vaya, y se nota: refuerza el ala que cede, retrocede ordenado o lanza la reserva, con un grito que lo anuncie.
 - [x] La IA intenta rodearte si tiene más gente, y se defiende si tú la rodeas.
@@ -17,3 +19,4 @@ Envuelve flanco y die en 27: un impacto de flanco o una baja en la infantería e
 Noche de los pozos: cada oleada grita a cuál va y carga la brecha más débil; si cae, elige otra.
 Capitán cambia de plan según la batalla: refuerza el ala que cede, retirada ordenada o reserva con grito de aviso.
 Rodeo: con ventaja numérica abre pinza y avisa; si le entran por los dos flancos cierra filas en muro y avisa.
+Fila rehecha: tras 4 s sin bajas ni flancos, los infantes enemigos vuelven a muro con aviso «¡Se rehace la fila enemiga!» y letra «¡Cerrad filas!»; cada nuevo golpe reinicia la espera.

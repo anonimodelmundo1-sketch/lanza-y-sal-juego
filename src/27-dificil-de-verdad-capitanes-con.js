@@ -103,8 +103,8 @@ function consejo(b){if(!b?.o||!b.tot)return'';const L=[],n0=size(b.o.mine.reduce
 {const v=ayudaB;ayudaB=function(q,solo){const[id,l]=q.split(',').map(Number),b=S.bat.find(x=>x.id==id);if(b&&!genteB(b,1-l).length&&!(b.m&&!l&&size(muroB(b).ga))){closeP();finBatalla(b,l);log('Cuando llegas, el campo ya es de los tuyos');return}return v(q,solo)}}
 
 /* Líneas de batalla: la fila se abre cuando la golpean de flanco o cae un hombre */
-{const v=flanco;flanco=function(e){v(e);if(e&&e.side==1&&!e.dead&&!e.rout&&B&&B.grp&&B.grp[1]&&B.grp[1].inf&&B.grp[1].inf.f!='disp'){B.grp[1].inf.f='disp';if(!B.sim)aviso('¡Se abre la fila enemiga!')}}}
-{const v=die;die=function(e,from){const era=e&&e.side==1&&!e.pl&&e.g=='inf';v(e,from);if(era&&!B?.sim&&B?.grp?.[1]?.inf&&B.grp[1].inf.f!='disp'){B.grp[1].inf.f='disp';aviso('¡Hueco en la fila!')}}}
+{const v=flanco;flanco=function(e){v(e);if(e&&e.side==1&&!e.dead&&!e.rout&&B&&B.grp&&B.grp[1]&&B.grp[1].inf){B.lt21=B.t;if(B.grp[1].inf.f!='disp'){B.grp[1].inf.f='disp';if(!B.sim)aviso('¡Se abre la fila enemiga!')}}}}
+{const v=die;die=function(e,from){const era=e&&e.side==1&&!e.pl&&e.g=='inf';v(e,from);if(era&&B){B.lt21=B.t;if(!B.sim&&B.grp?.[1]?.inf&&B.grp[1].inf.f!='disp'){B.grp[1].inf.f='disp';aviso('¡Hueco en la fila!')}}}}
 /* Rodeo: con ventaja numérica abre los brazos; si lo cercan, cierra filas en muro */
 function rodeo21(){if(!B?.grp?.[1]?.inf||['x','muralla','guarida'].includes(B.plan))return;if(!['campo','defensa','caravana'].includes(B.tp)||tacD()<.5)return;if(B.t<(B.rd21||0))return;B.rd21=B.t+1.6;
  const g1=B.grp[1],E=B.u.filter(u=>u.side&&!u.dead&&!u.rout),M=B.u.filter(u=>!u.side&&!u.dead&&!u.rout),a=centro(1),b=centro(0);if(!E.length||!M.length||!a||!b)return;
@@ -115,3 +115,14 @@ function rodeo21(){if(!B?.grp?.[1]?.inf||['x','muralla','guarida'].includes(B.pl
  const ventaja=E.length>=Math.max(6,M.length+3)&&E.length>=M.length*1.25;
  if(ventaja&&B.plan!='pinza'&&B.t>(B.rd21c||0)&&E.filter(u=>u.g=='inf').length>=8){ponPlan('pinza');B.rd21c=B.t+18;aviso('¡Son más que vosotros! Abren los brazos para rodearos');if(!B.sim)snd('cuerno',.5)}}
 {const v=jefe3;jefe3=function(){v();rodeo21()}}
+/* La fila rota se rehace si la dejan respirar: vuelven a juntarse en muro y lo gritan */
+{const v=battleTick;battleTick=function(dt){const b=B;v(dt);if(!B||B!=b||B.over)return;const g=B.grp?.[1]?.inf;if(!g)return;
+ if(g.f!='disp'){B.d21=0;return}
+ if(!B.d21){B.d21=1;B.lt21=B.t}
+ if(B.t<(B.lt21||0)+4||B.t<(B.rf21||0)+2||['x','muralla','guarida','emboscada'].includes(B.plan))return;
+ if(B.t<(B.ck21||0))return;B.ck21=B.t+.6;
+ const I=B.u.filter(u=>u.side&&u.g=='inf'&&!u.dead&&!u.rout);if(I.length<4)return;
+ g.f='muro';B.d21=0;B.rf21=B.t;B.lt21=B.t;
+ aviso('¡Se rehace la fila enemiga!');
+ if(!B.sim){const u=I.find(x=>x.k&&T[x.k].con=='mando')||I.find(x=>x.k&&T[x.k].p>=5)||I[0];if(u)letra(u,'¡Cerrad filas!','#ffb37a');if(typeof snd=='function')snd('cuerno',.25)}
+}}

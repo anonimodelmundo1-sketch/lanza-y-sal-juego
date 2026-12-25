@@ -120,3 +120,4 @@
 - 25/12 22:24 · 18-malavida · kilo/nvidia/nemotron-3.5-super-vl:free · Al matar a un saqueador con el saco, recuperas las doblas y se anuncia el barrio del saco (y se avisa si se pierde en la noche).
 - 25/12 22:24 · 19-dinero · kilo/kilo-auto/free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 25/12 22:24 · 20-caminos · kilo/nvidia/nemotron-3.5-lightning:free · Al pasar junto a una aldea quemada, los vecinos cuentan quién fue y dan un motivo para perseguirlo.
+- 25/12 22:24 · 21-lineas · opencode/deepseek-v4.1-flash-free#max · La fila enemiga rota se rehace: tras unos instantes sin golpes, los supervivientes se juntan de nuevo en muro (se ve el hueco cerrarse) y un grito lo anuncia. Si la vuelven a romper, otra vez.
