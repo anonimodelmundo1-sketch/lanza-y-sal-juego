@@ -4,18 +4,31 @@ permissions: {}
 jobs:
   probar:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - run: |
-          npm install -g --no-fund --no-audit @kilocode/cli@7.11.3 | tail -1
-          curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path 2>&1 | tail -3 || true
-          ls -d "$HOME"/.opencode*/bin "$HOME"/.local/bin 2>/dev/null || true
-          export PATH="$HOME/.opencode/bin:$HOME/.local/bin:$PATH"
-          mkdir t; cd t; git init -q
-          echo "== modelos gratis en Kilo"; timeout 60 kilo models kilo 2>/dev/null | grep -iE 'free|contributor|glyph' || true
-          for M in kilo/z-ai/glm-5.3:free kilo/~z-ai/glm-latest:free kilo/particle-ai/particle-1:free kilo/prime-intellect/intellect-4:free kilo/reflection/beam-contributor; do
-            echo "== $M"; timeout 60 kilo run -m "$M" "Responde solo: listo" 2>&1 | tail -3 || true
-          done
-          O=$(command -v opencode2 || command -v opencode || true); echo "== OpenCode: $O $($O --version 2>&1 | head -1)"
-          $O run --help 2>&1 | grep -E -- '--(auto|continue|model|variant)' || true
-          timeout 90 $O run -m opencode/deepseek-v4.1-flash-free "Responde solo: listo" 2>&1 | tail -5 || true
+          npm install -g --no-fund --no-audit @kilocode/cli@7.11.3 2>/dev/null | tail -1
+          cat > prueba.sh <<'X'
+          M="$1"; D=$(mktemp -d); export HOME="$D/h" XDG_DATA_HOME="$D/h/d" XDG_CONFIG_HOME="$D/h/c" XDG_CACHE_HOME="$D/h/k" XDG_STATE_HOME="$D/h/s"; mkdir -p "$HOME" "$D/t"; cd "$D/t"; git init -q
+          echo '{"share":"disabled","autoupdate":false,"permission":{"*":"deny","read":"allow","edit":"allow","grep":"allow","glob":"allow","list":"allow"}}' > kilo.jsonc
+          cat > tropa.js <<'Y'
+          /* tropas del juego */ const T={leva:{n:'Leva',hp:60,p:2},lancero:{n:'Lancero',hp:90,p:4}};
+          function danio(u,d){u.hp-=d;return u}
+          function reparto(oro,tropas){return tropas.map(t=>oro/tropas.length)}
+          module.exports={T,danio,reparto};
+          Y
+          A=$(date +%s)
+          timeout 170 kilo run --auto -m "$M" "En tropa.js: 1) danio no puede dejar hp por debajo de 0 y debe poner u.muerto=true al llegar a 0. 2) reparto debe dar números enteros que sumen exactamente el oro, dando las monedas sobrantes a las primeras tropas. 3) añade y exporta una función huye(tropas) que devuelva las que tengan moral menor que 20, ordenadas de menor a mayor moral sin cambiar la lista original. Edita el archivo." > sal.txt 2>&1
+          S=$(( $(date +%s) - A ))
+          R=$(node -e '
+          try{const m=require("./tropa.js"),r=[];const u=m.danio({hp:5},9);r.push(u.hp===0&&u.muerto===true);const v=m.danio({hp:9},2);r.push(v.hp===7&&!v.muerto);
+          const q=m.reparto(10,[1,2,3]);r.push(JSON.stringify(q)=="[4,3,3]");const l=[{moral:15},{moral:50},{moral:3}],h=m.huye(l);r.push(h.length==2&&h[0].moral==3&&l[0].moral==15);
+          console.log(r.filter(x=>x).length+"/4")}catch(e){console.log("0/4 "+e.message.split("\n")[0].slice(0,60))}')
+          echo "RESULTADO | $M | $R | ${S}s | $(sed 's/\x1b\[[0-9;]*m//g' sal.txt | grep -E '^Error' | tail -1 | cut -c1-110)"
+          X
+          timeout 60 kilo models kilo 2>/dev/null | grep -iE ':free|-free|/free|contributor|glyph' | grep -vE 'lfm|nano-omni|toolcall|latest' > lista.txt
+          cat lista.txt; echo ---
+          xargs -P 3 -I{} bash prueba.sh {} < lista.txt
+          echo "--- gratis en OpenCode"
+          curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path >/dev/null 2>&1 || true
+          timeout 60 "$HOME/.opencode/bin/opencode" models 2>/dev/null | grep -iE '^opencode/' || true
