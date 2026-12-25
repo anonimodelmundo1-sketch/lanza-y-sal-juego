@@ -17,3 +17,4 @@
 - 25/12 15:00 · 04-mercenarios · kilo/particle-ai/particle-1:free · En la ficha de cada compañía, comparar en una frase su precio y su fuerza con tu propia tropa.
 - 25/12 15:00 · 05-automatico · kilo/particle-ai/particle-1:free · Al acabar, un resumen de tres líneas: qué decidió la batalla, quién destacó y qué se perdió.
 - 25/12 15:00 · 06-guerra · kilo/particle-ai/particle-1:free · Panel de guerra: arriba, una frase que diga quién va ganando, por qué se pelea y qué puedes hacer tú hoy.
+- 25/12 15:01 · 07-asedios · kilo/particle-ai/particle-1:free · Los campamentos de sitio tienen hogueras y humo de noche, y crecen con los días de cerco.

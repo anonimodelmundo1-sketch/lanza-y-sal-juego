@@ -8,8 +8,9 @@
 
 ## Encargos, por orden
 - [x] El impacto del trabuquete levanta cascotes y polvo, y deja la muralla marcada.
-- [ ] Los campamentos de sitio tienen hogueras y humo de noche, y crecen con los días de cerco.
+- [x] Los campamentos de sitio tienen hogueras y humo de noche, y crecen con los días de cerco.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
 - La piedra del trabuquete al dar en el muro deja cráteres oscuros con grietas, lanza cascotes que botan y una nube de polvo de piedra; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- Los campamentos de sitio encienden hogueras con llamas y humo oscuro al anochecer, y cada día de cerco suman una hoguera y una tienda más; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
