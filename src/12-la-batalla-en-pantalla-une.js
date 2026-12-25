@@ -308,3 +308,36 @@ function pintaEst23(){
 {const v=die;die=function(e,from){const was=e&&e.dead;const r=v(e,from);try{if(!was && e && e.dead && B && (((e.k&&T[e.k]&&T[e.k].con=='mando')||e._est23))){if(e._est23)e._est23=false;caeEstandarte23(e,from);}}catch(err){}return r;};}
 const batalla3D23=batalla3D;
 batalla3D=function(dtR){try{fuego23(Math.min(.1,Math.max(0,dtR||0)))}catch(e){}return batalla3D23(dtR)};
+/* (agent 23 gritos) */
+const GRIT23={
+  grito:['¡A ellos!','¡Santiago!','¡Adelante!','¡No pasarán!','¡Cierren filas!','¡Por el rey!'],
+  lloro:['¡Ay!','¡Me han herido!','¡Dios mío!','¡Mi madre!','¡No puedo más!'],
+  huida:['¡Huyamos!','¡Retirada!','¡Nos matan!','¡Sálvese quien pueda!']
+};
+let grC23=0,grT23=0;
+function grita23(e,tipo){
+  if(!B||B.sim||B.over||!e)return;
+  if(grC23>0)return;
+  const low=cal23()==='baja';
+  if(low&&rnd()<.5)return;
+  const L=GRIT23[tipo];
+  if(!L||!L.length)return;
+  grC23=low?1:.45;
+  const col=tipo=='grito'?'#ffe3a3':tipo=='huida'?'#d8d2c8':'#ffc4b0';
+  try{letra(e,L[(rnd()*L.length)|0],col)}catch(err){}
+}
+function gritosTick23(dt){
+  if(!B||B.sim||B.over||!dt)return;
+  if(grC23>0)grC23=Math.max(0,grC23-dt);
+  grT23-=dt;
+  if(grC23>0)return;
+  for(const u of B.u){
+    if(u.rout&&!u._gr23){u._gr23=1;grita23(u,'huida');return}
+  }
+  if(grT23>0)return;
+  grT23=rnd()<.5?.9:1.8;
+  const L=B.u.filter(u=>!u.dead&&!u.rout);
+  if(L.length)grita23(L[(rnd()*L.length)|0],'grito');
+}
+{const v=die;die=function(e,from){const r=v(e,from);try{if(e&&e.dead&&B&&!B.over&&B.t-(e._grT||-9)>.6){e._grT=B.t;grita23(e,'lloro')}}catch(err){}return r;};}
+{const v=battleTick;battleTick=function(dt){v(dt);try{gritosTick23(dt)}catch(e){}};}

@@ -122,3 +122,4 @@
 - 25/12 22:24 · 20-caminos · kilo/nvidia/nemotron-3.5-lightning:free · Al pasar junto a una aldea quemada, los vecinos cuentan quién fue y dan un motivo para perseguirlo.
 - 25/12 22:24 · 21-lineas · opencode/deepseek-v4.1-flash-free#max · La fila enemiga rota se rehace: tras unos instantes sin golpes, los supervivientes se juntan de nuevo en muro (se ve el hueco cerrarse) y un grito lo anuncia. Si la vuelven a romper, otra vez.
 - 25/12 22:24 · 22-motor · kilo/reflection/beam-contributor · Al desbandarse un grupo, la cámara tiembla un momento y los soldados cercanos se quedan un instante parados.
+- 25/12 22:24 · 23-batalla-viva · kilo/particle-ai/particle-1:free · Los soldados lanzan gritos de guerra, lamentos al caer y alaridos al huir, con letreros cortos y sin saturar (menos en calidad baja).
