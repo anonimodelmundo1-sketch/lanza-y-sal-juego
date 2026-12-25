@@ -56,3 +56,4 @@
 - 25/12 17:35 · 31-noche · kilo/particle-ai/particle-1:free · Un pozo de piedra que se vea en 3D detrás de los tuyos, con hogueras a los lados y en cada barrio.
 - 25/12 18:58 · 02-mapa · kilo/nvidia/nemotron-3.5-super-vl:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 25/12 18:58 · 03-ciudades · kilo/kilo-auto/free · Que los puestos y puertas con los que se puede hablar o comprar se vean con un farol o cartel desde lejos.
+- 25/12 18:58 · 04-mercenarios · kilo/nvidia/nemotron-3.5-lightning:free · Antes de que una compañía se marche por mal humor, su capitán avisa un día antes y da una salida clara.
