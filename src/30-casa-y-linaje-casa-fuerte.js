@@ -172,3 +172,43 @@ Object.assign(X,{c7(){pCasa()},c7f(i){casaFunda(+i)},c7g(){const c=S.casa,n=Math
  c7h(v){const[n,k]=v.split(','),q=hijos().find(q=>q.n==n);if(q)q.cr=k;snd('pagina');save();pCasa()},c7r(n){const q=hijos().find(q=>q.n==n);if(!q||edadH(q)<14)return;show('Ceder el estandarte',n,`<p>Tú te quedas en casa, con las botas junto al fuego. ${n} saldrá al camino con tu tropa, tus tierras y tus deudas. No hay vuelta atrás.</p><div class="acts">${ir7('Dárselo',()=>{hijos().sort((a,b)=>(b.n==n)-(a.n==n));S.viejo=2;const d=q.d;q.d=-1e6;q.d0=d;muere()})}${bt('c7','Todavía no')}</div>`,false)},c7p(n){const m=+n;show('Dejar la espada en la pared',pl(m,'año','años'),`<p>La tropa se licencia. Se quedarán en casa los que quepan (${casaCap()}). Perderás algo de fama y algún enemigo, los encargos caducarán y cumplirás años como todo el mundo.</p><div class="acts">${ir7('Colgar la espada',()=>{closeP();anosP(m)})}${bt('c7','Pensarlo mejor')}</div>`,false)},
  l7c(k){if(S.coin<LIB[k][1]||leo()[k]!=null)return;S.coin-=LIB[k][1];leo()[k]=0;S.leg??=k;snd('pagina');save();pTown()},l7l(k){S.leg=k;save();pComp()},g7(){pGolpe()},r7(i){const q=riv().find(q=>q.i==+i);if(q&&S.coin>=apR(q)&&!((q.d||0)>S.day))rivB(q)},n7(j){S.cen7=+j;save();pCampa()}});
 HZ.push(['cas7','Bajo tu techo','Termina doce obras en tu casa',()=>casaN()>=12,12,1],['his7','Escuchar también es mandar','Cierra la historia de cinco compañeros',()=>hisN()>=5,18,1],['lin7','Alguien a quien dejárselo','Cría a un hijo hasta los catorce años',()=>!!mayorH(),15,1],['gol7','Gente callada','Da tres golpes de mano',()=>(S.est.golp||0)>=3,12,1],['riv7','La primera de la Tabla','Sé la compañía con más nombre de la Cuenca',()=>!!S.rivP,20,2],['lib7','Letra pequeña','Lee cuatro libros enteros',()=>Object.values(S.lib||{}).filter(n=>n>=100).length>=4,8]);
+
+/* ---------- agente 14: Edelmira, la pocera, junto al pozo en la noche de los pozos ---------- */
+const FRASE14={antorchas:'Yo al brocal me quedo; el agua es de todos.',muro:'Que rompan el muro, el pozo no se entrega.',barrios:'Arda el barrio, aquí hay sed que calmar.',capitan:'Que venga el Cabeza, que beba el primero.',amanece:'Alba en El Cruce, y el pozo sigue limpio.'};
+let ed14=null,edT14=0;
+{
+  const v=battleTick;
+  battleTick=function(dt){
+    v(dt);
+    const ns=B?.ns;
+    if(!ns||B.over||!ed14||ed14.dead)return;
+    edT14-=dt;
+    if(edT14<=0){
+      edT14=1.5;
+      for(const u of B.u){
+        if(u.side||u.dead||u.rout||u===ed14||u.e14)continue;
+        if(hyp(u.x-ed14.x,u.y-ed14.y)>140)continue;
+        u.e14=1;
+        u.max=Math.round(u.max*1.45);
+        u.hp=Math.min(u.max,u.hp+40);
+        letra(u,'Más firme junto al pozo','#bfe6c4');
+      }
+    }
+    if(!ns.pozo.perdido||ed14.v14)return;
+    ed14.v14=1;
+    aviso('Edelmira se va con los vecinos');
+    die(ed14,{x:ed14.x,y:ed14.y});
+    ed14=null;
+  }
+}
+addEventListener('load',()=>{if(typeof alActo!='function')return;alActo((id,ns)=>{
+  if(!B?.ns||!ns.pozo)return;
+  if(id==='antorchas'&&!ed14){
+    const p=alta(['campesino','libre',0],0,ns.pozo.x,ns.pozo.y,0);
+    if(!p)return;
+    p.n='Edelmira';p.hp=p.max=340;p.arm=4;ed14=p;
+    const G=B.grp[0]&&B.grp[0].inf;if(G){G.x=p.x;G.y=p.y;}
+    letra(p,'Edelmira','#f7c766');
+  }
+  if(ed14&&!ed14.dead)letra(ed14,FRASE14[id],'#e6cfc4');
+})});
