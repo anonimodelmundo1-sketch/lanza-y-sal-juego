@@ -112,3 +112,4 @@
 - 25/12 22:24 · 09-dotes · kilo/nvidia/nemotron-3.5-lightning:free · La forja compara el arma antes y después de mejorarla, con lo que sube en verde.
 - 25/12 22:24 · 10-nemesis · kilo/reflection/beam-contributor · Cuando una némesis escapa en batalla, suena su amenaza (aviso y log) y en el Diario queda su marca con los días que faltan para que vuelva.
 - 25/12 22:24 · 11-siglo · kilo/upstage/solar-mini-4-5-free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- 25/12 22:24 · 12-objetivos · kilo/reflection/beam-contributor · Cuando el objetivo de la batalla está a punto de cumplirse, el marcador de arriba parpadea en dorado y suena un aviso corto.
