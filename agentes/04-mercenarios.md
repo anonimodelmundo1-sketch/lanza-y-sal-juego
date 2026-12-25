@@ -1,7 +1,8 @@
 # Agente 4: Las compañías mercenarias
 
 ## Misión del gran salto (va primero)
-- [ ] La noche de los pozos. En el acto `barrios` llega por detrás, a los 25 segundos, una compañía de seis jinetes o veteranos a tu bando, con nombre, cuerno y `cartel`. Entra al galope hacia el barrio más atacado.
+- [x] La noche de los pozos. En el acto `barrios` llega por detrás, a los 25 segundos, una compañía de seis jinetes o veteranos a tu bando, con nombre, cuerno y `cartel`. Entra al galope hacia el barrio más atacado.
+- [ ] A los 25 segundos de `barrios` y para toda la batalla, los cuervos mercenarios del barrio faltan en el recuento o se pasan al enemigo: el jugador debe saber quién se marcha y cuándo.
 
 ## Tus archivos (no toques otros)
 - src/18-companias-mercenarias-se-contratan-por.js
@@ -15,3 +16,4 @@
 - La ficha de cada compañía dice ahora: «Por X doblas los diez días suman Y de fuerza: el Z % de los W de tu tropa».
 - El capitán avisa cuando el humor de la compañía está bajo y ofrece opción clara de renovación o despido.
 - La ficha muestra el ánimo de toda compañía (libre o contratada) y avisa claro si están a punto de irse: en batalla pueden mirar hacia otro lado o pasarse al enemigo.
+- Misión de los pozos hecha [x] y comprobada: `RESULTADO BIEN - menú, batalla, campaña nueva, paneles y guardado funcionan` con cinco actos. En `barrios`, al llegar, seis de tu bando entran y un cartel y aviso se encargan de identificar cuándo (nombre: la del añadido, cuerno de señeros, camino hacia el barrio más castigado).

@@ -104,3 +104,4 @@
 - 25/12 22:24 · 01-ayuda · kilo/kilo-auto/free · Los apartados de la Ayuda usan flecha ▸/▾ en vez de +/−, más visible.
 - 25/12 22:24 · 02-mapa · kilo/nvidia/nemotron-3.5-lightning:free · Con `S.hist.c==6` de noche, junto a El Cruce parpadean dos hogueras y el pozo de Pozo Hondo queda rodeado por un cerco de luz dorada que late.
 - 25/12 22:24 · 03-ciudades · kilo/reflection/beam-contributor · Los vecinos que pasean por la ciudad saludan al cruzarse: sale un bocadillo «¡Buenos!» sobre su cabeza.
+- 25/12 22:24 · 04-mercenarios · kilo/upstage/solar-mini-4-5-free · La noche de los pozos. En el acto `barrios` llega por detrás, a los 25 segundos, una compañía de seis jinetes o veteranos a tu bando, con nombre, cuerno y `cartel`. Entra al galope hacia el barrio más atacado.
