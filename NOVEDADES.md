@@ -59,3 +59,4 @@
 - 25/12 18:58 · 04-mercenarios · kilo/nvidia/nemotron-3.5-lightning:free · Antes de que una compañía se marche por mal humor, su capitán avisa un día antes y da una salida clara.
 - 25/12 18:58 · 07-asedios · kilo/stealth/glyph-cluster · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 25/12 18:58 · 08-caudillo · kilo/particle-ai/particle-1:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- 25/12 18:58 · 10-nemesis · kilo/kilo-auto/free · Cuando vuelve, recuerda cómo acabó la última pelea y lleva una marca de ella.
