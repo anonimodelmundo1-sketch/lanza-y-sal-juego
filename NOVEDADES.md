@@ -162,3 +162,4 @@
 - 26/12 00:40 · 03-ciudades · kilo/kilo-auto/free · Cuando un vecino saluda, se detiene un instante y alza la mano.
 - 26/12 00:40 · 04-mercenarios · kilo/particle-ai/particle-1:free · La ficha de cada compañía enseña una barra de ánimo de color (verde, amarillo, naranja o rojo) junto a la frase del estado, para ver de un vistazo quién está a punto de marcharse.
 - 26/12 00:40 · 05-automatico · kilo/reflection/beam-contributor · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- 26/12 00:40 · 06-guerra · kilo/upstage/solar-mini-4-5-free · Cuando una plaza amiga cae en segundo plano, el aviso dice si el camino hacia El Cruce se corta y cuál es la plaza amiga más cercana.
