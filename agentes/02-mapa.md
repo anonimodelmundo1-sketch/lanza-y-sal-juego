@@ -7,8 +7,9 @@
 - src/14-mapa-de-la-cuenca-y.js
 
 ## Encargos, por orden
-- [ ] Marca dorada en el mapa 3D sobre el sitio del objetivo actual, visible desde lejos y sin tapar el rótulo.
+- [x] Marca dorada en el mapa 3D sobre el sitio del objetivo actual, visible desde lejos y sin tapar el rótulo.
 - [ ] Que de noche se distingan los pueblos amigos y enemigos por el color de sus luces.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
+- Marca dorada del objetivo: haz de luz, estrella giratoria y rombo pulsante en el mapa 3D (src/14-mapa-de-la-cuenca-y.js).
