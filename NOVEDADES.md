@@ -102,3 +102,4 @@
 - 25/12 20:19 · 29-paisaje · kilo/particle-ai/particle-1:free · Al caer la noche, luciérnagas amarillas parpadean cerca del suelo; de día, bandadas de pájaros cruzan el cielo en 3D.
 - 25/12 20:19 · 31-noche · opencode/deepseek-v4.1-flash-free#max · El cielo de la noche amanece acto a acto: el horizonte se tiñe de cobre ya desde el muro, las estrellas se apagan al llegar el capitán y, cuando cae, sale el sol por detrás de las brechas mientras huyen los suyos; se ve igual en 3D y en 2D.
 - 25/12 22:24 · 01-ayuda · kilo/kilo-auto/free · Los apartados de la Ayuda usan flecha ▸/▾ en vez de +/−, más visible.
+- 25/12 22:24 · 02-mapa · kilo/nvidia/nemotron-3.5-lightning:free · Con `S.hist.c==6` de noche, junto a El Cruce parpadean dos hogueras y el pozo de Pozo Hondo queda rodeado por un cerco de luz dorada que late.
