@@ -8,8 +8,9 @@
 
 ## Encargos, por orden
 - [x] Cada dote dice con números o con un ejemplo qué cambia. Señalar cuáles encajan con tu arma actual.
-- [ ] La forja compara el arma antes y después de mejorarla, con lo que sube en verde.
+- [x] La forja compara el arma antes y después de mejorarla, con lo que sube en verde.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
-- Cada dote explica su efecto con cifras o ejemplo; las que van con el arma o montura llevas se marcan en verde azulado («Encaja con tu…»).
+- Cada dote explica su efecto con cifras o ejemplo; las que van con el arma o montura se marcan en verde azulado («Encaja con tu…»).
+- La forja muestra el poder del arma antes y después de mejorarlo, con el valor subido en verde.
