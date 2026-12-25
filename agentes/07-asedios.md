@@ -12,7 +12,9 @@
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [x] Al romperse un trabuquete, su carcasa chamuscada sigue humeando y soltando brasas unos segundos, visible en la batalla.
 - [x] Los campamentos de sitio, al anochecer, muestran un resplandor naranja en las hogueras que se ve desde lejos en el mapa.
-## Notas
+- [x] Al aparecer la marca roja del trabuquete, saltan chispas del suelo y el anillo se ensancha con un pulso visible.
+- [ ] Cuando una piedra del trabuquete cae en el suelo, deja un cráter humeante que sigue soltando vapor unos segundos.
+- Al aparecer la marca roja del trabuquete saltan chispas del suelo y el anillo pulsa; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - La piedra del trabuquete al dar en el muro deja cráteres oscuros con grietas, lanza cascotes que botan y una nube de polvo de piedra; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - El trabuquete avisa en el suelo con un anillo rojo unos segundos antes del disparo y, al romperlo, suena cartel y sube la moral; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Los campamentos de sitio encienden hogueras con llamas y humo oscuro al anochecer, y cada día de cerco suman una hoguera y una tienda más; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
