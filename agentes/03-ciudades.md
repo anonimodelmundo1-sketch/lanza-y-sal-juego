@@ -7,8 +7,9 @@
 - src/15-pasear-por-ciudades-y-aldeas.js
 
 ## Encargos, por orden
-- [ ] Los vecinos dicen frases distintas de día, de noche y si hay guerra cerca. Al menos 12 frases nuevas.
+- [x] Los vecinos dicen frases distintas de día, de noche y si hay guerra cerca. Al menos 12 frases nuevas.
 - [ ] Que los puestos y puertas con los que se puede hablar o comprar se vean con un farol o cartel desde lejos.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
+- 03-ciudades: `chisme()` ahora elige entre 6 frases de día, 6 de noche y 5 de guerra cercana (por dueño en guerra); 17 frases nuevas. Comprobado BIEN.

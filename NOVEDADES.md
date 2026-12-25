@@ -13,3 +13,4 @@
 - 25/12 14:31 · 30-gente · kilo/nvidia/nemotron-3.5-super-vl:free · Cada oficio raro se reconoce de lejos por su figura o su color, y la primera vez que sale se explica en una frase cómo vencerlo.
 - 25/12 14:59 · 01-ayuda · opencode/deepseek-v4.1-flash-free#max · Reordenar `pHelp` en apartados plegables (Mapa, Combate, Órdenes, Dinero y comida, Ciudades). El primero abierto y los demás cerrados. Al abrir la Ayuda se ven los cinco títulos sin desplazarse.
 - 25/12 14:59 · 02-mapa · kilo/particle-ai/particle-1:free · Marca dorada en el mapa 3D sobre el sitio del objetivo actual, visible desde lejos y sin tapar el rótulo.
+- 25/12 14:59 · 03-ciudades · kilo/particle-ai/particle-1:free · Los vecinos dicen frases distintas de día, de noche y si hay guerra cerca. Al menos 12 frases nuevas.
