@@ -160,3 +160,4 @@
 - 26/12 00:40 · 01-ayuda · kilo/stealth/glyph-cluster · Al final de la Ayuda se verá una nota fija «Recuerda» con las teclas básicas (WASD, Espacio, Esc) para no perderse.
 - 26/12 00:40 · 02-mapa · kilo/particle-ai/particle-1:free · Con `S.hist.c==6` de noche, el mapa marca las tres brechas de El Cruce con un portón rojo que palpita y su nombre, y bajo el nombre de El Cruce corre la cuenta atrás «Al alba: X h Y min».
 - 26/12 00:40 · 03-ciudades · kilo/kilo-auto/free · Cuando un vecino saluda, se detiene un instante y alza la mano.
+- 26/12 00:40 · 04-mercenarios · kilo/particle-ai/particle-1:free · La ficha de cada compañía enseña una barra de ánimo de color (verde, amarillo, naranja o rojo) junto a la frase del estado, para ver de un vistazo quién está a punto de marcharse.
