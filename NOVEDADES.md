@@ -69,3 +69,4 @@
 - 25/12 18:58 · 19-dinero · kilo/reflection/beam-contributor · La noche de los pozos. Aceite hirviendo: cada brecha tiene una caldera. La primera vez que cinco enemigos se juntan en ella, los defensores la vuelcan: vapor, gritos, daño y retroceso. En la campaña se paga antes en El Cruce; en la batalla suelta va incluida.
 - 25/12 18:58 · 21-lineas · kilo/nvidia/nemotron-3.5-lightning:free · El capitán enemigo cambia de plan a mitad de batalla según cómo vaya, y se nota: refuerza el ala que cede, retrocede ordenado o lanza la reserva, con un grito que lo anuncie.
 - 25/12 18:58 · 22-motor · kilo/stealth/glyph-cluster · Atacar por la espalda hunde la moral de verdad: letrero «¡Por la espalda!» y el grupo atacado duda un momento.
+- 25/12 18:58 · 23-batalla-viva · kilo/particle-ai/particle-1:free · Las flechas quedan clavadas en el suelo y en los escudos durante toda la batalla, con un límite para no bajar el rendimiento.
