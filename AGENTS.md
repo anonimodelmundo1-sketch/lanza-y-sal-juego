@@ -1,6 +1,6 @@
 # Lanza y Sal: reglas de trabajo
 
-Juego medieval 3D para navegador, en español. Sin internet y sin librerías nuevas. Sois 20 agentes; cada uno tiene sus archivos en `agentes/`.
+Juego medieval 3D para navegador, en español. Sin internet y sin librerías nuevas. Sois 30 agentes; cada uno tiene sus archivos en `agentes/`.
 
 1. Haz un solo encargo por turno, entero y que se NOTE al jugar. Cambiar un número no basta.
 2. Busca con grep la función que necesitas y lee solo ese trozo. Las líneas son larguísimas: no leas archivos enteros. No más de 6 lecturas antes de escribir código.
