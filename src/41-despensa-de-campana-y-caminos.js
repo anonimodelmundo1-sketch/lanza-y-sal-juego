@@ -43,28 +43,28 @@ const co14=u=>u?.k?T[u.k].con:null;
  return v(e,raw,from,q)}}
 /* ---------- partidas con motivo ---------- */
 const HU14={
- matones:{n:'Matones de encrucijada',d:0,p:9,a:{galeron:.6,navajero:.2,bandido:.2},f:'«Este cruce es nuestro. Desde ahora mismo.»'},
- aldeanos:{n:'Aldeanos con hambre',d:0,p:9,a:{campesino:.7,mozo:.2,cabrero:.1},f:'«No somos ladrones. Pero los niños llevan tres días sin comer.»',b:'pan'},
- cuatreros:{n:'Cuatreros de la vereda',d:0,p:8,v:1.12,a:{cuatrero:.6,bandido:.25,hondero:.15},f:'«Buenos caballos. Bájate del tuyo, que se cansa.»',r:'cab'},
- pastores:{n:'Pastores echados al monte',d:0,p:8,a:{cabrero:.55,campesino:.25,galeron:.2},f:'«Las ovejas se las quedó el señor. Las hondas, no.»',b:'pan'},
- furtivos:{n:'Furtivos del soto',d:1,p:9,a:{hondero:.5,montero:.3,navajero:.2},f:'Un silbido a la izquierda. Otro a la derecha.'},
- tumbas:{n:'Saqueadores de tumbas',d:3,p:12,a:{tumbero:.6,minero:.2,hondero:.2},f:'«Los muertos no protestan. Vosotros, ya veremos.»',r:'obj'},
- lena:{n:'Leñadores huidos',d:4,p:14,a:{lenador:.75,cabrero:.25},f:'«El conde quería el bosque. Le dejamos los tocones.»'},
- contrab:{n:'Contrabandistas de sal',d:5,p:16,a:{pirata:.35,navajero:.2,montero:.25,ladronm:.2},f:'«Fardos de paja. ¿Quieres comprobarlo?»',r:'fardos'},
- tratantes:{n:'Tratantes de cautivos',d:8,p:20,a:{tratante:.35,galeron:.35,boleador:.15,montero:.15},f:'Detrás de sus caballos camina una fila de gente atada por las muñecas.',r:'libres'},
- presos:{n:'Presos fugados',d:7,p:18,a:{encadenado:.65,galeote:.35},f:'«A la cadena no volvemos. Ni vivos ni atados.»',b:'sitio'},
- desertores:{n:'Columna de desertores',d:10,p:30,a:{infante:.3,arquero:.2,piquero:.2,virotero:.15,guardia:.15},f:'«Nos deben ocho pagas. Alguien tendrá que ponerlas.»',b:'sitio',mo:-14},
- monteros:{n:'Monteros sin señor',d:9,p:20,a:{montero:.6,ojeador:.2,desmontador:.2},f:'No ves a nadie. Una flecha se clava a un palmo de tu pie.'},
- cobradores:{n:'Cobradores de la Balanza',d:12,p:26,a:{cobrador:.45,sayon:.25,virote:.2,predicador:.1},f:'«Figuras en el libro. Todo el mundo figura en el libro.»',r:'oro'},
- esgrima:{n:'Escuela errante de esgrima',d:15,p:28,a:{esgrimidor:.65,quitaespadas:.2,diestro:.15},f:'«Elegid arma. Nosotros ya hemos elegido alumno.»'},
- estepa:{n:'Algarada de jinetes',d:13,p:26,v:1.2,a:{ladronm:.4,dunas:.3,arqueronoche:.3},f:'Dan una vuelta entera a vuestro alrededor antes de hablar. No hablan.',r:'cab'},
- frailes:{n:'Frailes de la espada',d:18,p:32,a:{fraile:.55,monje:.2,capellan:.1,penitente:.15},f:'«Confiésate deprisa. Tenemos otras almas esperando.»'},
- paga:{n:'Ballesteros sin paga',d:17,p:30,a:{virotero:.6,torrero:.4},f:'«El asedio terminó. La paga, no llegó.»',b:'sitio'},
- torre:{n:'La mesnada de la torre',d:22,p:38,a:{torrero:.35,rodelero:.3,hierrero:.2,mayoral:.15},f:'«Esta torre no tiene dueño. Tiene inquilinos.»',r:'oro'},
- hachas:{n:'Hachas del deshielo',d:20,p:36,a:{doblehacha:.45,sangrehermana:.25,bondi:.3},f:'Golpean los escudos una vez cada uno. Luego, silencio.'},
- ladron:{n:'Mesnada del caballero ladrón',d:26,p:46,v:1.08,a:{ladroncab:.3,mayoral:.15,ladronm:.25,rodelero:.3},f:'«Mi linaje es más viejo que esta calzada. El peaje es antiguo también.»',r:'oro'},
- conde:{n:'Guardia del conde muerto',d:32,p:56,a:{conde:.6,torrero:.2,virotero:.2},f:'«El conde murió. La orden de no dejar pasar a nadie, no.»',r:'obj'}};
-function parte14(){const f=hyp(S.x-1500,S.y-1000)>1500?6:0,d=S.day+f,K=Object.keys(HU14).filter(k=>HU14[k].d<=d),c=k=>S.pt.filter(p=>p.h14==k).length,m=Math.min(...K.map(c)),J=K.filter(k=>c(k)==m),k=pick(J),H0=HU14[k],L=LAIR.filter(l=>hyp(l[0]-S.x,l[1]-S.y)>330),[x,y]=pick(L.length?L:LAIR),fu=H0.p*(1+Math.min(2.8,Math.max(0,S.day-H0.d)/24))*DIF[OPT.dif].tam*(fac9()||S.day<5?1:1.25)*R(.75,1.3);P0({k:'bandido',f:'salteador',h14:k,d13:S.day,n:H0.n,x:x+R(-140,140),y:y+R(-140,140),hx:x,hy:y,a:deTropas(fu,H0.a)})}
+ matones:{n:'Matones de encrucijada',m:'peaje',d:0,p:9,a:{galeron:.6,navajero:.2,bandido:.2},f:'«Este cruce es nuestro. Desde ahora mismo.»'},
+ aldeanos:{n:'Aldeanos con hambre',m:'comida',d:0,p:9,a:{campesino:.7,mozo:.2,cabrero:.1},f:'«No somos ladrones. Pero los niños llevan tres días sin comer.»',b:'pan'},
+ cuatreros:{n:'Cuatreros de la vereda',m:'caballos',d:0,p:8,v:1.12,a:{cuatrero:.6,bandido:.25,hondero:.15},f:'«Buenos caballos. Bájate del tuyo, que se cansa.»',r:'cab'},
+ pastores:{n:'Pastores echados al monte',m:'comida',d:0,p:8,a:{cabrero:.55,campesino:.25,galeron:.2},f:'«Las ovejas se las quedó el señor. Las hondas, no.»',b:'pan'},
+ furtivos:{n:'Furtivos del soto',m:'comida',d:1,p:9,a:{hondero:.5,montero:.3,navajero:.2},f:'Un silbido a la izquierda. Otro a la derecha.'},
+ tumbas:{n:'Saqueadores de tumbas',m:'oro',d:3,p:12,a:{tumbero:.6,minero:.2,hondero:.2},f:'«Los muertos no protestan. Vosotros, ya veremos.»',r:'obj'},
+ lena:{n:'Leñadores huidos',m:'venganza',d:4,p:14,a:{lenador:.75,cabrero:.25},f:'«El conde quería el bosque. Le dejamos los tocones.»'},
+ contrab:{n:'Contrabandistas de sal',m:'contrabando',d:5,p:16,a:{pirata:.35,navajero:.2,montero:.25,ladronm:.2},f:'«Fardos de paja. ¿Quieres comprobarlo?»',r:'fardos'},
+ tratantes:{n:'Tratantes de cautivos',m:'cautivos',d:8,p:20,a:{tratante:.35,galeron:.35,boleador:.15,montero:.15},f:'Detrás de sus caballos camina una fila de gente atada por las muñecas.',r:'libres'},
+ presos:{n:'Presos fugados',m:'libertad',d:7,p:18,a:{encadenado:.65,galeote:.35},f:'«A la cadena no volvemos. Ni vivos ni atados.»',b:'sitio'},
+ desertores:{n:'Columna de desertores',m:'paga',d:10,p:30,a:{infante:.3,arquero:.2,piquero:.2,virotero:.15,guardia:.15},f:'«Nos deben ocho pagas. Alguien tendrá que ponerlas.»',b:'sitio',mo:-14},
+ monteros:{n:'Monteros sin señor',m:'venganza',d:9,p:20,a:{montero:.6,ojeador:.2,desmontador:.2},f:'No ves a nadie. Una flecha se clava a un palmo de tu pie.'},
+ cobradores:{n:'Cobradores de la Balanza',m:'deudas',d:12,p:26,a:{cobrador:.45,sayon:.25,virote:.2,predicador:.1},f:'«Figuras en el libro. Todo el mundo figura en el libro.»',r:'oro'},
+ esgrima:{n:'Escuela errante de esgrima',m:'alumnos',d:15,p:28,a:{esgrimidor:.65,quitaespadas:.2,diestro:.15},f:'«Elegid arma. Nosotros ya hemos elegido alumno.»'},
+ estepa:{n:'Algarada de jinetes',m:'caballos',d:13,p:26,v:1.2,a:{ladronm:.4,dunas:.3,arqueronoche:.3},f:'Dan una vuelta entera a vuestro alrededor antes de hablar. No hablan.',r:'cab'},
+ frailes:{n:'Frailes de la espada',m:'almas',d:18,p:32,a:{fraile:.55,monje:.2,capellan:.1,penitente:.15},f:'«Confiésate deprisa. Tenemos otras almas esperando.»'},
+ paga:{n:'Ballesteros sin paga',m:'paga',d:17,p:30,a:{virotero:.6,torrero:.4},f:'«El asedio terminó. La paga, no llegó.»',b:'sitio'},
+ torre:{n:'La mesnada de la torre',m:'señorío',d:22,p:38,a:{torrero:.35,rodelero:.3,hierrero:.2,mayoral:.15},f:'«Esta torre no tiene dueño. Tiene inquilinos.»',r:'oro'},
+ hachas:{n:'Hachas del deshielo',m:'venganza',d:20,p:36,a:{doblehacha:.45,sangrehermana:.25,bondi:.3},f:'Golpean los escudos una vez cada uno. Luego, silencio.'},
+ ladron:{n:'Mesnada del caballero ladrón',m:'peaje',d:26,p:46,v:1.08,a:{ladroncab:.3,mayoral:.15,ladronm:.25,rodelero:.3},f:'«Mi linaje es más viejo que esta calzada. El peaje es antiguo también.»',r:'oro'},
+ conde:{n:'Guardia del conde muerto',m:'venganza',d:32,p:56,a:{conde:.6,torrero:.2,virotero:.2},f:'«El conde murió. La orden de no dejar pasar a nadie, no.»',r:'obj'}};
+function parte14(){const f=hyp(S.x-1500,S.y-1000)>1500?6:0,d=S.day+f,K=Object.keys(HU14).filter(k=>HU14[k].d<=d),c=k=>S.pt.filter(p=>p.h14==k).length,m=Math.min(...K.map(c)),J=K.filter(k=>c(k)==m),k=pick(J),H0=HU14[k],L=LAIR.filter(l=>hyp(l[0]-S.x,l[1]-S.y)>330),[x,y]=pick(L.length?L:LAIR),fu=H0.p*(1+Math.min(2.8,Math.max(0,S.day-H0.d)/24))*DIF[OPT.dif].tam*(fac9()||S.day<5?1:1.25)*R(.75,1.3);P0({k:'bandido',f:'salteador',h14:k,d13:S.day,n:H0.n,x:x+R(-140,140),y:y+R(-140,140),hx:x,hy:y,n:`${H0.n} · busca ${H0.m}`,a:deTropas(fu,H0.a)})}
 function gente14(n){if(!S?.pt)return;let k=0;S.pt=S.pt.filter(p=>!(p.h14&&!p.bt&&S.day-(p.d13||0)>12&&k<3&&hyp(p.x-S.x,p.y-S.y)>420&&++k));for(let i=S.pt.filter(p=>p.h14).length,j=0;i<(fac9()?34:46)&&j<n;i++,j++)parte14()}
 {const v=daily;daily=function(){v();if(S)gente14(6)}}
 {const v=newState;newState=function(...a){const r=v(...a);if(S?.pt)gente14(fac9()?18:26);return r}}
@@ -73,7 +73,7 @@ function gente14(n){if(!S?.pt)return;let k=0;S.pt=S.pt.filter(p=>!(p.h14&&!p.bt&
 const lid14=p=>{const L=Object.keys(p.a).filter(k=>p.a[k].n>0).sort((a,b)=>T[b].p-T[a].p);return L[0]||'batidor'};
 /* ---------- tratar con ellos ---------- */
 const pan14=()=>Math.max(4,Math.ceil(size(enc.p.a)*.7)),sit14=()=>cl(.18+S.fama*.0025+(S.sk.labia||0)*.06+(ppow()>pw(enc.p.a)?.15:-.05),.05,.85),cs14=()=>size(enc.p.a)*9;
-{const v=encounter;encounter=function(p){v(p);const H0=p.h14&&HU14[p.h14];if(!H0||enc?.p!=p)return;const q=$('pn').querySelector('.dlg p'),o=$('pn').querySelector('.ops');if(q)q.textContent=H0.f;if(!o)return;const h=H0.b=='pan'?bt('pan14',`Darles ${pan14()} de comida`,pan14(),food()<pan14(),'go'):H0.b=='sitio'?bt('sit14',p.si14>S.day?'Ya han dicho que no':`Ofrecerles sitio por ${cs14()} doblas (${Math.round(sit14()*100)} %)`,'',p.si14>S.day||S.coin<cs14()||size(S.army)>=cap()):'';if(h)o.insertAdjacentHTML('afterbegin',h)}}
+{const v=encounter;encounter=function(p){v(p);const H0=p.h14&&HU14[p.h14];if(!H0||enc?.p!=p)return;const q=$('pn').querySelector('.dlg p'),o=$('pn').querySelector('.ops');if(q)q.innerHTML=`${H0.f}<br><b>Busca:</b> ${H0.m}`;if(!o)return;const h=H0.b=='pan'?bt('pan14',`Darles ${pan14()} de comida`,pan14(),food()<pan14(),'go'):H0.b=='sitio'?bt('sit14',p.si14>S.day?'Ya han dicho que no':`Ofrecerles sitio por ${cs14()} doblas (${Math.round(sit14()*100)} %)`,'',p.si14>S.day||S.coin<cs14()||size(S.army)>=cap()):'';if(h)o.insertAdjacentHTML('afterbegin',h)}}
 const quitaF14=n=>come14(n),fuera14=p=>{S.pt=S.pt.filter(q=>q!=p);S.safe=4;save();closeP()};
 Object.assign(X,{pan14(n){const p=enc.p;if(food()<+n)return;quitaF14(+n);S.fama+=4;if(S.rel.libre!=null)S.rel.libre=Math.min(100,S.rel.libre+4);let q='';if(size(S.army)<cap()&&rnd()<.6){const m=Math.min(RI(1,3),cap()-size(S.army));suma(S.army,'campesino',m);q=`. ${m==1?'Uno se queda':m+' se quedan'} contigo`}log('Comen de pie, sin soltar las horcas, y se vuelven a casa'+q);fuera14(p)},
  sit14(){const p=enc.p,c=cs14();if(p.si14>S.day||S.coin<c)return;if(rnd()<sit14()){S.coin-=c;let n=0;for(const k of Object.keys(p.a).sort((a,b)=>T[b].p-T[a].p))for(let i=0;i<p.a[k].n;i++)if(!T[k].hero&&!T[k].jefe&&size(S.army)<cap()&&rnd()<.7){suma(S.army,k);n++}log(`${p.n}: ${n==1?'uno jura':n+' juran'} tu estandarte. Los demás se dispersan`);snd('cuerno');fuera14(p)}else{p.si14=S.day+1;aviso('Se ríen. No es buena señal');encounter(p)}}});

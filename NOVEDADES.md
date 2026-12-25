@@ -30,3 +30,4 @@
 - 25/12 15:03 · 17-cortes · kilo/particle-ai/particle-1:free · En las pesquisas, un resumen de las pistas encontradas y de quién miente, sin dar la solución.
 - 25/12 15:03 · 18-malavida · kilo/particle-ai/particle-1:free · Antes de robar o asaltar, enseñar el riesgo y lo que se puede ganar, en palabras.
 - 25/12 15:04 · 19-dinero · kilo/particle-ai/particle-1:free · Cuando un tendero no tenga más plata, decirlo y señalar otra ciudad donde vender.
+- 25/12 15:04 · 20-caminos · kilo/particle-ai/particle-1:free · Cada partida del mapa enseña qué busca antes de pelear: comida, venganza, peaje.

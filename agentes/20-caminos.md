@@ -9,8 +9,9 @@
 - src/42-la-cuenca-en-llamas-varias.js
 
 ## Encargos, por orden
-- [ ] Cada partida del mapa enseña qué busca antes de pelear: comida, venganza, peaje.
+- [x] Cada partida del mapa enseña qué busca antes de pelear: comida, venganza, peaje.
 - [ ] Al pasar junto a una aldea quemada, los vecinos cuentan quién fue y dan un motivo para perseguirlo.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
+- Las partidas h14 y h15 llevan su motivo en el nombre del mapa («· busca …») y el diálogo previo lo enseña en negrita con «Busca: …». `comprobar.sh` en BIEN.
