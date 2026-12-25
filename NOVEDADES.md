@@ -128,3 +128,4 @@
 - 25/12 22:24 · 27-sonido · kilo/stealth/glyph-cluster · Sonidos distintos para golpe en escudo, en malla y en carne, y para flecha que pasa cerca.
 - 25/12 22:24 · 28-figuras · kilo/nvidia/nemotron-3.5-super-vl:free · Al cargar con lanza o pica, el soldado la baja al frente y el cuerpo se echa hacia adelante hasta el choque.
 - 25/12 22:24 · 29-paisaje · kilo/kilo-auto/free · Estrellas fugaces en el cielo nocturno y relámpagos lejanos cuando hay tormenta.
+- 25/12 22:24 · 30-gente · kilo/nvidia/nemotron-3.5-super-vl:free · La noche de los pozos. Los vecinos pelean: en el acto `barrios` salen ocho con hoces, horcas y mazas de panadero, vestidos según su barrio, y cada uno defiende su calle. Pegan poco, pero animan a los soldados que tienen cerca.

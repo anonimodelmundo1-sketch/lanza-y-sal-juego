@@ -111,4 +111,45 @@ const envenena=(e,n,de)=>{if(e.dead||!RH()||e.k&&T[e.k].hero&&rnd()<.5)return;co
 {const v=efectoP;efectoP=function(a,e){const tapa=e.blk>0&&(e.pl?e.es:e.es>0);if(a.by?.k&&T[a.by.k]?.con=='veneno'&&a.q=='flecha'&&!tapa)envenena(e,1.1,a.by);
  if(a.q=='lazo'&&!e.dead&&!tapa){if(e.pl&&e.hor){letra(e,'¡Te arrancan de la silla!','#ff9d86');ACC.montar();e.stun=.7;B.shake=9}else if(e.m&&!e.pl){e.stun=Math.max(e.stun,1);e.hh-=30;if(e.hh<=0){caeCaballo(e,T[e.k].k);e.m=0;e.g='inf';e.spd=90*B.E.fv;e.reach=Math.min(e.reach,80*B.E.al);e.pass=0}}else if(!e.dead){e.stun=Math.max(e.stun,.7);const an=Math.atan2(a.by.y-e.y,a.by.x-e.x);e.vx+=Math.cos(an)*360;e.vy+=Math.sin(an)*360;if(e.pl)letra(e,'¡Lazo!','#ff9d86')}}
  return v(a,e)}}
+Object.assign(T,{
+ vec_hoz:{n:'Vecino con hoz',hp:50,dmg:13,dt:'c',arm:2,spd:92,reach:90,cd:1.5,p:.9,bl:.05,per:1.1,con:'vecino',k:{t:'tela',h:0,w:'alabarda',tin:'#a86430'}},
+ vec_horca:{n:'Vecino con horca',hp:46,dmg:11,dt:'p',arm:1,spd:94,reach:104,cd:1.6,p:.8,bl:.04,per:1.1,con:'vecino',k:{t:'tela',h:0,w:'horca',tin:'#7f8a6c'}},
+ vec_maza:{n:'Vecino con maza',hp:54,dmg:15,dt:'g',arm:3,spd:90,reach:56,cd:1.7,p:1,bl:.06,per:1.1,con:'vecino',k:{t:'tela',h:-1,w:'maza',tin:'#7a9a48'}}});
+Object.assign(INFO,{vec_hoz:'hozea bajo y no deja pasar',vec_horca:'la horca clava desde cerca',vec_maza:'poco alcance, pero el mazo rompe'});
+addEventListener('load',()=>{
+  alActo((id,ns)=>{
+    if(id!='barrios'||!B?.ns||B.ns.v30)return;
+    B.ns.v30=1;
+    const bar=[0,0,0,1,1,1,2,2],armi=['vec_hoz','vec_horca','vec_maza'];
+    for(let i=0;i<8;i++){
+      const z=B.ns.bar[bar[i]];
+      const u=alta([armi[bar[i]],'jugador',0],0,z.x+R(-45,45),cl(z.y+R(-40,40),100,B.h-100),1);
+      if(u)u.home30=[z.x,z.y];
+    }
+    aviso('Los vecinos salen a sus calles: hoz, horca y maza, cada cual defiende su barrio.');
+  });
+  const VEC30=['vec_hoz','vec_horca','vec_maza'],_ai30=ai;
+  ai=function(u,dt){
+    if(B?.ns&&VEC30.includes(u.k)&&u.home30&&!u.dead&&!u.rout){
+      const e=u.tg,h=u.home30;
+      if(e&&(e.dead||e.rout||hyp(e.x-h[0],e.y-h[1])>360))u.tg=null;
+      if(!u.tg){
+        const d=hyp(h[0]-u.x,h[1]-u.y);
+        if(d>110){const a=Math.atan2(h[1]-u.y,h[0]-u.x);u.a=a;return[Math.cos(a)*u.spd,Math.sin(a)*u.spd]}
+        const tg=blancoE(u);
+        if(tg&&hyp(tg.x-u.x,tg.y-u.y)<u.reach+60)u.tg=tg;else return[0,0];
+      }
+      for(const o of B.u)if(o!=u&&o.side==u.side&&!o.dead&&!o.rout&&!o.pl&&hyp(o.x-u.x,o.y-u.y)<150&&!(o.an30>B.t)){
+        o.an30=B.t+2;
+        if(rnd()<.35)letra(o,'¡Ánimo!','#f0e6d2');
+      }
+    }
+    return _ai30(u,dt);
+  };
+  const _d30=dmgTo;
+  dmgTo=function(e,raw,from,q){
+    if(e.side===0&&!e.pl&&e.k&&e.an30>B.t)raw*=0.92;
+    return _d30(e,raw,from,q);
+  };
+});
 
