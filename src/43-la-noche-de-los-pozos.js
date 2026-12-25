@@ -10,9 +10,9 @@ const CART31 = {
   amanece: ['Amanece en El Cruce', 'El pozo sigue limpio. La Balanza recoge a sus muertos.']
 };
 const OLEAS31 = {
-  muro: [['bandido', 4], ['sayon', 3], ['virote', 2], ['quebrantahuesos', 1]],
-  barrios: [['batidor', 3], ['sayon', 3], ['bandido', 3], ['tinajero', 1], ['virote', 2]],
-  capitan: [['sayon', 3], ['virote', 2], ['guardia', 2]]
+  muro: [['bandido', 5], ['sayon', 4], ['virote', 3], ['quebrantahuesos', 1]],
+  barrios: [['batidor', 4], ['sayon', 4], ['bandido', 4], ['tinajero', 2], ['virote', 3]],
+  capitan: [['sayon', 4], ['virote', 3], ['guardia', 3]]
 };
 const FNS31 = [];
 let cq31 = [], cvis31 = 0, ct31 = 0;
@@ -170,7 +170,7 @@ function dano31() {
     const ex = cuenta(z.x, z.y);
     z.at = ex > 0 ? 1 : 0;
     if (ex > 0) {
-      z.v = Math.max(0, z.v - ex * 1.3);
+      z.v = Math.max(0, z.v - ex * 2.4);
       if (z.v <= 0) {
         z.perdido = true;
         B.mor[0] = Math.max(0, B.mor[0] - 14);
@@ -183,7 +183,7 @@ function dano31() {
     const ex = cuenta(pz.x, pz.y);
     pz.at = ex > 0 ? 1 : 0;
     if (ex > 0) {
-      pz.v = Math.max(0, pz.v - ex * 1.5);
+      pz.v = Math.max(0, pz.v - ex * 2.4);
       if (pz.v <= 0) {
         pz.perdido = true;
         B.mor[0] = Math.max(0, B.mor[0] - 18);
@@ -248,7 +248,7 @@ function pasaActo() {
     }
     if (ns.id != 'amanece') {
       const en = B.u.filter(u => u.side && !u.dead && !u.rout && !u.m).length;
-      if (ns.id != 'capitan' && (ns.t > 46 || (en === 0 && ns.t > 14))) pasaActo();
+      if (ns.id != 'capitan' && (ns.t > 68 || (en === 0 && ns.t > 40))) pasaActo();
     }
   };
 }

@@ -14,7 +14,7 @@
 
 ## Encargos, por orden
 - [x] Un pozo de piedra que se vea en 3D detrás de los tuyos, con hogueras a los lados y en cada barrio.
-- [ ] Que quien no haga nada pierda y quien pelee bien gane: ajusta el tamaño de las oleadas y lo rápido que caen los barrios. De tres a cinco minutos por partida.
+- [x] Que quien no haga nada pierda y quien pelee bien gane: ajusta el tamaño de las oleadas y lo rápido que caen los barrios. De tres a cinco minutos por partida.
 
 ## Qué tiene que hacer
 1. Botón «La noche de los pozos» en el menú, con `data-a="noche"`, delante de `#menu [data-a=rapida]`, y la acción `X.noche`. Copia cómo lanza su batalla `X.qgo` y añade `noche:1`, `sinD:1`, `tipo:'defensa'`, `brecha:'trabuquete'` y `hora:22.5`.
@@ -33,3 +33,4 @@ Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, p
 ## Notas
 - Base de «La noche de los pozos» hecha: botón en el menú, cinco actos con oleadas, carteles en cola, barrios y pozo que se pierden, jefe final y resultado; pasa la prueba completa.
 - Pozo de piedra en 3D (brocal de sillar, agua, postes con viga, cuerda y cubo) detrás de los tuyos, con dos hogueras a sus lados y una en cada barrio; también se dibuja en el modo 2D y da luz de noche.
+- Oleadas más gordas (13, 17 y 10 más el jefe), barrios y pozo caen al doble de rápido bajo ataque y cada acto dura entre 40 y 68 s; la noche queda en tres a cinco minutos y el que no hace nada la pierde.

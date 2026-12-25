@@ -75,3 +75,4 @@
 - 25/12 18:58 · 27-sonido · kilo/reflection/beam-contributor · La noche de los pozos. El sonido de la noche: campana de alarma al empezar, tambores que se acercan antes de cada oleada, música más tensa en cada acto y silencio con pájaros al amanecer. Usa `alActo`.
 - 25/12 18:58 · 28-figuras · opencode/deepseek-v4.1-flash-free#max · La noche de los pozos. El capitán de la Balanza se reconoce de lejos: armadura negra y oro propia, capa, yelmo con balanza y más altura. Al ganar, los tuyos levantan las armas y se abrazan en vez de quedarse quietos.
 - 25/12 18:58 · 29-paisaje · kilo/particle-ai/particle-1:free · La hierba se aplasta o se mancha donde se ha peleado, con un límite para no bajar el rendimiento.
+- 25/12 18:58 · 31-noche · kilo/particle-ai/particle-1:free · Que quien no haga nada pierda y quien pelee bien gane: ajusta el tamaño de las oleadas y lo rápido que caen los barrios. De tres a cinco minutos por partida.
