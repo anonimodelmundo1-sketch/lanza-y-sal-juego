@@ -1,7 +1,7 @@
 # Agente 7: Asedios a la vista
 
 ## Misión del gran salto (va primero)
-- [ ] La noche de los pozos. El trabuquete es una amenaza de verdad en el acto `muro`: antes de cada piedra se marca en el suelo dónde va a caer, da tiempo a apartarse y tumba a quien pilla. Si sales a romperlo, `cartel` y sube la moral de los tuyos.
+- [x] La noche de los pozos. El trabuquete es una amenaza de verdad en el acto `muro`: antes de cada piedra se marca en el suelo dónde va a caer, da tiempo a apartarse y tumba a quien pilla. Si sales a romperlo, `cartel` y sube la moral de los tuyos.
 
 ## Tus archivos (no toques otros)
 - src/21-la-guerra-a-la-vista.js
@@ -13,4 +13,5 @@
 
 ## Notas
 - La piedra del trabuquete al dar en el muro deja cráteres oscuros con grietas, lanza cascotes que botan y una nube de polvo de piedra; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- El trabuquete avisa en el suelo con un anillo rojo unos segundos antes del disparo y, al romperlo, suena cartel y sube la moral; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Los campamentos de sitio encienden hogueras con llamas y humo oscuro al anochecer, y cada día de cerco suman una hoguera y una tienda más; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
