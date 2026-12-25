@@ -1,15 +1,17 @@
 # Agente 1: La Ayuda
 
 ## Misión del gran salto (va primero)
-- [ ] La noche de los pozos. En la pausa de esta batalla, un cuadro «Cómo va la noche»: un croquis con las tres brechas, los barrios y el pozo, cada uno con su estado en color, y dos frases sobre qué corre más prisa ahora.
+- [x] La noche de los pozos. En la pausa de esta batalla, un cuadro «Cómo va la noche»: un croquis con las tres brechas, los barrios y el pozo, cada uno con su estado en color, y dos frases sobre qué corre más prisa ahora.
 
 ## Tus archivos (no toques otros)
 - src/22-mapa-en-pantalla-paneles-controles.js
 
 ## Encargos, por orden
 - [x] Reordenar `pHelp` en apartados plegables (Mapa, Combate, Órdenes, Dinero y comida, Ciudades). El primero abierto y los demás cerrados. Al abrir la Ayuda se ven los cinco títulos sin desplazarse.
-- [ ] Cada apartado empieza con una frase que diga lo más importante, y ninguno pasa de 12 líneas.
+- [x] Cada apartado empieza con una frase que diga lo más importante, y ninguno pasa de 12 líneas.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
 - La Ayuda quedó en cinco apartados plegables (Mapa abierto de salida) con los títulos a la vista y el texto agrupado por oficio.
+- Cada apartado de la Ayuda abre con una frase clave y muestra como mucho 12 bloques.
+- En pausa de «La noche de los pozos» aparece el croquis SVG de brechas/barrios/pozo con color por estado y dos frases de prioridad.

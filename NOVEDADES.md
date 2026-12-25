@@ -32,3 +32,4 @@
 - 25/12 15:04 · 19-dinero · kilo/particle-ai/particle-1:free · Cuando un tendero no tenga más plata, decirlo y señalar otra ciudad donde vender.
 - 25/12 15:04 · 20-caminos · kilo/particle-ai/particle-1:free · Cada partida del mapa enseña qué busca antes de pelear: comida, venganza, peaje.
 - 25/12 15:48 · 31-noche · kilo/particle-ai/particle-1:free · Construye la base de «La noche de los pozos»: una batalla de noche por actos, en la que el resto del equipo enganchará sus piezas. Tiene que cumplir todo el contrato del apartado «El gran salto» de AGENTS.md y los puntos de «Qué tiene que hacer», aquí debajo.
+- 25/12 17:35 · 01-ayuda · kilo/stealth/glyph-cluster · La noche de los pozos. En la pausa de esta batalla, un cuadro «Cómo va la noche»: un croquis con las tres brechas, los barrios y el pozo, cada uno con su estado en color, y dos frases sobre qué corre más prisa ahora.
