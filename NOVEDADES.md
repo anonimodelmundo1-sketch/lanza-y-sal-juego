@@ -110,3 +110,4 @@
 - 25/12 22:24 · 07-asedios · kilo/kilo-auto/free · Los campamentos de sitio, al anochecer, muestran un resplandor naranja en las hogueras que se ve desde lejos en el mapa.
 - 25/12 22:24 · 08-caudillo · kilo/nvidia/nemotron-3.5-lightning:free · Cuando el Cabeza cae, sus hombres sueltan las armas e hincan la rodilla, y él queda tendido en medio del corro.
 - 25/12 22:24 · 09-dotes · kilo/nvidia/nemotron-3.5-lightning:free · La forja compara el arma antes y después de mejorarla, con lo que sube en verde.
+- 25/12 22:24 · 10-nemesis · kilo/reflection/beam-contributor · Cuando una némesis escapa en batalla, suena su amenaza (aviso y log) y en el Diario queda su marca con los días que faltan para que vuelva.
