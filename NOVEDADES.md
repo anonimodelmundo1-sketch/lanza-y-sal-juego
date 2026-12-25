@@ -105,3 +105,4 @@
 - 25/12 22:24 · 02-mapa · kilo/nvidia/nemotron-3.5-lightning:free · Con `S.hist.c==6` de noche, junto a El Cruce parpadean dos hogueras y el pozo de Pozo Hondo queda rodeado por un cerco de luz dorada que late.
 - 25/12 22:24 · 03-ciudades · kilo/reflection/beam-contributor · Los vecinos que pasean por la ciudad saludan al cruzarse: sale un bocadillo «¡Buenos!» sobre su cabeza.
 - 25/12 22:24 · 04-mercenarios · kilo/upstage/solar-mini-4-5-free · La noche de los pozos. En el acto `barrios` llega por detrás, a los 25 segundos, una compañía de seis jinetes o veteranos a tu bando, con nombre, cuerno y `cartel`. Entra al galope hacia el barrio más atacado.
+- 25/12 22:24 · 05-automatico · kilo/stealth/glyph-cluster · La noche de los pozos. Crónica de la noche: apunta en `B.ns.cron` lo que pasa en cada acto (barrio perdido, capitán muerto, quién derribó más) y enséñalo en el panel del resultado como un relato de cinco líneas con hora. Envuelve `show` desde tu archivo.
