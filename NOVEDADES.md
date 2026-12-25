@@ -174,3 +174,4 @@
 - 26/12 00:40 · 18-malavida · kilo/particle-ai/particle-1:free · En la taberna de los bajos fondos, si la ronda está sobre aviso, aparece «Sobornar al alguacil»: por 45 doblas se olvida y los porcentajes de éxito suben a la vista.
 - 26/12 00:40 · 19-dinero · kilo/reflection/beam-contributor · Al vender mercancía en el mercado, aviso con lo sacado y los días de soldada que cubre.
 - 26/12 00:40 · 20-caminos · kilo/nvidia/nemotron-3.5-super-vl:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- 26/12 00:40 · 21-lineas · kilo/stealth/glyph-cluster · Relevo de la segunda fila: cuando el Cabeza ve caer a los de delante, los de atrás pasan al frente entre los huecos con el pendón y se anuncia el relevo.

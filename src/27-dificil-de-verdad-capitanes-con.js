@@ -126,3 +126,23 @@ function rodeo21(){if(!B?.grp?.[1]?.inf||['x','muralla','guarida'].includes(B.pl
  aviso('¡Se rehace la fila enemiga!');
  if(!B.sim){const u=I.find(x=>x.k&&T[x.k].con=='mando')||I.find(x=>x.k&&T[x.k].p>=5)||I[0];if(u)letra(u,'¡Cerrad filas!','#ffb37a');if(typeof snd=='function')snd('cuerno',.25)}
 }}
+/* Relevo de la segunda fila: al caer los de delante, los de atrás pasan al frente entre los huecos con el pendón */
+{const v=battleTick;battleTick=function(dt){const b=B;v(dt);if(!B||B!=b||B.over)return;
+ if(['x','muralla','guarida','emboscada'].includes(B.plan)||!['campo','defensa','caravana'].includes(B.tp))return;
+ if(B.t<(B.rl21||0)||B.t<(B.lt21||0)||B.t-(B.lt21||0)>2.8)return;
+ if(B.rl21c===B.lt21)return;
+ const I=B.u.filter(u=>u.side&&u.g=='inf'&&!u.dead&&!u.rout);if(I.length<6)return;
+ const jefe=I.find(u=>u.k&&(T[u.k].con=='mando'||T[u.k].jefe))||B.u.find(u=>u.side&&!u.dead&&!u.rout&&u.k&&T[u.k].jefe);
+ if(!jefe)return;
+ I.sort((a,b)=>a.x-b.x);const nF=Math.max(2,Math.round(I.length*.45)),front=I.slice(0,nF),rear=I.slice(nF);
+ if(rear.length<2||front.length<2)return;
+ B.rl21c=B.lt21;B.rl21=B.t+12;
+ const fy=front.reduce((s,u)=>s+u.y,0)/front.length,fx=front.reduce((s,u)=>s+u.x,0)/front.length;
+ const ys=front.map(u=>u.y).sort((a,b)=>a-b),huecos=[];for(let i=1;i<ys.length;i++)if(ys[i]-ys[i-1]>68)huecos.push((ys[i]+ys[i-1])/2);
+ if(!huecos.length)huecos.push(fy-50,huecos.push?fy+50:fy);
+ rear.sort((a,b)=>Math.abs(a.y-fy)-Math.abs(b.y-fy));
+ rear.forEach((u,i)=>{const ty=huecos.length?huecos[i%huecos.length]+(i>=huecos.length?(i%2?1:-1)*36:0):fy;u.x=cl(u.x+(fx-35-u.x)*.6,60,B.w-60);u.y=cl(u.y+(cl(ty,90,B.h-60)-u.y)*.5,90,B.h-60);u.vx=(fx-35-u.x)*.12;u.vy=(ty-u.y)*.08});
+ const port=rear.find(u=>u.k&&T[u.k].con=='mando')||jefe;if(port&&!port.dead){port.x=cl(fx-28,60,B.w-60);port.y=cl(fy,90,B.h-60)}
+ aviso('¡Relevo! La segunda fila pasa al frente');
+ if(!B.sim){if(port&&!port.dead)letra(port,'¡Al frente!','#ffd07a');if(typeof snd=='function')snd('cuerno',.3)}
+}}
