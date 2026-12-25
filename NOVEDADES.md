@@ -155,3 +155,4 @@
 - 25/12 23:35 · 27-sonido · kilo/stealth/glyph-cluster · Un toque de cuerno corto cuando empieza una carga de caballería cercana.
 - 25/12 23:35 · 28-figuras · kilo/particle-ai/particle-1:free · Al quedarse sin fuerza en batalla, el soldado apoya las manos en las rodillas y respira antes de volver a moverse.
 - 25/12 23:35 · 29-paisaje · kilo/kilo-auto/free · En la noche de los pozos, las cinco hogueras (las dos del pozo y una de cada barrio) sueltan columnas de humo que suben, se deslizan con el viento y se desvanecen al alba.
+- 25/12 23:35 · 30-gente · kilo/particle-ai/particle-1:free · Los enemigos con nombre dicen una frase propia al empezar y al caer.

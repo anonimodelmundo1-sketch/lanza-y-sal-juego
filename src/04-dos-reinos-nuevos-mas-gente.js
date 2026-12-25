@@ -121,10 +121,11 @@ addEventListener('load',()=>{
     if(id!='barrios'||!B?.ns||B.ns.v30)return;
     B.ns.v30=1;
     const bar=[0,0,0,1,1,1,2,2],armi=['vec_hoz','vec_horca','vec_maza'];
+    const nom30=['Tomas el hornero','Mari la panadera','Gil el carretero','Sancha la hilandera','Blas el hortelano','Ursula la lechera','Roque el hojalatero','Alda la tejedora'];
     for(let i=0;i<8;i++){
       const z=B.ns.bar[bar[i]];
       const u=alta([armi[bar[i]],'jugador',0],0,z.x+R(-45,45),cl(z.y+R(-40,40),100,B.h-100),1);
-      if(u)u.home30=[z.x,z.y];
+      if(u){u.home30=[z.x,z.y];u.bar30=bar[i];u.nom30=nom30[i];u.barNom30=z.n}
     }
     aviso('Los vecinos salen a sus calles: hoz, horca y maza, cada cual defiende su barrio.');
   });
@@ -132,7 +133,7 @@ addEventListener('load',()=>{
   ai=function(u,dt){
     if(B?.ns&&VEC30.includes(u.k)&&u.home30&&!u.dead&&!u.rout){
       const e=u.tg,h=u.home30;
-      if(e&&(e.dead||e.rout||hyp(e.x-h[0],e.y-h[1])>360))u.tg=null;
+      if(e&&(e.dead||e.rout||hyp(e.x-h[0],e.y-h[1])>(u.fur30>B.t?600:360)))u.tg=null;
       if(!u.tg){
         const d=hyp(h[0]-u.x,h[1]-u.y);
         if(d>110){const a=Math.atan2(h[1]-u.y,h[0]-u.x);u.a=a;return[Math.cos(a)*u.spd,Math.sin(a)*u.spd]}
@@ -149,7 +150,20 @@ addEventListener('load',()=>{
   const _d30=dmgTo;
   dmgTo=function(e,raw,from,q){
     if(e.side===0&&!e.pl&&e.k&&e.an30>B.t)raw*=0.92;
+    if(from&&from.side===0&&from.k&&VEC30.includes(from.k)&&from.fur30>B.t)raw*=1.35;
     return _d30(e,raw,from,q);
+  };
+  const _die30=die;
+  die=function(e,from){
+    if(e&&e.side===0&&VEC30.includes(e.k)&&e.bar30!=null&&B?.ns&&!B.over){
+      let hay=0;
+      for(const o of B.u)if(o!=e&&!o.dead&&!o.rout&&o.k&&VEC30.includes(o.k)&&o.bar30===e.bar30){
+        o.fur30=B.t+8;hay=1;
+        if(!(o.grito30>B.t)){o.grito30=B.t+3;letra(o,'¡Por '+e.nom30.split(' ')[0]+'!','#ffd0a0')}
+      }
+      if(hay&&!(B.ns.ven30>B.t)){B.ns.ven30=B.t+6;aviso('Los vecinos de '+e.barNom30+' juran vengarle.')}
+    }
+    return _die30(e,from);
   };
 });
 
