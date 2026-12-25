@@ -61,3 +61,4 @@
 - 25/12 18:58 · 08-caudillo · kilo/particle-ai/particle-1:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 25/12 18:58 · 10-nemesis · kilo/kilo-auto/free · Cuando vuelve, recuerda cómo acabó la última pelea y lleva una marca de ella.
 - 25/12 18:58 · 12-objetivos · kilo/kilo-auto/free · Los veteranos con nombre gritan una frase propia al entrar en combate y al caer.
+- 25/12 18:58 · 13-escudero · kilo/reflection/beam-contributor · Al jurar algo, dejar claro qué se gana, qué se pierde y cuántos días quedan.
