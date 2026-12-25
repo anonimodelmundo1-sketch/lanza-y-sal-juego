@@ -19,8 +19,12 @@ jobs:
       - uses: actions/checkout@v6
         with: {persist-credentials: false}
       - id: e
-        env: {CUANTOS: "${{ inputs.cuantos || '20' }}", AGENTE: '${{ inputs.agente }}', RONDA: '${{ github.run_number }}'}
-        run: node herramientas/elige.js
+        env: {CUANTOS: '${{ inputs.cuantos }}', AGENTE: '${{ inputs.agente }}', RONDA: '${{ github.run_number }}'}
+        run: |
+          # Público: los 20 agentes. Privado: solo 2, porque los minutos gratis de GitHub se acaban.
+          V=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "https://github.com/$GITHUB_REPOSITORY" || true)
+          [ -n "$CUANTOS" ] || { [ "$V" = 200 ] && CUANTOS=20 || CUANTOS=2; }
+          echo "visibilidad: $V, agentes: $CUANTOS"; export CUANTOS; node herramientas/elige.js
   agente:
     needs: reparto
     runs-on: ubuntu-latest
