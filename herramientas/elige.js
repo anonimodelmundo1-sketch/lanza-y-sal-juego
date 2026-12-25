@@ -3,7 +3,7 @@ const fs=require('fs'),L=fs.readdirSync('agentes').filter(f=>/^\d\d-.*\.md$/.tes
 const r=parseInt(process.env.RONDA)||0,n=parseInt(process.env.CUANTOS)||L.length,pide=(process.env.AGENTE||'').trim();
 const FUERTE='kilo/particle-ai/particle-1:free',DS='opencode/deepseek-v4.1-flash-free#max';
 const RESTO=['kilo/reflection/beam-contributor','kilo/upstage/solar-mini-4-5-free','kilo/stealth/glyph-cluster','kilo/nvidia/nemotron-3.5-super-vl:free'];
-const IMP=['23','29','25','12','21','08','28','26']; // los encargos grandes, con los mejores modelos y más tiempo
+const IMP=['31','23','29','25','12','21','08','28','26']; // los encargos grandes, con los mejores modelos y más tiempo
 const num=x=>x.slice(0,2),gira=(a,k)=>a.length?a.map((_,i)=>a[(i+k)%a.length]):a;
 let V=L;if(pide){const q=new Set(pide.split(',').flatMap(t=>{const [a,b]=t.split('-').map(Number);return Array.from({length:(b||a)-a+1},(_,i)=>String(a+i).padStart(2,'0'))}));V=L.filter(x=>q.has(num(x)))}
 const G=gira(V.filter(x=>IMP.includes(num(x))),r),P=gira(V.filter(x=>!IMP.includes(num(x))),r*7),o=[];
