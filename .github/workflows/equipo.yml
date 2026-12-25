@@ -1,7 +1,7 @@
 name: Equipo de agentes
 on:
   schedule:
-    - cron: '23 */2 * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
     inputs:
       agente: {description: 'Vacío para todos, o números: 7, o 3,5, o 21-30', default: ''}
@@ -11,20 +11,23 @@ jobs:
   reparto:
     runs-on: ubuntu-latest
     timeout-minutes: 3
-    permissions: {contents: read}
+    permissions: {contents: read, actions: read}
     outputs: {matriz: '${{ steps.e.outputs.matriz }}'}
     steps:
       - uses: actions/checkout@v6
         with: {persist-credentials: false, ref: '${{ github.ref_name }}'}
       - id: e
-        env: {AGENTE: '${{ inputs.agente }}', RONDA: '${{ github.run_number }}'}
+        env: {AGENTE: '${{ inputs.agente }}', RONDA: '${{ github.run_number }}', TOKEN: '${{ github.token }}', YO: '${{ github.run_id }}'}
         run: |
+          # Las automáticas miran cada media hora y solo trabajan si el equipo está parado. A mano arranca siempre.
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(node herramientas/toca.js)" = no ]; then echo 'Aún no toca.'; exit 0; fi
           # Público: todos los agentes. Privado: solo 2, porque los minutos gratis de GitHub se acaban.
           V=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "https://github.com/$GITHUB_REPOSITORY" || true)
           [ "$V" = 200 ] || export CUANTOS=2
           echo "visibilidad: $V"; node herramientas/elige.js
   agente:
     needs: reparto
+    if: ${{ needs.reparto.outputs.matriz != '' }}
     runs-on: ubuntu-latest
     name: '${{ matrix.agente }}'
     timeout-minutes: 45
@@ -47,7 +50,7 @@ jobs:
         with: {name: '${{ matrix.agente }}', path: "cambio.patch\nmodelo.txt\nregistro.txt", retention-days: 3, if-no-files-found: ignore}
   integrar:
     needs: [reparto, agente]
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.reparto.outputs.matriz != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 170
     concurrency: {group: integrar, cancel-in-progress: false}
