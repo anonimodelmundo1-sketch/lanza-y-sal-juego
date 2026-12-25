@@ -1,0 +1,48 @@
+/* Lanza y Sal: la Cuenca en llamas. Varias guerras a la vez, capitanes en campaña, huestes sin rey que queman aldeas y bandas que se matan entre ellas */
+const cao15=()=>!!S?.pt&&!fac9()&&!paz7,lej15=p=>hyp(p.x-S.x,p.y-S.y),leg15=()=>OPT.dif=='dura'||OPT.dif=='real'?1:0;
+/* ---------- guerras ---------- */
+function guerras15(n,mudo){const v=NAC.filter(f=>plazas(f).length);for(let j=0;j<30&&Object.keys(S.war).filter(k=>k.split('-').every(f=>v.includes(f))).length<n;j++){const a=pick(v),b=pick(v);if(!a||a==b||war(a,b)||tregua(a,b))continue;if(mudo)S.war[clG(a,b)]=nuevaG(clG(a,b),S.day);else return declara(a,b)}}
+{const v=guerraDia;guerraDia=function(){if(!cao15())return v();const t={...S.tre};v();for(const k in S.tre)if(S.tre[k]!=t[k]&&k.split('-').every(f=>NAC.includes(f)))S.tre[k]=Math.min(S.tre[k],S.day+RI(5,9));if(rnd()<.5)guerras15(4+leg15())}}
+/* ---------- capitanes: cada bandera tiene más gente en campaña ---------- */
+const CAP15={garza:['Capitán Ordoño Peña','Capitana Urraca Leal','Alférez Suero Gil'],ocre:['Capitán Berengario Mur','Capitana Oria Sanz','Alférez Blas Cardona'],espino:['Capitán Vidal Rocafort','Capitana Elvira Zarza','Alférez Lope Berro'],jarl:['Hersir Gunnar Barbahelada','Hersir Astrid Lobo','Hersir Orm el Zurdo'],kanato:['Noyan Temur Ala','Noyan Sarnai Roja','Noyan Batu el Joven']};
+function capitan15(f,j){const c=cities(f),n=CAP15[f]?.[j];if(!n||!c.length||S.nob.some(q=>q.n==n)||S.cau.some(q=>q.n==n)||S.pt.some(p=>p.n==n))return;const t=TW[pick(c)],d=Math.min(1.35,S.day/60)*tamS();P0({k:'lord',f,li:100+j,n,x:t.x+R(-60,60),y:t.y+70,a:A_({infante:RI(5,8)+d*6,arquero:RI(3,5)+d*4,[ESP[f]]:RI(2,3)+d*4,guardia:RI(1,2)+d*4,jinete:RI(1,3)+d*4,...refFx(f,d)})})}
+/* ---------- huestes sin rey ---------- */
+const HS15={
+ sinrey:{n:'La Hueste sin Rey',a:{infante:.2,desertores:0,virotero:.15,torrero:.2,rodelero:.2,mayoral:.1,arquero:.15},f:'«Todos los reyes nos mintieron. Ahora mandamos nosotros, y somos peores.»'},
+ cuchillos:{n:'Los Cien Cuchillos',a:{navajero:.2,degollador:.2,galeron:.2,ladronm:.2,montero:.2},f:'«Cuéntalos si quieres. Siempre falta uno, y siempre está detrás.»'},
+ marea:{n:'La Marea de la Estepa',v:1.15,a:{estepario:.3,ladronm:.3,arqueronoche:.2,dunas:.2},f:'La tierra tiembla un rato largo antes de que veas al primero.'},
+ yunque:{n:'La Compañía del Yunque',a:{doblehacha:.3,torrero:.25,cobrador:.2,hierrero:.25},f:'Marchan golpeando los escudos. Ninguno pierde el compás.'},
+ ceniza:{n:'Los Hijos de la Ceniza',a:{lenador:.25,penitente:.2,fraile:.25,encadenado:.3},f:'«Donde pasamos no queda nada. Es lo que nos gusta de los sitios.»'},
+ ladrones:{n:'Liga de Caballeros Ladrones',v:1.1,a:{ladroncab:.35,mayoral:.2,ladronm:.25,virotero:.2},f:'«Seis linajes, seis pendones y un solo saco. Tú vas dentro.»'},
+ cadenas:{n:'El Ejército de las Cadenas',a:{encadenado:.35,galeote:.25,tratante:.2,montero:.2},f:'Unos llevan las cadenas al cuello y otros en la mano. Pelean igual.'},
+ condado:{n:'El Condado Muerto',a:{conde:.35,torrero:.25,virotero:.25,ladroncab:.15},f:'«El conde pasa revista cada noche. Le faltas tú.»'}};
+delete HS15.sinrey.a.desertores;
+const hues15=()=>S.pt.filter(p=>p.h15&&!p.dead),quem15=()=>TW.filter((t,i)=>t.k!='c'&&S.tw[i].quem>S.day).length,ald15=TW.filter(t=>t.k!='c').length;
+function hueste15(){const vi=hues15().map(p=>p.h15),K=Object.keys(HS15).filter(k=>!vi.includes(k)&&(k!='condado'&&k!='ladrones'||S.day>18));if(!K.length)return;const k=pick(K),H=HS15[k],L=LAIR.filter(l=>hyp(l[0]-S.x,l[1]-S.y)>800),[x,y]=pick(L.length?L:LAIR),fu=Math.min(300,72+S.day*2.6)*tamS()*R(.85,1.2);P0({k:'bandido',f:'salteador',h15:k,n:H.n,ob:-1,x,y,hx:x,hy:y,a:(()=>{const a=deTropas(fu*.78,H.a);for(const[k,n]of[['bandido',.13],['hondero',.09]])suma(a,k,Math.round(fu*n/T[k].p));return a})()});log(`${H.n} se ha puesto en marcha. Queman lo que no pueden cargar`);snd('cuerno')}
+function presa15(p){if(S.cris||quem15()+hues15().filter(q=>q.ob>=0).length>=ald15*.3)return-1;const L=TW.map((t,i)=>i).filter(i=>TW[i].k!='c'&&!(S.tw[i].quem>S.day)&&!hues15().some(q=>q!=p&&q.ob==i)).sort((a,b)=>hyp(TW[a].x-p.x,TW[a].y-p.y)-hyp(TW[b].x-p.x,TW[b].y-p.y));return L.length?L[Math.min(L.length-1,RI(0,2))]:-1}
+{const v=party;party=function(p,dt,h){const H=p.h15&&HS15[p.h15];if(!H||p.bt||p.dead||!cao15())return v(p,dt,h);const d=lej15(p),sp=74*(H.v||1)*estV();
+ if(S.safe<=0&&d<250&&d>.1&&pw(p.a)>ppow()*.45&&!(S.mis>S.day)){p.per=(p.per||0)+h;if(p.per<16){step(p,S.x,S.y,sp*1.12,dt);return}if(p.per>30)p.per=0}
+ if(p.sq15>0){p.sq15-=h;if(p.sq15<=0){const i=p.ob,s=S.tw[i];p.ob=-1;p.dsc=R(8,20);s.quem=S.day+RI(4,7);s.rec=0;s.q=null;for(const k of Object.keys(p.a).slice(0,3))suma(p.a,k,1);cronica(`${p.n} reduce ${TW[i].n} a cenizas`,TW[i].x,TW[i].y,[s.o])}return}
+ if(p.dsc>0){p.dsc-=h;return}
+ if(!(p.ob>=0)||S.tw[p.ob].quem>S.day){p.ob=presa15(p);if(p.ob<0)return v(p,dt,h);cronica(`${p.n} marcha sobre ${TW[p.ob].n}`,p.x,p.y,[S.tw[p.ob].o])}
+ const t=TW[p.ob];if(step(p,t.x+16,t.y+36,sp*.8,dt)){p.sq15=8;cronica(`${p.n} está saqueando ${t.n}`,t.x,t.y,[S.tw[p.ob].o])}}}
+{const v=encounter;encounter=function(p){v(p);const H=p.h15&&HS15[p.h15];if(!H||enc?.p!=p)return;const q=$('pn').querySelector('.dlg p');if(q)q.textContent=H.f}}
+let gh15=null;
+{const v=finCombate;finCombate=function(p,z){const f=v(p,z);return p?.h15?(...a)=>{gh15=p;try{return f(...a)}finally{gh15=null}}:f}}
+{const v=victoria;victoria=function(fp,...z){const h=v(fp,...z),p=gh15;if(!p)return h;gh15=null;const c=Math.round(160+Math.min(900,fp*3.2)),i=p.ob,s=i>=0?S.tw[i]:null;S.coin+=c;S.fama+=14;S.hz15=(S.hz15||0)+1;for(const f of NAC)if(!hostile(f))S.rel[f]=Math.min(100,S.rel[f]+(s?.o==f?12:4));return h+`<p><b>${p.n}</b> deja de existir. Entre todos los concejos juntan ${pl(c,'dobla','doblas')} de recompensa. Fama +14.${s?` En <b>${TW[i].n}</b> os esperaban con las puertas atrancadas; ahora las abren.`:''}</p>`}}
+/* ---------- todos contra todos ---------- */
+let ac15=0;
+function rinas15(){if(S.bat.length>14)return;const E=new Set(S.q.map(q=>q.pid).filter(Boolean)),B0=S.pt.filter(p=>p.k=='bandido'&&p.f=='salteador'&&!p.bt&&!p.dead&&!p.cz&&!p.cr&&!p.jf&&!p.cv&&lej15(p)>60);for(const a of B0){if(a.bt||a.ri15>ahora())continue;for(const b of S.pt){if(b==a||b.bt||b.dead||b.huye||b.cv||b.cz||b.cr||b.jf||E.has(b.id)||hyp(a.x-b.x,a.y-b.y)>34||lej15(b)<60)continue;const ca=b.k=='caravana'&&b.f!='jugador',ot=b.k=='bandido'&&b.f=='salteador'&&(a.h15||a.h14||a.n)!=(b.h15||b.h14||b.n)&&!(b.ri15>ahora());if(!ca&&!ot)continue;a.ri15=ahora()+1.5;b.ri15=ahora()+1.5;if(rnd()<(ca?.6:.35)){choque(a,b);break}}}}
+{const v=guerraTick;guerraTick=function(h){v(h);if(!cao15())return;if((ac15+=h)>.4){ac15=0;rinas15()}}}
+/* dos enemigos se pelean: déjalos y remata al que quede */
+{const v=pBatalla;pBatalla=function(id){v(id);const b=S.bat.find(x=>x.id==id);if(!b||b.m||!hostile(b.fA)||!hostile(b.fB)||!size(S.army))return;$('pn').querySelector('.acts')?.insertAdjacentHTML('afterbegin',bt('cae15','Esperar y caer sobre el que quede',id,0,'go'))}}
+X.cae15=function(id){const b=S.bat.find(x=>x.id==id);if(!b)return closeP();const I=[...b.A,...b.B];let n=0;while(S.bat.includes(b)&&n++<60)pasaBatalla(b,1);S.hr=Math.min(23.9,S.hr+Math.min(6,n));const L=I.map(deId).filter(p=>p&&!p.dead&&!p.bt&&hostile(p.f)).sort((x,y)=>pw(y.a)-pw(x.a)),w=L.find(p=>!p.huye)||L[0];closeP();if(!w){log('Cuando bajáis no queda nadie en pie');return save()}w.x=S.x+12;w.y=S.y;log(`${w.n} gana el campo, y entonces bajáis vosotros`);encounter(w)};
+/* ---------- te buscan ---------- */
+function tenaza15(){if(S.day<9||S.fama<25||(S.tz15||0)>S.day||S.pt.some(p=>p.cz)||S.mis>S.day||rnd()>.4)return;S.tz15=S.day+RI(6,10);const a=rnd()*TAU,L=pick([['Lobos de Ruipérez',{galeron:.3,montero:.3,ladronm:.4}],['Cobradores de cabezas',{cobrador:.4,virotero:.3,ladronm:.3}],['Jauría de la Balanza',{sayon:.3,cobrador:.3,montero:.4}]]);for(const s of[0,1]){const x=cl(S.x+Math.cos(a+s*PI)*520,40,MW-40),y=cl(S.y+Math.sin(a+s*PI)*520,40,MH-40);P0({k:'bandido',f:'salteador',cz:1,tz:S.day,n:L[0],x,y,hx:x,hy:y,a:deTropas(Math.max(9,ppow()*R(.42,.62)*tamS()),L[1])})}log(`${L[0]} vienen a por ti por dos lados a la vez`);snd('cuerno')}
+/* ---------- cada día ---------- */
+function dia15(){if(!cao15())return;S.pt=S.pt.filter(p=>!(p.tz&&!p.bt&&S.day-p.tz>5));for(const f of NAC)CAP15[f]?.forEach((n,j)=>{if(rnd()<.2)capitan15(f,j)});const m=Math.min(6,(S.day>=4?1:0)+Math.floor(S.day/9)+leg15()*(S.day>12?1:0));if(hues15().length<m&&rnd()<.4)hueste15();for(const p of hues15())if(!p.bt&&size(p.a)<130&&rnd()<.5)suma(p.a,pick(Object.keys(p.a)),RI(1,3));tenaza15()}
+{const v=daily;daily=function(){v();if(S)dia15()}}
+{const v=newState;newState=function(...a){const r=v(...a);if(cao15()){guerras15(4,1);for(const f of NAC)CAP15[f]?.forEach((n,j)=>capitan15(f,j));S.log?.unshift('La Cuenca arde: hay guerra en casi todas las lindes')}return r}}
+function hues15H(){const L=hues15();if(!L.length)return'';return'<h3>Huestes sin rey</h3>'+L.map(p=>li(p.n,`Unos ${Math.round(size(p.a)/10)*10} hombres cerca de ${lugarDe(p.x,p.y).n}. ${p.sq15>0?`Están quemando ${TW[p.ob].n}`:p.ob>=0?`Marchan sobre ${TW[p.ob].n}`:'Nadie sabe adónde van'}`,bt('irG','Ir a su encuentro',`${Math.round(p.x)},${Math.round(p.y)},0`))).join('')+`<p class="mute">Acabar con una da fama, el favor de las banderas y una buena recompensa. Aldeas quemadas ahora: ${quem15()}.</p>`}
+/* con media Cuenca quemada, lo que arde ahora se levanta antes: siempre queda dónde reclutar */
+{const v=daily;daily=function(){v();if(!cao15())return;const L=S.tw.map((s,i)=>[s,i]).filter(([s,i])=>TW[i].k!='c'&&s.quem>S.day).sort((a,b)=>a[0].quem-b[0].quem);for(let n=L.length-Math.floor(ald15*.45),j=0;j<n;j++)L[j][0].quem=S.day}}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><script src="herramientas/vigila.js"></script>
+<title>Lanza y Sal</title>
+<meta name="claude:search" content="Juego 3D completo de acción y estrategia medieval en español, jugable en el navegador. Diriges una compañía mercenaria por un desierto de sal: batallas en tercera persona a pie o a caballo, asedios con trabuquetes, combate automático con mapa y órdenes, ciudades para recorrer a pie, y una guerra viva entre banderas con batallas en el mapa, sitios, saqueos, treguas y llamadas a filas. Historia con finales, compañeros, comercio, torneos y vasallaje. Cinco reinos, decenas de tropas, jefes con recompensa, duelos y un reino propio con vasallos. Rol y sandbox de guerra medieval.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/fuentes.css">
+<style>
+:root{color-scheme:light;--salt:#fdf5ec;--ink:#2b1526;--mute:#6b5262;--teal:#1d5560;--sun:#f0b03a;--line:#e5d3c6;--bad:#a11f36;--btn:#f1dfd2}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#c98f7a;color:var(--ink);font:500 16px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+h1,h2,h3{font-family:"Grenze Gotisch","Alegreya Sans",serif;font-weight:700;line-height:1.05;margin:0}
+button{font:700 16px/1.1 "Alegreya Sans",system-ui,sans-serif;color:var(--ink);background:var(--btn);border:0;border-radius:6px;padding:0 14px;min-height:44px;cursor:pointer}
+button:hover{background:#e9cfbd}button:disabled{opacity:.45;cursor:default}
+button.go,button.on{background:var(--sun)}button.go:hover{background:#fac55c}
+button.no{background:var(--ink);color:var(--salt)}button.no:hover{background:#452a3f}
+#pn:focus{outline:0}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#g{position:fixed;inset:0;user-select:none;-webkit-user-select:none;background:linear-gradient(#e2a58c,#f3cfa6 55%,#7fa3a4 56%,#2d6470)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#vin{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(30,8,24,0) 52%,rgba(30,8,24,.62));transition:opacity .2s}
+#vin.rojo{background:radial-gradient(ellipse at center,rgba(120,10,20,0) 44%,rgba(120,10,20,.72))}
+#title{position:absolute;inset:0;padding:clamp(20px,5vw,64px);display:flex;flex-direction:column;align-items:flex-start;gap:14px;overflow:auto;pointer-events:none}
+#title>*{pointer-events:auto}
+#title h1{font-size:clamp(60px,10vw,120px);line-height:.85}
+#title p{margin:0;max-width:34ch;font-size:19px;line-height:1.35}
+#menu{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}#menu button{min-height:50px;font-size:18px;padding:0 20px}
+body.t3 #title{color:var(--salt);text-shadow:0 2px 14px rgba(24,8,18,.75);background:linear-gradient(90deg,rgba(30,10,24,.66),rgba(30,10,24,.3) 42%,rgba(30,10,24,0) 68%)}body.t3 #title button{text-shadow:none}
+@media(max-width:700px){body.t3 #title{background:linear-gradient(rgba(30,10,24,.62),rgba(30,10,24,.2) 46%,rgba(30,10,24,0) 62%)}}
+#carga{width:260px;height:10px;background:rgba(43,21,38,.25);border-radius:5px;overflow:hidden;margin-top:6px}#carga i{display:block;width:4%;height:100%;background:var(--ink)}
+</style>
+<div id="g"><canvas id="gl" hidden></canvas><canvas id="cv" aria-label="Campo de juego"></canvas><div id="vin"></div>
+<section id="title"><h1>Lanza y Sal</h1>
+<p>Alguien está amargando los pozos de la Cuenca. Reúne una compañía, elige bandera y averigua quién cobra por el agua.</p>
+<div id="cargaw"><span>Dibujando la Cuenca</span><div id="carga"><i></i></div></div>
+<div id="menu" hidden><button class="no" data-a="seguir" id="bCont" hidden>Continuar</button><button class="go" data-a="nueva">Nueva campaña</button><button data-a="rapida">Batalla a medida</button><button data-a="ajustes">Ajustes</button></div>
+</section>
+<style>
+#hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px;pointer-events:none}
+#stats{display:flex;flex-wrap:wrap;gap:2px 16px;background:rgba(43,21,38,.92);color:var(--salt);border-radius:8px;padding:8px 14px;max-width:660px}
+#stats b{font-weight:800;color:#f7c766;font-variant-numeric:tabular-nums}#stats .w b{color:#ff9d8f}
+#mini{width:180px;height:120px;border-radius:8px;border:3px solid var(--ink);pointer-events:auto;cursor:pointer;flex:none;display:block}
+#metaw{position:absolute;right:10px;top:138px;width:180px;pointer-events:none}#meta{background:rgba(253,245,236,.93);border-radius:8px;padding:8px 11px;font-size:15px;line-height:1.3}#meta b{display:block;font:700 19px/1.05 "Grenze Gotisch",serif}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:10px;pointer-events:none}
+#bar button{pointer-events:auto;background:var(--salt);box-shadow:0 3px 0 var(--ink)}#bar button.on{background:var(--sun)}
+#log{position:absolute;left:10px;bottom:72px;display:grid;gap:4px;pointer-events:none;max-width:min(440px,calc(100% - 20px))}
+#log p{margin:0;background:rgba(43,21,38,.88);color:var(--salt);border-radius:6px;padding:5px 10px;font-size:15px;justify-self:start}
+body.bat #log{bottom:auto;top:86px;left:50%;transform:translateX(-50%)}body.bat #log p{justify-self:center}
+@media(max-width:600px){#mini{width:108px;height:72px}#metaw{top:88px;width:auto;max-width:200px}#meta{font-size:14px;padding:6px 9px}#stats{font-size:14px;gap:0 10px;padding:6px 10px}#bar{gap:4px;padding:8px 6px}#bar button{padding:0 7px;font-size:14px;flex:1 1 auto}#bAy{display:none}}
+</style>
+<div id="hud" hidden><div id="stats"></div><canvas id="mini" width="336" height="224" aria-label="Minimapa"></canvas></div>
+<div id="metaw" hidden><div id="meta"></div></div>
+<div id="log" aria-live="polite"></div>
+<nav id="bar" hidden><button data-a="comp">Compañía</button><button data-a="equipo">Equipo</button><button data-a="diario">Diario</button><button data-a="guerra">Guerra</button><button data-a="ayuda" id="bAy">Ayuda</button><button data-a="ajustes">Ajustes</button><button data-a="espera" id="bWait">Esperar</button></nav>
+<style>
+#bh{position:absolute;inset:0;pointer-events:none}#bh button{pointer-events:auto}
+#force{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 130px));text-align:center;color:var(--salt);background:rgba(43,21,38,.92);border-radius:8px;padding:6px 12px 7px;font-weight:700;font-size:15px}
+#force div{display:flex;justify-content:space-between}#force small{font-size:14px;font-weight:500;color:#e6cfc4}
+#force i{display:block;height:8px;border-radius:4px;background:#b8443c;overflow:hidden}#force i u{display:block;height:100%;background:var(--sun);transition:width .3s}
+#bh.v3 #force,#bh.v3 #me{background:rgba(28,12,22,.6)}
+#me{position:absolute;left:10px;bottom:10px;width:min(236px,44vw);background:rgba(43,21,38,.92);color:var(--salt);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:700;display:grid;gap:4px}
+#me label{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:center;font-weight:700}#me i{display:block;height:8px;background:#5b3c53;border-radius:4px;overflow:hidden}#me u{display:block;height:100%;background:#e0604f}#me #ordenActual{font-size:11px;color:#cfb79a;margin-top:4px}
+#mS{background:#f0c36a!important}#mCu{background:#7fc4c0!important}#mE{background:#c9b49c!important}#mA{color:#f7c766}
+#ordw{position:absolute;right:10px;bottom:10px;display:grid;gap:6px;justify-items:end}#ordw div{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}#ordw button{background:var(--salt);box-shadow:0 2px 0 var(--ink);min-height:40px;padding:0 11px;font-size:15px}#ordw button.on{background:var(--sun)}#bOrd{display:none}#ordw.ordRed #ordAv,#ordw.ordRed #tqs{display:none}#ordw.ordRed>div:first-of-type{display:none}#ordw.ordKb{display:none!important}
+body:not(.touch) #bh #me{left:12px;bottom:12px;width:auto;max-width:none;background:none;border-radius:0;padding:0;display:grid;gap:4px;justify-items:start;font-size:11px;line-height:1.15;color:#fff2e2;text-shadow:0 1px 2px rgba(20,6,16,.95),0 0 6px rgba(20,6,16,.75)}
+body:not(.touch) #bh #me label{grid-template-columns:48px 132px;gap:6px;font-size:10px;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+body:not(.touch) #bh #me i{height:5px;background:rgba(28,12,22,.66);border-radius:3px;box-shadow:0 0 0 1px rgba(20,6,16,.55);overflow:hidden}
+body:not(.touch) #bh #me u{height:100%;border-radius:2px}
+body:not(.touch) #bh #me>span,body:not(.touch) #bh #me>div{font-size:11px;font-weight:600;line-height:1.2}
+body:not(.touch) #bh #me #mH{color:#ffb3a5}
+body:not(.touch) #bh #me>span:empty,body:not(.touch) #bh #me>div:empty{display:none}
+body:not(.touch) #bh #me #ordenActual{position:fixed;left:auto;right:12px;bottom:12px;transform:none;margin:0;padding:3px 11px;border-radius:999px;background:rgba(28,12,22,.62);color:#f7e7d6;font-size:12px;font-weight:700;line-height:1.25;letter-spacing:.02em;white-space:nowrap;text-shadow:none}
+body:not(.touch) #bh #me #ordenActual:empty{display:none}
+#rueda{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:9px;pointer-events:none}
+#rueda[hidden]{display:none}
+#rueda .rw-anillo{position:relative;width:344px;height:336px;pointer-events:none}
+#rueda .rw-anillo::before{content:"";position:absolute;left:12px;top:8px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(28,12,22,.9) 0 31%,rgba(43,21,38,.76) 32% 68%,rgba(28,12,22,.2) 69% 100%);box-shadow:0 12px 36px rgba(15,5,12,.38),inset 0 0 0 1px rgba(253,245,236,.16)}
+#rueda button{position:absolute;left:50%;top:50%;width:110px;min-height:38px;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;line-height:1;background:rgba(253,245,236,.96);color:var(--ink);box-shadow:0 3px 0 rgba(20,8,16,.85);pointer-events:auto;white-space:nowrap}
+#rueda button:hover{background:#fff}
+#rueda button.on{background:var(--sun);box-shadow:0 0 0 2px var(--salt),0 3px 0 rgba(20,8,16,.85)}
+#rueda kbd{min-width:22px;padding:2px 5px;border-radius:4px;background:var(--ink);color:#ffe2a0;text-align:center}
+#rueda .rw1{top:calc(50% - 118px);transform:translate(-50%,-50%)}
+#rueda .rw2{left:calc(50% + 102px);top:calc(50% - 59px);transform:translate(-50%,-50%)}
+#rueda .rw3{left:calc(50% + 102px);top:calc(50% + 59px);transform:translate(-50%,-50%)}
+#rueda .rw4{top:calc(50% + 118px);transform:translate(-50%,-50%)}
+#rueda .rw5{left:calc(50% - 102px);top:calc(50% + 59px);transform:translate(-50%,-50%)}
+#rueda .rw6{left:calc(50% - 102px);top:calc(50% - 59px);transform:translate(-50%,-50%)}
+#rueda .rw-centro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;color:var(--salt);text-shadow:0 1px 3px rgba(10,3,8,.8)}
+#rueda .rw-centro small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f7c766}
+#rueda .rw-centro b{font:700 21px/1.05 "Grenze Gotisch",serif;max-width:90px}
+#rueda .rw-centro em{font-style:normal;font-size:10px;color:#cfb79a}
+#rueda .rw-pie{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;max-width:92vw;padding:3px 11px;border-radius:999px;background:rgba(28,12,22,.68);color:#f2e0d0;font-size:11px;font-weight:600;line-height:1.3}
+#rueda .rw-pie .on{color:#ffd776;font-weight:800}
+@media(max-height:470px){#rueda .rw-anillo{transform:scale(.82)}#rueda{gap:2px}}
+#mH{color:#ff9d8f}#vd{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:#e0604f;color:#fff;min-height:46px;padding:0 18px;box-shadow:0 3px 0 var(--ink)}#vd[hidden]{display:none}.touch #vd{bottom:200px}
+#bPause{position:absolute;left:10px;top:10px}#bTac{position:absolute;left:92px;top:10px;background:var(--salt)}#bTac[hidden],#tcp[hidden]{display:none}@media(max-width:830px){body:not(.touch) #bTac{left:10px;top:62px}}.touch #bTac{left:auto;right:10px;top:128px;min-height:40px;box-shadow:0 2px 0 var(--ink)}#ordw.ab~#bTac{display:none}.touch.tac #tip{top:88px;padding:8px 12px;font-size:15px}.touch.tac #bTac{display:none}
+body.tac #me,body.tac #ordw,body.tac #tb,body.tac #vd,body.tac #bTac,body.tac #joy{display:none}body.tac #bh #me{display:none!important}
+#tcp{position:absolute;left:10px;right:10px;bottom:10px;display:grid;gap:7px;justify-items:center;pointer-events:none}
+#tcp .ec,#tcp .eb{display:flex;gap:6px;max-width:100%;overflow-x:auto;pointer-events:auto;scrollbar-width:none;justify-content:safe center}
+#tcp button{flex:none;background:var(--salt);box-shadow:0 2px 0 var(--ink);min-height:42px;padding:0 11px;font-size:15px}#tcp button.on{background:var(--sun)}#tcp button.go{background:var(--teal);color:var(--salt)}#tcp kbd{font-size:12px;padding:1px 5px;opacity:.75}
+#tcp .es{display:grid;grid-template-columns:20px auto 1fr;gap:1px 6px;align-items:center;text-align:left;width:172px;padding:6px 10px;background:rgba(43,21,38,.92);color:var(--salt);font-weight:500}#tcp .es.on{background:#6b2f2a;outline:3px solid var(--sun);outline-offset:-3px}#tcp .es svg{width:18px;height:18px;color:#f7c766}#tcp .es b{font-size:18px}#tcp .es span{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tcp .es i{grid-column:1/-1;height:5px;border-radius:3px;background:#5b3c53;overflow:hidden}#tcp .es u{display:block;height:100%;background:var(--sun)}#tcp .es small{grid-column:1/-1;font-size:13px;line-height:1.25;color:#e6cfc4}#tcp .es.ro small{color:#ff9d8f}
+@media(max-width:700px),(max-height:520px){#tcp{gap:5px}#tcp .ec,#tcp .eb{justify-content:flex-start;justify-self:stretch}#tcp .es{width:136px;padding:4px 8px}#tcp .es small{font-size:12px}#tcp button{font-size:14px;padding:0 9px}}
+#tip{position:absolute;left:50%;top:84px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--salt);border-radius:8px;padding:12px 16px;font-size:18px;line-height:1.35;text-align:center;border-bottom:5px solid var(--teal)}#tip small{display:block;color:var(--mute);font-size:14px}
+#ps{position:absolute;left:12px;top:12px;display:flex;gap:12px;align-items:center;background:rgba(28,12,22,.6);color:var(--salt);border-radius:8px;padding:6px 8px 6px 14px}#ps[hidden]{display:none}#ps b{font:700 24px/1 "Grenze Gotisch",serif}
+#psH{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:var(--sun);min-height:48px;padding:0 20px;font-size:17px;box-shadow:0 3px 0 var(--ink);width:max-content;max-width:calc(100% - 32px)}#psH[hidden]{display:none}.touch #psH{bottom:178px}
+#bh.ps>*:not(#tc),#bh.ps #tb{display:none!important}
+#kf{position:absolute;right:10px;top:10px;display:grid;gap:3px;justify-items:end;font-size:14px;font-weight:700;color:var(--salt);max-width:min(300px,30vw)}#kf p{margin:0;background:rgba(28,12,22,.6);border-radius:5px;padding:2px 8px}#kf p.y{background:rgba(207,150,48,.92);color:var(--ink)}#kf p.m{color:#ffb0a2}.touch #kf,.tac #kf{display:none}@media(max-width:760px){#kf{top:84px}}#tc{display:none}.touch #tc{display:block}
+.touch #force{left:92px;right:10px;width:auto;transform:none;max-width:460px}.touch #me{bottom:auto;top:78px;width:150px}.touch #me label{grid-template-columns:52px 1fr;gap:5px}
+.touch #ordw{bottom:auto;top:78px;max-width:176px}.touch #ordw #bOrd{display:block}.touch #ordw>div{display:none}.touch #ordw.ab>div{display:flex}#ordw.ab~#tc #tb{display:none}@media(max-height:520px){.touch #ordw.ab{max-width:min(500px,62vw)}}.touch #tip{top:196px;font-size:16px}.touch.bat #log{top:auto;bottom:226px}
+#joy{position:absolute;left:18px;bottom:22px;width:132px;height:132px;border-radius:50%;background:rgba(43,21,38,.36);pointer-events:auto;touch-action:none}
+#joy i{position:absolute;left:38px;top:38px;width:56px;height:56px;border-radius:50%;background:var(--salt)}
+#tb{position:absolute;right:12px;bottom:18px;display:grid;grid-template-columns:repeat(2,62px) 84px;gap:8px;align-items:end;justify-items:center}
+#tb button{border-radius:50%;width:62px;height:62px;padding:0;touch-action:none;font-size:13px;background:var(--salt)}#tb #tA{width:84px;height:84px;background:var(--sun);font-size:15px}#tb #tB{width:74px;height:74px}
+</style>
+<div id="ps" hidden><b id="psN"></b><button data-a="pmen">Menú</button></div><button id="psH" data-a="phabla" hidden></button>
+<div id="bh" hidden><button id="bPause" class="no" data-a="pausa">Pausa</button><div id="tcp" hidden></div>
+<div id="force"><div><span id="fA"></span><span id="fB"></span></div><i><u id="fU"></u></i><small id="fM"></small></div>
+<div id="me"><label>Vida<i><u id="mU"></u></i></label><label>Aguante<i><u id="mS"></u></i></label><label id="mEw">Escudo<i><u id="mE"></u></i></label><label id="mCw">Montura<i><u id="mCu"></u></i></label><span id="mH"></span><span id="mW"></span><span id="mA"></span><span id="ordenActual"></span></div>
+<div id="tip" hidden></div><button id="vd" data-a="vendaB" hidden></button>
+<div id="rueda" hidden role="group" aria-label="Rueda de órdenes">
+ <div class="rw-anillo">
+  <button class="rw1" type="button" data-a="orden" data-v="cargar"><kbd>1</kbd>Cargar</button>
+  <button class="rw2" type="button" data-a="orden" data-v="seguir"><kbd>2</kbd>Seguirme</button>
+  <button class="rw3" type="button" data-a="orden" data-v="aguantar"><kbd>3</kbd>Aguantar</button>
+  <button class="rw4" type="button" data-a="orden" data-v="avanzar"><kbd>4</kbd>Avanzar</button>
+  <button class="rw5" type="button" data-a="orden" data-v="alli"><kbd>5</kbd>Id allí</button>
+  <button class="rw6" type="button" data-a="orden" data-v="replegar"><kbd>6</kbd>Replegar</button>
+  <div class="rw-centro" aria-live="polite"><small id="rwGrupo">Todos</small><b id="rwOrden">Cargar</b><em>Mantén Tab</em></div>
+ </div>
+ <div class="rw-pie"><span id="rwFuego">7 Alto el fuego</span><span>8 Muro</span><span>9 A degüello</span><span>0 Salva</span></div>
+</div>
+<div id="ordw"><button id="bOrd" data-a="ordenes">Órdenes</button><div><button data-a="grupo" data-v="todos">Todos</button><button data-a="grupo" data-v="inf">Infantería</button><button data-a="grupo" data-v="arc">Tiradores</button><button data-a="grupo" data-v="cab">Caballería</button></div><div><button data-a="orden" data-v="cargar">1 Cargar</button><button data-a="orden" data-v="seguir">2 Seguirme</button><button data-a="orden" data-v="aguantar">3 Aguantar</button></div><div id="ordAv"><button data-a="orden" data-v="avanzar">4 Avanzar</button><button data-a="orden" data-v="alli">5 Id allí</button><button data-a="orden" data-v="replegar">6 Replegar</button><button data-a="orden" data-v="fuego" id="bFue">7 Alto el fuego</button><button id="bForma" data-a="forma">Formación</button></div><div id="tqs"><button data-a="toque" data-v="muro">8 Muro</button><button data-a="toque" data-v="carga">9 A degüello</button><button data-a="toque" data-v="salva">0 Salva</button></div></div>
+<div id="kf" aria-hidden="true"></div><button id="bTac" data-a="tac" hidden>Mandar</button>
+<div id="tc"><div id="joy"><i></i></div><div id="tb"><button id="tM">Montar</button><button id="tF">Arenga</button><button id="tB">Bloquear</button><button id="tS">Arma</button><button id="tK">Patada</button><button id="tA">Atacar</button></div></div>
+</div>
+<style>
+#ov{position:absolute;inset:0;background:rgba(43,21,38,.5);display:grid;place-items:center;padding:12px}
+#pn{background:var(--salt);width:min(800px,100%);max-height:100%;overflow:auto;border-radius:10px;border-bottom:8px solid var(--teal);user-select:text;-webkit-user-select:text}
+#pn .esc{display:block;width:100%;height:auto}
+#pn header{background:var(--teal);color:var(--salt);padding:14px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;position:sticky;top:0;z-index:1}
+#pn header h2{font-size:34px}#pn header p{margin:2px 0 0;font-size:16px}
+#pn .in{padding:16px 20px 20px;display:grid;gap:14px}#pn p{margin:0;max-width:68ch}#pn h3{font-size:25px;margin-top:4px}#pn .lead{font-size:18px}
+.tabs,.acts{display:flex;flex-wrap:wrap;gap:8px}.tabs button.on{background:var(--ink);color:var(--salt)}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.li.ci{grid-template-columns:56px minmax(0,1fr) auto}.li canvas{width:56px;height:56px;border-radius:6px;background:#efe0d2}
+.li small,.mute{color:var(--mute);font-size:15px}.li small{display:block;line-height:1.35}.li .acts{justify-content:flex-end;max-width:340px}.li .acts:has(button:nth-child(4)){grid-column:1/-1;max-width:none;justify-content:flex-start}.li b{font-weight:800}.bad{color:var(--bad)}.li button{padding:0 11px;font-size:15px}
+.dlg{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:start}.dlg canvas,.crea canvas{width:100%;height:auto;border-radius:8px;display:block}.dlg>div{display:grid;gap:10px;font-size:18px;line-height:1.4}
+.ops{display:grid;gap:8px;justify-items:start}.ops button{text-align:left;padding:10px 16px}
+.crea{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:end}.crea>div{display:grid;gap:12px}
+#simc{display:block;width:100%;height:clamp(150px,40vh,420px);border-radius:8px;background:#b98d5e}.simf>div{display:flex;justify-content:space-between;gap:10px;font-size:17px}.simf .r{flex-direction:row-reverse}.simf span{color:var(--mute);font-size:15px}.simf i{display:block;height:10px;border-radius:5px;background:#b8443c;overflow:hidden;margin:4px 0}.simf u{display:block;height:100%;background:var(--sun);transition:width .3s}#smL{min-height:1.45em}.simb{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}.simb button{padding:0 12px}.simg{display:grid;gap:12px}.simg>div{display:grid;gap:12px;align-content:start}@media(max-width:600px){#simc{height:34vh}}@media(max-height:520px){#pn header{padding:8px 18px}#pn header h2{font-size:27px}#pn header p{font-size:14px;margin:0}#pn .in{padding:10px 18px 14px;gap:10px}}@media(max-height:520px) and (min-width:620px){.simg{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}#simc{height:calc(100vh - 210px)}}
+.bts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.bts>div{display:grid;gap:8px;align-content:start}.bar{display:block;height:10px;border-radius:5px;overflow:hidden}.bar u{display:block;height:100%}.gu{display:grid;gap:4px;padding-bottom:12px;border-bottom:1px solid var(--line)}.gu>div{display:flex;justify-content:space-between;gap:12px}.gu b{font-size:18px}.gu small{color:var(--mute);font-size:15px}.gu i{display:block;height:12px;border-radius:6px;overflow:hidden}.gu u{display:block;height:100%;border-right:3px solid var(--salt)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}.res b{font:700 42px/1 "Grenze Gotisch",serif;display:block}
+.its{display:flex;flex-wrap:wrap;gap:12px}.its div{width:104px;text-align:center}.its canvas{height:56px;width:auto}.its small{display:block;font-size:14px;line-height:1.25}
+.eq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:center}.eq>canvas{width:100%;height:auto;background:#efe0d2;border-radius:8px}
+.cap{display:grid;gap:2px;padding:8px 12px;border-radius:6px;color:var(--mute)}.cap b{color:var(--ink)}.cap.on{background:#f7dfae;color:var(--ink)}
+.cu{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;max-width:420px}
+label{display:grid;gap:4px;font-weight:700}#pn input{font:500 17px "Alegreya Sans",sans-serif;min-height:46px;border:2px solid var(--ink);border-radius:6px;padding:0 12px;background:#fff;color:var(--ink);width:100%}#pn input[type=range]{padding:0;border:0;background:none;accent-color:var(--teal);max-width:340px}
+.org{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.org button{min-height:104px;text-align:left;padding:12px;line-height:1.3}.org button small{display:block;font-weight:500;font-size:15px;margin-top:4px}
+kbd{font:700 14px "Alegreya Sans",sans-serif;background:var(--ink);color:var(--salt);border-radius:4px;padding:2px 7px}
+@media(max-width:600px){#pn .in{padding:12px 14px 16px}#pn header{padding:10px 14px}#pn header h2{font-size:28px}.li,.li.ci{grid-template-columns:minmax(0,1fr)}.li.ci{grid-template-columns:48px minmax(0,1fr)}.li canvas{width:48px;height:48px}.li .acts{grid-column:1/-1;justify-content:flex-start;max-width:none}.li .acts:empty{display:none}.dlg{grid-template-columns:92px minmax(0,1fr);gap:12px}.dlg>div{font-size:16px}.crea{grid-template-columns:104px minmax(0,1fr)}.eq{grid-template-columns:minmax(0,1fr)}.eq>canvas{max-width:240px;margin:auto}}
+</style>
+<div id="ov" hidden><div id="pn" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+</div>
+<script src="src/01-three-NO-TOCAR.js"></script>
+<script src="src/02-utilidades-sonido-y-datos-del.js"></script>
+<script src="src/03-enemigos-con-oficio-propio-tropas.js"></script>
+<script src="src/04-dos-reinos-nuevos-mas-gente.js"></script>
+<script src="src/05-terreno-luz-figuras-retratos-y.js"></script>
+<script src="src/06-materiales-fisicos-generados-por-codigo.js"></script>
+<script src="src/07-cuerpos-armaduras-armas-y-caballos.js"></script>
+<script src="src/08-motor-de-dibujo-materiales-figuras.js"></script>
+<script src="src/09-posturas-y-movimiento-cada-figura.js"></script>
+<script src="src/10-terreno-vegetacion-rocas-y-construcciones.js"></script>
+<script src="src/11-motor-de-batalla.js"></script>
+<script src="src/12-la-batalla-en-pantalla-une.js"></script>
+<script src="src/13-estado-de-la-campana-mundo.js"></script>
+<script src="src/14-mapa-de-la-cuenca-y.js"></script>
+<script src="src/15-pasear-por-ciudades-y-aldeas.js"></script>
+<script src="src/16-realismo-heridas-por-zonas-sangre.js"></script>
+<script src="src/17-el-mando-escuadrones-vista-aerea.js"></script>
+<script src="src/18-companias-mercenarias-se-contratan-por.js"></script>
+<script src="src/19-combate-automatico-es-la-misma.js"></script>
+<script src="src/20-la-guerra-estrategia-de-las.js"></script>
+<script src="src/21-la-guerra-a-la-vista.js"></script>
+<script src="src/22-mapa-en-pantalla-paneles-controles.js"></script>
+<script src="src/23-vida-de-caudillo-campeones-duelos.js"></script>
+<script src="src/24-dotes-forja-amistades-emboscadas-banquetes.js"></script>
+<script src="src/25-nemesis-guardia-propia-golpes-maestros.js"></script>
+<script src="src/26-el-siglo-xiii-de-verdad.js"></script>
+<script src="src/27-dificil-de-verdad-capitanes-con.js"></script>
+<script src="src/28-batallas-con-objetivo-ardides-toques.js"></script>
+<script src="src/29-esquiva-y-replica-gente-con.js"></script>
+<script src="src/30-casa-y-linaje-casa-fuerte.js"></script>
+<script src="src/31-maestros-de-armas-golpes-enlazados.js"></script>
+<script src="src/32-la-guerra-de-las-seis.js"></script>
+<script src="src/33-cortes-pesquisas-costumbres-de-la.js"></script>
+<script src="src/34-otros-ocho-oficios-de-matar.js"></script>
+<script src="src/35-el-destierro-un-camino-distinto.js"></script>
+<script src="src/36-la-mala-vida-robar-asaltar.js"></script>
+<script src="src/37-las-cosas-cuestan-tenderos-con.js"></script>
+<script src="src/38-el-dinero-sale-de-alguna.js"></script>
+<script src="src/39-mucha-mas-gente-mala-veintisiete.js"></script>
+<script src="src/40-el-mundo-crece-hacia-el.js"></script>
+<script src="src/41-despensa-de-campana-y-caminos.js"></script>
+<script src="src/42-la-cuenca-en-llamas-varias.js"></script>
+</body></html>

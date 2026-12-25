@@ -1,0 +1,61 @@
+name: Equipo de agentes
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+    inputs:
+      cuantos: {description: 'Cuántos agentes (1 a 20)', default: '1'}
+      agente: {description: 'O el número de uno solo', default: ''}
+      minutos: {description: 'Minutos por agente (máximo 40)', default: '20'}
+permissions: {}
+concurrency: {group: equipo, cancel-in-progress: false}
+jobs:
+  reparto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions: {contents: read}
+    outputs: {agentes: '${{ steps.e.outputs.agentes }}'}
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - id: e
+        env: {CUANTOS: "${{ inputs.cuantos || '2' }}", AGENTE: '${{ inputs.agente }}', RONDA: '${{ github.run_number }}'}
+        run: node herramientas/elige.js
+  agente:
+    needs: reparto
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: {contents: read}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {agente: '${{ fromJSON(needs.reparto.outputs.agentes) }}'}
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - run: npm install -g --no-fund --no-audit @kilocode/cli@7.11.3
+      - if: strategy.job-index == 0
+        run: curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path | tail -1
+        continue-on-error: true
+      - env: {DEEPSEEK: "${{ strategy.job-index == 0 && '1' || '0' }}", AGENTE: '${{ matrix.agente }}', MINUTOS: "${{ inputs.minutos || '20' }}"}
+        run: bash herramientas/turno.sh "$AGENTE" "$MINUTOS"
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with: {name: '${{ matrix.agente }}', path: "cambio.patch\nmodelo.txt\nregistro.txt", retention-days: 3, if-no-files-found: ignore}
+  integrar:
+    needs: [reparto, agente]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false, ref: '${{ github.ref_name }}'}
+      - uses: actions/download-artifact@v6
+        with: {path: /tmp/cambios}
+      - run: |
+          if [ -f /tmp/cambios/registro.txt ]; then mkdir -p "/tmp/c2/$UNICO"; mv /tmp/cambios/*.* "/tmp/c2/$UNICO/"; mv /tmp/c2/* /tmp/cambios/; fi
+          bash herramientas/integrar.sh /tmp/cambios
+        env: {UNICO: '${{ fromJSON(needs.reparto.outputs.agentes)[0] }}'}
+      - env: {TOKEN: '${{ github.token }}'}
+        run: git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" "HEAD:${GITHUB_REF_NAME}"

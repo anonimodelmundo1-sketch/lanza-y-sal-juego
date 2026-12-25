@@ -1,0 +1,32 @@
+/* Lanza y Sal: realismo. Heridas por zonas, sangre, cansancio, miedo, caballos que se plantan, filo y agua */
+const RH=()=>OPT.dif!='facil',ZN={c:'la cabeza',b:'el brazo',p:'la pierna',t:'el costado'};
+/* dónde cae el golpe y cuánto protege la armadura ahí */
+const zonaDe=(e,q,cab)=>{if(cab)return'c';if(q.pat)return't';const m=e.m||e.hor;if(q.fle&&q.z3!=null&&!m)return q.z3<30?'p':rnd()<.3?'b':'t';const z=rnd();return q.alto?z<.45?'b':z<.94?'t':'p':z<.52?'t':z<.78?'b':'p'},armZ={c:1,t:1.12,b:.76,p:.74};
+function hiere(e,d,z,dt,from){if(!RH()||e.dead||B.tp=='instruccion')return;const f=d/e.max;if(f<.14)return;const h=e.her||(e.her={b:0,p:0,s:0});if(z=='p')h.p=Math.min(1,h.p+f*1.5);else if(z=='b')h.b=Math.min(1,h.b+f*1.5);else if(z=='c')e.stun=Math.max(e.stun,.4);
+ if(dt!='g'&&B.tp!='arena'){h.s=Math.min(e.pl?2.4:3,h.s+f*(dt=='p'?4.5:6));h.de={x:from.x,y:from.y,pl:from.pl,bow:from.bow,stun:0}}
+ if(e.pl&&f>.16&&!(e.avh>B.t)){e.avh=B.t+3;letra(e,z=='p'?'Cojeas':z=='b'?'Te falla el brazo':z=='c'?'Todo da vueltas':'Sangras','#ff9d86');if(z=='c')vinet=1}}
+/* freno al andar y fuerza al pegar */
+const cojo=u=>1-.4*(u.her?.p||0),flojo=u=>1-.3*(u.her?.b||0),fuelle=u=>u.fat==null?1:.7+.3*Math.min(1,u.fat/42);
+/* cada unidad: sangra, se cansa y recupera el aliento */
+function cuerpoU(u,dt,s){const h=u.her;if(h&&h.s>0&&!B.over){u.hp-=h.s*dt;h.s=Math.max(0,h.s-dt*(u.pl?.035:.17));if(B.v3&&!B.sim&&OPT.sangre&&rnd()<dt*h.s*.9)gota(u.x+R(-6,6),u.y+R(-6,6),R(1,2.2));if(u.hp<=0){die(u,h.de);return}}
+ if(u.pl){if(u.vend>0){if(u.st!='idle'||u.hold>0||u.blk>0||u.stun>0){u.vend=0;aviso('Sueltas la venda a medio atar')}else if((u.vend-=dt)<=0){u.her.s=0;u.her.p*=.65;u.her.b*=.65;S.ven--;snd('pagina');letra(u,'Herida vendada','#bfe6c4')}}return}
+ if(!RH()||u.m)return;const v=s/u.spd,c=1+u.arm*.012+(B.o.clima=='calima'?.2:0)+(B.o.kind=='duna'?.12:0);u.fat=cl((u.fat??100)+dt*(v>.55?-1.05*c:v<.2&&u.st=='idle'?2.1:.25),4,100)}
+/* miedo: lo que cada cual ve a su alrededor pesa tanto como lo que manda el capitán */
+function miedos(){const r=B.v3?300:170,L=B.u.filter(u=>!u.dead),pa=L.length>90?(B.pam=1-(B.pam||0)):-1;for(const u of L){if(u.pl||pa>=0&&(u.id&1)!=pa)continue;let a=0,e=0,h=0,c=0;for(const o of L){if(o==u||Math.abs(o.x-u.x)>r||Math.abs(o.y-u.y)>r)continue;if(o.side!=u.side){if(!o.rout)e+=o.m||o.hor?1.6:1}else if(o.rout)h++;else{a++;if(o.pl||T[o.k]?.jefe||o.n)c=1}}u.fl=(u.fl||0)*.86;u.mie=cl((e-a-1)*1.5,0,11)+Math.min(12,h*2.6)+u.fl-(c?6:0)-(B.grp[u.side][u.gq||u.g]?.f=='muro'?3:0);
+  /* quien huye y se ve a salvo puede volver a la fila */if(u.rout&&!u.vue&&e==0&&(a>1||c)&&B.mor[u.side]>42&&rnd()<.06){u.vue=1;u.rout=0;u.fl=0}}
+ B.fla=B.fla.map(v=>v*.9);for(const s of[0,1])if(B.fla[s]>4.5&&!(B.flt[s]>B.t)){B.flt[s]=B.t+22;B.mor[s]-=7;aviso(s?'Los cogéis por el flanco y se descomponen':'¡Os entran por el flanco!');if(!s)snd('cuerno',.5)}}
+function flanco(e){B.mor[e.side]-=5/B.tot[e.side];e.fl=Math.min(16,(e.fl||0)+7);B.fla[e.side]++}
+/* un caballo no se arroja contra una fila de picas */
+function picaDelante(u,a,r){for(const e of B.u){if(e.side==u.side||e.dead||e.rout||!e.k||!T[e.k].ac||e.stun>0)continue;const dx=e.x-u.x,dy=e.y-u.y,d=hyp(dx,dy);if(d<r&&d>24&&Math.abs(adiff(Math.atan2(dy,dx),a))<.5&&Math.abs(adiff(Math.atan2(-dy,-dx),e.a))<.95)return e}return null}
+function planta(u){u.reh=B.t+3;u.enc=1;snd('relincho',vol(u));if(u.pl){letra(u,'¡Se planta ante las picas!','#ff9d86');u.rv=0;u.vx*=.12;u.vy*=.12;u.stun=.5;u.sta-=12;B.shake=7}}
+/* filo del arma: se mella con cada golpe, más contra el metal */
+const filo=()=>{if(!S.fil||S.fil.k!=S.eq.arma)S.fil={k:S.eq.arma,v:100};return S.fil},corta=()=>RH()?.72+.28*filo().v/100:1,mella=n=>{if(RH()&&S&&!B.o.quick&&B.tp!='arena'&&B.tp!='instruccion')filo().v=Math.max(0,filo().v-n)};
+const vendar=()=>{const u=P;if(!B||!u||u.dead||panel||!(u.her?.s>0)||u.vend>0)return;if(!(S.ven>0)){letra(u,'No te quedan vendas','#ff9d86');return}u.vend=2.2;letra(u,'Vendando: quédate quieto','#fff3df')};
+/* flechas clavadas en el suelo que aún sirven */
+function recoge(){const u=P;if(!u||u.dead||!B.clv?.length||!S.eq.arco)return;const w=g(S.eq.arco),t=w.w=='ballesta'?'virote':w.w=='venablo'?'venablo':'flecha';if(u.arr>=w.am)return;const i=B.clv.findIndex(c=>c.q==t&&hyp(c.x-u.x,c.y-u.y)<62);if(i<0)return;const c=B.clv.splice(i,1)[0];if(rnd()<.7){u.arr++;letra(u,'+1','#ffe2a0')}snd('pagina',.4);const im=V3.bat?.cl[c.k];if(im){im.setMatrixAt(c.i,new THREE.Matrix4().makeScale(0,0,0));im.instanceMatrix.needsUpdate=true}}
+/* heridas que duran días */
+const lesion=()=>S.les||(S.les={b:0,p:0}),lesTxt=()=>{const l=lesion(),L=[];if(l.p>.12)L.push(`cojeas (${pl(Math.ceil(l.p/curaL()),'día','días')})`);if(l.b>.12)L.push(`brazo herido (${pl(Math.ceil(l.b/curaL()),'día','días')})`);return listaY(L)},curaL=()=>.13+S.sk.cura*.03+(con('amaro')?.1:0);
+function guardaHeridas(){if(!RH()||!P.her)return;const l=lesion();for(const k of['b','p'])l[k]=Math.min(1,Math.max(l[k],P.her[k]*.9))}
+/* agua: los odres dan para tres días, menos con calor */
+const MAXA=3;let aT=0;function agua1(h,dt){if(!RH())return;aT-=dt;if(aT<0){aT=.4;let b=TW.some(t=>hyp(t.x-S.x,t.y-S.y)<96);for(let i=0;i<8&&!b;i++)b=hg(S.x+Math.cos(i*PI/4)*38,S.y+Math.sin(i*PI/4)*38)<.455;S.cerA=b?1:0}if(S.cerA){if(S.agua<MAXA-.4)snd('patada',.1);S.agua=MAXA;S.sed=0;return}
+ S.agua=Math.max(0,S.agua-h/24*(S.hr>11&&S.hr<17?1.7:.85)*(S.wx.k=='calima'?1.35:S.wx.k=='lluvia'?.4:1));if(S.agua<.7&&!S.avA){S.avA=1;log('Los odres suenan a hueco. Busca un pozo o una orilla')}if(S.agua>1)S.avA=0;if(S.agua<=0){S.sed=(S.sed||0)+h;if(S.sed>9){S.sed=0;S.animo=Math.max(-16,(S.animo||0)-5);S.hp=Math.max(12,S.hp-8);hurt(S.army,.045);if(S.sedD!=S.day){S.sedD=S.day;log('La sed tumba a los más flojos. Hace falta agua ya')}}}}

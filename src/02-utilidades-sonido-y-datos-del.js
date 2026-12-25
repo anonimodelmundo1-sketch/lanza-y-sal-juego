@@ -1,0 +1,154 @@
+/* Lanza y Sal: utilidades, sonido y datos del juego */
+const $=i=>document.getElementById(i),TAU=Math.PI*2,PI=Math.PI,rnd=Math.random,hyp=Math.hypot;
+const R=(a,b)=>a+rnd()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),cl=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,pick=a=>a[Math.floor(rnd()*a.length)];
+const adiff=(a,b)=>{let d=(a-b)%TAU;if(d>PI)d-=TAU;if(d<-PI)d+=TAU;return d};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const seeded=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pl=(n,a,b)=>`${n} ${n==1?a:b}`;
+
+/* ---------- opciones ---------- */
+let OPT={son:true,mus:true,vol:.7,dif:'normal',sangre:true,temblor:!calm,v3d:true,cal:'auto',sens:1,ayudas:true};
+try{OPT=Object.assign(OPT,JSON.parse(localStorage.getItem('lys-opt2')||'{}'))}catch{}
+const saveOpt=()=>{try{localStorage.setItem('lys-opt2',JSON.stringify(OPT))}catch{}};
+const DIF={facil:{n:'Escudero',dano:.6,tam:.85,per:.45,tac:.1,sal:1,t:'Recibes menos daño, los enemigos son torpes y las partidas, más pequeñas. Nunca te atacan más de dos a la vez.'},normal:{n:'Veterano',dano:1,tam:1,per:.75,tac:.4,sal:1,t:'Un combate equilibrado, con daño y avisos en pantalla. Nunca te atacan más de dos a la vez.'},real:{per:1.05,tac:.75,sal:1.15,n:'Realista',t:'Uno o dos golpes tumban a un soldado ligero, y entre dos y cuatro te tumban a ti si vas mal protegido. La malla y las láminas protegen de verdad, las heridas pesan y nada en pantalla te avisa de los ataques.',dano:1.6,tam:1,letal:1.9,mal:7},dura:{n:'Leyenda',per:1.3,tac:.95,sal:1.3,dano:1.8,tam:1.3,letal:1.9,mal:7,t:'Como Realista, pero con enemigos expertos, partidas más grandes y soldadas más caras. Para quien busque sufrir.'}};
+/* la dificultad realista es la de serie; quien ya jugaba la recibe una vez y puede cambiarla */
+if(!DIF[OPT.dif]||(OPT.ver||0)<3){OPT.dif='normal';OPT.ver=3;saveOpt()}
+const REAL=()=>OPT.dif=='real'||OPT.dif=='dura';
+
+/* ---------- sonido, todo sintetizado ---------- */
+let AC,OUT,NOISE,windG,PAN=0,PNS=[],DST=null;
+function wake(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();OUT=AC.createGain();const k=AC.createDynamicsCompressor();OUT.connect(k).connect(AC.destination);DST=OUT;PNS=[-1,-.66,-.33,0,.33,.66,1].map(p=>{if(!p||!AC.createStereoPanner)return OUT;const n=AC.createStereoPanner();n.pan.value=p;n.connect(OUT);return n});
+ NOISE=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const a=NOISE.getChannelData(0);let b=0;for(let i=0;i<a.length;i++){const w=rnd()*2-1;b=.97*b+.03*w;a[i]=w*.5+b*3}
+ const s=AC.createBufferSource(),f=AC.createBiquadFilter();s.buffer=NOISE;s.loop=true;f.type='bandpass';f.frequency.value=380;f.Q.value=.6;windG=AC.createGain();windG.gain.value=0;s.connect(f).connect(windG).connect(OUT);s.start()}
+ if(AC.state=='suspended')AC.resume();OUT.gain.value=OPT.son?OPT.vol:0}catch{}}
+function tone(f,d,v=.08,ty='triangle',f2=f,w=0,at=.004){if(!AC||!OPT.son||!(v>1e-5))return;v=Math.max(v,2e-4);const t=AC.currentTime+w,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(DST);o.start(t);o.stop(t+d+.02)}
+function hiss(d,v,fr,w=0,q=1){if(!AC||!OPT.son||!(v>1e-5))return;v=Math.max(v,2e-4);const t=AC.currentTime+w,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NOISE;f.type='bandpass';f.frequency.value=fr;f.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(DST);s.start(t,rnd()*1.4);s.stop(t+d)}
+const SFX={
+ tajo:v=>hiss(.16,.16*v,R(1300,1900)),
+ golpe:v=>{hiss(.1,.4*v,R(380,560));tone(R(110,140),.12,.16*v,'sine',48)},
+ metal:v=>{for(const f of[1180,1730,2490])tone(f*R(.94,1.07),R(.12,.3),.035*v,'square',f*.97);hiss(.05,.2*v,4200)},
+ madera:v=>{hiss(.09,.34*v,850,0,2);tone(210,.07,.1*v,'triangle',120)},
+ rompe:v=>{hiss(.3,.5*v,900);hiss(.2,.3*v,2600,.05)},
+ flecha:v=>{hiss(.12,.12*v,2900);tone(330,.06,.05*v,'triangle',170)},
+ clava:v=>hiss(.06,.22*v,1400,0,3),
+ casco:v=>{hiss(.05,.2*v,R(180,260),0,2)},
+ paso:v=>hiss(.05,.075*v,R(420,680),0,1.5),
+ trabu:v=>{hiss(.55,.3*v,R(240,320),0,4);tone(130,.5,.06*v,'sawtooth',70);hiss(.5,.26*v,900,.36,1.2)},
+ derrumbe:v=>{hiss(.9,.75*v,150,0,.7);tone(58,.7,.3*v,'sine',28);for(let i=0;i<5;i++)hiss(.12,.2*v,R(500,1300),.12+i*.09,2)},
+ lluvia:v=>hiss(1.6,.05*v,R(2600,3600),0,.6),
+ patada:v=>{hiss(.12,.4*v,300);tone(90,.12,.18*v,'sine',45)},
+ relincho:v=>{for(let i=0;i<7;i++)tone(900-i*70+(i%2)*110,.09,.05*v,'sawtooth',760-i*60,i*.07)},
+ cuerno:v=>{for(const[f,w,d]of[[147,0,1.1],[220,.05,1.1],[196,.75,1.5],[294,.78,1.5]]){tone(f,d,.07*v,'sawtooth',f*1.01,w,.12);tone(f*2,d,.02*v,'triangle',f*2,w,.12)}},
+ arenga:v=>{for(let i=0;i<9;i++)hiss(.7,.1*v,R(420,900),i*.05,5);SFX.cuerno(v*.7)},
+ clamor:v=>{for(let i=0;i<12;i++)hiss(R(.8,1.6),.07*v,R(400,1100),i*.06,6)},
+ moneda:v=>{for(let i=0;i<3;i++)tone(R(2100,2900),.12,.035*v,'triangle',R(2100,2900),i*.05)},
+ sube:v=>[294,370,440,587].forEach((f,i)=>{tone(f,.6,.06*v,'triangle',f,i*.12);tone(f/2,.7,.04*v,'sine',f/2,i*.12)}),
+ cae:v=>{tone(98,1.6,.16*v,'sawtooth',49,0,.05);tone(147,1.4,.08*v,'triangle',73,.1,.05)},
+ pagina:v=>hiss(.12,.08*v,2400),
+ parada:v=>{tone(1760,.5,.055*v,'triangle',1640);tone(2637,.42,.038*v,'triangle',2500);tone(880,.07,.05*v,'square',820);hiss(.22,.2*v,5200,0,1.4);hiss(.05,.18*v,1200)}};
+/* carga de caballería: retumbar de cascos al galope, cuerpo derribado y choque contra picas o escudos */
+SFX.galope=v=>{hiss(.1,.34*v,120,0,1.3);tone(64,.16,.2*v,'sine',40,0,.02);hiss(.035,.16*v,R(320,520),0,2)};
+SFX.derribo=v=>{hiss(.14,.42*v,240,0,1.4);tone(96,.16,.2*v,'sine',52);hiss(.09,.2*v,1500,.02,2)};
+SFX.estrellon=v=>{hiss(.22,.55*v,180,0,1.2);tone(74,.3,.34*v,'sawtooth',38);hiss(.16,.3*v,1700,.03,2.2);hiss(.1,.2*v,3200,.06,3)};
+const sLast={};function snd(k,v=1){const n=performance.now();const p=PAN;PAN=0;if(!(v>.002)||!AC||n-(sLast[k]||0)<55)return;sLast[k]=n;DST=PNS[Math.round((p+1)*3)]||OUT;try{SFX[k]?.(v)}finally{DST=OUT}}
+/* música: modo frigio propio, frases al azar sobre un bordón; tambores en combate */
+const ESC=[0,1,4,5,7,8,10,12,13,16,17,19,20];let mT=1,mD=4,mB=0,dT=0,dI=0;
+function pluck(f,v,w=0){tone(f,1.7,v,'triangle',f,w);tone(f*2.003,.7,v*.35,'sine',f*2,w);hiss(.02,v*.7,f*4,w,3)}
+function music(dt,modo,int=0){if(windG&&AC){const w=!OPT.son?0:modo=='mapa'?.16+.08*Math.sin(tm*.31):modo=='batalla'?.1:.07;windG.gain.value+=(w-windG.gain.value)*Math.min(1,dt)}
+ if(!AC||!OPT.son||!OPT.mus)return;
+ if(modo=='batalla'){dT-=dt;if(dT<0){dT=mix(.27,.19,int);const p='x..xx.x.x.xx'[dI%12],g=dI%12==0;if(p=='x'){tone(g?62:R(88,96),.24,g?.3:.17,'sine',38);hiss(.05,g?.14:.07,240)}if(dI%24==0)tone(73.4,3,.035,'sawtooth',73.4,0,.4);if(dI%6==3&&rnd()<.5)hiss(.05,.05,5200);dI++}return}
+ mT-=dt;if(mT<0){if(mB<=0){mB=RI(4,9);mT=R(1.4,3.4);if(rnd()<.6){tone(73.4,4.5,.03,'sine',73.4,0,.8);tone(110,4.5,.018,'sine',110,0,.8)}return}mB--;mT=pick([.28,.28,.42,.56,.84]);mD=cl(mD+pick([-2,-1,-1,0,1,1,2]),0,12);if(!mB)mD=pick([0,4,7]);const f=146.8*2**(ESC[mD]/12);pluck(f,.05);if(rnd()<.18)pluck(f*.75,.025,.03)}}
+let tm=0,touch=matchMedia('(pointer:coarse)').matches;
+
+/* ---------- facciones ---------- */
+const F={
+ garza:{n:'Casa Garza',c:'#2f6d78',d:'#173f48',l:'#5fa3ab'},ocre:{n:'Liga del Ocre',c:'#b7602c',d:'#6f3414',l:'#e09a62'},espino:{n:'Hermandad del Espino',c:'#74305a',d:'#431733',l:'#ab6390'},
+ libre:{n:'Villa franca',c:'#d9cbbb',d:'#94826f',l:'#f4ebdf'},jugador:{n:'Tu compañía',c:'#cf9630',d:'#7f5312',l:'#f0ca7c'},salteador:{n:'Salteadores',c:'#6b5647',d:'#3a2d25',l:'#97806c'},balanza:{n:'La Balanza',c:'#33343c',d:'#17181d',l:'#6d707d'}};
+const LAF={garza:'la Casa Garza',ocre:'la Liga del Ocre',espino:'la Hermandad del Espino',libre:'la villa franca',jugador:'tu compañía',salteador:'los salteadores',balanza:'la Balanza'},laF=f=>LAF[f]||f,laM=f=>{const t=laF(f);return t[0].toUpperCase()+t.slice(1)};
+const NAC=['garza','ocre','espino'],ESP={garza:'piquero',ocre:'ballestero',espino:'venablo'};
+
+/* ---------- tropas ----------
+ dt tipo de daño: c corte, p punta, g golpe. es escudo (aguante). bl habilidad de bloqueo. k aspecto */
+const T={
+ leva:{n:'Leva',hp:46,dmg:13,dt:'p',arm:1,spd:92,reach:82,cd:1.25,p:1,sal:1,xp:14,up:['infante','arquero'],bl:.08,k:{t:'tela',h:0,w:'lanza'}},
+ infante:{n:'Infante',hp:68,dmg:19,dt:'c',arm:6,spd:92,reach:56,cd:1.05,p:2,sal:3,cu:35,xp:34,up:['guardia','piquero','jinete'],es:70,bl:.3,k:{t:'cuero',h:1,w:'espada',s:'redondo'}},
+ arquero:{n:'Arquero',hp:50,dmg:19,dt:'p',arm:2,spd:94,reach:46,cd:2.1,p:2,sal:3,cu:35,xp:34,up:['tirador','ballestero','venablo'],rng:560,am:26,pr:'flecha',k:{t:'tela',h:0,w:'arco'}},
+ guardia:{n:'Guardia de escudo',hp:104,dmg:25,dt:'c',arm:16,spd:86,reach:56,cd:1,p:4,sal:6,cu:80,es:130,bl:.5,k:{t:'malla',h:2,w:'hacha',s:'largo'}},
+ piquero:{n:'Piquero',hp:84,dmg:26,dt:'p',arm:11,spd:84,reach:126,cd:1.35,p:3.6,sal:6,cu:80,bl:.12,ac:1,k:{t:'cuero',h:4,w:'pica'}},
+ tirador:{n:'Tirador de caña',hp:66,dmg:32,dt:'p',arm:6,spd:96,reach:46,cd:1.6,p:3.6,sal:6,cu:80,rng:660,am:32,pr:'flecha',k:{t:'cuero',h:1,w:'arco'}},
+ ballestero:{n:'Ballestero',hp:72,dmg:52,dt:'p',arm:9,spd:84,reach:46,cd:3.6,p:3.8,sal:6,cu:85,rng:620,am:18,pr:'virote',k:{t:'cuero',h:4,w:'ballesta'}},
+ venablo:{n:'Hostigador',hp:76,dmg:42,dt:'p',arm:6,spd:108,reach:58,cd:2,p:3.6,sal:6,cu:80,rng:290,am:4,pr:'venablo',es:60,bl:.3,k:{t:'tela',h:1,w:'espada',s:'redondo'}},
+ jinete:{n:'Jinete ligero',hp:86,dmg:25,dt:'c',arm:8,spd:225,reach:66,cd:1.1,p:4,sal:8,cu:140,xp:70,up:['coraza'],m:95,bl:.15,k:{t:'cuero',h:1,w:'alfanje',co:1}},
+ coraza:{n:'Lancero de coraza',hp:130,dmg:39,dt:'p',arm:22,spd:212,reach:100,cd:1.3,p:7,sal:14,cu:260,m:165,bl:.15,k:{t:'laminas',h:3,w:'lanza',co:0,b:1}},
+ bandido:{n:'Salteador',hp:48,dmg:14,dt:'c',arm:2,spd:96,reach:54,cd:1.15,p:1.2,bl:.1,k:{t:'tela',h:0,w:'hacha'}},
+ hondero:{n:'Arquero furtivo',hp:42,dmg:15,dt:'p',arm:1,spd:96,reach:46,cd:2.4,p:1.4,rng:480,am:18,pr:'flecha',k:{t:'tela',h:0,w:'arco'}},
+ flechero:{n:'Arquero a caballo',hp:78,dmg:18,dt:'p',arm:4,spd:224,reach:58,cd:1.9,p:4.2,sal:9,m:80,rng:430,am:24,pr:'flecha',bl:.1,per:.6,k:{t:'cuero',h:0,w:'arco',co:2}},
+ batidor:{n:'Batidor montado',hp:72,dmg:20,dt:'c',arm:4,spd:228,reach:66,cd:1.2,p:3,m:75,bl:.1,k:{t:'tela',h:0,w:'alfanje',co:2}},
+ cabecilla:{per:.85,n:'Cabecilla',hp:175,dmg:30,dt:'c',arm:13,spd:100,reach:62,cd:1,p:5,es:90,bl:.45,jefe:1,k:{t:'malla',h:2,w:'hacha',s:'redondo'}},
+ sayon:{n:'Sayón de la Balanza',hp:98,dmg:27,dt:'g',arm:15,spd:90,reach:56,cd:1.05,p:4,es:110,bl:.42,k:{t:'laminas',h:2,w:'maza',s:'largo'}},
+ virote:{n:'Virotero de la Balanza',hp:70,dmg:50,dt:'p',arm:9,spd:86,reach:46,cd:3.4,p:3.7,rng:620,am:18,pr:'virote',k:{t:'cuero',h:4,w:'ballesta'}},
+ maestre:{per:1.05,n:'Maestre Ulpiano Reta',hp:380,dmg:44,dt:'c',arm:26,spd:112,reach:82,cd:.95,p:16,bl:.5,jefe:1,hero:1,k:{t:'laminas',h:3,w:'montante',capa:'#7a1f2d'}},
+ monigote:{n:'Monigote',hp:60,dmg:4,dt:'g',arm:0,spd:70,reach:50,cd:2.4,p:.2,bl:0,k:{t:'tela',h:0,w:'espada'}}};
+/* cada señor pelea en persona, con las armas de su casa */
+const MUJ=/^(Ilena|Bruna|Sira|Dama|Madre|Sigrun|Altani|Nieves|Oda|Irene|Clara|Violante|Ingrid|Sarnai|Tomasa|Nuria|Casilda|Yusra|Zaida)/;
+const tSenor=(n,f)=>{const k='l_'+n;if(!T[k]){const mu=MUJ.test(n),q={garza:{w:'lanza',dt:'p',reach:104,m:190,co:0,b:1,spd:214,dmg:38,es:120,s:'adarga'},ocre:{w:'montante',dt:'c',reach:86,dmg:45,spd:104},espino:{w:'maza',dt:'g',reach:62,dmg:36,spd:104,es:190,s:'largo'},jarl:{w:'hacha',dt:'c',reach:84,dmg:50,spd:100},kanato:{w:'lanza',dt:'p',reach:106,m:180,co:2,spd:228,dmg:40,es:100,s:'redondo'},jugador:{w:'espada',dt:'c',reach:68,m:160,co:1,spd:216,dmg:38,es:150,s:'adarga'}}[f]||{w:'hacha',dt:'c',reach:64,dmg:38,spd:102,es:150,s:'redondo'};T[k]={n,hp:230,dmg:q.dmg,dt:q.dt,arm:23,spd:q.spd,reach:q.reach,cd:.92,p:11,bl:.55,per:.95,jefe:1,hero:1,es:q.es,m:q.m,k:{t:'laminas',h:3,w:q.w,s:q.s,co:q.co,b:q.b,mujer:mu?1:0,piel:1,pelo:'#2a1d18',barba:mu?undefined:'#3b2417',capa:F[f].l}}}return k};
+/* compañeros: rol y vida propia */
+const CO={
+ tomasa:{n:'Tomasa Briz',a:'la Zurda',rol:'Sargenta',bon:'La tropa gana un 40 % más de experiencia',pr:0,u:{hp:125,dmg:28,dt:'c',arm:14,spd:98,reach:58,cd:.95,p:5,es:120,bl:.5,k:{t:'malla',h:1,w:'espada',s:'redondo',piel:1,pelo:'#8b857f',mujer:1}},
+  frase:'Tu tía me debía dos soldadas. Me las cobraré viendo cómo no te matan.'},
+ amaro:{n:'Amaro Lienzo',a:'el Hilandero',rol:'Cirujano',bon:'Muchos más caídos quedan en heridos y sanan antes',pr:280,u:{hp:92,dmg:20,dt:'g',arm:8,spd:96,reach:54,cd:1.1,p:3,bl:.2,k:{t:'cuero',h:0,w:'maza',piel:3,barba:'#2a1d18'}},
+  frase:'Coso telas, velas y tripas. Lo último paga mejor, pero huele peor.'},
+ nuria:{n:'Nuria Cobre',a:'Tenazas',rol:'Herrera',bon:'+10 % de daño y armadura para la tropa',pr:420,u:{hp:135,dmg:36,dt:'g',arm:16,spd:90,reach:56,cd:1.1,p:5,bl:.3,k:{t:'laminas',h:-1,w:'maza',piel:2,pelo:'#a34d22',mujer:1}},
+  frase:'Si me traes hierro bueno, no te cobro el sudor. El malo te lo tiro a la cabeza.'},
+ jacinto:{n:'Jacinto Pardal',a:'Dos Vientos',rol:'Rastreador',bon:'Ves más lejos y viajas un 10 % más rápido',pr:320,u:{hp:88,dmg:40,dt:'p',arm:7,spd:106,reach:50,cd:1.35,p:5,rng:720,am:40,pr:'flecha',k:{t:'cuero',h:0,w:'arco',piel:1,barba:'#6d4a2c'}},
+  frase:'El desierto habla claro. Lo que pasa es que la gente va gritando encima.'},
+ lope:{n:'Lope Ferrán',a:'Medio Escudo',rol:'Alférez',bon:'+12 de moral en cada batalla',pr:650,u:{hp:150,dmg:42,dt:'p',arm:24,spd:220,reach:100,cd:1.2,p:8,m:170,bl:.3,k:{t:'laminas',h:3,w:'lanza',co:3,b:1,piel:1}},
+  frase:'Dejé la Liga cuando me ordenaron cegar un pozo con gente dentro. Pregunta lo que quieras. Contestaré la mitad.'},
+ casilda:{n:'Casilda Rueda',a:'Cuentasclaras',rol:'Intendente',bon:'+30 fardos, mejores precios y un 15 % menos de soldada',pr:360,u:{hp:80,dmg:18,dt:'p',arm:6,spd:98,reach:50,cd:1,p:2.5,bl:.2,k:{t:'tela',h:0,w:'espada',piel:2,pelo:'#1d1412',mujer:1}},
+  frase:'Tú pon las cicatrices. Yo pondré los números, que duelen más.'}};
+for(const k in CO)T['h_'+k]=Object.assign({n:CO[k].n,hero:1,sal:0},CO[k].u);
+
+/* ---------- objetos ---------- */
+const G={
+ daga:{n:'Espada corta',s:'arma',dmg:25,dt:'c',reach:58,cd:.42,arc:1.8,pr:60,w:'espada',st:8},
+ sable:{n:'Alfanje de jinete',s:'arma',dmg:32,dt:'c',reach:66,cd:.46,arc:2,pr:260,w:'alfanje',st:9},
+ espadon:{n:'Espada de armas',s:'arma',dmg:38,dt:'c',reach:70,cd:.48,arc:1.9,pr:640,w:'espada',st:10},
+ maza:{n:'Maza de aletas',s:'arma',dmg:34,dt:'g',reach:56,cd:.56,arc:1.6,pr:480,w:'maza',st:11},
+ hacha:{n:'Hacha de salinero',s:'arma',dmg:44,dt:'c',reach:62,cd:.66,arc:1.6,pr:420,w:'hacha',st:12,rom:2},
+ lanza:{n:'Lanza de fresno',s:'arma',dmg:30,dt:'p',reach:104,cd:.6,arc:.6,pr:220,w:'lanza',st:9},
+ pica:{n:'Lanza de guerra',s:'arma',dmg:42,dt:'p',reach:116,cd:.66,arc:.6,pr:820,w:'lanza',st:11},
+ mandoble:{n:'Montante',s:'arma',dmg:56,dt:'c',reach:86,cd:.82,arc:2.4,pr:1250,w:'montante',st:16,big:1,rom:1.6},
+ arcocaza:{n:'Arco de caza',s:'arco',dmg:30,pr:150,w:'arco',vel:700,am:30},arcocurvo:{n:'Arco curvo',s:'arco',dmg:44,pr:620,w:'arco',vel:820,am:30},ballesta:{n:'Ballesta de cranequín',s:'arco',dmg:78,pr:980,w:'ballesta',vel:980,am:18,rec:2.4},venablos:{n:'Haz de venablos',s:'arco',dmg:62,pr:240,w:'venablo',vel:560,am:6},
+ rodela:{n:'Rodela',s:'escudo',v:.8,hp:90,pr:80,f:'redondo'},adarga:{n:'Adarga de cuero doble',s:'escudo',v:.9,hp:150,pr:380,f:'adarga'},paves:{n:'Escudo largo de hierro',s:'escudo',v:.95,hp:260,pr:860,f:'largo'},
+ panuelo:{n:'Pañuelo de salinero',s:'casco',v:1,pr:15,h:0},capacete:{n:'Casquete de cuero',s:'casco',v:4,pr:90,h:1},capelina:{n:'Capelina',s:'casco',v:7,pr:260,h:4},nasal:{n:'Yelmo con nasal',s:'casco',v:10,pr:520,h:2},celada:{n:'Celada con penacho',s:'casco',v:14,pr:1200,h:3},
+ camisa:{n:'Camisa acolchada',s:'cuerpo',v:4,pr:50,t:'tela'},cuero:{n:'Coleto de cuero',s:'cuerpo',v:10,pr:280,t:'cuero'},malla:{n:'Cota de malla',s:'cuerpo',v:18,pr:900,t:'malla'},laminas:{n:'Coraza de láminas',s:'cuerpo',v:27,pr:2100,t:'laminas'},
+ jamelgo:{n:'Jamelgo',s:'montura',spd:265,hp:95,pr:180,co:2},corcel:{n:'Corcel de la Cuenca',s:'montura',spd:335,hp:120,pr:760,co:0},palafren:{n:'Palafrén de guerra',s:'montura',spd:310,hp:165,pr:1250,co:1},destrero:{n:'Destrero bardado',s:'montura',spd:290,hp:240,pr:2300,co:3,b:1}};
+const MODS=[['',1,1],['de segunda mano',.85,.5],['de buena factura',1.12,1.6],['de maestro',1.26,2.8],['de reliquia',1.42,5]];
+const gc={};function g(id){if(!id)return null;if(gc[id])return gc[id];const[k,m]=id.split(':'),b=G[k];if(!b)return null;const q=MODS[m|0]||MODS[0],o=Object.assign({},b,{id,q:m|0,n:b.n+(q[0]?' '+q[0]:''),pr:Math.round(b.pr*q[2]/5)*5});for(const f of['dmg','v','hp'])if(b[f])o[f]=b.s=='escudo'&&f=='v'?b[f]:Math.round(b[f]*q[1]);return gc[id]=o}
+const SL={arma:'Arma',arco:'A distancia',escudo:'Escudo',casco:'Casco',cuerpo:'Armadura',montura:'Montura'};
+const DT={c:'corte',p:'punta',g:'golpe'};
+const gi=o=>o.s=='arma'?`daño ${o.dmg} de ${DT[o.dt]}, alcance ${o.reach}${o.big?', a dos manos':''}`:o.s=='arco'?`daño ${o.dmg}, ${pl(o.am,'tiro','tiros')}`:o.s=='escudo'?`aguanta ${o.hp} puntos`:o.s=='cuerpo'||o.s=='casco'?`protección ${o.v}`:`velocidad ${o.spd}, vida ${o.hp}`;
+const PROF={espada:'Espada',alfanje:'Espada',montante:'Espada',hacha:'Hacha y maza',maza:'Hacha y maza',lanza:'Lanza',arco:'Tiro',ballesta:'Tiro',venablo:'Tiro'};
+const M={sal:['Sal rosa',28],grano:['Grano',4],legumbre:['Legumbre',4],datiles:['Dátiles',5],pescado:['Pescado seco',6],queso:['Queso curado',8],cecina:['Cecina',9],pano:['Paño',55],hierro:['Hierro',76],vino:['Vino',46],aceite:['Aceite',38],cobre:['Cobre',64]};
+const MK=Object.keys(M),FOOD=['grano','legumbre','datiles','pescado','queso','cecina'];
+const SK={fuerza:['Fuerza','+7 % de daño cuerpo a cuerpo'],vigor:['Vigor','+14 de vida'],aguante:['Aguante','+12 de aguante'],tiro:['Tiro','+8 % de daño y mejor puntería'],monta:['Monta','+5 % de velocidad a caballo y mejores embestidas'],mando:['Mando','+5 plazas en la compañía'],tactica:['Táctica','+5 de moral y mejores resultados al delegar'],trato:['Trato','mejores precios'],cura:['Cirugía','más heridos sobreviven'],rastreo:['Rastreo','ves más lejos y viajas más deprisa']};
+
+/* ---------- lugares ---------- */
+const TW=[
+ ['Torregarza','c','garza',480,430,{sal:.6,hierro:1.4,aceite:1.2}],['Puerto Salobre','c','garza',1010,300,{sal:.62,vino:1.35,cobre:1.3}],
+ ['Almagra','c','ocre',2450,420,{hierro:.62,datiles:1.4,cobre:.68}],['Cal Viva','c','ocre',2620,1080,{pano:.66,sal:1.5,cobre:.8}],
+ ['Zarzal','c','espino',820,1640,{vino:.6,pano:1.4,aceite:.7}],['Peñarrosa','c','espino',1780,1690,{pano:.7,sal:1.45,hierro:1.2}],
+ ['El Cruce','c','libre',1500,960,{}],
+ ['Los Juncos','v','garza',760,740,{datiles:.6}],['Pozo Hondo','v','garza',280,930,{grano:.6,pano:1.3}],
+ ['Tres Norias','v','ocre',1960,600,{grano:.58,vino:1.3}],['Las Eras','v','ocre',2260,1380,{grano:.6,hierro:1.3}],
+ ['Barro Blanco','v','espino',1240,1420,{sal:.7,datiles:1.3,aceite:.75}],['El Carrizo','v','espino',400,1430,{datiles:.62,sal:1.3}]
+].map(([n,k,f,x,y,m])=>({n,k,f,x,y,m}));
+const FARO={n:'Faro Seco',x:2130,y:1010};
+const GU=[['Cueva del Cuervo Blanco',1170,860],['Garganta de los Ahogados',1860,1190],['Las Tenerías Viejas',620,1190],['Cantera Muda',1400,500],['Pozo de los Perros',2380,1690]].map(([n,x,y])=>({n,x,y}));
+const LORD={garza:['Ilena Vadal','Orsino Tare','Fabián Lerma','Ramiro Astorga'],ocre:['Bruna Cantal','Telmo Arrés','Damián Roda','Nuño Cabrales'],espino:['Sira Moncal','Gaspar Udría','Froilán Oria','Tello Mendaro']};
+const REY={garza:'Dama Aurelia Garza',ocre:'Síndico Baltasar Roque',espino:'Madre Hilaria Espino'};
+const LAIR=[[1200,900],[1850,1130],[640,1140],[2150,900],[1430,480],[2330,1720],[1500,1260]];
+const ROADS=[[0,7],[0,1],[7,6],[8,7],[8,12],[12,4],[4,11],[11,6],[11,5],[5,10],[10,3],[3,2],[2,9],[9,6],[1,9]];
+const MW=4200,MH=2800;
