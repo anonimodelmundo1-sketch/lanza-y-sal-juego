@@ -8,8 +8,10 @@
 
 ## Encargos, por orden
 - [x] La casa fuerte enseña cuál es la siguiente mejora más útil y por qué.
-- [ ] Cada hijo tiene un rasgo que se nota al crecer, contado en una frase.
+- [x] Cada hijo tiene un rasgo que se nota al crecer, contado en una frase.
+- [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
 - Panel de casa: marca la obra más útil según defensa, capacidad y estado, con su motivo y coste.
+- Cada hijo en el panel de casa lleva su rasgo y una frase de qué significa, cambiando al cumplir años (recién nacido, seis, catorce).
