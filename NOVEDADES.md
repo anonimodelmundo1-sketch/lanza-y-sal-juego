@@ -149,3 +149,4 @@
 - 25/12 23:35 · 19-dinero · kilo/stealth/glyph-cluster · Al entrar en una ciudad llevando despojos, avisar que se pueden vender en la fragua.
 - 25/12 23:35 · 20-caminos · kilo/nvidia/nemotron-3.5-super-vl:free · La noche de los pozos. Cada oleada tiene carácter: con `alActo`, suma en `antorchas`, `muro` y `barrios` dos o tres oficios raros de tu archivo, distintos cada noche, y presenta al más peligroso con su nombre y cómo se le gana.
 - 25/12 23:35 · 22-motor · kilo/reflection/beam-contributor · Al salir del campo, los huidos dejan una nube de polvo y su arma caída; el enemigo deja de perseguirlos.
+- 25/12 23:35 · 23-batalla-viva · opencode/deepseek-v4.1-flash-free#max · Cuando el jugador derriba a varios enemigos seguidos, sus tropas lo vitorean y sube la moral.

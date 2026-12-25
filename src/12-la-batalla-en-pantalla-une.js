@@ -341,3 +341,34 @@ function gritosTick23(dt){
 }
 {const v=die;die=function(e,from){const r=v(e,from);try{if(e&&e.dead&&B&&!B.over&&B.t-(e._grT||-9)>.6){e._grT=B.t;grita23(e,'lloro')}}catch(err){}return r;};}
 {const v=battleTick;battleTick=function(dt){v(dt);try{gritosTick23(dt)}catch(e){}};}
+
+/* (agent 23 rachas) cuando el jugador derriba a varios enemigos seguidos, sus tropas lo vitorean y sube la moral */
+const RACHA23={ventana:8,min:3,morMax:14};
+const VITOR23=['¡Va por ti, capitán!','¡Así se hace!','¡Bien herido!','¡Eso es valor!','¡Duro con ellos!','¡Honra a los tuyos!'];
+function anotaRacha23(e){
+  if(!B||B.sim||B.over||!e)return;
+  const r=B.r23||(B.r23={n:0,t:-99});
+  const t=B.t||0;
+  if(t-r.t>RACHA23.ventana)r.n=0;
+  r.t=t;r.n++;
+  if(r.n<RACHA23.min||r.n%RACHA23.min!==0)return;
+  const sube=Math.min(RACHA23.morMax,6+r.n);
+  B.mor[0]=Math.min(110,(B.mor[0]||0)+sube);
+  const lado=P?.side||0,origen=P&&!P.dead?P:e,R0=700*(B.E?.fd||1),cerca=[];
+  for(const u of B.u){
+    if(u.dead||u.rout||u.pl||u.side!==lado)continue;
+    if(hyp(u.x-origen.x,u.y-origen.y)>R0)continue;
+    cerca.push(u);
+  }
+  const cuantos=cal23()==='baja'?2:3;
+  for(let k=0;k<cuantos&&cerca.length;k++){
+    const u=cerca.splice((rnd()*cerca.length)|0,1)[0];
+    u.mie=(u.mie||0)-3;
+    try{letra(u,VITOR23[(rnd()*VITOR23.length)|0],'#ffe2a0')}catch(err){}
+  }
+  try{aviso(r.n>=6?'¡La tropa enloquece contigo! Moral por las nubes':'¡Te vitorean! Sube la moral')}catch(err){}
+  try{snd('clamor',.28+.04*Math.min(6,r.n))}catch(err){}
+}
+{const v=die;die=function(e,from){const antes=e&&e.dead;const r=v(e,from);try{
+  if(!antes&&e&&e.dead&&from&&from.pl&&B&&!B.sim&&!B.over&&e.side&&(!P||e.side!==P.side))anotaRacha23(e);
+}catch(err){}return r;};}
