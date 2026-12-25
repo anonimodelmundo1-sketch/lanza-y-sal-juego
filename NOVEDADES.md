@@ -127,3 +127,4 @@
 - 25/12 22:24 · 26-historia · kilo/particle-ai/particle-1:free · Capítulo 3: la caravana negra y su jefe, al que se puede vencer, seguir o comprar. Que se recuerde más tarde.
 - 25/12 22:24 · 27-sonido · kilo/stealth/glyph-cluster · Sonidos distintos para golpe en escudo, en malla y en carne, y para flecha que pasa cerca.
 - 25/12 22:24 · 28-figuras · kilo/nvidia/nemotron-3.5-super-vl:free · Al cargar con lanza o pica, el soldado la baja al frente y el cuerpo se echa hacia adelante hasta el choque.
+- 25/12 22:24 · 29-paisaje · kilo/kilo-auto/free · Estrellas fugaces en el cielo nocturno y relámpagos lejanos cuando hay tormenta.
