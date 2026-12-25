@@ -11,10 +11,14 @@
 - [x] Cuando vuelve, recuerda cómo acabó la última pelea y lleva una marca de ella.
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [x] Cuando una némesis escapa en batalla, suena su amenaza (aviso y log) y en el Diario queda su marca con los días que faltan para que vuelva.
-- [ ] Cuando una némesis vuelve a por ti, su figura lleva su nombre y su motivo de rencor sobre la cabeza durante toda la batalla.
+- [x] Cuando una némesis vuelve a por ti, su figura lleva su nombre y su motivo de rencor sobre la cabeza durante toda la batalla.
+- [x] Cuando una némesis está en batalla, un halo rojo parpadea bajo sus pies (2D y 3D).
+- [ ] Cuando una némesis cae derrotada, su nombre se tacha en rojo sobre el suelo hasta el final de la batalla.
 
 ## Notas
 - El primer jefe de cartel derrotado escapa malherido con una amenaza, no suelta botín y vuelve después como némesis con su nombre.
 - En "La noche de los pozos", si hay némesis viva manda la Balanza con su nombre y frase; si no la hay y el Cabeza huye o cae, nace como némesis "noche10" que recuerda El Cruce.
 - Al escapar una némesis lanza un aviso con su frase de rencor y el Diario muestra su marca y los días que faltan para que vuelva.
+- Al volver una némesis, su figura muestra el motivo de rencor sobre la cabeza durante toda la batalla (2D y 3D).
+- En batalla, una némesis lleva un halo rojo parpadeante bajo los pies (2D y 3D).
 

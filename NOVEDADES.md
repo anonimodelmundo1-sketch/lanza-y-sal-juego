@@ -138,3 +138,4 @@
 - 25/12 23:35 · 07-asedios · kilo/kilo-auto/free · Al aparecer la marca roja del trabuquete, saltan chispas del suelo y el anillo se ensancha con un pulso visible.
 - 25/12 23:35 · 08-caudillo · kilo/particle-ai/particle-1:free · Antes de cada ronda del torneo, un cartel anuncia al rival que espera (con su retrato), su estilo de pelea y la paga.
 - 25/12 23:35 · 09-dotes · kilo/nvidia/nemotron-3.5-lightning:free · Cada dote dice con números o con un ejemplo qué cambia. Señalar cuáales encajan con tu arma actual.
+- 25/12 23:35 · 10-nemesis · kilo/reflection/beam-contributor · Cuando una némesis vuelve a por ti, su figura lleva su nombre y su motivo de rencor sobre la cabeza durante toda la batalla.
