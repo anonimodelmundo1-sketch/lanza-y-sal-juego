@@ -12,8 +12,9 @@
 
 ## Encargos, por orden
 - [x] Amaneceres y atardeceres con luz dorada y sombras largas, y noches azuladas en las que se sigue viendo a las tropas.
-- [ ] La hierba se aplasta o se mancha donde se ha peleado, con un límite para no bajar el rendimiento.
+- [x] La hierba se aplasta o se mancha donde se ha peleado, con un límite para no bajar el rendimiento.
 
 ## Notas
 - Ajustada la paleta de `luz()` y la sombra solar (más dorada al alba/ocaso, sombras más largas con sol bajo y noches azuladas pero visibles).
 - Añadidos tres grupos de casas con ventanas encendidas detrás de cada brecha en `decorado` y transición de cielo a alba en `amanece` por `amanece29`.
+- En cada golpe, `marca29` deja en el suelo una mancha y hierba aplastada (dos mallas instanciadas con tope de 56 manchas, reutilizadas en anillo) donde se pelea.
