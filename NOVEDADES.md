@@ -146,3 +146,4 @@
 - 25/12 23:35 · 16-coronas · kilo/nvidia/nemotron-3.5-lightning:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note: improved threat messages in `w7Res16` to include troop counts (`src/32-la-guerra-de-las-seis.js:54`).
 - 25/12 23:35 · 17-cortes · kilo/reflection/beam-contributor · En las pesquisas, al abrir el Diario añadir una línea que resuma qué rasgos del asesino quedan confirmados por las pistas apuntadas que no mienten (sin nombrar sospechosos).
 - 25/12 23:35 · 18-malavida · kilo/upstage/solar-mini-4-5-free · Cuando los tres sacos terminan recuperados o perdidos, un cartel lo resume: «La noche se lleva lo suyo».
+- 25/12 23:35 · 19-dinero · kilo/stealth/glyph-cluster · Al entrar en una ciudad llevando despojos, avisar que se pueden vender en la fragua.
