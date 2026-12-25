@@ -8,9 +8,10 @@
 
 ## Encargos, por orden
 - [x] Panel de guerra: arriba, una frase que diga quién va ganando, por qué se pelea y qué puedes hacer tú hoy.
-- [ ] Al ganar o perder una plaza, explicar al jugador en qué le afecta (precios, caminos, enemigos).
+- [x] Al ganar o perder una plaza, explicar al jugador en qué le afecta (precios, caminos, enemigos).
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
 - 25/12: resumenGuerra() encabeza el panel con el bando que gana, la causa de cada guerra y una orden concreta para hoy (hueste, campaña, cerco o defensa). Comprobado BIEN.
 - 25/12: en el acto muro de La noche de los pozos llegan ocho de la facción del libro (o una al azar en batalla suelta) con un noble nombrado que grita su lema sobre su figura. Comprobado BIEN.
+- 25/12: al ganar o perder una plaza, conquista() avisa al jugador del efecto en precios, caminos y enemigos; se muestra en el panel de victoria y como aviso si la plaza cae en segundo plano. Comprobado BIEN.
