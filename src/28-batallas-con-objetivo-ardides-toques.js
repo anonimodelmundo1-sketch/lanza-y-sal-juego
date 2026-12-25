@@ -113,3 +113,97 @@ Object.assign(X,{toque(v){toque(v)},ardid(){pArdid()},ardeS(k){if(S.coin<ARD[k][
  rinde(){const p=enc.p,r=rinP(p);if(p.ri>S.day)return;if(rnd()<r){let n=0;const mx=8+S.sk.mando*3+Math.floor(size(S.army)*.6);let tt=Object.values(S.pri).reduce((a,x)=>a+x,0);for(const k in p.a)for(let i=0;i<p.a[k].n&&tt<mx;i++)if(!T[k].hero&&!T[k].jefe&&rnd()<.55){S.pri[k]=(S.pri[k]||0)+1;n++;tt++}const c=Math.round(pw(p.a)*4*ecoD())+(p.lo||0);S.coin+=c;S.fama+=2;honra(1);let ex='';if(p.k=='lord'){S.rel[p.f]=Math.max(-100,S.rel[p.f]-6);if(rnd()<.6){S.nob.push({n:p.n,f:p.f});ex=` ${p.n} entrega su espada.`}}S.pt=S.pt.filter(q=>q!=p);S.safe=3;save();show('Tiran las armas',p.n,`<p>Miran a los tuyos, se miran entre ellos y dejan las armas en un montón.${ex} ${n?`Te llevas ${pl(n,'prisionero','prisioneros')}`:'Los dejas marchar descalzos'} y ${pl(c,'dobla','doblas')}.</p><div class="acts">${bt('cerrar','Continuar','',0,'go')}</div>`,false)}else{p.ri=S.day+1;p.dm=(p.dm||0)-5;aviso('Se ríen. Ahora pelearán con más ganas');encounter(p)}},
  glV(i){pGl(+i)},glG(i){vaGl(+i)},carV(i){pCar(+i)},carG(v){const[a,k,b,c,d,g0]=v.split(','),t=+c+(+g0?70:0);if(S.coin<t||(S.car?.length||0)>=3)return;S.coin-=t;(S.car??=[]).push({a:+a,k,b:+b,c:+c,d:S.day+ +d,g:+g0});for(let i=0;i<8;i++)S.tw[+a].p[k]*=1.02;snd('moneda');log(`Sale tu caravana de ${M[k][0].toLowerCase()} hacia ${TW[+b].n}`);save();pTown()},
  vtS(i){S.sg=+i;snd('sube');pComp()},vtL(i){const w=vets().find(q=>q.id==i),c=40+w.ba*10;if(S.coin<c)return;S.coin-=c;quita(S.army,w.k);S.vt=S.vt.filter(q=>q!=w);if(S.sg==w.id)S.sg=0;honra(4);S.fama+=2;log(`${w.n} se queda con una huerta y tres gallinas. Cuenta que sirvió contigo`);save();pComp()},cron(){pCron()},crG(i){vaCron(+i)}});
+/* ---------- la noche de los pozos: salvar a los vecinos ---------- */
+let vec12 = [];
+function vecinos12(ns) {
+  if (ns.v12) return;
+  ns.v12 = 1;
+  ns.salvados = ns.salvados || 0;
+  const px = ns.pozo.x, py = ns.pozo.y;
+  for (let i = 0; i < 8; i++) {
+    const z = ns.bar[i % Math.max(1, ns.bar.length)];
+    const u = alta(['campesino', 'libre', 0], 0, z.x + R(-60, 60), cl(z.y + R(-80, 80), 40, B.h - 40), 1);
+    if (!u) continue;
+    Object.assign(u, { quieta: 1, g: 'inf', camp: 0, vec12: 1, hp: 130, max: 130, arm: 4, destX: px + ((i % 3) - 1) * 28, destY: py + ((i % 5) - 2) * 22 });
+    vec12.push(u);
+  }
+  aviso('¡Ocho vecinos corren al pozo! No dejes que los alcancen');
+}
+function tickVec12(dt) {
+  const ns = B?.ns;
+  if (!ns || B.over) return;
+  if (ns.id === 'barrios' && !ns.v12) vecinos12(ns);
+  if (!vec12.length) return;
+  const w = B.wall, px = ns.pozo.x, py = ns.pozo.y;
+  for (let i = vec12.length - 1; i >= 0; i--) {
+    const u = vec12[i];
+    if (!u || u.dead || !B.u.includes(u)) { vec12.splice(i, 1); continue; }
+    if (hyp(px - u.x, py - u.y) < 58) {
+      ns.salvados = (ns.salvados || 0) + 1;
+      B.mor[0] = Math.min(100, B.mor[0] + 4);
+      aviso(`Vecino a salvo en el pozo (${ns.salvados}/8). Sube la moral`);
+      B.u = B.u.filter(q => q !== u);
+      vec12.splice(i, 1);
+      continue;
+    }
+    let tx = u.destX, ty = u.destY;
+    if (w && u.x > w.x + 34) {
+      const gaps = w.gaps || [];
+      let g = null, best = 1e9;
+      for (const q of gaps) {
+        const gy = (q[0] + q[1]) / 2, dist = Math.abs(gy - u.y) + (u.x - w.x) * .1;
+        if (dist < best) { best = dist; g = q; }
+      }
+      if (g) { tx = w.x + 24; ty = (g[0] + g[1]) / 2; }
+    }
+    const dx = tx - u.x, dy = ty - u.y, d = hyp(dx, dy);
+    if (d > 2) {
+      const sp = (u.spd || 95) * 1.05;
+      u.a = Math.atan2(dy, dx);
+      u.x += dx / d * sp * dt;
+      u.y = cl(u.y + dy / d * sp * dt, 34, B.h - 34);
+    }
+  }
+}
+{const v = blancoE; blancoE = function (u) {
+  const r = v(u);
+  if (!u.side || !B?.ns || B.ns.id !== 'barrios' || !vec12.length) return r;
+  let b = null, bd = 320;
+  for (const q of vec12) {
+    if (!q || q.dead) continue;
+    const d = hyp(q.x - u.x, q.y - u.y);
+    if (d < bd) { bd = d; b = q; }
+  }
+  return b || r;
+}}
+addEventListener('load', () => {
+  alActo((id, ns) => { if (id === 'barrios') vecinos12(ns); });
+  const vb = battleTick;
+  battleTick = function (dt) { vb(dt); try { tickVec12(dt); } catch (e) {} };
+  const vp = pinta31;
+  pinta31 = function () {
+    vp();
+    const e = document.getElementById('ns31');
+    if (e && B?.ns && B.ns.salvados != null) e.textContent += ` · vecinos ${B.ns.salvados}/8`;
+  };
+  const vs = startBattle;
+  startBattle = function (o) {
+    if (o && o.end && !o.quick) {
+      const e = o.end;
+      o = Object.assign({}, o);
+      o.end = function (w, b, fl) {
+        const r = e(w, b, fl);
+        setTimeout(() => {
+          const box = document.querySelector('#pn .res');
+          if (box && b?.ns) {
+            const d = document.createElement('div');
+            d.innerHTML = `<b>${b.ns.salvados || 0}</b>vecinos salvados`;
+            box.append(d);
+          }
+        }, 340);
+        return r;
+      };
+    }
+    return vs(o);
+  };
+});
