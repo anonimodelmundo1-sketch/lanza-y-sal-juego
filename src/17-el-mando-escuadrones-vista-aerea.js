@@ -96,3 +96,21 @@ let PRE=null,mandaE0=mandaE;function lineaPre(Q,x,y,a,w){const m=mandaE0;mandaE0
 /* ---------- mientras mandas desde arriba, tu capitán se defiende solo ---------- */
 function guiaT(u,dt){const s={l:ptr.l,r:ptr.r,k:Object.assign({},K),j:joy,pi:V3.pi,lb:V3.libre};for(const k in K)K[k]=false;const e=near(u,520);let j={x:0,y:0},l=false,r=false;if(e){const d=hyp(e.x-u.x,e.y-u.y),al=g(S.eq.arma).reach*B.E.al,a=Math.atan2(e.y-u.y,e.x-u.x);V3.a=an3(V3.a+an3(a-V3.a)*(1-Math.exp(-dt*7)));const am=e.st=='wind'&&e.tg==u&&d<e.reach+45;if(am&&u.hold<=0&&(u.id0=(u.id0||0)+dt)>.16)r=true;else{if(!am)u.id0=0;if(d<al+30)l=u.hold<=0?u.cd<=0&&u.sta>14:u.hold<.42}if(d<230&&d>al*.9)j={x:0,y:-1};else if(d<al*.55)j={x:.3,y:.7}}else{const I=B.esq?.find(q=>q.t=='inf'&&q.n)||B.esq?.[0];if(I&&I.cx!=null){const x=I.cx-Math.cos(I.pa)*190,y=I.cy-Math.sin(I.pa)*190,d=hyp(x-u.x,y-u.y);V3.a=an3(V3.a+cl(adiff(d>110?Math.atan2(y-u.y,x-u.x):I.pa,V3.a),-dt*2.4,dt*2.4));if(d>110)j={x:0,y:-1}}}
  ptr.l=l;ptr.r=r;joy=j;const v=player3(u,dt);ptr.l=s.l;ptr.r=s.r;joy=s.j;Object.assign(K,s.k);V3.pi=s.pi;return v}
+
+/* ---------- agente 25: órdenes por barrio en la noche de los pozos ---------- */
+const NOM25=['Horno','Arrieros','Huertas','Pozo'];
+let n25t=0;
+function n25ataca(ns,i){const tg=i<3?ns.bar[i]:ns.pozo;if(!tg||tg.perdido)return 0;if(i==3&&(ns.acto||0)<2)return 0;let e=0,d=0;const R2=230*230;for(const u of B.u){if(u.dead||u.rout||u.m)continue;const dx=u.x-tg.x,dy=u.y-tg.y;if(dx*dx+dy*dy>R2)continue;if(u.side)e++;else if(!u.pl)d++}return e-d>0?1:0}
+function n25manda(i){const ns=B?.ns;if(!ns||B.over)return;const tg=i<3?ns.bar[i]:ns.pozo;if(!tg||tg.perdido)return;if(!B.esq||!B.esq.length)return;let q=null,bd=1e9;for(const s of B.esq){if(!s.n)continue;const d=hyp((s.cx??s.x)-tg.x,(s.cy??s.y)-tg.y);if(d<bd){bd=d;q=s}}if(!q)return;let ex=0,ey=0,en=0;for(const u of B.u)if(u.side&&!u.dead&&!u.rout&&!u.m){ex+=u.x;ey+=u.y;en++}const ang=en?Math.atan2(ey-tg.y,ex-tg.x):q.ang;mandaE(q,{o:'aguantar',x:tg.x,y:tg.y,ang,w:q.w,cor:1});snd('cuerno',.35);TC.ui=0}
+function n25pinta(){const e=document.getElementById('ns25');if(!e)return;const ns=B?.ns;if(!ns||B.over||!B.esq||!B.esq.length){if(e.style.display!='none')e.style.display='none';return}if(e.style.display!='flex')e.style.display='flex';const n=performance.now();if(n<n25t)return;n25t=n+200;for(const b of e.querySelectorAll('button[data-n25]')){const i=+b.dataset.n25,tg=i<3?ns.bar[i]:ns.pozo,off=!tg||tg.perdido;b.disabled=off;b.classList.toggle('off',off);b.classList.toggle('at',!off&&n25ataca(ns,i))}}
+{battleTick=(v=>function(dt){v(dt);n25pinta()})(battleTick)}
+{
+ const s=document.createElement('style');s.id='ns25css';
+ s.textContent=`#ns25{position:fixed;left:8px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:4px;padding:4px;background:rgba(28,12,22,.72);border:1px solid rgba(247,199,102,.45);border-radius:8px;pointer-events:auto;z-index:34}#ns25 button{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:28px;padding:0 6px;font-size:12px;line-height:1;background:#fdf5ec;color:#2b1526;border-radius:5px;box-shadow:0 2px 0 #1c0c16;white-space:nowrap}#ns25 button kbd{font:700 10px/1 "Alegreya Sans",sans-serif;padding:2px 4px;border-radius:3px;background:#2b1526;color:#ffd76a}#ns25 button.off{opacity:.35;text-decoration:line-through}#ns25 button.at{background:#ff9d8f;animation:ns25blink .55s steps(2,end) infinite}@keyframes ns25blink{50%{opacity:.3}}`;
+ document.head.append(s);
+ const b=document.createElement('div');b.id='ns25';
+ b.innerHTML=NOM25.map((t,i)=>`<button type="button" data-n25="${i}">${t}<kbd>F${i+1}</kbd></button>`).join('');
+ document.body.append(b);
+ b.addEventListener('pointerdown',e=>{const x=e.target.closest('button[data-n25]');if(!x||x.disabled)return;e.preventDefault();e.stopPropagation();n25manda(+x.dataset.n25)});
+ addEventListener('keydown',e=>{if(e.repeat||e.target.tagName=='INPUT')return;const i=['f1','f2','f3','f4'].indexOf(e.key.toLowerCase());if(i<0||!B?.ns||B.over||typeof panel!='undefined'&&panel)return;e.preventDefault();e.stopPropagation();n25manda(i)},true);
+}
