@@ -51,7 +51,7 @@ function w7Res16(){
   const h=[];
   for(const z of w7H16||[]){const pl=TW[z.j],oq=W7.tw[z.j];if(z.t=='toma')h.push(`<p>${z.de} tomó ${pl.n} (no la guardaba nadie).</p>`);if(z.t=='ataque')h.push(`<p>${z.de} ataca ${pl.n} y ${oq.o==W7.me?'lo rechazaste':'se la quedó.'}</p>`)}
   const ame=[];
-  for(const i of plz(W7.me))for(const j of VEC[i])if(W7.tw[j].o!=W7.me&&size(W7.tw[j].a)>2)ame.push(`${COR[W7.tw[j].o][0]} desde ${TW[j].n} amenaza ${TW[i].n}`);
+  for(const i of plz(W7.me))for(const j of VEC[i])if(W7.tw[j].o!=W7.me&&size(W7.tw[j].a)>2){const u=size(W7.tw[j].a);ame.push(`${COR[W7.tw[j].o][0]} desde ${TW[j].n} con ${u} tropas amenaza ${TW[i].n}`)}
   for(const z of ame)h.push(`<p>${z}.</p>`);
   if(!h.length){pW7();return;}
   show('Tras el turno de los rivales','Lo que hicieron y a quién amenazan',h.join('')+`<div class="acts">${bt('op','Seguir',opi(()=>{w7H16=[];pW7()}),0,'go')}</div>`,false);

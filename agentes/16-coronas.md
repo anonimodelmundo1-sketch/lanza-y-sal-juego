@@ -9,7 +9,7 @@
 ## Encargos, por orden
 - [x] Al empezar, tres frases que expliquen cómo se gana, y una jugada recomendada para el primer turno.
 - [x] Tras el turno de los rivales, un resumen corto de lo que han hecho y a quién amenazan.
-- [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note: improved threat messages in `w7Res16` to include troop counts (`src/32-la-guerra-de-las-seis.js:54`).
 
 ## Notas
 - Resumen tras el turno rival: panel con tomas de tus plazas, ataques rechazados o perdidos, y coronas rivales con ejércitos en tus fronteras (w7Res16 en src/32-la-guerra-de-las-seis.js:50).

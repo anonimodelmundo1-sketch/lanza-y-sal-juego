@@ -143,3 +143,4 @@
 - 25/12 23:35 · 12-objetivos · kilo/reflection/beam-contributor · Al morir un veterano, su nombre queda en la crónica de la batalla y aparece una cruz pequeña donde cayó.
 - 25/12 23:35 · 13-escudero · kilo/stealth/glyph-cluster · En La noche de los pozos, si se pierde el pozo, el escudero deja de correr al pozo y se queda junto a ti con un aviso en pantalla.
 - 25/12 23:35 · 14-linaje · kilo/nvidia/nemotron-3.5-super-vl:free · La noche de los pozos. Edelmira, la pocera, está de pie junto al pozo toda la noche: figura propia, una frase distinta en cada acto, y los tuyos que pelean a su lado aguantan más. Si se pierde el pozo, se va con los vecinos.
+- 25/12 23:35 · 16-coronas · kilo/nvidia/nemotron-3.5-lightning:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note: improved threat messages in `w7Res16` to include troop counts (`src/32-la-guerra-de-las-seis.js:54`).
