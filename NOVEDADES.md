@@ -18,3 +18,4 @@
 - 25/12 15:00 · 05-automatico · kilo/particle-ai/particle-1:free · Al acabar, un resumen de tres líneas: qué decidió la batalla, quién destacó y qué se perdió.
 - 25/12 15:00 · 06-guerra · kilo/particle-ai/particle-1:free · Panel de guerra: arriba, una frase que diga quién va ganando, por qué se pelea y qué puedes hacer tú hoy.
 - 25/12 15:01 · 07-asedios · kilo/particle-ai/particle-1:free · Los campamentos de sitio tienen hogueras y humo de noche, y crecen con los días de cerco.
+- 25/12 15:01 · 08-caudillo · kilo/particle-ai/particle-1:free · El torneo enseña el cuadro de rivales y el premio de cada ronda antes de apuntarse.
