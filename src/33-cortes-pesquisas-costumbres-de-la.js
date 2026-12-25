@@ -50,3 +50,30 @@ function suc8(){if(gs8()=='sequia')for(let i=0;i<TW.length;i++)if(TW[i].k!='c')S
 {const v=daily;daily=function(){v();if(!S)return;S.cosM=Math.max(S.cosM||0,S.fama);if(cos8('hermanos'))for(const k in S.army){const u=S.army[k];u.h=Math.max(0,(u.h||0)-Math.ceil((u.h||0)/5))}if(cos8('palabra')&&S.day%10==0)honra(1);if(cos8('yunque8'))for(const k in S.army)S.army[k].xp+=2*S.army[k].n;aprende8();suc8();const c=S.caso8;if(c&&c.d<S.day){S.caso8=null;S.casoD8=S.day+12;honra(-2);log(`Se acaba el plazo de la pesquisa en ${TW[c.i].n}. Sueltan a los cinco`)}if(cosN8()>(S.cosA8||0)){S.cosA8=cosN8();log('Tu compañía ya tiene fama para otra costumbre. Elígela en Compañía, pestaña Tú')}}}
 Object.assign(X,{c8(k){if(!COS8[k]||cos8(k)||(S.cos8||[]).length>=cosN8())return;(S.cos8=S.cos8||[]).push(k);snd('sube');save();pComp()},k8(){pCortes8()},p8n(i){S.caso8=nueva8(+i);if(!S.caso8){aviso('Sin caminos seguros no hay testigos a quien preguntar');return}log(al8(`Pesquisa en ${TW[+i].n}: quién mató a ${S.caso8.v}`)+`. Las pistas están en el Diario`);save();pTown()},p8(j){const p=S.caso8?.P[+j];if(!p)return;p.h=pis8(p);snd('pagina');save();show('Pesquisa',TW[p.w].n,`<p class="lead">${p.h}</p><div class="acts">${bt('volver','Apuntarlo','',0,'go')}</div>`,false)},p8a(){acusa8()},p8c(j){juicio8(+j)}});
 HZ.push(['pes8','El que pregunta','Resuelve tres pesquisas',()=>(S.est.pes8||0)>=3,12,1],['cor8','Con la venia','Gana cuatro votaciones en las Cortes',()=>(S.est.cor8||0)>=4,14,1],['cos8','Así somos','Tened cuatro costumbres propias',()=>(S.cos8||[]).length>=4,12]);
+
+/* ---------- la noche de los pozos: un traidor en el muro ---------- */
+addEventListener('load',()=>{if(typeof alActo!='function')return;alActo((id,ns)=>{
+  if(!B?.ns||!B.o?.noche)return;
+  if(id=='antorchas'&&!ns.tr17){
+    ns.tr17={p1:0,p2:0,salio:0,visto:0,cuch:[],t:0};
+    aviso('Un mozo del pozo guarda una llave que no es suya.');
+    ns.tr17.p1=1;
+  }else if(id=='muro'&&ns.tr17&&!ns.tr17.salio){
+    ns.tr17.salio=1;
+    aviso('¡Han abierto el portillo del pozo!');
+    const x=ns.pozo.x+18,y=ns.pozo.y;
+    for(let i=0;i<4;i++){
+      const u=alta(['cuchillo','balanza',0],1,x+R(-10,10),cl(y+R(-50,50),40,B.h-40),1);
+      if(u){u.tr17=1;ns.tr17.cuch.push(u);if(i==0)letra(u,'¡Por el portillo!','#ff9d86')}
+    }
+  }
+})});
+{const v=battleTick;battleTick=function(dt){
+  v(dt);const b=B,ns=b?.ns?.tr17&&b.ns;if(!ns||b.over)return;const tr=ns.tr17;
+  tr.t+=dt;
+  if(ns.id=='antorchas'&&!tr.p2&&tr.t>7){tr.p2=1;aviso('Huele a brea fría junto al portillo del pozo.')}
+  if(tr.salio&&!tr.visto&&tr.cuch.length){
+    let vivos=0;for(const u of tr.cuch)if(u&&!u.dead&&!u.rout)vivos++;
+    if(!vivos){tr.visto=1;cartel('El traidor','Era Nuño, mozo del pozo: vendía el portillo por plata.');aviso('Nuño, el mozo del pozo, era el traidor.')}
+  }
+}}

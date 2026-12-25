@@ -1,7 +1,7 @@
 # Agente 17: Cortes y pesquisas
 
 ## Misión del gran salto (va primero)
-- [ ] La noche de los pozos. Un traidor: en el acto `muro` alguien abre el portillo y cuatro cuchillos salen junto al pozo. Antes hay dos pistas en pantalla para quien esté atento. Si los paras, se descubre quién era.
+- [x] La noche de los pozos. Un traidor: en el acto `muro` alguien abre el portillo y cuatro cuchillos salen junto al pozo. Antes hay dos pistas en pantalla para quien esté atento. Si los paras, se descubre quién era.
 
 ## Tus archivos (no toques otros)
 - src/33-cortes-pesquisas-costumbres-de-la.js
@@ -14,3 +14,4 @@
 
 ## Notas
 - Pesquisas: el Diario y la lista de sospechosos muestran un resumen con las pistas apuntadas, las que faltan y si alguna de las encontradas es mentira (sin nombrar al culpable).
+- Noche de los pozos: en `antorchas` salen dos pistas (llave del mozo y olor a brea en el portillo); en `muro` se abre el portillo y salen 4 cuchillos; si los matas a todos se revela que el traidor era Nuño, mozo del pozo.
