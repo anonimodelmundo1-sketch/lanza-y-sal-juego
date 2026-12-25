@@ -8,8 +8,9 @@
 
 ## Encargos, por orden
 - [x] Marca dorada en el mapa 3D sobre el sitio del objetivo actual, visible desde lejos y sin tapar el rótulo.
-- [ ] Que de noche se distingan los pueblos amigos y enemigos por el color de sus luces.
+- [x] Que de noche se distingan los pueblos amigos y enemigos por el color de sus luces.
 - [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
 - Marca dorada del objetivo: haz de luz, estrella giratoria y rombo pulsante en el mapa 3D (src/14-mapa-de-la-cuenca-y.js).
+- Luces nocturnas de los pueblos: una luz por pueblo que solo se enciende de noche, ámbar en los tuyos y roja en los enemigos (src/14-mapa-de-la-cuenca-y.js, M3.ln2).
