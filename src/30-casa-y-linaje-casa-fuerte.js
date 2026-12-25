@@ -48,6 +48,7 @@ function casaArde(){const c=S.casa;hurt(c.ga,.7);c.g=0;for(let j=0;j<(casaN()<8?
 
 /* ---------- la familia y los años ---------- */
 const NOMH=[['Diego','m'],['Elvira','f'],['Gonzalo','m'],['Mencía','f'],['Alonso','m'],['Leonor','f'],['Íñigo','m'],['Teresa','f'],['Lope','m'],['Sancha','f'],['Pero','m'],['Urraca','f']],CRI={armas:['En las armas','Fuerza, vigor y ninguna paciencia',{fuerza:2,vigor:1,escudo:1}],letras:['En las letras','Mando, trato y buena memoria para las deudas',{mando:2,trato:1,tactica:1}],campo:['En el campo','Caballos, rastros y noches al raso',{monta:2,rastreo:2}]};
+const hijos=()=>S.hijos??=[],edadH=q=>Math.floor((S.day-q.d)/120),edadY=()=>(S.ed0??22)+Math.floor((S.day-(S.edD??1))/120),mayorH=()=>hijos().filter(q=>edadH(q)>=14).sort((a,b)=>a.d-b.d)[0]||null;
 function rasgo7(q){const e=edadH(q);return CRI[q.cr]||(e>=14?['El estandarte','Ya sabe llevar el nombre a otro sin que le cueste',{mando:1,tactica:1}]:e>=6?['El oficio','Ha aprendido lo que uno aprende en los seis años: cuidar, contar, hablar con el rebaño',{trato:1}]:e>=1?['La casa','Conoce los nombres de todos los tuyos y ya ayuda a guardar lo que se recoge',{rastreo:1}]:['Recién nacido','Todavía no dice más que llora, y ya sabe cuándo toca comer',{}])}
 /* lo usa la sucesión: un hijo criado hereda más que un amigo */
 function heredero(){const q=S&&mayorH();return q?{n:q.n,mu:q.mu,hij:1,cr:q.cr}:null}
