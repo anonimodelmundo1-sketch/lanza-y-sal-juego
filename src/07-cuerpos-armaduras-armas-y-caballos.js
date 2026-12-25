@@ -90,6 +90,50 @@ function gCasco(G0,o){const h=o.h,wc=[[HB.cab,1]],n=G0.det?26:12,ac=[1,1,1];cons
   G0.sup(G0.det?16:8,G0.det?5:2,(u,v)=>{const f=(u-.5)*2.9,y=mix(1.47,1.602,v);return[Math.sin(f)*mix(.112,.088,v),y,Math.cos(f)*mix(.112,.112,v)-.006]},{la:CU.acero,ru:1,rv:.5,w:(u,v,p)=>pw2(HB.pec,HB.cue,sst(1.47,1.56,p[1])),c:[.92,.92,.94]});almofar(.3);
   const m=G0.det?7:3;for(let i=0;i<m;i++){const a=(i-(m-1)/2)*.32;G0.sup(2,8,(u,v)=>{const w=.022*(1-v*.5),z=-.02-.2*Math.pow(v,1.1),y=1.812+.13*Math.sin(v*2.5)*(1-Math.abs(a)*.18)-v*.045;return[a*.045*(1+v*2)+(u-.5)*w*2*Math.cos(a),y+(u-.5)*w*Math.sin(a),z]},{la:CU.crin,ti:2,ru:.3,rv:.8,w:(u,v)=>v<.4?wc:pw2(HB.cab,HB.ca1,(v-.4)*.4)})}}}
 
+/* yelmo propio del capitán de la Balanza: negro con corona de oro y balanza en la frente */
+function gCasco28(G0,o){const wc=[[HB.cab,1]],det=G0.det,GOL=[1.05,.82,.34],NEG=[.16,.165,.21],NEG2=[.26,.27,.33],el=(L,x)=>G0.loft(L.map(q=>({p:[0,q[0],q[3]??-.008],a:q[1],b:q[2],w:wc,c:q[4]??1})),Object.assign({nr:det?L.length*2:L.length,ns:det?24:11,la:CU.acero,den:3},x));
+ el([[1.585,.092,.1,-.03],[1.61,.093,.106,-.018],[1.66,.091,.111,-.012],[1.71,.09,.112,-.01],[1.76,.081,.101,-.008],[1.81,.061,.076,-.008],[1.845,.034,.044,-.008],[1.862,.002,.002,-.008]],{c:NEG,la:CU.lam});
+ el([[1.63,.0955,.113,-.014,.45],[1.648,.097,.1145,-.014],[1.666,.0965,.1135,-.014,.45]],{lin:1,nr:2,ns:det?24:11,la:CU.acero,c:GOL});
+ el([[1.674,.094,.1125,-.01,.45],[1.688,.0935,.112,-.01],[1.702,.0925,.111,-.01,.45]],{lin:1,nr:2,ns:det?24:11,la:CU.acero,c:GOL});
+ el([[1.858,.015,.019,-.01],[1.872,.019,.023,-.014],[1.888,.011,.014,-.02],[1.9,.001,.001,-.026]],{la:CU.acero,c:GOL});
+ G0.sup(det?20:9,det?7:3,(u,v)=>{const U=mix(.12,.88,u)+.5,y=mix(1.69,1.46,v),r=mix(0,1,Math.pow(v,1.4)),f=(U-.5)*TAU,s=Math.sin(f),c=Math.cos(f);return[s*mix(.084,.16,r),y,c*mix(.10,.122,r)-.012]},{la:CU.malla,c:NEG2,den:4,w:(u,v,p)=>pw2(HB.pec,HB.cab,sst(1.48,1.6,p[1]))});
+ G0.placa([[-.011,1.695],[.011,1.695],[.013,1.645],[.016,1.598],[-.016,1.598],[-.013,1.645]],.0045,{la:CU.acero,c:GOL,w:wc,tr:p=>[p[0],p[1],p[2]+.1125-(1.695-p[1])*.035]});
+ const bad=(q,z,g0,c)=>G0.placa(q,g0,{la:CU.acero,c,w:wc,tr:p=>[p[0],p[1],p[2]+z]});
+ bad([[-.062,1.698],[.062,1.698],[.06,1.778],[0,1.87],[-.06,1.778]],.100,.006,GOL);
+ bad([[-.052,1.706],[.052,1.706],[.05,1.772],[0,1.848],[-.05,1.772]],.108,.004,NEG);
+ const em=(x,y,sx,sy,sz)=>G0.caja(x,y,.118,sx,sy,sz,{la:CU.acero,c:GOL,w:wc});
+ em(0,1.777,.008,.09,.006);em(0,1.808,.115,.008,.006);em(0,1.833,.024,.014,.007);
+ for(const s of[-1,1]){em(s*.05,1.782,.0035,.05,.005);G0.placa([[-.028,0],[-.019,-.009],[-.011,-.018],[.011,-.018],[.019,-.009],[.028,0],[.022,.006],[-.022,.006]],.004,{la:CU.acero,c:GOL,w:wc,tr:p=>[s*.05+p[0],1.742+p[1],.118]})}
+}
+/* figura completa del capitán: arnés negro con guarniciones de oro, capa grana y yelmo de balanza */
+function capitan28(o,det){const G0=new Geo(det),mu=o.mujer,S2=[1,-1],NEG=[.17,.175,.22],NEG2=[.28,.29,.35],GOL=[1.05,.82,.34],GOL2=[.88,.68,.28],OSC=[.13,.09,.07],CUE=[.24,.15,.1],pan=[.19,.17,.15];
+ gCabeza(G0,o);gCasco28(G0,o);
+ for(const s of S2){gPierna(G0,s,{c:pan,la:CU.tela,y1:.3});gBota(G0,s,{c:OSC,alto:.4});gPierna(G0,s,{c:NEG,la:CU.lam,y0:.64,y1:.13,inf:.012,pli:0,den:3});
+  G0.loft([[.49,.066,.072],[.515,.076,.082],[.55,.078,.084],[.575,.07,.076]].map(q=>({p:[s*.092,q[0],0],a:q[1],b:q[2],e:2.1,w:wPierna(s,q[0]),c:1})),{nr:det?6:3,ns:det?12:7,la:CU.acero,c:GOL,den:3})}
+ gTorso(G0,{inf:.014,y0:.96,y1:1.5,la:CU.malla,c:NEG2,den:4.4,mu,pli:.002});
+ gTorso(G0,{inf:.03,y0:1.0,y1:1.45,la:CU.lam,c:NEG,den:2.9,mu,pli:0});
+ gTorso(G0,{inf:.042,y0:1.43,y1:1.495,la:CU.acero,c:GOL,den:3,mu,pli:0,ns:det?18:9});
+ gFaldon(G0,{y0:1.05,y1:.5,r0:[.172,.128],r1:[.25,.214],la:CU.tela,c:[.2,.15,.14],pli:9,am:.014,hem:{ti:0,c:GOL}});
+ for(const A of[[.62,PI-.62],[PI+.7,TAU-.7]])gFaldon(G0,{y0:1.045,y1:.53,r0:[.186,.142],r1:[.262,.226],la:CU.lam,c:NEG,arco:A,pli:8,am:.006,den:3,hem:{ti:0,c:GOL}});
+ const faja=(y,a,b,c,la=CU.acero,g0=.022)=>G0.loft([[-g0,.004],[-g0*.6,.008],[g0*.6,.008],[g0,.004]].map(q=>({p:[0,y+q[0],-.002],a:a+q[1],b:b+q[1],e:2.3,w:wTorso(y)})),{nr:3,lin:1,ns:det?22:10,la,c,den:4});
+ faja(1.045,.19,.147,GOL,CU.acero,.025);
+ G0.caja(0,1.045,.164,.052,.05,.014,{la:CU.acero,c:NEG,w:wTorso(1.045)});
+ faja(1.19,.176,.132,GOL2,CU.acero,.014);
+ G0.placa([[-.056,1.35],[.056,1.35],[.068,1.285],[0,1.185],[-.068,1.285]],.006,{la:CU.acero,c:GOL2,w:wTorso(1.28),tr:p=>[p[0],p[1],p[2]+.156]});
+ G0.placa([[-.044,1.335],[.044,1.335],[.054,1.285],[0,1.205],[-.054,1.285]],.004,{la:CU.acero,c:NEG,w:wTorso(1.28),tr:p=>[p[0],p[1],p[2]+.168]});
+ const wc28=wTorso(1.29);G0.caja(0,1.285,.177,.006,.068,.004,{la:CU.acero,c:GOL,w:wc28});G0.caja(0,1.316,.177,.052,.006,.004,{la:CU.acero,c:GOL,w:wc28});
+ for(const s of S2)G0.caja(s*.022,1.27,.177,.003,.028,.004,{la:CU.acero,c:GOL,w:wc28});
+ for(const s of S2){
+  gBrazo(G0,s,{d1:.34,inf:.014,la:CU.malla,c:NEG2,den:4.2,boca:.012,pli:.002});
+  gBrazo(G0,s,{d0:.28,d1:.52,inf:.012,la:CU.lam,c:NEG,pli:0,den:3});
+  gBrazo(G0,s,{d0:.485,d1:.525,inf:.022,la:CU.acero,c:GOL,pli:0,den:3});
+  gMano(G0,s,{la:CU.acero,ti:0,c:NEG2});
+  G0.sup(det?12:6,det?7:3,(u,v)=>{const f=mix(-1.75,1.75,u),d=mix(-.03,.18,v),r=.094+.017*Math.sin(v*2.4);return brz(s,d,Math.sin(f)*r,Math.cos(f)*r+.004)},{la:CU.acero,c:GOL2,den:3,w:(u,v)=>[[HB.pec,mix(.5,.15,v)],[s>0?HB.brI:HB.brD,mix(.5,.85,v)]]});
+  G0.sup(det?8:4,det?4:2,(u,v)=>{const f=mix(-1.55,1.55,u),g=mix(-.35,.35,v),r=.116;return brz(s,.05+g*.05,Math.sin(f)*r,Math.cos(f)*r+.005)},{la:CU.acero,c:NEG,den:3,w:[[HB.pec,1]]});
+ }
+ if(o.capa){const n=det?16:6,zi=.038;G0.sup(n,det?14:6,(u,v)=>{const x=(u-.5)*2,wd=mix(.23,.44,Math.pow(v,.72)),pl0=(Math.sin(u*TAU*3.5+v*2)*.03+Math.sin(u*TAU*6)*.01)*sst(.12,.75,v),y=mix(1.5,.42,v)-Math.abs(x)*.05*(1-v),R=radT(cl(y,.92,1.45),mu);return[x*wd,y,-(R[1]+zi)*Math.sqrt(Math.max(0,1-x*x*mix(.34,.12,v)))+R[2]*.6-.02-.06*v+pl0]},{la:CU.tela,ti:0,c:o.capa,ru:3,rv:5,w:(u,v)=>v<.12?[[HB.pec,1]]:v<.55?pw2(HB.pec,HB.ca1,sst(.08,.5,v)):pw2(HB.ca1,HB.ca2,sst(.5,.95,v))});
+  if(det)for(const s of S2)G0.loft([[0,.006],[.008,.024],[.016,.018],[.02,.002]].map(q=>({p:[s*.115,1.455,.092+q[0]],a:q[1],w:[[HB.pec,1]]})),{nr:4,ns:10,la:CU.acero,c:GOL,fre:[0,1,0]})}
+ gArma(G0,'hacha');gEscudo(G0,'redondo');return G0.fin()}
 /* ---------- armas (hueso propio, hoja hacia +Y, filo hacia +Z) ---------- */
 function gArma(G0,k,B=HB.arm){const w=[[B,1]],d=G0.det,cil=(L,x={})=>G0.loft(L.map(q=>({p:[q[2]||0,q[0],q[3]||0],a:q[1],b:q[4]??q[1],w})),Object.assign({nr:L.length-1,lin:1,ns:d?8:5,tapa:[1,1]},x)),MA={la:CU.madera,c:[.5,.34,.22],den:3},CO=[.85,.6,.28],hoja=(y0,y1,a,b,pu,curva)=>{const n=d?7:4,st=[];for(let i=0;i<=n;i++){const t=i/n,y=mix(y0,y1,t),z=curva?curva(t):0,k0=t>1-pu?Math.max(.02,(1-t)/pu):1;st.push({p:[0,y,z],a:b*(.4+.6*k0),b:a*(curva?.75+.5*t:1-t*.28)*k0,e:1.35,w})}G0.loft(st,{nr:n,lin:1,ns:d?8:4,la:CU.acero,den:2.2,tapa:[1,1]})};
  if(k=='espada'||k=='montante'){const M=k=='montante',L=M?1.12:.8,m=M?.17:.06;hoja(M?.17:.075,L,M?.026:.024,.0045,.16);if(d)G0.placa([[-.0035,M?.18:.085],[.0035,M?.18:.085],[.002,L*.62],[-.002,L*.62]],.0052,{w,la:CU.acero,c:[.45,.45,.48],tr:p=>[p[2],p[1],p[0]]});G0.loft([-1,-.5,0,.5,1].map(t=>({p:[0,(M?.16:.068)+Math.abs(t)*.012,t*(M?.14:.095)],a:.007+Math.abs(t)*.002,b:.008+Math.abs(t)*.003,w})),{nr:d?8:4,ns:d?8:4,la:CU.acero,c:CO,fre:[0,1,0],tapa:[1,1]});cil([[-m,.013],[-m*.3,.015],[M?.155:.062,.0125]],{la:CU.cuero,c:[.22,.13,.09],den:14});G0.loft([[-m-.036,.002],[-m-.03,.016],[-m-.018,.021],[-m-.006,.016],[-m,.01]].map(q=>({p:[0,q[0],0],a:q[1]*.7,b:q[1],w})),{nr:4,ns:d?10:5,la:CU.acero,c:CO})}
@@ -112,7 +156,7 @@ function gEscudo(G0,f){const w=[[HB.esc,1]],d=G0.det,N0=d?30:14,M0=d?5:2,ct=a=>{
  if(f=='redondo')G0.loft([[do0-.012,.082],[do0+.002,.08],[do0+.03,.066],[do0+.052,.038],[do0+.06,.002]].map(q=>({p:[0,0,q[0]],a:q[1],w})),{nr:d?8:4,ns:d?16:8,la:CU.acero,fre:[0,1,0],den:3});if(d){for(const y of[-.09,.09])G0.loft([[-.1,.0],[-.05,-.05],[.05,-.05],[.1,0]].map(q=>({p:[q[0],y,do0-.03+q[1]],a:.02,b:.004,w})),{nr:6,ns:6,la:CU.cuero,c:[.2,.12,.08],lado:[0,1,0]});const m=f=='largo'?0:12;for(let i=0;i<m;i++){const[x,y]=ct(i*TAU/m+.2);G0.loft([[0,.009],[.006,.007],[.009,.001]].map(q=>({p:[x*.88,y*.88,do0*(1-.7744)+q[0]],a:q[1],w})),{nr:2,ns:6,la:CU.acero,c:[.9,.7,.4],fre:[0,1,0]})}}}
 
 /* ---------- vestuario completo ---------- */
-function soldado(o,det){const G0=new Geo(det),mu=o.mujer,t=o.t||'tela',lino=[.72,.64,.52],pan=t=='tela'?[.42,.33,.25]:[.26,.22,.2],cue=[.3,.18,.11],osc=[.17,.1,.07],S2=[1,-1];
+function soldado(o,det){if(o.cap28)return capitan28(o,det);const G0=new Geo(det),mu=o.mujer,t=o.t||'tela',lino=[.72,.64,.52],pan=t=='tela'?[.42,.33,.25]:[.26,.22,.2],cue=[.3,.18,.11],osc=[.17,.1,.07],S2=[1,-1];
  gCabeza(G0,o);if(o.h==-1||o.h==null)gPelo(G0,o);else gCasco(G0,o);
  for(const s of S2){gPierna(G0,s,{c:pan,la:CU.tela,y1:.3});gBota(G0,s,{c:t=='tela'?[.34,.22,.14]:osc,alto:t=='tela'?.25:.37});if(t=='tela'&&det)gPierna(G0,s,{c:[.55,.47,.37],y0:.46,y1:.16,inf:.006,pli:0,den:12})}
  const faja=(y,a,b,c,la=CU.cuero,g0=.021,ti=0)=>G0.loft([[-g0,.004],[-g0*.6,.008],[g0*.6,.008],[g0,.004]].map(q=>({p:[0,y+q[0],-.002],a:a+q[1],b:b+q[1],e:2.3,w:wTorso(y)})),{nr:3,lin:1,ns:det?22:10,la,c,ti,den:4}),heb=(y,z)=>det&&G0.caja(.0,y,z,.045,.04,.012,{la:CU.acero,c:[.86,.62,.3],w:wTorso(y)});

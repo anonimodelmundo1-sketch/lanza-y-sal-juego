@@ -73,3 +73,4 @@
 - 25/12 18:58 · 24-heridas · kilo/nvidia/nemotron-3.5-super-vl:free · Tras la batalla, contar qué heridas quedan y cómo se curan antes.
 - 25/12 18:58 · 25-mando · kilo/reflection/beam-contributor · Los soldados responden a la orden con una voz o gesto, y si no pueden cumplirla lo dicen («¡Nos rodean!»).
 - 25/12 18:58 · 27-sonido · kilo/reflection/beam-contributor · La noche de los pozos. El sonido de la noche: campana de alarma al empezar, tambores que se acercan antes de cada oleada, música más tensa en cada acto y silencio con pájaros al amanecer. Usa `alActo`.
+- 25/12 18:58 · 28-figuras · opencode/deepseek-v4.1-flash-free#max · La noche de los pozos. El capitán de la Balanza se reconoce de lejos: armadura negra y oro propia, capa, yelmo con balanza y más altura. Al ganar, los tuyos levantan las armas y se abrazan en vez de quedarse quietos.
