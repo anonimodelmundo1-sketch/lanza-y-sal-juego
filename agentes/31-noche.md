@@ -12,7 +12,7 @@
 - src/43-la-noche-de-los-pozos.js
 
 ## Encargos, por orden
-- [ ] Un pozo de piedra que se vea en 3D detrás de los tuyos, con hogueras a los lados y en cada barrio.
+- [x] Un pozo de piedra que se vea en 3D detrás de los tuyos, con hogueras a los lados y en cada barrio.
 - [ ] Que quien no haga nada pierda y quien pelee bien gane: ajusta el tamaño de las oleadas y lo rápido que caen los barrios. De tres a cinco minutos por partida.
 
 ## Qué tiene que hacer
@@ -31,3 +31,4 @@ Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, p
 
 ## Notas
 - Base de «La noche de los pozos» hecha: botón en el menú, cinco actos con oleadas, carteles en cola, barrios y pozo que se pierden, jefe final y resultado; pasa la prueba completa.
+- Pozo de piedra en 3D (brocal de sillar, agua, postes con viga, cuerda y cubo) detrás de los tuyos, con dos hogueras a sus lados y una en cada barrio; también se dibuja en el modo 2D y da luz de noche.

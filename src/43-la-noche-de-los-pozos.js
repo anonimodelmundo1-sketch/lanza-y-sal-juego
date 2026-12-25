@@ -81,15 +81,51 @@ function ola31(id) {
   }
 }
 
-function creaNs31() {
-  const b = B, w = b.wall;
+function sitio31(b) {
+  const w = b.wall;
   const gaps = w ? w.gaps : [[b.h * .3, b.h * .42], [b.h * .46, b.h * .58], [b.h * .62, b.h * .74]];
   const bx = w ? w.x + (b.v3 ? 560 : 330) : b.w - 420;
   const px = w ? w.x - (b.v3 ? 560 : 520) : b.w * .2;
+  return {
+    gaps, bx, px, py: b.h / 2,
+    bar: gaps.slice(0, 3).map((q, i) => ({ x: bx + (i - 1) * 30, y: (q[0] + q[1]) / 2 }))
+  };
+}
+
+function deco31(b) {
+  if (!b || b.nsdeco31) return null;
+  b.nsdeco31 = 1;
+  const s = sitio31(b);
+  const fue = [[s.px - 86, s.py + 46], [s.px + 86, s.py + 46]];
+  for (const z of s.bar) fue.push([z.x + 36, z.y + 48], [z.x - 36, z.y - 48]);
+  for (const [x, y] of fue) b.dec.push([x, y, 'hoguera', 0, 1.15]);
+  b.dec.push([s.px, s.py, 'pozo31', 0, 1.25]);
+  return { s, fue };
+}
+
+function pozo3D31(G0, T0, b) {
+  const s = sitio31(b), X = (s.px - b.w / 2) / ME, Z = (s.py - b.h / 2) / ME;
+  const O = new Geo(0), T = lugarT(X, T0.ay(X, Z), Z);
+  O.loft([[0, 1.7], [.2, 1.72], [.86, 1.66], [.96, 1.6], [1.02, 1.48], [.98, 1.28], [.9, 1.18], [.1, 1.14], [.02, .2]].map(k => ({ p: [0, k[0], 0], a: k[1], w: pw0 })), { nr: 16, ns: 24, la: MU.sillar, c: [1, .97, .92], tr: T, ru: 4 });
+  O.loft([[.9, .1], [.98, .95], [1.04, 1.06]].map(k => ({ p: [0, k[0], 0], a: k[1], w: pw0 })), { nr: 4, ns: 20, la: MU.roca, c: [.22, .34, .4], tr: T, ru: 2 });
+  for (let i = 0; i < 12; i++) {
+    const a = i * TAU / 12;
+    OBR.caja(O, lugarT(X + Math.cos(a) * 1.72, T0.ay(X, Z), Z + Math.sin(a) * 1.72, -a), 0, 0, 0, .72, .3, .42, MU.sillar, [1.02, .98, .92], .35);
+  }
+  for (const s2 of [-1, 1]) O.loft([{ p: [s2 * 1.58, .1, 0], a: .14, w: pw0 }, { p: [s2 * 1.58, 3.2, 0], a: .11, w: pw0 }], { nr: 2, lin: 1, ns: 8, la: MU.corteza, c: [.85, .72, .58], tr: T, tapa: [1, 1] });
+  O.loft([{ p: [-1.8, 3.1, 0], a: .12, w: pw0 }, { p: [1.8, 3.1, 0], a: .11, w: pw0 }], { nr: 1, lin: 1, ns: 8, la: MU.corteza, c: [.85, .72, .58], tr: T, tapa: [1, 1] });
+  O.loft([{ p: [0, 3.12, 0], a: .025, w: pw0 }, { p: [0, 1.9, 0], a: .025, w: pw0 }], { nr: 1, lin: 1, ns: 5, la: MU.corteza, c: [.75, .66, .5], tr: T });
+  O.loft([[1.86, .16], [1.9, .26], [2.14, .26], [2.18, .16]].map(k => ({ p: [0, k[0], 0], a: k[1], w: pw0 })), { nr: 6, ns: 10, la: MU.tabla, c: [.85, .65, .4], tr: T, tapa: [1, 1] });
+  cinta(G0, [mallaObra(O)]);
+}
+
+function creaNs31() {
+  const b = B, s0 = sitio31(b);
+  const px = s0.px;
   const nom = ['El Horno', 'El Molino', 'La Fuente'];
-  const bar = gaps.slice(0, 3).map((q, i) => ({
+  const bar = s0.gaps.slice(0, 3).map((q, i) => ({
     n: nom[i] || ('Barrio ' + (i + 1)),
-    x: bx + (i - 1) * 30,
+    x: s0.bx + (i - 1) * 30,
     y: (q[0] + q[1]) / 2,
     v: 100,
     perdido: false
@@ -209,6 +245,47 @@ function pasaActo() {
 }
 
 {
+  const v = decorado;
+  decorado = function (b, T0, G0) {
+    let s = null;
+    if (B && B.o && B.o.noche && b && b.wall && !b.ar) s = deco31(b);
+    const r = v(b, T0, G0);
+    if (s) { try { pozo3D31(G0, T0, b); } catch (e) {} }
+    return r;
+  };
+}
+
+{
+  const v = prop;
+  prop = function (k, n, own) {
+    if (k != 'pozo31') return v(k, n, own);
+    if (PR.pozo31) return PR.pozo31;
+    const hw = 46, up = 66, h = up + 26, q = 2.2;
+    const c0 = mkc(hw * 2 * q, h * q), c = c0.getContext('2d');
+    c.scale(q, q); c.translate(hw, up);
+    c.fillStyle = 'rgba(20,10,14,.25)'; c.beginPath(); c.ellipse(0, 20, 42, 12, 0, 0, TAU); c.fill();
+    c.fillStyle = lg(c, -40, 0, 40, 0, '#d7c3a8', '#9c846c', '#5a4840');
+    c.beginPath(); c.moveTo(-36, -14); c.lineTo(-36, 15); c.ellipse(0, 15, 36, 12, 0, PI, 0, true); c.lineTo(36, -14); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(40,24,24,.35)'; c.lineWidth = 1;
+    for (let i = -2; i < 3; i++) { c.beginPath(); c.ellipse(i * 11, 6 + (i & 1) * 5, 6, 4, 0, 0, TAU); c.stroke(); }
+    c.fillStyle = lg(c, 0, -24, 0, -2, '#ecdbc0', '#c3ac8c', '#8a745f');
+    c.beginPath(); c.ellipse(0, -14, 38, 13, 0, 0, TAU); c.fill();
+    c.fillStyle = '#161a22'; c.beginPath(); c.ellipse(0, -14, 27, 8, 0, 0, TAU); c.fill();
+    c.fillStyle = 'rgba(120,180,190,.5)'; c.beginPath(); c.ellipse(-4, -13, 17, 3.6, 0, 0, TAU); c.fill();
+    c.strokeStyle = '#5b3a25'; c.lineWidth = 4; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(-31, -16); c.lineTo(-29, -58); c.moveTo(31, -16); c.lineTo(29, -58); c.stroke();
+    c.lineWidth = 3.4; c.beginPath(); c.moveTo(-36, -60); c.lineTo(36, -60); c.stroke();
+    c.fillStyle = '#7a4630'; c.beginPath(); c.moveTo(-40, -66); c.lineTo(0, -78); c.lineTo(40, -66); c.lineTo(0, -58); c.closePath(); c.fill();
+    c.strokeStyle = '#b9a37a'; c.lineWidth = 1.3; c.beginPath(); c.moveTo(0, -60); c.lineTo(0, -38); c.stroke();
+    c.fillStyle = '#6d4a2e'; c.fillRect(-4, -38, 8, 7);
+    const s = mkc(hw * 2, h), x = s.getContext('2d');
+    x.drawImage(c0, 0, 0, s.width, s.height);
+    x.globalCompositeOperation = 'source-in'; x.fillStyle = '#1c0f16'; x.fillRect(0, 0, s.width, s.height);
+    return PR.pozo31 = { c: c0, s, hw, up, h, lz: [] };
+  };
+}
+
+{
   const v = startBattle;
   startBattle = function (o) {
     let night = !!(o && o.noche);
@@ -234,7 +311,12 @@ function pasaActo() {
       };
     }
     cq31 = [];
-    return v(o);
+    const r = v(o);
+    if (B && B.o && B.o.noche && !B.v3) {
+      const d = deco31(B);
+      if (d) for (const [x, y] of d.fue) B.lz.push([x, y - 8, 210]);
+    }
+    return r;
   };
 }
 
