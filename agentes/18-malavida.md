@@ -11,7 +11,10 @@
 - [x] Al subir de rango como bandolero, un letrero y una ventaja que se note.
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [x] Al matar a un saqueador con el saco, recuperas las doblas y se anuncia el barrio del saco (y se avisa si se pierde en la noche).
-- [ ] Cuando los tres sacos terminan recuperados o perdidos, un cartel lo resume: «La noche se lleva lo suyo».
+- [x] Cuando los tres sacos terminan recuperados o perdidos, un cartel lo resume: «La noche se lleva lo suyo».
+
+## Notas
+- Al acabar los tres sacos (recuperados o perdidos) aparece el cartel «La noche se lleva lo suyo» con el número de sacos recuperados y perdidos.
 
 ## Notas
 - Los trabajos de los bajos fondos y los asaltos de camino ahora avisan en palabras de lo que se gana y del riesgo (multa, guardias y comparación de fuerzas).

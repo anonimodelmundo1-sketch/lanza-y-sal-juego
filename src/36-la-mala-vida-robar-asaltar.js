@@ -78,7 +78,18 @@ function sacar18(ns){
     vt(dt);
   };
 }
+add18=0;
+function terminar18(){
+  if(add18||!B?.ns||!['barrios','capitan','amanece'].includes(B.ns.id))return;
+  if(!saq18.some(r=>!r.done))return;
+  add18=1;
+  const quedan=saq18.filter(r=>!r.done);
+  const perdidos=saq18.filter(r=>r.done&&!r.grab).length;
+  const hechos=saq18.filter(r=>r.done&&r.grab);
+  cartel('La noche se lleva lo suyo',`Sacamos ${hechos.length} sacos y perdimos ${perdidos}; quedan ${quedan.length} barrios por debajo.`);
+  if(perdidos)aviso(`Han se llevado ${perdidos} saco${perdidos>1?'s':''}; el resto está donde lo dejaste.`);
+}
 addEventListener('load',()=>alActo((id,ns)=>{
-  if(id==='barrios')sacar18(ns);
-  else if(B?.ns&&B.ns.id!=='barrios')limpiar18();
+  if(id==='barrios'){sacar18(ns);add18=0;}
+  else if(B?.ns&&B.ns.id!=='barrios'){limpiar18();}
 }));
