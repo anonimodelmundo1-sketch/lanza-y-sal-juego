@@ -31,3 +31,71 @@ function guardaHeridas(){if(!RH()||!P.her)return;const l=lesion();for(const k of
 const MAXA=3;let aT=0;function agua1(h,dt){if(!RH())return;aT-=dt;if(aT<0){aT=.4;let b=TW.some(t=>hyp(t.x-S.x,t.y-S.y)<96);for(let i=0;i<8&&!b;i++)b=hg(S.x+Math.cos(i*PI/4)*38,S.y+Math.sin(i*PI/4)*38)<.455;S.cerA=b?1:0}if(S.cerA){if(S.agua<MAXA-.4)snd('patada',.1);S.agua=MAXA;S.sed=0;return}
  S.agua=Math.max(0,S.agua-h/24*(S.hr>11&&S.hr<17?1.7:.85)*(S.wx.k=='calima'?1.35:S.wx.k=='lluvia'?.4:1));if(S.agua<.7&&!S.avA){S.avA=1;log('Los odres suenan a hueco. Busca un pozo o una orilla')}if(S.agua>1)S.avA=0;if(S.agua<=0){S.sed=(S.sed||0)+h;if(S.sed>9){S.sed=0;S.animo=Math.max(-16,(S.animo||0)-5);S.hp=Math.max(12,S.hp-8);hurt(S.army,.045);if(S.sedD!=S.day){S.sedD=S.day;log('La sed tumba a los más flojos. Hace falta agua ya')}}}}
 setTimeout(()=>{if(typeof hudBatalla==='function'){const _hb=hudBatalla;hudBatalla=function(){_hb();if(B&&P&&!P.dead){const h=P.her;if(h){const L=[];if(h.s>0)L.push('Sangras');if((h.p||0)>.12)L.push('cojeas');if((h.b||0)>.12)L.push('brazo caído');if((h.c||0)>.12)L.push('visión borrosa');const el=$('mH');if(el)el.textContent=L.join(', ')}}}}},0);
+/* La noche de los pozos: algunos de los tuyos caen heridos en vez de muertos y se arrastran */
+const h24={cuenta:0,w:[]},HER24='her24';
+{
+  const v=die;
+  die=function(e,from){
+    if(B?.ns&&!e.dead&&!e.side&&!e.pl&&!e.me&&!e[HER24]&&e.hp<=0&&rnd()<.4){
+      e[HER24]={t:2,fase:'suelo'};
+      e.hp=Math.max(1,e.max*.12);
+      e.stun=9;
+      e.kd=1e9;
+      e.kdL=e.x<((from&&from.x!=null)?from.x:e.x);
+      h24.w.push(e);
+      ponerShow24();
+      letra(e,'Herido en el suelo','#ff9d86');
+      return;
+    }
+    return v(e,from);
+  };
+}
+{
+  const v=battleTick;
+  battleTick=function(dt){
+    v(dt);
+    if(!B||!B.ns||B.over||!h24.w.length)return;
+    const p=P,ns=B.ns;
+    if(!p||p.dead)return;
+    for(let i=h24.w.length;i--;){
+      const u=h24.w[i],h=u[HER24];
+      if(u.dead){h24.w.splice(i,1);continue;}
+      if(h.fase==='suelo'){
+        if(hyp(u.x-p.x,u.y-p.y)<110){
+          h.t-=dt;
+          if(h.t<=0){
+            h.fase='pozo';
+            u.stun=0;u.kd=0;
+            letra(u,'Se levanta y va al pozo','#bfe6c4');
+          }
+        }
+      }else if(h.fase==='pozo'){
+        const po=ns.pozo;
+        if(po.perdido){u.dead=1;h24.w.splice(i,1);continue;}
+        const dx=po.x-u.x,dy=po.y-u.y,d=hyp(dx,dy)||1;
+        if(d<50){
+          h.curado=1;
+          h24.cuenta++;
+          ns.curado24=(ns.curado24||0)+1;
+          u.dead=1;u.hp=0;
+          h24.w.splice(i,1);
+          aviso('Un herido llega al pozo y se cura');
+        }else{
+          u.x+=dx/d*36*dt;u.y+=dy/d*36*dt;u.vx=0;u.vy=0;
+        }
+      }
+    }
+  };
+}
+function ponerShow24(){
+  if(h24.i)return;
+  h24.i=1;
+  const v=show;
+  show=function(t,s,h,...z){
+    if(s==='La noche de los pozos'&&h24.cuenta){
+      h+=`<div><b>${h24.cuenta}</b>herido${h24.cuenta!=1?'s':''} curado${h24.cuenta!=1?'s':''} en el pozo</div>`;
+      h24.cuenta=0;
+    }
+    return v(t,s,h,...z);
+  };
+}
