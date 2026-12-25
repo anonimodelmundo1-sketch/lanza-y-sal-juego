@@ -1,7 +1,7 @@
 # Agente 26: Primera hora de historia
 
 ## Misión del gran salto (va primero)
-- [ ] La noche de los pozos. Antes y después: la historia cambia según `S.hist.noche` ({b: barrios en pie, p: pozo limpio}). Escribe la escena del amanecer para cada caso (todo salvado, un barrio perdido, pozo envenenado) con una decisión que se recuerde en capítulos posteriores.
+- [x] La noche de los pozos. Antes y después: la historia cambia según `S.hist.noche` ({b: barrios en pie, p: pozo limpio}). Escribe la escena del amanecer para cada caso (todo salvado, un barrio perdido, pozo envenenado) con una decisión que se recuerde en capítulos posteriores.
 
 ## Tus archivos (no toques otros)
 - src/13-estado-de-la-campana-mundo.js
@@ -13,3 +13,4 @@
 
 ## Notas
 - Cap.1: al entrar en El Cruce (cap.1, una vez) aparece Yago; tres opciones guardan `S.hist.aguador` (justo/generoso/astuto) y llevan a batalla contra salteadores; al ganar/huir da pista de Pozo Hondo y abre cap.2.
+- Noche de los pozos: amanecer distinto según `S.hist.noche` (todo salvado, barrio perdido, pozo envenenado); cada caso ofrece decisión guardada en `S.hist.nocheDec`, que se recuerda con Rosendo, en los refuerzos de Faro Seco y en Ulpiano y el epílogo.
