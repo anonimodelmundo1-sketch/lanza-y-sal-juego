@@ -8,9 +8,10 @@
 
 ## Encargos, por orden
 - [x] Ya existen `relevo`, `capCerca`, `mQuiebre` y las funciones de huida, pero están a medias. Compruébalas enteras, conéctalas a la batalla si algo no se llama, y haz que un grupo que huye se vea, se oiga (`snd('huida')`) y arrastre a los de al lado.
-- [ ] Atacar por la espalda hunde la moral de verdad: letrero «¡Por la espalda!» y el grupo atacado duda un momento.
+- [x] Atacar por la espalda hunde la moral de verdad: letrero «¡Por la espalda!» y el grupo atacado duda un momento.
 - [ ] Al caer el último enemigo, medio segundo de cámara lenta y un toque de cuerno. Con ajuste para quitarlo, y sin él si el sistema pide menos movimiento.
 
 ## Notas
 - 22-motor: `quiebre()` y `relevo()` ya se llaman cada 0,4 s en `battleTick`; el pavor de carga usa `seRompe()` + `desbandada()`, con huida visible, sonido y contagio a los vecinos. Comprobación: RESULTADO BIEN.
 - 22-motor: En `B.ns`, al caer un barrio sus defensores cercanos repliegan al pozo y rehacen frente (`_rb22` en `ai`); al vencer (`B.over`+`B.win`) suena cuerno y, si no hay calma, hay 0,5 s de cámara lenta. Comprobación: RESULTADO BIEN.
+- 22-motor: Golpe por la espalda (`fr>2.2`) suma moral `espalda`, muestra letrero «¡Por la espalda!» y aviso, y hace dudar un momento al grupo atacado (aturdidos/parados y sin blanco). Comprobación: RESULTADO BIEN.
