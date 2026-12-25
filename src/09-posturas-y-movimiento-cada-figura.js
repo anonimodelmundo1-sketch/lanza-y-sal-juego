@@ -49,7 +49,7 @@ function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.
  const ya0=D.tw||0,len=m?(D.len||0):.03+.05*cm+.052*Math.max(0,s-1)*Math.max(0,r.lp)-.02*Math.max(0,-D.vf)+(D.q>0?.12:0)*(D.at=='i'||D.at=='d'?1:1.3),ld=m?0:-.03*D.vs;
  /* giro de torso según el golpe */let tw=0,tx=0;const at=r.atk;if(D.q>=0&&D.q<1.6){const e=ease(D.q*1.15),tb={d:[-.62,.5],i:[.55,-.5],a:[-.22,.16],p:[-.62,.34],l:[-.66,.3],k:[-.45,.12],q:[-.4,.3],v:[-.8,.5]}[at]||[0,0];tw=mix(tb[0],tb[1],e);tx=at=='a'?mix(-.2,.34,e):.08*e}else if(D.k>0){const e=ease(D.k*1.6),tb={d:-.62,i:.55,a:-.22,p:-.62,l:-.66,k:-.45,q:-.4,v:-.8}[at]||0;tw=tb*e;tx=at=='a'?-.2*e:0}else if(W0=='arc'||W0=='ven'&&D.ten)tw=mix(-.35,-1.12,r.ten);else if(!m)tw=-.3*cm*(D.esc?1:.55);if(D.bl&&!(D.q>=0&&D.q<1.6))tw=D.esc?-.1:-.25;
  r.tw+=(tw-r.tw)*k(D.q>=0&&D.q<1.2?38:11);r.ag+=(tx-r.ag)*k(16);
- let cY=ya0*(m?1:.8)+r.tw-.1*Math.sin(ph)*w*ru*sg*(D.k>0||D.q>=0?.2:1),cX=len+r.ag+r.gz*.9+D.stu*.34+(D.pit||0)*-.35+resp,cZ=ld+r.gx*-.9;if(D.pat>.02&&!m&&!mu)cX-=.3*D.pat;if(ab28)cX+=.16;
+ let cY=ya0*(m?1:.8)+r.tw-.1*Math.sin(ph)*w*ru*sg*(D.k>0||D.q>=0?.2:1),cX=len+r.ag+r.gz*.9+D.stu*.34+(D.pit||0)*-.35+resp,cZ=ld+r.gx*-.9;if(D.pat>.02&&!m&&!mu)cX-=.3*D.pat;if(D.k>0&&(W0=='lan'||W0=='pic'))cX+=.24*cl(D.k,0,1);if(ab28)cX+=.16;
   /* quieto: respira, cambia el peso y mira alrededor, cada cual a su ritmo */const qt=s<.15&&!m&&!mu&&D.q<0&&D.k<=0&&!D.bl&&!D.muro&&!D.pat&&!D.vit;if(qt){const br=Math.sin(t*1.3+r.se)*(.014+.008*Math.sin(t*.7)),pw=Math.sin(t*.9+r.se*2.3)*(.028+.014*Math.cos(t*.5));pP[1]+=br*.7;cX+=br*.5;cZ+=pw*.4;pP[0]+=pw}
  let Rp=rYXZ(pY+ya0*(m?0:.2),pX+len*.35+r.gz*.3,pZ+ld*.5),Rc=rYXZ(cY,cX,cZ),Re=rYXZ((cY+pY)*.5,(cX+pX)*.5,(cZ+pZ)*.5);
  if(cel28&&!ab28)pP[1]+=.035*Math.max(0,Math.sin(t*5.2));
@@ -72,7 +72,7 @@ function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.
  const hoI=v3.a(Pc,ap9(Rc,v3.s(J.hoI,J.pec))),hoD=v3.a(Pc,ap9(Rc,v3.s(J.hoD,J.pec)));
  /* marco del tronco sin el giro del golpe: ahí se definen las posturas */const dy=m?pP[1]-.96:pP[1]-.95,Rb=rYXZ(ya0,(len+r.gz*.6+D.stu*.25)*.8-(D.pit||0)*.55,ld),lo=p=>{const q=ap9(Rb,[p[0],p[1]-1.05,p[2]]);return[q[0]+(m?0:pP[0]),q[1]+1.05+dy,q[2]+pP[2]]},di=d=>v3.n(ap9(Rb,d));
  const civ=D.bajo&&!m&&!mu&&!D.vit;let G0,PL=null,act=false;const gol=D.q>=0&&D.q<1.6;const KZ=PZ[at]||PZ.d;
- if(gol){G0=spl(KZ,Math.min(1,D.q));act=true}else if(D.k>0){G0=KZ[0].slice();const e=.02*Math.sin(t*31)*Math.max(0,D.k-1);G0[1]+=e;act=true}
+ if(gol){G0=spl(KZ,Math.min(1,D.q));act=true}else if(D.k>0){const e=.02*Math.sin(t*31)*Math.max(0,D.k-1);if(W0=='lan'||W0=='pic'){G0=[-.28,.86+.012*Math.sin(t*44),.4,.02,.3,.95];G0[1]+=e}else{G0=KZ[0].slice();G0[1]+=e}act=true}
  else if(civ){const h=D.hab;/* paisano: brazos sueltos que acompañan el paso, o que hablan */G0=h?[-.17+.06*Math.sin(t*2.1),1.09+.08*Math.sin(t*3.3),.3+.05*Math.cos(t*2.6),0,.5,.8]:[-.262-.02*w,.835+.05*w*Math.abs(Math.sin(ph))+.12*ru,.035+Math.sin(ph)*(.2+.08*ru)*w+.1*ru,0,-.5,.8]}
  else if(W0=='una')G0=D.bl&&!D.esc?[-.3,1.34,.4,.95,.28,.1]:m?(cm>.5?[-.36,1.24,.16,-.05,.92,.38]:GU3.hom):cm>.5?GU3.una:s>1.4||r.se>.5?GU3.hom:GU3.baja;
  else if(W0=='dos')G0=D.bl?[-.26,1.36,.38,.86,.46,.2]:cm>.4||s>1?GU3.dos:[-.2,1.1,.2,-.1,.55,-.83];

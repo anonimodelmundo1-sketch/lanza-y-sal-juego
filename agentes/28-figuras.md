@@ -12,7 +12,7 @@
 - [x] Al caer, cada soldado cae de forma distinta según el golpe y la dirección.
 - [x] Un soldado aturdido camina encorvado y con la cabeza gacha tras recibir un golpe.
 - [x] Los arqueros apuntan con el arco al enemigo mientras avanzan y lo sostienen antes de soltar.
-- [ ] Al cargar con lanza o pica, el soldado la baja al frente y el cuerpo se echa hacia adelante hasta el choque.
+- [x] Al cargar con lanza o pica, el soldado la baja al frente y el cuerpo se echa hacia adelante hasta el choque.
 - [ ] Al quedarse sin fuerza en batalla, el soldado apoya las manos en las rodillas y respira antes de volver a moverse.
 
 ## Notas
@@ -21,3 +21,4 @@
 - Aturdido: joroba más (D.stu*.18), arrastra el pie al caminar (w>.3) y cuelga la cabeza (D.stu*.4).
 - Noche de los pozos: el cabecilla de la Balanza lleva arnés negro con guarniciones de oro, capa grana, yelmo con balanza, escudo redondo y 16% más de talla; al vencer, los soldados amigos levantan armas y escudos y las parejas vecinas se giran y se abrazan (armas ocultas) durante el brindis de victoria.
 - Arqueros: al caminar o combatir levantan el arco hacia el frente (pre), mantienen la flecha en la cuerda y sueltan la mano con retorno más suave (r.ten).
+- Carga lanza/pica: con D.k>0 el arma se baja al frente y el cuerpo se inclina hasta el impacto (09).
