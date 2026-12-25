@@ -136,6 +136,8 @@ addEventListener('load',()=>alActo((id,ns)=>{
   B.ns.esc13=u;
   u.escState='en_pozo';
   u.escCD=0;
+  u.escBar13={};
+  u.escCap13=0;
   letra(u,`${u.n}: «Voy y vengo del pozo»`,'#ffe2a0');
 }));
 {const v=ai;ai=function(u,dt){
@@ -145,6 +147,10 @@ addEventListener('load',()=>alActo((id,ns)=>{
   if(ns.pozo.perdido){return [0,0]}
   const pz=ns.pozo;
   if(u.escCD>0) u.escCD-=dt;
+  if(ns.bar)for(const z of ns.bar){if(z.perdido&&!u.escBar13[z.n]){u.escBar13[z.n]=1;letra(u,`${u.n}: «¡${z.n} ha caído!»`,'#ff9d86');snd('cuerno',.25)}}
+  if(!u.escCap13&&ns.cap){u.escCap13=1;letra(u,`${u.n}: «¡Ahí viene el Cabeza!»`,'#ffb37a');if(p&&!p.dead)letra(p,`${u.n}: «¡Cuidado con ese bruto!»`,'#ffd9b0')}
+  if(u.escCap13==1&&ns.cap&&(ns.cap.dead||ns.cap.hp<=0||ns.cap.rout)){u.escCap13=2;letra(u,`${u.n}: «¡Cayó el Cabeza! ¡Aguantad!»`,'#bfe6c4');if(p&&!p.dead)letra(p,`${u.n}: «¡Lo tumbamos!»`,'#ffe2a0');snd('cuerno',.3)}
+  if(!u.escPozo13&&pz.v<50){u.escPozo13=1;letra(u,`${u.n}: «¡El pozo está a medias!»`,'#ff9d86');if(p&&!p.dead)letra(p,`${u.n}: «¡Defiende el pozo o nos quedamos sin agua!»`,'#ff9d86');snd('cuerno',.3);if(u.escState==='en_pozo'){u.escState='yendo';u.escCD=0}}
   let need=false;
   if(p&&!p.dead){
     if(p.hp < p.max*.65) need=true;
