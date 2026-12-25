@@ -211,7 +211,39 @@ function polvoVivo3(b,dtR){
   const crece=1-Math.exp(-o.t*.62),r=o.r+(o.r1-o.r)*crece,ai=Math.min(1,o.t/1.5),ao=cl((o.T-o.t)/(o.T*.3),0,1),a=o.a*ai*ao*(.88+.12*Math.sin(o.ph+o.t*.8)),i=n*4;
   A[i]=o.x;A[i+1]=o.y+Math.sin(o.ph+o.t*.5)*.045;A[i+2]=o.z;A[i+3]=Math.max(.004,r);
   C[i]=o.c[0];C[i+1]=o.c[1];C[i+2]=o.c[2];C[i+3]=a;Q[n]=o.s0;n++;
- }
- p.L=p.L.filter(o=>o.t<o.T);p.g.instanceCount=n;p.A.needsUpdate=p.C.needsUpdate=p.Q.needsUpdate=true;
- const u=p.m.uniforms,L=V3.L;u.uL.value.copy(L.luz).multiplyScalar(L.f*.23).addScalar(V3.amb*.42*(1-L.noc*.8));u.fD.value=V3.esc.fog.density;u.fC.value.copy(V3.esc.fog.color);
 }
+  p.L=p.L.filter(o=>o.t<o.T);p.g.instanceCount=n;p.A.needsUpdate=p.C.needsUpdate=p.Q.needsUpdate=true;
+  const u=p.m.uniforms,L=V3.L;u.uL.value.copy(L.luz).multiplyScalar(L.f*.23).addScalar(V3.amb*.42*(1-L.noc*.8));u.fD.value=V3.esc.fog.density;u.fC.value.copy(V3.esc.fog.color);
+}
+/* fuego de la noche de los pozos (agente 23) */
+function cal23(){const c=(typeof OPT!=='undefined'&&OPT.cal&&OPT.cal!=='auto')?OPT.cal:(V3&&V3.cal)||'media';return c}
+function fuego23(dt){
+  if(!B||B.sim||!B.ns||B.over||!V3.bat) return;
+  const b=V3.bat,p=b.pa;
+  if(!p) return;
+  const cal=cal23(),low=cal==='baja',fac=low?.5:1;
+  if(dt>0){
+    for(const u of B.u){
+      if(u.dead||u.rout||u.side!==1) continue;
+      u._t23=(u._t23||0)-dt;
+      if(u._t23>0) continue;
+      u._t23=(low?.22:.12)+rnd()*.08;
+      const n=low?1:2;
+      for(let i=0;i<n;i++) parti({x:pX(u.x)+R(-.04,.04),y:pY(u.x,u.y,1.15)+R(0,.12),z:pZ(u.y)+R(-.04,.04),vx:R(-.12,.12),vy:R(.55,1.1),vz:R(-.12,.12),t:0,T:R(.28,.5),r:R(.09,.15),g:-.16,fu:1,c:[1,1,1],al:-.75,ro:0});
+      if(rnd()<.3*fac) parti({x:pX(u.x)+R(-.06,.06),y:pY(u.x,u.y,1.3)+R(0,.15),z:pZ(u.y)+R(-.06,.06),vx:R(-.18,.18),vy:R(.35,.7),vz:R(-.18,.18),t:0,T:R(1,2),r:.16,g:.35,c:[.12,.1,.1],al:.18,ro:rnd()});
+    }
+  }
+  for(const z of B.ns.bar){
+    if(!z.perdido){z._a23=0;z._burn23=0;continue}
+    if(!z._burn23){z._burn23=1;z._a23=0}
+    z._a23=(z._a23||0)+dt*(low?10:20)*fac;
+    let guard=0;
+    while(z._a23>=1&&guard<6){z._a23-=1;guard++;
+      parti({x:pX(z.x)+R(-.6,.6),y:pY(z.x,z.y,0)+R(.1,.6),z:pZ(z.y)+R(-.6,.6),vx:R(-.25,.25),vy:R(.8,1.6),vz:R(-.25,.25),t:0,T:R(.45,.85),r:R(.22,.4),g:-.22,fu:1,c:[1,1,1],al:-.85,ro:0});
+      if(rnd()<.55) parti({x:pX(z.x)+R(-.8,.8),y:pY(z.x,z.y,.2)+R(.2,.9),z:pZ(z.y)+R(-.8,.8),vx:R(-.3,.3),vy:R(.5,1.1),vz:R(-.3,.3),t:0,T:R(1.8,3.4),r:R(.28,.5),g:.4,c:[.1,.09,.09],al:.22,ro:rnd()});
+      if(rnd()<.35) parti({x:pX(z.x)+R(-.5,.5),y:pY(z.x,z.y,.4)+R(.1,.6),z:pZ(z.y)+R(-.5,.5),vx:R(-2,2),vy:R(1,2.8),vz:R(-2,2),gr:9,t:0,T:R(.25,.55),r:R(.01,.025),g:0,c:[14,8,3],al:1,ro:0});
+    }
+  }
+}
+const batalla3D23=batalla3D;
+batalla3D=function(dtR){try{fuego23(Math.min(.1,Math.max(0,dtR||0)))}catch(e){}return batalla3D23(dtR)};
