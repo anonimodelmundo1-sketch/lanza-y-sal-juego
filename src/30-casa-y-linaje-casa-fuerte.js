@@ -17,12 +17,12 @@ function mejora7(){const c=S.casa,b=c.b,L=Object.keys(CAS).filter(k=>b[k]<3);if(
  const k=L.sort((x,y)=>p[y]-p[x])[0];
  const por={muro:c.at?'Vienen a por ella: la cerca decide cuánta ventaja tienen los tuyos al defender':'Cada nivel de la cerca da ventaja a quien defiende la casa (+4 moral por nivel en batalla)',
   barr:`En casa caben ${cc} y ya se guardan ${ga}: sin dormitorio no entra nadie más`,
-  patio:'Los que viven aquí ascienden de nivel sin pisar una batalla',
-  fragua:'Toda tu tropa pega un 2 % más por nivel',
-  cuadra:'Viajas un 3 % más rápido por nivel',
-  capilla:'Da 2 de moral por nivel, y aquí te curan antes',
-  granero:'Guarda grano para ti cada semana',
-  arca:'Cobras 12 doblas más al día y lees más deprisa'}[k];
+  patio:'Los residentes suben de nivel naturalmente con el tiempo, sin necesidad de batallas. Ideal para cría y desarrollo',
+  fragua:'Cada nivel de la fragua hace que tu tropa cause un 2% más de daño por nivel. Tu ejército se vuelve más letal',
+  cuadra:'Cada nivel de las caballerizas aumenta tu velocidad de viaje en un 3%. Llega antes a tus destinos y regresa más pronto',
+  capilla:'Da 2 de moral por nivel, y aquí te curan antes de que heridas se vuelvan graves',
+  granero:'El granero almacena grano cada 5 días. El grano acumulado sustenta a tu ejército, reduciendo costos de mantenimiento',
+  arca:'Cobras 12 doblas más al día y lees más deprisa, acelerando la investigación y rentas'}[k];
  return{k,por}}
 function pCasa(){const c=S.casa,t=casaP(),ga=size(c.ga);let h=`<p class="lead">${casaN()<4?'Cuatro paredes, un pozo y un perro que ya estaba.':casaN()<12?'Hay humo en la chimenea y alguien discute por una gallina. Va siendo una casa.':'Los viajeros preguntan de quién es. Eso antes no pasaba.'}</p><p>Guardan la casa ${ga?`${ga} de ${casaCap()}: ${listArmy(c.ga)}`:'el perro y la buena voluntad'}. Cuentas de la casa: ${rentaC()>=0?'+':'−'}${Math.abs(rentaC())} al día.${c.at?` <b class="bad">${c.at.n} viene hacia aquí con ${size(c.at.a)}. Llega ${c.at.d-S.day<=1?'mañana':`en ${c.at.d-S.day} días`}.</b>`:''}</p>`;
  if(c.g>0)h+=li('Grano en el granero',`${pl(c.g,'fardo','fardos')} guardados para ti`,bt('c7g','Cargarlo'));
