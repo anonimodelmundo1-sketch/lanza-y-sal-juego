@@ -53,6 +53,7 @@ function w7Res16(){
   const ame=[];
   for(const i of plz(W7.me))for(const j of VEC[i])if(W7.tw[j].o!=W7.me&&size(W7.tw[j].a)>2){const u=size(W7.tw[j].a);ame.push(`${COR[W7.tw[j].o][0]} desde ${TW[j].n} con ${u} tropas amenaza ${TW[i].n}`)}
   for(const z of ame)h.push(`<p>${z}.</p>`);
+  const np=plz(W7.me).length;let top=null;for(const f of COK){const c=plz(f).length;if(c&&(!top||c>top[1]))top=[f,c]}h.push(`<p>Tú controlas ${np} plaza${np!=1?'s':''}${top?`. El más fuerte es ${COR[top[0]][0]} con ${top[1]}`:''}.</p>`);
   if(!h.length){pW7();return;}
   show('Tras el turno de los rivales','Lo que hicieron y a quién amenazan',h.join('')+`<div class="acts">${bt('op','Seguir',opi(()=>{w7H16=[];pW7()}),0,'go')}</div>`,false);
 }
