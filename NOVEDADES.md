@@ -165,3 +165,4 @@
 - 26/12 00:40 · 06-guerra · kilo/upstage/solar-mini-4-5-free · Cuando una plaza amiga cae en segundo plano, el aviso dice si el camino hacia El Cruce se corta y cuál es la plaza amiga más cercana.
 - 26/12 00:40 · 07-asedios · kilo/stealth/glyph-cluster · Cuando una piedra del trabuquete cae en el suelo, deja un cráter humeante que sigue soltando vapor unos segundos.
 - 26/12 00:40 · 08-caudillo · kilo/particle-ai/particle-1:free · En la riña del foso, cada tres tumbados el público ruge y al llegar a catorce sale un cartel de gloria.
+- 26/12 00:40 · 09-dotes · kilo/nvidia/nemotron-3.5-super-vl:free · La noche de los pozos. Al superar cada acto, un premio que se nota y depende de cómo haya ido: sin barrios perdidos, los tuyos recuperan aliento; si los derribas tú, tu próximo golpe carga antes. Que se vea sobre las tropas y se diga en una frase, sin parar la batalla.
