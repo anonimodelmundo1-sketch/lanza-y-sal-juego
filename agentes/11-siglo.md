@@ -9,9 +9,10 @@
 ## Encargos, por orden
 - [x] Al cambiar de estación, un aviso corto con lo que cambia: caminos, comida y precios.
 - [x] Cuando sube o baja la honra, decir en una frase por qué.
-- [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 ## Notas
 - Aviso al cambiar de estación (envolviendo daily): caminos, comida y precios de cada estación; la primera vez solo guarda cuál es sin avisar.
 - Honra: `honra()` siempre avisa con el motivo, suba o baje; motivo concreto en las llamadas de su archivo (limosna, diezmo, entierro, despojo, cautivo, ataque sin enemistad...).
 - Viento en barrios (agente 11): al entrar en `barrios` sopla fuerte hacia un lado al azar (favorece a los tuyos o a la Balanza), a mitad de acto (`ns.t>=34`) gira y vuelve a avisar; `B.wind` desvía flechas y polvo.
+- Casos y expediente: en el panel del señorío al final de cada fecha se recuerda la honra acumulada en `S.est` (palabra, voto y sentencias) y su premio de 40/8/12; el primer aviso del expediente lo dice en el registro (`log`), los siguientes están en la carta del panel. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
