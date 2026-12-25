@@ -13,8 +13,12 @@
 ## Encargos, por orden
 - [x] Amaneceres y atardeceres con luz dorada y sombras largas, y noches azuladas en las que se sigue viendo a las tropas.
 - [x] La hierba se aplasta o se mancha donde se ha peleado, con un límite para no bajar el rendimiento.
+- [x] Al caer la noche, luciérnagas amarillas parpadean cerca del suelo; de día, bandadas de pájaros cruzan el cielo en 3D.
+- [ ] Estrellas fugaces en el cielo nocturno y relámpagos lejanos cuando hay tormenta.
 
 ## Notas
 - Ajustada la paleta de `luz()` y la sombra solar (más dorada al alba/ocaso, sombras más largas con sol bajo y noches azuladas pero visibles).
 - Añadidos tres grupos de casas con ventanas encendidas detrás de cada brecha en `decorado` y transición de cielo a alba en `amanece` por `amanece29`.
 - En cada golpe, `marca29` deja en el suelo una mancha y hierba aplastada (dos mallas instanciadas con tope de 56 manchas, reutilizadas en anillo) donde se pelea.
+- Comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN (menú, batalla de los pozos cinco actos, campaña, paneles, guardado).
+- `creaBicho29` y el envoltorio de `pinta3D` en `10-terreno-...js`: bandada de pájaros en sprites al claro y 44 luciérnagas aditivas que parpadean alrededor de la cámara al anochecer.

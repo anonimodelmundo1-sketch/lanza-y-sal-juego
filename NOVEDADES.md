@@ -99,3 +99,4 @@
 - 25/12 20:19 · 26-historia · kilo/particle-ai/particle-1:free · Capítulo 2: el pozo envenenado de Pozo Hondo, con dos testigos que se contradicen y una decisión del jugador.
 - 25/12 20:19 · 27-sonido · kilo/kilo-auto/free · La música sube cuando chocan las líneas y baja al ganar o perder, sin cortes bruscos.
 - 25/12 20:19 · 28-figuras · kilo/stealth/glyph-cluster · Los arqueros apuntan con el arco al enemigo mientras avanzan y lo sostienen antes de soltar.
+- 25/12 20:19 · 29-paisaje · kilo/particle-ai/particle-1:free · Al caer la noche, luciérnagas amarillas parpadean cerca del suelo; de día, bandadas de pájaros cruzan el cielo en 3D.
