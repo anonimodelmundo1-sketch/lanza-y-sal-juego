@@ -9,9 +9,13 @@
 ## Encargos, por orden
 - [x] Panel de guerra: arriba, una frase que diga quién va ganando, por qué se pelea y qué puedes hacer tú hoy.
 - [x] Al ganar o perder una plaza, explicar al jugador en qué le afecta (precios, caminos, enemigos).
-- [ ] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- [x] En el panel de guerra, bajo "Tu bandera", se ven los nobles que llevas prisioneros y cuánto pagará cada facción por rescatarlo.
+- [ ] Cuando una plaza amiga cae en segundo plano, el aviso dice si el camino hacia El Cruce se corta y cuál es la plaza amiga más cercana.
 
 ## Notas
 - 25/12: resumenGuerra() encabeza el panel con el bando que gana, la causa de cada guerra y una orden concreta para hoy (hueste, campaña, cerco o defensa). Comprobado BIEN.
 - 25/12: en el acto muro de La noche de los pozos llegan ocho de la facción del libro (o una al azar en batalla suelta) con un noble nombrado que grita su lema sobre su figura. Comprobado BIEN.
 - 25/12: al ganar o perder una plaza, conquista() avisa al jugador del efecto en precios, caminos y enemigos; se muestra en el panel de victoria y como aviso si la plaza cae en segundo plano. Comprobado BIEN.
+- 25/12: al asaltar una plaza para tu bando sin quedártela, el panel de victoria dice qué ganas: estima de la facción y un paso más cerca de una plaza propia. Comprobado BIEN.
+- 25/12: el panel de guerra, bajo "Tu bandera", muestra los nobles que llevas prisioneros y cuánto pagará cada facción por rescatarlo; se cobra en cualquier ciudad. Comprobado BIEN.

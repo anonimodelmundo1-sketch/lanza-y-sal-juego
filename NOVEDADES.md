@@ -134,3 +134,4 @@
 - 25/12 23:35 · 03-ciudades · kilo/reflection/beam-contributor · Al anochecer, cada farol proyecta un halo cálido en el suelo que parpadea con la llama.
 - 25/12 23:35 · 04-mercenarios · kilo/upstage/solar-mini-4-5-free · A los 25 segundos de `barrios` y para toda la batalla, los cuervos mercenarios del barrio faltan en el recuento o se pasan al enemigo: el jugador debe saber quién se marcha y cuándo.
 - 25/12 23:35 · 05-automatico · kilo/stealth/glyph-cluster · Durante el combate se ve qué bando va ganando con una barra de fuerza de los dos lados.
+- 25/12 23:35 · 06-guerra · kilo/nvidia/nemotron-3.5-super-vl:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
