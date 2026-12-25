@@ -215,3 +215,84 @@ if(typeof pinta3D==='function'&&!pinta3D.p29h){
   const w=function(){humoTick29();return vp.apply(this,arguments)};
   w.p29h=1;pinta3D=w;
 }
+
+/* luna sobre la muralla y luz azul en las tres brechas (agente 29) */
+let luna29=null,lunaSit=null;
+function creaLuna29(){
+  if(luna29&&V3&&V3.esc&&V3.esc.children.indexOf(luna29.gr)<0)luna29=null;
+  if(luna29||!V3||!V3.esc)return luna29;
+  try{
+    const cv=mkc(256,256),x=cv.getContext('2d');
+    const g=x.createRadialGradient(128,128,16,128,128,126);
+    g.addColorStop(0,'rgba(196,220,255,.6)');
+    g.addColorStop(.26,'rgba(150,186,255,.28)');
+    g.addColorStop(.6,'rgba(110,152,236,.1)');
+    g.addColorStop(1,'rgba(90,130,220,0)');
+    x.fillStyle=g;x.fillRect(0,0,256,256);
+    const d=x.createRadialGradient(122,120,3,128,128,44);
+    d.addColorStop(0,'#fffdf0');
+    d.addColorStop(.6,'#eef3ff');
+    d.addColorStop(.92,'#c6d7f6');
+    d.addColorStop(1,'rgba(198,215,246,0)');
+    x.fillStyle=d;x.beginPath();x.arc(128,128,42,0,TAU);x.fill();
+    x.fillStyle='rgba(148,170,214,.2)';
+    for(const m of [[114,118,10,7],[140,128,11,8],[126,144,8,5],[146,110,5,4]]){x.beginPath();x.ellipse(m[0],m[1],m[2],m[3],.45,0,TAU);x.fill()}
+    const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+    const mat=new THREE.SpriteMaterial({map:tx,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
+    const s=new THREE.Sprite(mat);s.visible=false;s.scale.set(38,38,1);
+    const cv2=mkc(96,96),x2=cv2.getContext('2d');
+    const g2=x2.createRadialGradient(48,48,2,48,48,46);
+    g2.addColorStop(0,'rgba(140,182,255,.55)');
+    g2.addColorStop(.45,'rgba(96,140,235,.22)');
+    g2.addColorStop(1,'rgba(70,110,210,0)');
+    x2.fillStyle=g2;x2.fillRect(0,0,96,96);
+    const tx2=new THREE.CanvasTexture(cv2);tx2.colorSpace=THREE.SRGBColorSpace;
+    const gm=new THREE.SpriteMaterial({map:tx2,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
+    const luces=[],brillos=[];
+    for(let i=0;i<3;i++){
+      const l=new THREE.PointLight(0x6fa6ff,0,36,1.6);l.position.set(0,-80,0);luces.push(l);
+      const sp=new THREE.Sprite(gm);sp.visible=false;brillos.push(sp);
+    }
+    const gr=new THREE.Group();gr.frustumCulled=false;gr.add(s,...luces,...brillos);
+    V3.esc.add(gr);
+    luna29={gr,s,mat,gm,luces,brillos};
+  }catch(e){luna29=null}
+  return luna29;
+}
+function lunaTick29(){
+  const b=creaLuna29();if(!b||!V3||!V3.cam)return;
+  const ns=B&&B.ns&&B.o&&B.o.noche&&!B.over&&B.wall?B.ns:null;
+  if(!ns){b.gr.visible=false;b.s.visible=false;b.mat.opacity=0;b.gm.opacity=0;for(const l of b.luces)l.intensity=0;return}
+  if(!lunaSit||lunaSit.b!==B){
+    const gaps=(B.wall.gaps||[]).slice(0,3);
+    if(!gaps.length){b.gr.visible=false;return}
+    const wx=(B.wall.x-B.w/2)/ME,mid=gaps[Math.floor(gaps.length/2)];
+    lunaSit={b:B,wx,zmid:((mid[0]+mid[1])/2-B.h/2)/ME,zs:gaps.map(q=>((q[0]+q[1])/2-B.h/2)/ME)};
+  }
+  const S=lunaSit,T=V3.bat&&V3.bat.T,gy=(X,Z)=>T&&T.ay?T.ay(X,Z):0;
+  const sy=gy(S.wx,S.zmid);
+  const h=typeof hora31==='function'?hora31(ns):5;
+  const k=cl((h-4.05)/2.3,0,1),sube=Math.sin(k*PI);
+  const vis=cl((h-4.03)/.22,0,1)*cl((6.38-h)/.42,0,1);
+  b.gr.visible=true;
+  b.s.visible=vis>.01;
+  b.s.position.set(S.wx+210,sy+20+108*sube,S.zmid);
+  b.mat.opacity=vis*.95;
+  const enh=vis*Math.pow(sube,.55);
+  for(let i=0;i<3;i++){
+    const l=b.luces[i],sp=b.brillos[i];
+    if(i>=S.zs.length){l.intensity=0;sp.visible=false;continue}
+    const gz=gy(S.wx,S.zs[i]);
+    l.position.set(S.wx,gz+4,S.zs[i]);
+    l.intensity=22*enh;
+    sp.visible=enh>.03;
+    sp.position.set(S.wx,gz+1.4,S.zs[i]);
+    sp.scale.set(17,11,1);
+    b.gm.opacity=.28*enh;
+  }
+}
+if(typeof pinta3D==='function'&&!pinta3D.p29l){
+  const vp=pinta3D;
+  const w=function(){lunaTick29();return vp.apply(this,arguments)};
+  w.p29l=1;pinta3D=w;
+}
