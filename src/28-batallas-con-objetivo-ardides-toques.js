@@ -178,7 +178,23 @@ function tickVec12(dt) {
   }
   return b || r;
 }}
+/* guía dorada del objetivo: una marca sobre el jefe, la viajera o la salida */
+function guia12(){
+  if(!B||B.over||!B.obj||!B.T3||typeof proy!=='function'||typeof cx==='undefined'||!cx||!W||!HV)return;
+  const o=B.obj;let wx,wy,h,txt;
+  if(o.k==='cabeza'||o.k==='guarda'){const u=o.u;if(!u||u.dead)return;wx=u.x;wy=u.y;h=u.m?2.85:2.2;txt=o.k==='cabeza'?(u.n||'El jefe'):('Proteged a '+(u.n||'la viajera'))}
+  else if(o.k==='abre'){wx=B.w*(B.v3?.72:.8)+40;wy=B.h/2;h=3.2;txt='SALIDA · faltan '+Math.max(0,(o.m||0)-(o.y||0))}
+  else return;
+  const p=proy(pX(wx),pY(wx,wy,h),pZ(wy));if(!p||p[0]<-40||p[0]>W+40||p[1]<-40||p[1]>HV+40)return;
+  const c=cx,n=performance.now(),dx=p[0],dy=p[1]+Math.sin(n*.005)*3;
+  c.save();c.fillStyle='rgba(34,14,24,.84)';c.strokeStyle='#ffd76a';c.lineWidth=2.4;
+  c.beginPath();c.moveTo(dx,dy-14);c.lineTo(dx+9,dy-4);c.lineTo(dx,dy+7);c.lineTo(dx-9,dy-4);c.closePath();c.fill();c.stroke();
+  c.fillStyle='#ffd76a';c.beginPath();c.arc(dx,dy-4,2.2,0,Math.PI*2);c.fill();
+  if(typeof rotulo==='function')rotulo(c,txt,dx,dy-22,13,'#ffe2a0','rgba(34,14,24,.88)');
+  c.restore();
+}
 addEventListener('load', () => {
+  try{const vh3=hud3;if(typeof vh3==='function')hud3=function(dt){vh3(dt);try{guia12()}catch(e){}}}catch(e){}
   alActo((id, ns) => { if (id === 'barrios') vecinos12(ns); });
   const vb = battleTick;
   battleTick = function (dt) { vb(dt); try { tickVec12(dt); } catch (e) {} };

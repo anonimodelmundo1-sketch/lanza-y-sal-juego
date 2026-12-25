@@ -12,9 +12,12 @@
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [x] Cuando el objetivo de la batalla está a punto de cumplirse, el marcador de arriba parpadea en dorado y suena un aviso corto.
 - [x] Al morir un veterano, su nombre queda en la crónica de la batalla y aparece una cruz pequeña donde cayó.
+- [x] Guía dorada del objetivo: una marca dorada flota sobre el jefe enemigo, la viajera o la salida, con su nombre o los que faltan por salir.
+- [ ] Crónica del objetivo: al ganar una batalla con objetivo, el resultado muestra en dorado una línea con lo que se cumplió.
 
 ## Notas
 - 12: el objetivo sale en un cartel grande 5 s al empezar y queda bajo la barra de tropas con barra de progreso, valor y segundos/vida.
 - 12: veteranos gritan frase propia al entrar (VFE) y al caer (VFC); guardadas en S.vt fr/fc.
 - 12: toques de cuerno: los botones 8/9/0 muestran cuenta atrás, se iluminan mientras suenan y el aviso dice qué hace cada toque, tuyo o suyo.
 - 12: al morir un veterano, se registra su nombre (B.vtc) y queda una cruz pequeña en el suelo donde cayó (2D/3D).
+- 12: guía dorada (guia12) sobre el jefe, la viajera o la salida en el marcador del mundo, con nombre o cuántos faltan.
