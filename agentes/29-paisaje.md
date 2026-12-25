@@ -16,6 +16,10 @@
 - [x] Al caer la noche, luciérnagas amarillas parpadean cerca del suelo; de día, bandadas de pájaros cruzan el cielo en 3D.
 - [x] Estrellas fugaces en el cielo nocturno y relámpagos lejanos cuando hay tormenta.
 
+## Encargos nuevos (gran salto)
+- [x] En la noche de los pozos, las cinco hogueras (las dos del pozo y una de cada barrio) sueltan columnas de humo que suben, se deslizan con el viento y se desvanecen al alba.
+- [ ] En la noche de los pozos, la luna asoma por encima de la muralla con su halo, baña las tres brechas de azul y se oculta al amanecer, cuando el sol nace por el este.
+
 ## Notas
 - Ajustada la paleta de `luz()` y la sombra solar (más dorada al alba/ocaso, sombras más largas con sol bajo y noches azuladas pero visibles).
 - Añadidos tres grupos de casas con ventanas encendidas detrás de cada brecha en `decorado` y transición de cielo a alba en `amanece` por `amanece29`.
@@ -23,3 +27,5 @@
 - Comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN (menú, batalla de los pozos cinco actos, campaña, paneles, guardado).
 - `creaBicho29` y el envoltorio de `pinta3D` en `10-terreno-...js`: bandada de pájaros en sprites al claro y 44 luciérnagas aditivas que parpadean alrededor de la cámara al anochecer.
 - `cielo29` y segundo envoltorio de `pinta3D` en `10-terreno-...js`: estrellas fugaces que cruzan el cielo de noche y destellos de relámpago lejano cuando la batalla está en tormenta (`lluvia`).
+- Humo de las cinco hogueras de la noche de los pozos: 35 sprites con textura de humo, atados a las hogueras de `B.dec` al construir cada batalla (`fue29Desde` y un envoltorio de `decorado`) y recomputados por partida; suben y se deslizan con el viento, se apagan de día y se desvanecen cuando `uNoc` baja en `amanece`, con un tercer envoltorio de `pinta3D` (`humoTick29`).
+- Comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN (menú, noche de los pozos cinco actos, campaña, paneles, guardado).

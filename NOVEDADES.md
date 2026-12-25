@@ -154,3 +154,4 @@
 - 25/12 23:35 · 26-historia · kilo/particle-ai/particle-1:free · La vuelta de Yago: al entrar en El Cruce tras la noche (cap.7 en adelante), el aguador comenta lo que pasó en el pozo según `S.hist.nocheDec`; se elige si es guardián del pozo, si cobra tasa a los forasteros o si se alista como infante, y se recuerda en el epílogo.
 - 25/12 23:35 · 27-sonido · kilo/stealth/glyph-cluster · Un toque de cuerno corto cuando empieza una carga de caballería cercana.
 - 25/12 23:35 · 28-figuras · kilo/particle-ai/particle-1:free · Al quedarse sin fuerza en batalla, el soldado apoya las manos en las rodillas y respira antes de volver a moverse.
+- 25/12 23:35 · 29-paisaje · kilo/kilo-auto/free · En la noche de los pozos, las cinco hogueras (las dos del pozo y una de cada barrio) sueltan columnas de humo que suben, se deslizan con el viento y se desvanecen al alba.
