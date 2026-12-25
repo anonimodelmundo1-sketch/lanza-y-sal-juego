@@ -11,7 +11,7 @@
 - [x] El torneo enseña el cuadro de rivales y el premio de cada ronda antes de apuntarse.
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [x] Duelo del Cabeza: un aro en el suelo avisa del sitio y del momento en que cae cada uno de sus tres golpes, y al cambiar a torbellino sale un cartel que lo dice.
-- [ ] Cuando el Cabeza cae, sus hombres sueltan las armas e hincan la rodilla, y él queda tendido en medio del corro.
+- [x] Cuando el Cabeza cae, sus hombres sueltan las armas e hincan la rodilla, y él queda tendido en medio del corro.
 
 ## Notas
 - El reto a duelo abre una ficha del rival con su retrato, su estilo de pelea y un consejo concreto antes de desenvainar.
@@ -19,3 +19,4 @@
 - El Cabeza de la Balanza reta en su acto: sus hombres forman un corro quieto, él avisa con letrero de «¡La Balanza cae!», «¡Quita de en medio!» y «¡Que nadie se acerque!», y a media vida acelera y barre en torbellino; si cae, los suyos se rinden.
 - La noche en vela de una aldea cumple su promesa: el cartel avisa de los cuatro mozos y, si aguantas la banda, se alistan contigo (+4 levas) y se ve en el resultado.
 - En el duelo del Cabeza un aro de color se cierra en el suelo durante el aviso de cada golpe (dorado el torbellino, rojo la carga) y al cambiar a media vida sale el cartel «¡Cambio de baile!».
+- Cuando el Cabeza cae, sus hombres sueltan las armas, se arrodillan y él queda tendido en el centro del corro; si el jugador lo vence a solas, los demás se rinden.

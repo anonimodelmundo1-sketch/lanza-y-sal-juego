@@ -261,14 +261,15 @@ function tickCap08(dt){
   }
  }else if(c.dead){
   s.hecho=1;apagaAviso08();
+  c.tumbado=1;c.x=B.w/2;c.y=B.h/2;
   let n=0;
   for(const u of B.u){
    if(u.dead||u.side!=1||u===c)continue;
-   u.rout=1;u.stun=Math.min(u.stun||0,.2);u.dmg=u.dmg08??u.dmg;
-   if(n++<3)letra(u,pick(['¡Nos rendimos!','¡Basta!','¡Tira el arma!']),'#f7c766');
+   u.kneel=1;u.rout=1;u.stun=Math.min(u.stun||0,.2);u.dmg=u.dmg08??u.dmg;
+   if(n++<3)letra(u,pick(['¡Nos rendimos!','¡Basta!','¡Tira elarma!']),'#f7c766');
   }
-  aviso('El Cabeza cae: los suyos tiran las armas y se rinden');
- }
+ aviso('El Cabeza cae: los suyos tiran las armas y se rinden');
+  }
 }
 {
  const v=dmgTo;

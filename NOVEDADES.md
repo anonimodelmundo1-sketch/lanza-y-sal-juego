@@ -108,3 +108,4 @@
 - 25/12 22:24 · 05-automatico · kilo/stealth/glyph-cluster · La noche de los pozos. Crónica de la noche: apunta en `B.ns.cron` lo que pasa en cada acto (barrio perdido, capitán muerto, quién derribó más) y enséñalo en el panel del resultado como un relato de cinco líneas con hora. Envuelve `show` desde tu archivo.
 - 25/12 22:24 · 06-guerra · kilo/nvidia/nemotron-3.5-super-vl:free · Al ganar o perder una plaza, explicar al jugador en qué le afecta (precios, caminos, enemigos).
 - 25/12 22:24 · 07-asedios · kilo/kilo-auto/free · Los campamentos de sitio, al anochecer, muestran un resplandor naranja en las hogueras que se ve desde lejos en el mapa.
+- 25/12 22:24 · 08-caudillo · kilo/nvidia/nemotron-3.5-lightning:free · Cuando el Cabeza cae, sus hombres sueltan las armas e hincan la rodilla, y él queda tendido en medio del corro.
