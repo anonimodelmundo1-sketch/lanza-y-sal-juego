@@ -13,7 +13,9 @@
 - [x] Un soldado aturdido camina encorvado y con la cabeza gacha tras recibir un golpe.
 - [x] Los arqueros apuntan con el arco al enemigo mientras avanzan y lo sostienen antes de soltar.
 - [x] Al cargar con lanza o pica, el soldado la baja al frente y el cuerpo se echa hacia adelante hasta el choque.
-- [ ] Al quedarse sin fuerza en batalla, el soldado apoya las manos en las rodillas y respira antes de volver a moverse.
+- [x] Al quedarse sin fuerza en batalla, el soldado apoya las manos en las rodillas y respira antes de volver a moverse.
+- [x] Los heridos cojean a la vista: cargan el cuerpo sobre el lado sano, arrastran el pie y, al pararse, se aprietan la herida.
+- [ ] Al ver huir al enemigo, los tuyos se giran hacia los que se van y los señalan con el arma entre gritos.
 
 ## Notas
 - Soldados quietos: respiro, cambio de peso y mirada alrededor, cada uno a su ritmo (r.se).
@@ -22,3 +24,5 @@
 - Noche de los pozos: el cabecilla de la Balanza lleva arnés negro con guarniciones de oro, capa grana, yelmo con balanza, escudo redondo y 16% más de talla; al vencer, los soldados amigos levantan armas y escudos y las parejas vecinas se giran y se abrazan (armas ocultas) durante el brindis de victoria.
 - Arqueros: al caminar o combatir levantan el arco hacia el frente (pre), mantienen la flecha en la cuerda y sueltan la mano con retorno más suave (r.ten).
 - Carga lanza/pica: con D.k>0 el arma se baja al frente y el cuerpo se inclina hasta el impacto (09).
+- Sin fuerza: con el aguante bajo y sin poder golpear, el soldado se dobla, pone las manos en las rodillas (kn28) y jadea con la cabeza gacha hasta recobrarse (r.ag28, r.u28).
+- Heridos: con herida en pierna o brazo (r.hp28,r.hb28 desde u.her) ladean el torso al lado sano, arrastran el pie malo y al pararse se llevan la mano a la herida (fD/fO, armas al hombro si el brazo está herido).
