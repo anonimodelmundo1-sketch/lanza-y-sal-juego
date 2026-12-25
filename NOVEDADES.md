@@ -150,3 +150,4 @@
 - 25/12 23:35 · 20-caminos · kilo/nvidia/nemotron-3.5-super-vl:free · La noche de los pozos. Cada oleada tiene carácter: con `alActo`, suma en `antorchas`, `muro` y `barrios` dos o tres oficios raros de tu archivo, distintos cada noche, y presenta al más peligroso con su nombre y cómo se le gana.
 - 25/12 23:35 · 22-motor · kilo/reflection/beam-contributor · Al salir del campo, los huidos dejan una nube de polvo y su arma caída; el enemigo deja de perseguirlos.
 - 25/12 23:35 · 23-batalla-viva · opencode/deepseek-v4.1-flash-free#max · Cuando el jugador derriba a varios enemigos seguidos, sus tropas lo vitorean y sube la moral.
+- 25/12 23:35 · 25-mando · kilo/particle-ai/particle-1:free · Al mandar un escuadrón a un barrio, una línea de puntos dorada lo une con el barrio hasta que llega, y el botón de ese barrio se marca mientras va en camino.
