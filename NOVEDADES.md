@@ -80,3 +80,4 @@
 - 25/12 20:12 · 02-mapa · kilo/particle-ai/particle-1:free · La noche de los pozos. En la campaña, con `S.hist.c==6`, el mapa enseña la amenaza: columnas de antorchas que bajan de noche hacia El Cruce, humo sobre los pozos y un rótulo con lo que te falta para defenderlo.
 - 25/12 20:12 · 03-ciudades · kilo/stealth/glyph-cluster · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 25/12 20:12 · 04-mercenarios · kilo/nvidia/nemotron-3.5-super-vl:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- 25/12 20:12 · 07-asedios · kilo/reflection/beam-contributor · Al romperse un trabuquete, su carcasa chamuscada sigue humeando y soltando brasas unos segundos, visible en la batalla.
