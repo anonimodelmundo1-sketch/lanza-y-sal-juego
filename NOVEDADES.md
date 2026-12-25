@@ -78,3 +78,4 @@
 - 25/12 18:58 · 31-noche · kilo/particle-ai/particle-1:free · Que quien no haga nada pierda y quien pelee bien gane: ajusta el tamaño de las oleadas y lo rápido que caen los barrios. De tres a cinco minutos por partida.
 - 25/12 20:12 · 01-ayuda · kilo/reflection/beam-contributor · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 25/12 20:12 · 02-mapa · kilo/particle-ai/particle-1:free · La noche de los pozos. En la campaña, con `S.hist.c==6`, el mapa enseña la amenaza: columnas de antorchas que bajan de noche hacia El Cruce, humo sobre los pozos y un rótulo con lo que te falta para defenderlo.
+- 25/12 20:12 · 03-ciudades · kilo/stealth/glyph-cluster · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
