@@ -116,11 +116,36 @@ function rebate31(dt) {
         }
       }
     }
+    /* la casa del barrio perdido pasa a arder también en el mapa 2D */
+    ns.bar.forEach((z, i) => {
+      if (!z.perdido || !b.ns31cas || !b.ns31cas[i]) return;
+      const c = b.ns31cas[i];
+      for (const l of b.dec || []) if (l[2] == 'casa31' && l[0] == c[0] && l[1] == c[1]) l[2] = 'casa31b';
+    });
   }
   if (b.ns31lu) {
     f.pozo.forEach((p, i) => { if (b.ns31lu[i]) b.ns31lu[i][3] = ns.pozo.perdido ? 0 : 3; });
     f.bar.forEach((p, i) => { if (b.ns31lu[2 + i]) b.ns31lu[2 + i][3] = ns.bar[i].perdido ? 0 : 3; });
     if (!b.sim) {
+      for (let i = 0; i < f.bar.length; i++) {
+        const z = ns.bar[i], p = f.bar[i];
+        if (!z.perdido) continue;
+        const hx = p[0] - 26, hy = p[1];
+        if (rnd() < dt * 15) {
+          parti({
+            x: pX(hx) + R(-.6, .6), y: pY(hx, hy) + R(.35, 1.05), z: pZ(hy) + R(-.6, .6),
+            vx: R(-.15, .15), vy: R(.9, 1.9), vz: R(-.15, .15),
+            t: 0, T: R(.4, .8), r: R(.34, .62), g: -.12, fu: 1, c: [1, .5, .18], al: -.7, ro: 0
+          });
+        }
+        if (rnd() < dt * 5) {
+          parti({
+            x: pX(hx) + R(-.4, .4), y: pY(hx, hy) + R(1, 1.7), z: pZ(hy) + R(-.4, .4),
+            vx: R(-.1, .1), vy: R(.5, .95), vz: R(-.1, .1),
+            t: 0, T: R(1, 1.9), r: R(.7, 1.15), g: .06, fu: 1, c: [.17, .15, .15], al: -.45, ro: 0
+          });
+        }
+      }
       for (const { fps, z } of zonas) {
         if (z.perdido || !z.at) continue;
         for (const p of fps) if (rnd() < dt * 36) {
@@ -198,6 +223,10 @@ function deco31(b) {
   for (const [x, y] of fue) b.dec.push([x, y, 'hoguera', 0, 1.15]);
   b.dec.push([s.px, s.py, 'pozo31', 0, 1.25]);
   b.ns31fue = { pozo: fue.slice(0, 2), bar: s.bar.map((z, i) => fue[2 + i]), todos: fue };
+  /* una casa por barrio, al lado de su hoguera */
+  const cas = s.bar.map((z, i) => [z.x - 26, z.y + (i == 0 ? -150 : i == 1 ? -165 : 150)]);
+  for (const [x, y] of cas) b.dec.push([x, y, 'casa31', 0, 1.15]);
+  b.ns31cas = cas;
   return { s, fue };
 }
 
@@ -215,6 +244,15 @@ function pozo3D31(G0, T0, b) {
   O.loft([{ p: [0, 3.12, 0], a: .025, w: pw0 }, { p: [0, 1.9, 0], a: .025, w: pw0 }], { nr: 1, lin: 1, ns: 5, la: MU.corteza, c: [.75, .66, .5], tr: T });
   O.loft([[1.86, .16], [1.9, .26], [2.14, .26], [2.18, .16]].map(k => ({ p: [0, k[0], 0], a: k[1], w: pw0 })), { nr: 6, ns: 10, la: MU.tabla, c: [.85, .65, .4], tr: T, tapa: [1, 1] });
   cinta(G0, [mallaObra(O)]);
+}
+
+function casas3D31(G0, T0, b) {
+  for (const [x, y] of b.ns31cas || []) {
+    const X = (x - b.w / 2) / ME, Z = (y - b.h / 2) / ME;
+    try {
+      OBR.casa(G0, X, T0.ay(X, Z), Z, 0, () => .5, { sx: 3.6, sz: 3.2, h: 2.65, pisos: 0, C: null, c: [.95, .9, .84] });
+    } catch (e) {}
+  }
 }
 
 function creaNs31() {
@@ -363,6 +401,7 @@ function pasaActo() {
     const r = v(b, T0, G0);
     if (s) {
       try { pozo3D31(G0, T0, b); } catch (e) {}
+      try { casas3D31(G0, T0, b); } catch (e) {}
       if (r) {
         const fs = r.filter(l => l[3] === 3);
         if (fs.length >= 5) b.ns31lu = fs.slice(-5);
@@ -399,6 +438,41 @@ function pasaActo() {
     x.drawImage(c0, 0, 0, s.width, s.height);
     x.globalCompositeOperation = 'source-in'; x.fillStyle = '#1c0f16'; x.fillRect(0, 0, s.width, s.height);
     return PR.pozo31 = { c: c0, s, hw, up, h, lz: [] };
+  };
+}
+
+{
+  const v = prop;
+  prop = function (k, n, own) {
+    if (k != 'casa31' && k != 'casa31b') return v(k, n, own);
+    const id = k + (n || '') + (own || '');
+    if (PR[id]) return PR[id];
+    const hw = 52, up = 74, h = up + 24, q = 2.2, arde = k == 'casa31b';
+    const c0 = mkc(hw * 2 * q, h * q), c = c0.getContext('2d');
+    c.scale(q, q); c.translate(hw, up);
+    c.fillStyle = 'rgba(16,8,12,.3)'; c.beginPath(); c.ellipse(0, 20, 48, 11, 0, 0, TAU); c.fill();
+    c.fillStyle = lg(c, -40, 0, 40, 0, arde ? '#4a3a36' : '#c9b596', arde ? '#2a2020' : '#9a8468', arde ? '#150e10' : '#5e4c40');
+    c.fillRect(-40, -26, 80, 46);
+    c.strokeStyle = 'rgba(30,18,18,.28)'; c.lineWidth = 1;
+    for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(-40, -16 + i * 9); c.lineTo(40, -16 + i * 9); c.stroke(); }
+    c.fillStyle = arde ? '#1a0e10' : '#ffc46a'; c.fillRect(14, -10, 12, 13);
+    c.fillStyle = '#3a2418'; c.beginPath(); c.moveTo(-26, 20); c.lineTo(-26, -2); c.quadraticCurveTo(-18, -10, -10, -2); c.lineTo(-10, 20); c.closePath(); c.fill();
+    c.fillStyle = lg(c, 0, -46, 0, -24, arde ? '#5a2c1c' : '#b4522f', arde ? '#341810' : '#8a3520', arde ? '#1c0c0a' : '#5a2016');
+    c.beginPath(); c.moveTo(-50, -24); c.lineTo(-30, -48); c.lineTo(30, -48); c.lineTo(50, -24); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(40,16,10,.35)';
+    for (let i = -3; i < 4; i++) { c.beginPath(); c.moveTo(i * 12, -47); c.lineTo(i * 13 + 4, -25); c.stroke(); }
+    c.fillStyle = arde ? '#2a1a18' : '#8d7862'; c.fillRect(22, -58, 10, 18);
+    if (arde) {
+      for (let i = 0; i < 5; i++) {
+        const fx = -30 + i * 15, fh = 22 + (i % 3) * 9;
+        c.fillStyle = i % 2 ? 'rgba(255,150,50,.8)' : 'rgba(255,205,100,.9)';
+        c.beginPath(); c.moveTo(fx - 8, -24); c.quadraticCurveTo(fx - 5, -24 - fh * .6, fx + 2, -26 - fh); c.quadraticCurveTo(fx + 6, -24 - fh * .5, fx + 8, -24); c.closePath(); c.fill();
+      }
+    }
+    const s = mkc(hw * 2, h), x = s.getContext('2d');
+    x.drawImage(c0, 0, 0, s.width, s.height);
+    x.globalCompositeOperation = 'source-in'; x.fillStyle = '#1c0f16'; x.fillRect(0, 0, s.width, s.height);
+    return PR[id] = { c: c0, s, hw, up, h, lz: [] };
   };
 }
 

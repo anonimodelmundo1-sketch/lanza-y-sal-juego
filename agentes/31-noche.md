@@ -17,6 +17,8 @@
 - [x] Que quien no haga nada pierda y quien pelee bien gane: ajusta el tamaño de las oleadas y lo rápido que caen los barrios. De tres a cinco minutos por partida.
 - [x] El cielo de la noche amanece acto a acto: el horizonte se tiñe de cobre ya desde el muro, las estrellas se apagan al llegar el capitán y, cuando cae, sale el sol por detrás de las brechas mientras huyen los suyos; se ve igual en 3D y en 2D.
 - [x] Rebato en pantalla: cuando un barrio o el pozo tienen más enemigos al lado que defensores, su hoguera se aviva y el marcador señala cuál corre prisa con una franja parpadeante; al perderse, la hoguera se apaga.
+- [x] Las casas de los barrios: cada barrio tiene su casa de piedra y teja junto a la hoguera (en 3D y en 2D); si el barrio cae, la casa arde con llamas y humo hasta el alba.
+- [ ] El agua del pozo da vida: mientras el pozo siga limpio, los defensores que estén a su lado y el jugador recobran vida cada pocos segundos, con gotas y un aviso; si el pozo cae, se acaba el agua.
 
 ## Qué tiene que hacer
 1. Botón «La noche de los pozos» en el menú, con `data-a="noche"`, delante de `#menu [data-a=rapida]`, y la acción `X.noche`. Copia cómo lanza su batalla `X.qgo` y añade `noche:1`, `sinD:1`, `tipo:'defensa'`, `brecha:'trabuquete'` y `hora:22.5`.
@@ -34,7 +36,9 @@ Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, p
 
 ## Notas
 - Base de «La noche de los pozos» hecha: botón en el menú, cinco actos con oleadas, carteles en cola, barrios y pozo que se pierden, jefe final y resultado; pasa la prueba completa.
+- [x] 1. Pozo de piedra en 3D con hogueras laterales y en cada barrio: verificado con prueba completa.
 - Pozo de piedra en 3D (brocal de sillar, agua, postes con viga, cuerda y cubo) detrás de los tuyos, con dos hogueras a sus lados y una en cada barrio; también se dibuja en el modo 2D y da luz de noche.
 - Oleadas más gordas (13, 17 y 10 más el jefe), barrios y pozo caen al doble de rápido bajo ataque y cada acto dura entre 40 y 68 s; la noche queda en tres a cinco minutos y el que no hace nada la pierde.
 - El cielo amanece con los actos: de noche cerrada a horizonte cobrizo y sol bajo por el este al caer el capitán; luz, estrellas y sombras cambian en 3D y el fondo se rehace en 2D.
 - Rebato: si un barrio o el pozo tienen más enemigos que defensores al lado, su hoguera crece y echa más chispas (3D) o arde más alta con más luz (2D), y su nombre parpadea en el marcador; si cae, la hoguera se apaga y la luz se va.
+- Casas de los barrios: una casa de piedra, teja y chimenea junto a la hoguera de cada barrio (prop 2D y `OBR.casa` en 3D); al perderse el barrio la casa se vuelve negra y arde con llamas en 2D y con llama y humo en 3D.

@@ -156,3 +156,4 @@
 - 25/12 23:35 · 28-figuras · kilo/particle-ai/particle-1:free · Al quedarse sin fuerza en batalla, el soldado apoya las manos en las rodillas y respira antes de volver a moverse.
 - 25/12 23:35 · 29-paisaje · kilo/kilo-auto/free · En la noche de los pozos, las cinco hogueras (las dos del pozo y una de cada barrio) sueltan columnas de humo que suben, se deslizan con el viento y se desvanecen al alba.
 - 25/12 23:35 · 30-gente · kilo/particle-ai/particle-1:free · Los enemigos con nombre dicen una frase propia al empezar y al caer.
+- 25/12 23:35 · 31-noche · kilo/particle-ai/particle-1:free · Las casas de los barrios: cada barrio tiene su casa de piedra y teja junto a la hoguera (en 3D y en 2D); si el barrio cae, la casa arde con llamas y humo hasta el alba.
