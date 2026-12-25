@@ -151,7 +151,36 @@ const MOV08=[
  {t:'¡Quita de en medio!',col:'#ff9d86',w:.9,r:120,d:26,aoe:0,dash:1,cd:6},
  {t:'¡Que nadie se acerque!',col:'#f7c766',w:1.15,r:205,d:20,aoe:1,dash:0,cd:6.8}
 ];
+let disc08=null,aro08=null;
+function creaAviso08(){
+ if(typeof THREE=='undefined'||!B?.v3?.g)return;
+ if(!disc08){
+  const m=col=>new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false});
+  disc08=new THREE.Mesh(new THREE.CircleGeometry(1,40),m(0xffb37a));
+  aro08=new THREE.Mesh(new THREE.RingGeometry(.9,1,52),m(0xffb37a));
+  disc08.rotation.x=aro08.rotation.x=-PI/2;
+  disc08.renderOrder=aro08.renderOrder=9;
+ }
+ if(disc08.parent!==B.v3.g){B.v3.g.add(disc08);B.v3.g.add(aro08)}
+ disc08.visible=aro08.visible=false;
+}
+function pintaAviso08(c,m,k){
+ if(!disc08||!B?.v3?.g)return;
+ const kk=cl(k,0,1);
+ const cx=m.aoe||!m.dash?c.x:(P&&!P.dead?P.x:c.x);
+ const cy=m.aoe||!m.dash?c.y:(P&&!P.dead?P.y:c.y);
+ const r=Math.max(30,m.r)/38*(1.28-.28*kk);
+ const y=pY(cx,cy,3);
+ disc08.position.set(pX(cx),y,pZ(cy));aro08.position.copy(disc08.position);
+ disc08.scale.set(r,r,1);aro08.scale.set(r,r,1);
+ const col=m.aoe?0xf7c766:m.dash?0xff9d86:0xffb37a;
+ disc08.material.color.setHex(col);aro08.material.color.setHex(col);
+ disc08.material.opacity=.06+.24*kk;aro08.material.opacity=.35+.55*kk;
+ disc08.visible=aro08.visible=true;
+}
+function apagaAviso08(){if(disc08)disc08.visible=false;if(aro08)aro08.visible=false}
 function empiezaCap08(ns){
+ creaAviso08();
  const c=ns.cap;
  if(!c||ns.cap08)return;
  const p0=P&&!P.dead?P:null,d=p0?hyp(p0.x-c.x,p0.y-c.y):0;
@@ -202,7 +231,7 @@ function golpea08(c,m){
 }
 function tickCap08(dt){
  const ns=B?.ns;
- if(!ns||ns.id!='capitan')return;
+ if(!ns||ns.id!='capitan'){apagaAviso08();return}
  const s=ns.cap08,c=ns.cap;
  if(!s||!c||s.hecho)return;
  if(!c.dead&&c.hp>0){
@@ -210,7 +239,8 @@ function tickCap08(dt){
    s.f2=1;c.dmg*=1.28;c.spd*=1.14;c.reach+=12;c.arm+=2;c.cd=Math.min(c.cd,.2);
    letra(c,'¡Cambio de baile!','#ffcf7a');
    aviso('El Cabeza suelta el hacha: ahora gira y barre como un torbellino');
-   s.move=-1;s.cd=.7;
+   cartel('¡Cambio de baile!','Suelta el hacha y barre en torbellino: no te quedes en su aro.');
+   s.move=-1;s.cd=.7;apagaAviso08();
   }
   if(P&&!P.dead){c.tg=P;c.re=Math.max(c.re,.35)}
   if(s.move<0){
@@ -218,17 +248,19 @@ function tickCap08(dt){
    if(s.cd<=0){
     const i=eligeMov08(c,s);
     if(i>=0){s.move=i;s.cast=MOV08[i].w;letra(c,MOV08[i].t,MOV08[i].col)}
-    else s.cd=.35;
+    else{s.cd=.35;apagaAviso08()}
    }
   }else{
+   const m=MOV08[s.move];
+   pintaAviso08(c,m,1-s.cast/m.w);
    s.cast-=dt;
    if(s.cast<=0){
-    const m=MOV08[s.move];s.move=-1;s.cd=(s.f2?.72:1)*m.cd;
+    s.move=-1;s.cd=(s.f2?.72:1)*m.cd;apagaAviso08();
     if(!B.over)golpea08(c,m);
    }
   }
  }else if(c.dead){
-  s.hecho=1;
+  s.hecho=1;apagaAviso08();
   let n=0;
   for(const u of B.u){
    if(u.dead||u.side!=1||u===c)continue;

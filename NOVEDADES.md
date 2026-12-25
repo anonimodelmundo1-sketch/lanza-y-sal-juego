@@ -81,3 +81,4 @@
 - 25/12 20:12 · 03-ciudades · kilo/stealth/glyph-cluster · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 25/12 20:12 · 04-mercenarios · kilo/nvidia/nemotron-3.5-super-vl:free · Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - 25/12 20:12 · 07-asedios · kilo/reflection/beam-contributor · Al romperse un trabuquete, su carcasa chamuscada sigue humeando y soltando brasas unos segundos, visible en la batalla.
+- 25/12 20:12 · 08-caudillo · kilo/particle-ai/particle-1:free · Duelo del Cabeza: un aro en el suelo avisa del sitio y del momento en que cae cada uno de sus tres golpes, y al cambiar a torbellino sale un cartel que lo dice.
