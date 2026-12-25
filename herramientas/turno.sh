@@ -20,9 +20,9 @@ usa() { # usa MODELO [-c] MENSAJE: Kilo para los kilo/..., OpenCode para los ope
   rm -f opencode.jsonc; [ "$K" = kilo ] || cp reglas-opencode.json opencode.jsonc # Kilo no entiende las reglas de OpenCode
   timeout "$(queda)" "$K" run --auto -m "$M" "$@" 2>&1 | tee -a registro.txt
 }
-L="kilo/z-ai/glm-5.3:free kilo/particle-ai/particle-1:free kilo/prime-intellect/intellect-4:free kilo/reflection/beam-contributor kilo/nvidia/nemotron-3.5-super-vl:free"
-# DeepSeek 1214 tiene un cupo gratis pequeño: solo lo usa el primer agente de cada ronda y, si se acaba, no se insiste.
-[ "${DEEPSEEK:-0}" = 1 ] && L="opencode/deepseek-v4.1-flash-free#max $L"
+# Primero el modelo que le toca; si falla o se satura sin haber hecho nada, los demás.
+L="${MODELO:-}"
+for X in kilo/particle-ai/particle-1:free kilo/reflection/beam-contributor kilo/upstage/solar-mini-4-5-free kilo/stealth/glyph-cluster kilo/nvidia/nemotron-3.5-super-vl:free kilo/nvidia/nemotron-3.5-lightning:free; do [ "$X" = "${MODELO:-}" ] || L="$L $X"; done
 for M in $L; do
   [ "$(queda)" -lt 120 ] && break
   echo "MODELO $M" | tee -a registro.txt
