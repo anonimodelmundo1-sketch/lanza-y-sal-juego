@@ -21,6 +21,8 @@
 - [x] Cuando el pozo reparte agua, los vecinos que están en su calle muestran «¡El agua!» sobre su cabeza brevemente. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
 - [x] Cuando cae un vecino, los de su barrio que quedan sueltan su mote sobre la cabeza medio segundo después del «¡Por...!», para ver que están enfurecidos. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
 - [x] En la noche de los pozos, si un vecino derriba a un jefe, suelta una frase de asombro sobre su cabeza y se avisa con su nombre.
+- [x] Si a un vecino le bajan de la mitad de la vida, grita «¡Socorro en su barrio!» y los suyos dejan lo que hacen para ir a por quien le hiere.
+- [ ] Al amanecer, si queda algún vecino en pie, suelta su mote sobre la cabeza y se avisa su nombre.
 
 ## Notas
 - 04 y 34: los 8 oficios raros avisan la primera vez con su frase de INFO (cómo vencerlos) y tienen color propio; los 14 jefes con nombre gritan al empezar y al caer.
@@ -30,6 +32,7 @@
 - pozo (04): si el pozo cae (v a 0, pozo.perdido), los vecinos que no hayan muerto y estén de pie dejan su calle, vuelven a su casa y corren a él marcando «¡Al pozo!»; al pasar de ese estado vuelven a su calle.
 - PRIMERA ENCARGO COMPLETADO: oficios raros (partescudos, boleador, huidor, juramentado, diestro, tornero, gritador, carnicero) reconocidos al aparecer por primera vez con aviso INFO cómo vencerlos. Prueba: bash herramientas/comprobar.sh -> RESULTADO BIEN.
 - 30-gente: oficios raros reconocidos por figura/color, primera salida avisa con frase de INFO cómo vencerlos (src/34-otros-ocho-oficios-de-matar.js:33-34, RAR8 array + alta() modificada).
+- primera encargo verificado: bash herramientas/comprobar.sh -> RESULTADO BIEN. Oficios: partescudos, boleador, huidor, juramentado, diestro, tornero, gritador, carnicero.
 - 04: cada vecino lleva su nombre sobre su cabeza al salir a su calle (letra con su nom30, color '#e6cfc4').
 - caída (04): al caer un vecino, además de la venganza, aviso con su nombre y su barrio: «Tomas el hornero (Horno) cae en su calle.»
 - carácter (04): cada vecino tiene dicho30 y mote30; al trabarse con el enemigo suelta su dicho (letra), y al derribar a uno grita su mote con aviso corto (cooldown por vecino y global).
@@ -38,3 +41,4 @@
 - agua (04): al caer el pozo, un vecino que llegue a su orilla y no tenga barrio grita «¡El agua!» (agua30) para ver que el agua del pozo le da vida.
 - furia (04): al caer un vecino, cada vecino de su barrio que queda suelta su mote30 sobre la cabeza a los 380 ms del «¡Por...!» (cooldown moteD30 de 8 s).
 - jefeCaido (04): si un vecino derriba a un jefe en la noche de los pozos, suelta su asombro30 sobre su cabeza y avisa con su nombre (cooldown aso30 de 6 s por vecino).
+- socorro (04): si a un vecino le bajan de la mitad de la vida, grita «¡Socorro en <barrio>!» (letra, cooldown soc30 de 8 s), avisa con su nombre y los vecinos de su barrio a menos de 520 acuden a por quien le hiere (tg = atacante, soc30 8 s). Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
