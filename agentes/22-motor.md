@@ -20,7 +20,9 @@
 - [x] Al caer un jefe, alférez o tamborilero de un bando, los suyos lo notan: grito sobre la fila, temblor de cámara y la moral se les hunde; si cae el enemigo, los tuyos celebran y se crecen. El jugador no cuenta.
 - [x] Si un grupo se queda sin nadie que lo mande, los suyos miran alrededor, dan un paso atrás y pierden un punto de moral; se ve el gesto y se oye la duda.
 - [x] La señal de "sin mando" deja un rótulo breve sobre la fila ("¡Sin quien mande!") y dura unos segundos sin repetirse a lo loco.
-- [ ] Cuando vuelve un mando a ese grupo, se oye un toque corto y la fila recupera la compostura con una frase visible.
+- [x] Cuando vuelve un mando a ese grupo, se oye un toque corto y la fila recupera la compostura con una frase visible.
+- [x] Estampida: cuando tres o más del mismo grupo huyen a la vez, corren más, dejan polvo a la carrera y se ve el aviso «¡Huyen en tropel!» con un rumor de pisadas.
+- [ ] Al pasar un fugado junto a un capitán o jefe suyo que siga en pie, éste le grita, el fugado frena, se gira y vuelve a la fila con el arma en alto.
 
 ## Notas
 - 22-motor: `herramientas/comprobar.sh`: RESULTADO BIEN - menú, batalla, campaña nueva, paneles y guardado; `la noche de los pozos` con los cinco actos pasa. `quiebre()` y `relevo()` ya se llaman cada 0,4 s en `battleTick`; el pavor de carga usa `seRompe()` + `desbandada()`, con huida visible, sonido y contagio a los vecinos. Comprobación: RESULTADO BIEN.
@@ -32,3 +34,5 @@
 - 22-motor: Al relevar cerca del capitán, suena arenga, letra «¡Ánimo!» y la fila del bando recupera un punto de moral (`11-motor-de-batalla.js`, `relevo`). Comprobación: RESULTADO BIEN.
 - 22-motor: `sinMando22()` en `11-motor-de-batalla.js` detecta grupos sin jefe/capitán/mando vivo: bajan 1 de moral, retroceden la referencia del grupo, miran alrededor (duda/aturdido breve) y suena `duda22`; al volver el mando recuperan 1 punto y oyen arenga. Se llama cada 0,4 s desde `battleTick`. Comprobación: RESULTADO BIEN.
 - 22-motor: Al faltar mando, además de los murmullos, aparece un rótulo central «¡Sin quien mande!» sobre la fila durante ~2,6 s, con el mismo enfriamiento de 14 s. Comprobación: RESULTADO BIEN.
+- 22-motor: Cuando vuelve un mando al grupo, `sinMando22` sube un punto de moral al bando, suena arenga breve y muestra «¡Con el capitán!» sobre la fila, con enfriamiento de 10 s. Comprobación: RESULTADO BIEN.
+- 22-motor: Estampida en `ai` (`11-motor-de-batalla.js`): si 3+ del mismo grupo huyen a la vez corren 1,22×, levantan polvo cada 0,24 s, sale el aviso «El enemigo huye en tropel»/«¡Los tuyos huyen en tropel!», letras de huida y el rumor `estampida22`; recuento cacheado cada 0,25 s. Comprobación: RESULTADO BIEN.

@@ -411,3 +411,21 @@ addEventListener('load',()=>{
   return r;
  };
 }
+/* 22-motor: estampida; tres o más del mismo grupo que huyen juntos corren más y levantan polvo */
+{
+ const _ai22et=ai;
+ ai=function(u,dt){
+  const r=_ai22et(u,dt);
+  if(!B||B.sim||!u||u.dead||!u.rout||!B.u)return r;
+  const q=Math.floor((B.t||0)*4),k=u.side+'|'+u.g;
+  let c=B._et22;
+  if(!c||c.f!==q){const m={};for(const o of B.u)if(o.rout&&!o.dead){const z=o.side+'|'+o.g;m[z]=(m[z]||0)+1}c={f:q,m};B._et22=c}
+  if((c.m[k]||0)<3)return r;
+  r[0]*=1.22;r[1]*=1.22;
+  if(!B['avet'+u.side]){B['avet'+u.side]=1;aviso(u.side?'El enemigo huye en tropel':'¡Los tuyos huyen en tropel!');snd('estampida22',.35)}
+  if(B.t>(u._etp22||0)){u._etp22=B.t+.24;if(u.id%2==0)polvo(u.x,u.y,2,'#cdb08f',.85)}
+  if(u.side&&rnd()<.025)letra(u,pick(['¡En tropel!','¡Sálvese quien pueda!','¡Se acabó!']),'#fff3df');
+  return r;
+ };
+ if(typeof SFX!='undefined'&&!SFX.estampida22)SFX.estampida22=v=>{for(let i=0;i<5;i++)hiss(.14,.05*v,140+i*34,.02,3);for(let i=0;i<3;i++)tone(R(90,130),.13,.032*v,'triangle',70,i*.07,.03)};
+}
