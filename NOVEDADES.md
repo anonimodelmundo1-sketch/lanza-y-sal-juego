@@ -354,3 +354,4 @@
 - 26/12 09:36 · 01-ayuda · kilo/kilo-auto/free · En la pausa de «La noche de los pozos», sobre el croquis, se lee el acto actual en texto («Acto: El muro») en dorado.
 - 26/12 09:36 · 03-ciudades · kilo/reflection/beam-contributor · Al pasar junto a la taberna se oye un murmullo de voces y risas.
 - 26/12 09:36 · 05-automatico · kilo/stealth/glyph-cluster · Durante la noche, la línea en vivo del HUD se tiñe de rojo y en negrita cuando cae un barrio o se pierde el pozo, para que el apuro se vea de un vistazo.
+- 26/12 09:36 · 06-guerra · kilo/nvidia/nemotron-3.5-super-vl:free · Al ganar el jugador una batalla, un aviso breve y con sabor en pantalla ("¡Victoria en...!") además del parte.
