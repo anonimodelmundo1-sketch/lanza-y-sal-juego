@@ -17,7 +17,7 @@
 - [x] Durante la noche, el HUD muestra quién lleva más derribos (nombre y oficio) bajo la barra de fuerza, actualizado al instante.
 - [x] Al acabar, el panel de resultado remarca con el nombre propio quién derribó al Cabeza de la Balanza si cayó.
 - [x] Durante la noche, la línea en vivo del HUD se tiñe de rojo y en negrita cuando cae un barrio o se pierde el pozo, para que el apuro se vea de un vistazo.
-- [ ] Al acabar la noche, la crónica del resultado muestra una última línea con el nombre del que más derribos llevó (y cuántos), como héroe o azote de la noche.
+- [x] Al acabar la noche, la crónica del resultado muestra una última línea con el nombre del que más derribos llevó (y cuántos), como héroe o azote de la noche.
 
 ## Notas
 - HUD en vivo: añade 'Destaca: nombre (oficio · n derribos)' bajo la fuerza durante la noche.
@@ -29,4 +29,4 @@
 - Durante la noche, el HUD muestra en vivo barrios/pozo y el último suceso de la crónica (línea pequeña bajo la barra de fuerza, solo en `B.ns`). `bash herramientas/comprobar.sh`: RESULTADO BIEN.
 - El parte final de la noche añade bajo la crónica una línea con los barrios que aguantaron y el estado del pozo (precalculada en `cron05Cierra`). `bash herramientas/comprobar.sh`: RESULTADO BIEN.
 - El panel de resultado remarca con nombre propio quién derribó al Cabeza de la Balanza (`mat05`, insertado en `cron05Cierra`/`parteFinal05`). `bash herramientas/comprobar.sh`: RESULTADO BIEN.
-- La línea en vivo del HUD (barrios/pozo/último suceso) se pone roja y en negrita cuando cae un barrio o el pozo, para señalar el apuro. `bash herramientas/comprobar.sh`: RESULTADO BIEN.
+- La crónica cierra con una sexta línea: 'Héroe/Azote de la noche: nombre (n derribos)', eligiendo el lado con más derribos (jugador vs enemigo, rastreados en ns.k05/ns.k05e). `bash herramientas/comprobar.sh`: RESULTADO BIEN.
