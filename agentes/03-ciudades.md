@@ -15,11 +15,11 @@
 - [x] Cuando un vecino saluda, se detiene un instante y alza la mano.
 - [x] Al entrar por la puerta de la ciudad suena una campana y se ve el estandarte ondear.
 - [x] Al acercarte a la fuente se oye un chapoteo de agua y saltan gotitas azules sobre ella.
-- [ ] Al pasar junto a un mercader del mercado, levanta la mano y pregona su mercancía en un bocadillo.
+- [x] Al pasar junto a un mercader del mercado, levanta la mano y pregona su mercancía en un bocadillo.
 
 ## Notas
 - 03-ciudades: `chisme()` ahora elige entre 6 frases de día, 6 de noche y 5 de guerra cercana (por dueño en guerra); 17 frases nuevas. Comprobado BIEN.
 - 03-ciudades: faroles junto a cada puesto del mercado y a la puerta de la ciudad, visibles desde lejos. Comprobado BIEN.
 - 03-ciudades: vecino que saluda se detiene un instante (v=0). Comprobado BIEN.
 - 03-ciudades: al entrar a ciudad suena `campana27()` y los estandartes de la puerta se despliegan (animación de escala). Comprobado BIEN.
-- 03-ciudades: al acercarse a la fuente suena chapoteo (`chapo27`) y saltan gotitas azules animadas. Comprobado BIEN.
+- 03-ciudades: al pasar junto a un mercader del mercado levanta la mano y pregona su mercancía en bocadillo. Comprobado BIEN.
