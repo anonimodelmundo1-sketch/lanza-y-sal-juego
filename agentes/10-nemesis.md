@@ -19,6 +19,8 @@
 - [x] Si una némesis creada en la noche de los pozos vuelve a aparecer, su rótulo de batalla recuerda "De la noche de los pozos".
 - [x] En el Diario, una némesis nacida en la noche de los pozos lleva tras su nombre la marca "De la noche de los pozos" en rojo.
 - [x] Si una némesis de la noche de los pozos escapa en batalla, el aviso de amenaza incluye "De la noche de los pozos".
+- [x] En batalla, una némesis nacida en la noche de los pozos lleva halo de brasa naranja (no rojo) y un rótulo pequeño "Te vio en los pozos" sobre su nombre.
+- [ ] Si la némesis de los pozos te derriba en batalla, el aviso de derrota dice que la noche quedó saldada.
 
 ## Notas
 - El primer jefe de cartel derrotado escapa malherido con una amenaza, no suelta botín y vuelve después como némesis con su nombre.
@@ -28,3 +30,4 @@
 - Al caer una némesis, su nombre se tacha en rojo sobre el suelo (2D y 3D) hasta el final de la batalla.
 - En la noche de los pozos, el marcador superior muestra en rojo el nombre de la némesis que manda la Balanza y su estado (te busca / huye / ha caído).
 - Al escapar una némesis de la noche de los pozos, el aviso de amenaza añade "De la noche de los pozos" (en batalla normal y en la noche).
+- Las némesis nacidas en la noche de los pozos llevan halo de brasa naranja y el rótulo "Te vio en los pozos" en 2D y 3D; si te derriban, avisan de que la noche quedó saldada.
