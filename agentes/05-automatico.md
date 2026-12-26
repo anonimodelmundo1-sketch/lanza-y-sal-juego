@@ -20,7 +20,8 @@
 - [x] Al acabar la noche, la crónica del resultado muestra una última línea con el nombre del que más derribos llevó (y cuántos), como héroe o azote de la noche.
 - [x] Durante la noche, cada barrio que cae y el pozo anuncian su hora en la crónica y en la línea en vivo del HUD, para ver cuándo se rompe cada punto.
 - [x] Al acabar la noche, el parte final incluye la hora del amanecer y los derribos de cada bando, junto a los barrios y el pozo.
-
+- [x] Durante la noche, la barra de fuerza del HUD parpadea en rojo cuando la fuerza propia cae por debajo del 30%.
+- [ ] Al acabar, el parte final incluye una línea con el oficio que más derribos logró en cada bando.
 ## Notas
 - HUD en vivo: añade 'Destaca: nombre (oficio · n derribos)' bajo la fuerza durante la noche.
 - El parte final aparece en la pantalla de resultado con tres líneas: causa (moral, noche o retirada), el oficio que más derribos hizo y las bajas propias.
@@ -32,4 +33,4 @@
 - El parte final de la noche añade bajo la crónica una línea con los barrios que aguantaron y el estado del pozo (precalculada en `cron05Cierra`). `bash herramientas/comprobar.sh`: RESULTADO BIEN.
 - El panel de resultado remarca con nombre propio quién derribó al Cabeza de la Balanza (`mat05`, insertado en `cron05Cierra`/`parteFinal05`). `bash herramientas/comprobar.sh`: RESULTADO BIEN.
 - La crónica cierra con una sexta línea: 'Héroe/Azote de la noche: nombre (n derribos)', eligiendo el lado con más derribos (jugador vs enemigo, rastreados en ns.k05/ns.k05e). `bash herramientas/comprobar.sh`: RESULTADO BIEN.
-- El parte final de la noche ahora incluye la hora del amanecer y los derribos de cada bando junto a barrios y pozo. `bash herramientas/comprobar.sh`: RESULTADO BIEN.
+- La barra de fuerza parpadea en rojo cuando la fuerza propia cae bajo el 30% en la noche. `bash herramientas/comprobar.sh`: RESULTADO BIEN.

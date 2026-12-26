@@ -482,3 +482,4 @@
 - 26/12 14:58 · 31-noche · kilo/reflection/beam-contributor · En el marcador de la noche, una luna que va de creciente a llena acto a acto junto al nombre del acto; al amanecer se convierte en sol dorado.
 - 26/12 16:08 · 01-ayuda · kilo/reflection/beam-contributor · En la Ayuda, cada apartado muestra en su título cuántas entradas contiene.
 - 26/12 16:08 · 03-ciudades · kilo/stealth/glyph-cluster · Al cruzar la plaza de la ciudad, las palomas levantan el vuelo con aleteo cuando pasas cerca.
+- 26/12 16:08 · 05-automatico · kilo/kilo-auto/free · Durante la noche, la barra de fuerza del HUD parpadea en rojo cuando la fuerza propia cae por debajo del 30%.

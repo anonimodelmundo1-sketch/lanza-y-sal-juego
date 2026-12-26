@@ -103,7 +103,7 @@ addEventListener('load',()=>{
     hb05();
     if(!B)return;
     const fa=fuerza05(0),fb=fuerza05(1),tot=Math.max(1,fa+fb),pa=100*fa/tot;
-    const u=$('fU');if(u){u.style.width=pa+'%';u.style.background='#6ea8dc';u.parentElement.style.background='#c96558'}
+     const u=$('fU');if(u){u.style.width=pa+'%';u.style.background='#6ea8dc';u.parentElement.style.background='#c96558';const parp=fa/tot<.3;u.style.animation=parp?'blinkRed .6s infinite alternate':'none';if(!document.querySelector('style[data-fz05]')){const st=document.createElement('style');st.dataset.fz05=1;st.textContent='@keyframes blinkRed{from{background:#6ea8dc}to{background:#e24b4b}}';document.head.appendChild(st)}}
     if(!bar05){const f=$('force');if(f&&!f.querySelector('.fz05')){bar05=document.createElement('div');bar05.className='fz05';bar05.style.cssText='display:flex;justify-content:space-between;font-size:11px;line-height:1.2;margin-top:2px;opacity:.92';la05=document.createElement('span');lb05=document.createElement('span');la05.style.color='#a9d4ff';lb05.style.color='#f2b0a6';lb05.style.textAlign='right';bar05.append(la05,lb05);f.appendChild(bar05)}}
     if(!la05||!lb05){const f=$('force');if(f){la05=f.querySelector('.fz05 span');lb05=f.querySelector('.fz05 span:last-child')}}
     if(la05)la05.textContent='Tu fuerza '+Math.round(fa);
