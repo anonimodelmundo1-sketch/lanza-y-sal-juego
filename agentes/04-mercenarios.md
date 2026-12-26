@@ -18,6 +18,8 @@
 - [x] En el panel de Compañía, cada compañía contratada dice cuántos días le quedan de contrato y advierte cuando queda solo uno.
 - [x] En batalla, junto a tu vida, un cartel con el pendón de cada compañía contratada enseña su ánimo en barra de color y los días que le quedan; si mira para otro lado o se pasa al enemigo, lo dice ahí mismo.
 - [x] En el panel de Compañía, la lista de «Quién las tiene» enseña el capitán y la barra de ánimo de cada compañía libre y marca las que lleva un señor enemigo.
+- [x] Cuando una compañía tuya termina contrato o se marcha por bajo ánimo, un aviso en pantalla (no solo en el log) dice su nombre, su capitán y por qué se va, para que el jugador lo vea al instante.
+- [ ] El botón de contratar en la taberna muestra al capitán: «Diez días con Berta Solís y Los Cuervos Blancos», para saber quién se contrata antes de pagar.
 
 ## Notas
 - La ficha de cada compañía dice ahora: «Por X doblas los diez días suman Y de fuerza: el Z % de los W de tu tropa».
@@ -28,3 +30,4 @@
 - Misión de los pozos hecha [x] y comprobada: `RESULTADO BIEN - menú, batalla, campaña nueva, paneles y guardado funcionan` con cinco actos. En `barrios`, al llegar, seis de tu bando entran y un cartel y aviso se encargan de identificar cuándo (nombre: la del añadido, cuerno de señeros, camino hacia el barrio más castigado).
 - Panel de Compañía: cada compañía contratada dice cuántos días le quedan de contrato y avisa cuando solo queda uno.
 - En batalla sale junto a tu vida la enseña de cada compañía contratada (`#ciah4`): nombre, barra de ánimo de color, humor y días de contrato; si miran desde lejos o se pasan al enemigo queda escrito ahí. Comprobado con `RESULTADO BIEN`.
+- Aviso en pantalla cuando una compañía del jugador termina contrato o se marcha de noche (nombre, capitán y motivo). Comprobado con `RESULTADO BIEN - menú, batalla, campaña nueva, paneles y guardado funcionan`.
