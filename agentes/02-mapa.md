@@ -16,7 +16,7 @@
 - [x] (nuevo) Con `S.hist.c==6` de noche, las columnas de antorchas del mapa llevan arcos pequeños, un brillo de púlpito sobre El Cruce y el humo de los pozos sale también de dos nubes más lejanas que parecen venir de la fosa.
 - [x] Con `S.hist.c==6` de noche, junto a El Cruce parpadean dos hogueras y el pozo de Pozo Hondo queda rodeado por un cerco de luz dorada que late.
 - [x] Con `S.hist.c==6` de noche, el mapa marca las tres brechas de El Cruce con un portón rojo que palpita y su nombre, y bajo el nombre de El Cruce corre la cuenta atrás «Al alba: X h Y min».
-- [ ] Con `S.hist.c==6`, al acercarse el alba las columnas de antorchas menguan y un resplandor pálido sube por el mapa hasta apagar la amenaza.
+- [x] Con `S.hist.c==6`, al acercarse el alba las columnas de antorchas menguan y un resplandor pálido sube por el mapa hasta apagar la amenaza.
 
 ## Notas
 - Marca dorada del objetivo: haz de luz, estrella giratoria y rombo pulsante en el mapa 3D (src/14-mapa-de-la-cuenca-y.js).
@@ -26,3 +26,4 @@
 - Hecho: arcos en las columnas de antorchas, halo de púlpito latiendo sobre El Cruce y dos nubes de humo lejanas (FOSA02) que derivan hacia cada pozo (src/14-mapa-de-la-cuenca-y.js).
 - Hecho: dos hogueras parpadeando junto a El Cruce y un cerco de luz dorada que late alrededor del pozo de Pozo Hondo (src/14-mapa-de-la-cuenca-y.js).
 - Hecho: tres brechas marcadas con portón rojo palpitante y su nombre junto a El Cruce, y cuenta atrás «Al alba» bajo su rótulo cuando es noche del capítulo 6 (src/14-mapa-de-la-cuenca-y.js, BR02).
+- Hecho: al acercarse el alba (S.hr→5.5) las columnas de antorchas menguan y un resplandor pálido sube por el mapa hasta apagar la amenaza (src/14-mapa-de-la-cuenca-y.js, alba02/fu02).
