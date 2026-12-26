@@ -209,3 +209,4 @@
 - 26/12 01:58 · 26-historia · kilo/particle-ai/particle-1:free · El vigía de Faro Seco: al llegar por primera vez al faro (cap.7), un vigía desertor de la Balanza sale al encuentro; se elige sobornarle (trabuquete listo), amenazarle (ariete listo) o dejarle marchar (se alista de arquero). Queda en `S.hist.faroDec26` y se recuerda en el epílogo.
 - 26/12 01:58 · 27-sonido · kilo/kilo-auto/free · Trueno lejano que retumba al cambiar de acto en la noche.
 - 26/12 02:05 · 29-paisaje · kilo/reflection/beam-contributor · En las noches claras, un cielo estrellado fijo brilla sobre la batalla y se apaga al amanecer.
+- 26/12 02:08 · 30-gente · kilo/particle-ai/particle-1:free · PRIMERA ENCARGO: oficios raros reconocidos por figura/color, primera salida avisa con frase de INFO cómo vencerlos. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.

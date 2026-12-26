@@ -12,10 +12,12 @@
 - [x] Los enemigos con nombre dicen una frase propia al empezar y al caer.
 - [x] En la noche de los pozos, si cae un vecino, los de su barrio quedan enfurecidos ocho segundos: pegan más, salen a buscar al enemigo y gritan «¡Por Tomas!».
 - [x] Si el pozo baja de la mitad, los vecinos que queden dejan su calle y corren a defenderlo gritando «¡Al pozo!».
+- [x] PRIMERA ENCARGO: oficios raros reconocidos por figura/color, primera salida avisa con frase de INFO cómo vencerlos. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
 
 ## Notas
 - 04 y 34: los 8 oficios raros avisan la primera vez con su frase de INFO (cómo vencerlos) y tienen color propio; los 14 jefes con nombre gritan al empezar y al caer.
 - barrios (04): ocho vecinos (hoz en Horno, horca en Arrieros, maza en Huertas) aparecen al empezar el acto, vuelven a su calle si no hay enemigo, pegan poco y animan a los aliados cercanos (daño ×0,92 y "¡Ánimo!").
 - frases de jefe (34): jefeInicio suelta frase.i al nacer y die suelta frase.c al caer; se escucha en la noche de los pozos y en cada batalla con jefes.
-- vecinos (04): cada uno tiene nombre y barrio; al caer uno, los de su barrio pegan ×1,35 durante 8 s, amplían su radio de perseguir a 600 y gritan «¡Por Nombre!», con aviso del barrio que jura venganza.
+- vecinos (04): cada uno tiene nombre y barrio; al caer uno, los de su barrio pegan ×1,35 durante 8 s, amplían su radio de seguir a 600 y gritan «¡Por Nombre!», con aviso del barrio que jura venganza.
 - pozo (04): si el pozo cae (v a 0, pozo.perdido), los vecinos que no hayan muerto y estén de pie dejan su calle, vuelven a su casa y corren a él marcando «¡Al pozo!»; al pasar de ese estado vuelven a su calle.
+- PRIMERA ENCARGO COMPLETADO: oficios raros (partescudos, boleador, huidor, juramentado, diestro, tornero, gritador, carnicero) reconocidos al aparecer por primera vez con aviso INFO cómo vencerlos. Prueba: bash herramientas/comprobar.sh -> RESULTADO BIEN.

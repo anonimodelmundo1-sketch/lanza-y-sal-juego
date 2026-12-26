@@ -8,10 +8,10 @@ Object.assign(T,{
  tornero:{n:'Ballestero de torno',hp:72,dmg:22,dt:'c',arm:12,spd:84,reach:50,cd:5.4,p:5.4,sal:12,cu:170,rng:820,am:82,pr:'virote',per:1,con:'torno',k:{t:'malla',h:2,w:'ballesta',capa:'#2a2b32'}},
  gritador:{n:'Gritador',hp:102,dmg:30,dt:'g',arm:6,spd:104,reach:64,cd:1,p:5,bl:.15,per:.9,con:'grito',k:{t:'tela',h:-1,w:'maza',barba:'#8a5a34',tin:'#7a4a3a'}},
  carnicero:{n:'Carnicero',hp:118,dmg:32,dt:'c',arm:7,spd:102,reach:62,cd:.9,p:5.8,bl:.15,per:.95,con:'ceba',k:{t:'cuero',h:-1,w:'hacha',barba:'#2a1c14',tin:'#7d1a1a'}},
- j_lenador:jefeT('Sancho Leñador',{hp:300,dmg:50,arm:13,spd:102,reach:78,con:'parte',p:14,frase:{i:'A cortar leña humana.',c:'El hacha se embota.'}},{t:'cuero',h:-1,w:'hacha',barba:'#6b2f1c',capa:'#4a4a34'}),
- j_dama:jefeT('La Dama de Olvido',{hp:230,dmg:42,arm:11,spd:122,reach:72,cd:.6,bl:.8,per:1.35,con:'contra',p:15,frase:{i:'Duelo, si os atrevéis.',c:'Me olvidan... por fin.'}},{t:'malla',h:0,w:'espada',mujer:1,pelo:'#1a1214',capa:'#8f9aa3'}),
- j_vozarron:jefeT('Ginés Vozarrón',{hp:290,dmg:42,dt:'g',arm:15,spd:98,reach:70,con:'grito',p:13,frase:{i:'¡Escuchadme bien!',c:'La voz se apaga.'}},{t:'malla',h:-1,w:'maza',barba:'#d8d0bf',capa:'#7a4a3a'}),
- j_matarife:jefeT('El Matarife',{hp:280,dmg:45,arm:10,spd:108,reach:68,cd:.85,con:'ceba',p:14,frase:{i:'Compra venta, ganado muerto.',c:'El matadero cierra.'}},{t:'cuero',h:0,w:'hacha',barba:'#2a1c14',capa:'#7d1a1a'})});
+ j_lenador:jefeT('Sancho Leñador',{hp:300,dmg:50,arm:13,spd:102,reach:78,con:'parte',p:14,frase:{i:'A cortar leña humana.',c:'El hacha se embota.',f:'¡Os voy a partir en astillas!'}},{t:'cuero',h:-1,w:'hacha',barba:'#6b2f1c',capa:'#4a4a34'}),
+ j_dama:jefeT('La Dama de Olvido',{hp:230,dmg:42,arm:11,spd:122,reach:72,cd:.6,bl:.8,per:1.35,con:'contra',p:15,frase:{i:'Duelo, si os atrevéis.',c:'Me olvidan... por fin.',f:'¡Nadie me olvida dos veces!'}},{t:'malla',h:0,w:'espada',mujer:1,pelo:'#1a1214',capa:'#8f9aa3'}),
+ j_vozarron:jefeT('Ginés Vozarrón',{hp:290,dmg:42,dt:'g',arm:15,spd:98,reach:70,con:'grito',p:13,frase:{i:'¡Escuchadme bien!',c:'La voz se apaga.',f:'¡Que tiemblen las paredes!'}},{t:'malla',h:-1,w:'maza',barba:'#d8d0bf',capa:'#7a4a3a'}),
+ j_matarife:jefeT('El Matarife',{hp:280,dmg:45,arm:10,spd:108,reach:68,cd:.85,con:'ceba',p:14,frase:{i:'Compra venta, ganado muerto.',c:'El matadero cierra.',f:'¡Carne fresca para el tajo!'}},{t:'cuero',h:0,w:'hacha',barba:'#2a1c14',capa:'#7d1a1a'})});
 Object.assign(INFO,{partescudos:'dos golpes suyos y te quedas sin escudo',boleador:'sus bolas se enredan en las piernas: andas a medio paso',huidor:'corre para que lo sigas y se vuelve cuando estás solo',juramentado:'recibe los golpes que van a su señor',diestro:'si golpeas su guardia, contesta al instante; usa patadas o espera',tornero:'dispara poco, y con una vez basta',gritador:'su grito os para un momento a todos los que estéis cerca',carnicero:'cada herida que hace lo pone más fresco'});
 Object.assign(G,{u_lena:{n:'Leña',s:'arma',dmg:64,dt:'c',reach:80,cd:.75,arc:2.1,pr:3000,w:'hacha',st:13,uni:1,rom:2.6},u_olvido:{n:'Olvido',s:'arma',dmg:48,dt:'c',reach:80,cd:.33,arc:2,pr:3400,w:'espada',st:7,uni:1},u_voz:{n:'Yelmo de Vozarrón',s:'casco',v:19,h:2,pr:2600,uni:1},u_mandil:{n:'El Mandil',s:'cuerpo',v:31,pr:3200,t:'cuero',uni:1}});
 Object.assign(JEFES,{lenador:{l:'dejó de cortar árboles porque no gritaban',u:'u_lena',a:{partescudos:.4,bandido:.3}},dama:{l:'reta a duelo a quien le gusta y también a los demás',u:'u_olvido',a:{diestro:.35,huidor:.3}},vozarron:{l:'canta en misa y se oye en la aldea de al lado',u:'u_voz',a:{gritador:.4,bandido:.3,hondero:.1}},matarife:{l:'compra ganado robado y no pregunta de quién era, ni qué era',u:'u_mandil',a:{carnicero:.45,degollador:.2}}});
@@ -35,3 +35,14 @@ const RAR8=['partescudos','boleador','huidor','juramentado','diestro','tornero',
 /* jefes con nombre: frase propia al empezar y al caer */
 {const v=jefeInicio;jefeInicio=function(){for(const u of B.u)if(u.side&&u.k&&T[u.k].jefe&&T[u.k].frase&&!u.fi8){u.fi8=1;const fr=T[u.k].frase;if(fr.i)letra(u,fr.i,u.side?'#ffd0c0':'#ffe9b8')}return v()}}
 {const v=die;die=function(e,from){if(e.side&&e.k&&T[e.k].jefe&&T[e.k].frase&&!e.fc8&&T[e.k].frase.c){e.fc8=1;letra(e,T[e.k].frase.c,'#ffd0c0')}return v(e,from)}}
+/* jefes con nombre: al bajar de media vida rugen y encienden a los suyos seis segundos */
+{const v=dmgTo;dmgTo=function(e,raw,from,q){
+  if(from&&from.side&&from.fur8>B.t&&from.k&&!T[from.k].jefe)raw*=1.25;
+  const antes=e?e.hp:0,r=v(e,raw,from,q);
+  if(e&&e.side&&!e.dead&&e.k&&T[e.k].jefe&&T[e.k].frase&&!e.fur8&&e.max&&antes>e.max/2&&e.hp>0&&e.hp<=e.max/2){
+    e.fur8=1;
+    letra(e,T[e.k].frase.f||'¡Me habéis herido!','#ffb0a0');
+    snd('arenga',.55);
+    for(const o of B.u)if(o!=e&&o.side==e.side&&!o.dead&&!o.rout)o.fur8=Math.max(o.fur8||0,B.t+6);
+  }
+  return r}}
