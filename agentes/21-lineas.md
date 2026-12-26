@@ -23,6 +23,8 @@
 - [x] En la noche de los pozos, al empezar el acto del capitán, los defensores de la brecha más débil gritan «¡Aquí viene!» y se aprietan hacia ese lado (se ve el movimiento y un aviso).
 - [x] La cuña de la Balanza: en la noche de los pozos, la infantería de cada oleada se junta en cuña con el portaestandarte en el pico, grita «¡En cuña!», aguanta cinco segundos y carga junta hasta la boca de la brecha; al contacto se abre para pelear.
 - [x] El último anillo del pozo: en la noche de los pozos, si los enemigos llegan al cerco del pozo, los defensores cercanos corren a rodear el brocal hombro con hombro y lo gritan; si aguantan sin enemigos cerca, se oye «¡El pozo es nuestro!».
+- [x] Cubrir a los flecheros: cuando tu caballería llega a menos de 340 px de los arqueros enemigos, hasta cinco infantes enemigos cercanos corren a ponerse delante de ellos en muro con el escudo, con «¡Cubrid a los flecheros!», «¡Cerrad!» y el aviso «¡Cubren a los flecheros con los escudos!».
+- [ ] El cuadro final: cuando a un capitán enemigo le quedan cinco hombres o menos, los suyos forman un cuadro apretado a su alrededor con «¡Cuadro!» y aguantan hasta el final.
 
 ## Notas
 Envuelve flanco y die en 27: un impacto de flanco o una baja en la infantería enemiga abre la fila (formación pasa a dispersa) con aviso.
@@ -41,3 +43,4 @@ Repliegue al caer barrio (noche): al perderse un barrio, los defensores cercanos
 «¡Aquí viene!» (noche, acto del capitán): los defensores junto a la brecha más débil (v más baja) se aprietan hacia su lado durante 3 s, con letra «¡Aquí viene!» y aviso.
 Cuña de la Balanza (noche): al salir cada oleada, su infantería se coloca en V (punta el portaestandarte, letra «¡En cuña!» y escudos al frente), espera 5 s y avanza en formación a 94 px/s hasta la boca de la brecha con letra «¡A la brecha!» y cuerno; al tocar enemigos o llegar, se abre y carga. En 2D y 3D.
 Anillo del pozo (noche): si hay enemigos a 230 px del pozo, hasta 10 defensores cercanos corren a rodear el brocal (radio 54, repartidos en círculo), con letras «¡Al pozo!» / «¡Cerrad el anillo!» y aviso «¡Cierran el anillo del pozo!»; si pasan 5 s sin enemigos cerca, «¡El pozo es nuestro!» (enfriamiento 24 s).
+Cubrir a los flecheros: si tu caballería se acerca a 340 px de arqueros enemigos, hasta 5 infantes enemigos cercanos corren a formarse en muro delante de ellos 4,5 s con «¡Cubrid a los flecheros!» / «¡Cerrad!», escudos al frente y aviso «¡Cubren a los flecheros con los escudos!» (enfriamiento 16 s).

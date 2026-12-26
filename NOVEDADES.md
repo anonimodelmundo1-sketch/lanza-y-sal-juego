@@ -495,3 +495,4 @@
 - 26/12 16:15 · 17-cortes · kilo/kilo-auto/free · En las pesquisas, al acusar, el Diario muestra también los días que quedan de plazo antes de soltar a los sospechosos.
 - 26/12 16:15 · 18-malavida · kilo/particle-ai/particle-1:free · En el diario, con temor 50 o más, aparece «La copla que te cantan»: unos versos de tu rango; con la copla en boca de todos, cada delito suma un punto más de temor.
 - 26/12 16:15 · 19-dinero · kilo/reflection/beam-contributor · Al vender equipo en la fragua, mostrar también las doblas que quedan en la bolsa.
+- 26/12 16:15 · 21-lineas · kilo/particle-ai/particle-1:free · Cubrir a los flecheros: cuando tu caballería llega a menos de 340 px de los arqueros enemigos, hasta cinco infantes enemigos cercanos corren a ponerse delante de ellos en muro con el escudo, con «¡Cubrid a los flecheros!», «¡Cerrad!» y el aviso «¡Cubren a los flecheros con los escudos!».

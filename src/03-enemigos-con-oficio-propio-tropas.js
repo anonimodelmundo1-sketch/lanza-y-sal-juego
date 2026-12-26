@@ -433,3 +433,68 @@ addEventListener('load',()=>{
     }
   };
 });
+
+/* Cubrir a los flecheros: si tu caballería se echa encima de sus arqueros, el infante enemigo más cercano se les pone delante en muro */
+function sueltaMuro21(E){if(!E)return;for(const m of E.mem)if(m.u&&m.u.mf21)m.u.mf21=null}
+function muroFlecheros21(dt){
+  const b=B;if(!b||b.over)return;const t=b.t;let E=b.cu21;
+  if(E){
+    E.mem=E.mem.filter(m=>m.u&&!m.u.dead&&!m.u.rout&&!m.u.pl);
+    if(!E.mem.length||t>=E.end||!E.th||E.th.dead||E.th.rout||!E.arc||E.arc.dead||E.arc.rout||E.arc.perdido){sueltaMuro21(E);E=null;b.cu21=null;}
+  }
+  if(E){
+    const ax0=E.th.x-E.arc.x,ay0=E.th.y-E.arc.y,al=hyp(ax0,ay0)||1,ax=ax0/al,ay=ay0/al,px=-ay,py=ax;
+    const paso=Math.min(dt>0?dt:.016,.05)*112;
+    for(const m of E.mem){
+      const u=m.u,tx=cl(E.arc.x+ax*58+px*m.off,20,b.w-20),ty=cl(E.arc.y+ay*58+py*m.off,20,b.h-20);
+      u.mf21={tx,ty,th:E.th};
+      const dx=tx-u.x,dy=ty-u.y,d=hyp(dx,dy);
+      if(d>1){const k=Math.min(paso,d);u.x+=dx/d*k;u.y+=dy/d*k;}
+      u.a=Math.atan2(E.th.y-u.y,E.th.x-u.x);
+      if(u.es>0)u.blk=Math.max(u.blk||0,.45);
+      u.cd=Math.max(u.cd||0,.25);
+      if(u.st=='wind'){u.st='idle';u.rs=0;u.t=0}
+    }
+  }
+  if(t<(b.cu21ck||0))return;
+  b.cu21ck=t+.22;
+  if(E||t<(b.cu21a||0))return;
+  const arc=[],cab=[];
+  for(const u of b.u){
+    if(u.dead||u.rout||u.pl)continue;
+    if(u.side==1&&u.g=='arc'&&!u.m)arc.push(u);
+    else if(u.side==0&&(u.m||u.hor))cab.push(u);
+  }
+  if(!arc.length||!cab.length)return;
+  let ba=null,bc=null,bd=340*340;
+  for(const a of arc)for(const c of cab){const dx=c.x-a.x,dy=c.y-a.y,d2=dx*dx+dy*dy;if(d2<bd){bd=d2;ba=a;bc=c}}
+  if(!ba)return;
+  const cand=[];
+  for(const u of b.u){
+    if(u.side!=1||u.dead||u.rout||u.pl||u.m||u===ba||u.g!='inf')continue;
+    const d=hyp(u.x-ba.x,u.y-ba.y);if(d>300)continue;
+    cand.push({u,d,sh:(u.es>0?0:1)+(u.mf21?1:0)});
+  }
+  if(cand.length<2)return;
+  cand.sort((x,y)=>(x.sh-y.sh)||(x.d-y.d));
+  const n=Math.min(cand.length,5),mem=[];
+  for(let i=0;i<n;i++){const u=cand[i].u;mem.push({u,off:(i-(n-1)/2)*25});u.tg=null;u.hold=0;}
+  b.cu21={arc:ba,th:bc,mem,end:t+4.5};b.cu21a=t+16;
+  if(!b.sim){
+    let k=0;
+    for(const m of mem){if(k<2){if(typeof letra=='function')letra(m.u,k?'¡Cerrad!':'¡Cubrid a los flecheros!','#ffd07a');k++;}}
+    if(typeof aviso=='function')aviso('¡Cubren a los flecheros con los escudos!');
+    if(typeof snd=='function')snd('cuerno',.25);
+  }
+}
+addEventListener('load',()=>{
+  if(typeof battleTick=='function'){const v=battleTick;battleTick=function(dt){const b=B;v(dt);if(!B||B!=b||B.over)return;muroFlecheros21(dt)}}
+  const v=conducta;conducta=function(u,t,e,d,ea){
+    if(u&&u.mf21&&!u.dead&&!u.rout&&u.mf21.th&&!u.mf21.th.dead){
+      const gx=u.mf21.tx-u.x,gy=u.mf21.ty-u.y,dd=hyp(gx,gy);
+      if(dd>8)return[gx/dd*u.spd,gy/dd*u.spd];
+      return[0,0];
+    }
+    return v(u,t,e,d,ea);
+  };
+});
