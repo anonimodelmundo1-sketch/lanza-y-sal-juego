@@ -348,3 +348,23 @@ addEventListener('load',()=>{
   if(!document.getElementById('garg27css')){const st=document.createElement('style');st.id='garg27css';st.textContent='@keyframes garg27{0%{transform:translate(-50%,-50%) scale(.2);opacity:.9}100%{transform:translate(-50%,-50%) scale(4.5);opacity:0}}';document.head.append(st);}
 });
 setInterval(instalarPozo27,1000);
+/* el capitán de la campana cae: tañido roto y lamento metálico (agente 27) */
+function campanaRota27(){if(!AC||!OPT.son)return;tone(110,1.1,.18,'sawtooth',70,0,.04);tone(146,.9,.12,'triangle',90,.05,.06);tone(78,1.6,.16,'sine',55,.1,.08);hiss(.7,.12,1800,.02,1.1);hiss(.35,.07,420,.2,.8);tone(92,.5,.08,'sine',60,.45,.06)}
+let capCaido27=null;
+function caeCapitan27(){
+  if(!B||B.over||B.sim||!B.ns||!B.ns.cap)return;
+  const c=B.ns.cap;
+  if(!capCaido27||capCaido27._B!==B){capCaido27={_B:B,hecho:!!(c.dead||c.rout)};return;}
+  if(!capCaido27.hecho&&(c.dead||c.rout)){
+    capCaido27.hecho=1;
+    if(AC&&OPT.son){const P0=B.u?.find(u=>u.pl&&!u.dead);PAN=P0?cl((c.x-P0.x)/(B.w/2||1),-1,1):0;campanaRota27();}
+    try{if(typeof aviso=='function')aviso('La campana enmudece.')}catch(_){}
+  }
+}
+function instalarCap27(){
+  if(typeof battleTick!='function'||battleTick.cap27)return;
+  const b0=battleTick;battleTick=function(dt){b0(dt);try{caeCapitan27()}catch(_){}};
+  battleTick.cap27=true;
+}
+addEventListener('load',instalarCap27);
+setInterval(instalarCap27,1000);
