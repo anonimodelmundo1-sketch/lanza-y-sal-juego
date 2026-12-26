@@ -13,7 +13,7 @@
 - [x] En La noche de los pozos, el escudero avisa en pantalla cuando cae un barrio y cuando aparece o cae el Cabeza.
 - [x] En La noche de los pozos, si el pozo baja de la mitad, el escudero corre a avisarte junto al pozo con una frase de apuro que se vea en pantalla.
 - [x] En La noche de los pozos, si se pierde el pozo, el escudero deja de correr al pozo y se queda junto a ti con un aviso en pantalla.
-- [ ] En La noche de los pozos, cuando amanece, el escudero dice una frase distinta según si el pozo aguantó o se perdió.
+- [x] En La noche de los pozos, cuando amanece, el escudero dice una frase distinta según si el pozo aguantó o se perdió.
 
 ## Notas
 - Aviso del escudero en batalla: una vez con menos del 30 % de vida («Venda o retírate») y una vez con menos de 12 de aliento («No esquives ni corras»), con letra sobre el jugador y cuerno.
@@ -23,3 +23,4 @@
 - Escudero en La noche de los pozos: avisa también al caer un barrio, al entrar el Cabeza y cuando el Cabeza cae/huye.
 - Escudero en La noche de los pozos: al bajar el pozo del 50 % avisa con apuro y sale a socorrerte.
 - Escudero en La noche de los pozos: si el pozo se pierde, avisa y se queda guardándote en vez de volver al pozo.
+- Escudero en La noche de los pozos: al amanecer dice frase distinta según pozo aguantó o se perdió.

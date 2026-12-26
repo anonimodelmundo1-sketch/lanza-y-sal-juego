@@ -197,3 +197,19 @@ addEventListener('load',()=>alActo((id,ns)=>{
   const speed=u.spd*(B.v3?1:1);
   return [Math.cos(u.a)*speed,Math.sin(u.a)*speed];
 }}
+/* ---------- escudero: frase al amanecer en La noche de los pozos ---------- */
+addEventListener('load',()=>{try{alActo((id,ns)=>{
+  if(!B?.ns||id!=='amanece')return;
+  const u=B.ns.esc13;
+  if(!u||u.dead||u.escAman13) return;
+  u.escAman13=1;
+  const perdido=!!(B.ns.pozo&&B.ns.pozo.perdido);
+  if(perdido){
+    letra(u,`${u.n}: «El pozo cayó, pero amanece. Buscaremos agua»`,'#ff9d86');
+    if(P&&!P.dead) letra(P,`${u.n}: «¡Sálvate, que el agua ya no es nuestra!»`,'#ffd9b0');
+  } else {
+    letra(u,`${u.n}: «Amanece y el pozo sigue limpio»`,'#bfe6c4');
+    if(P&&!P.dead) letra(P,`${u.n}: «Hemos aguantado la noche»`,'#ffe2a0');
+  }
+  snd('cuerno',.3);
+})}catch(e){}});

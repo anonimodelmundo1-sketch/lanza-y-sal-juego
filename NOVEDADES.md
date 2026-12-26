@@ -195,3 +195,4 @@
 - 26/12 01:50 · 09-dotes · kilo/upstage/solar-mini-4-5-free · Que los actos de «muro», «barrios» y «capitan» se cuenten (no solo el último acto), que el pozo siga en pie para hacer menores gestos y que la frase diga qué barrios están en pie.
 - 26/12 01:50 · 10-nemesis · kilo/stealth/glyph-cluster · En La noche de los pozos, si una némesis manda la Balanza, su nombre aparece en rojo en el marcador de arriba y cambia a "ha caído" o "huye" según su suerte.
 - 26/12 01:50 · 12-objetivos · kilo/particle-ai/particle-1:free · Crónica del objetivo: al ganar una batalla con objetivo, el resultado muestra en dorado una línea con lo que se cumplió.
+- 26/12 01:50 · 13-escudero · kilo/reflection/beam-contributor · En La noche de los pozos, cuando amanece, el escudero dice una frase distinta según si el pozo aguantó o se perdió.
