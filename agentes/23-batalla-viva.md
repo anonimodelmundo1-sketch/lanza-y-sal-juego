@@ -15,7 +15,7 @@
 - [x] Cuando cae el caudillo enemigo, su tropa pierde el ánimo, se acobarda y hasta huye, mientras los tuyos lo celebran a gritos.
 - [x] Al acabar la batalla en victoria, los soldados alzan las armas y saltan vitoreando entre polvo y clamor.
 - [x] Cuando un barrio se pierde, su hoguera se apaga y queda humo negro y ceniza que se eleva y se ve desde lejos hasta el final; en calidad baja, menos ceniza.
-- [ ] Al empezar cada acto suena el cuerno y los tuyos alzan las armas un instante con el letrero del acto.
+- [x] Al empezar cada acto suena el cuerno y los tuyos alzan las armas un instante con el letrero del acto.
 
 ## Notas
 - Las flechas quedan clavadas en el suelo y en escudos y cuerpos con límites por lote (sin bajar el rendimiento), sueltan un poco de polvo al clavarse y el jugador puede recoger las del suelo; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
@@ -26,3 +26,4 @@
 - Al caer un caudillo (jefe o héroe), una vez por batalla su bando pierde 18 de moral, los enemigos cercanos se acobardan y algunos huyen si la moral está baja, y hasta tres de los tuyos (dos en calidad baja) sueltan letreros de victoria con aviso, cuerno y clamor; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Al acabar en victoria, los soldados amigos alzan las armas, saltan entre polvo y clamor y sueltan letreros de victoria; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Cuando un barrio se pierde, su hoguera se apaga y queda humo negro y ceniza que se eleva y se ve desde lejos hasta el final, con aviso; en calidad baja sale menos ceniza; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- Al empezar cada acto de «La noche de los pozos» suena el cuerno y todos los tuyos alzan las armas un instante (pose de victoria) con el letrero del acto sobre unos cuantos; en calidad baja salen menos letreros; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).

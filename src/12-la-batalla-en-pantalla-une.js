@@ -438,3 +438,35 @@ function vicTick23(dt){
   }
 }
 {const v=endBattle;endBattle=function(w,f){try{if(w&&B)saltaVictoria23()}catch(e){}return v(w,f)};}
+
+/* (agent 23 actos) al empezar cada acto suena el cuerno y los tuyos alzan las armas un instante con el letrero del acto */
+const ALZ23={antorchas:'¡Antorchas!',muro:'¡Firmes en el muro!',barrios:'¡Por los barrios!',capitan:'¡Al capitán!',amanece:'¡Aguantad! ¡Amanece!'};
+let alzaT23=0;
+function alzaArmas23(id,ns){
+  if(!B||!ns||B.ns!==ns||B.sim||B.over)return;
+  if(ns._alz23===id)return;
+  ns._alz23=id;
+  const low=cal23()==='baja';
+  try{snd('cuerno',id==='amanece'?.7:.6)}catch(e){}
+  try{B.aren=Math.max(B.aren||0,1.5)}catch(e){}
+  const todos=[];
+  for(const u of B.u){
+    if(u.dead||u.side||u.rout)continue;
+    u.aren=1.5;
+    todos.push(u);
+  }
+  const cuantos=Math.min(todos.length,low?2:4);
+  for(let i=0;i<cuantos;i++){
+    const u=todos[Math.floor(i*todos.length/cuantos)];
+    if(!u)continue;
+    try{letra(u,ALZ23[id]||'¡Firmes!','#ffe2a0')}catch(e){}
+  }
+  alzaT23=1.6;
+}
+{const v=battleTick;battleTick=function(dt){v(dt);
+  if(alzaT23>0&&B&&dt){
+    alzaT23-=dt;
+    for(const u of B.u)if(u.aren>0)u.aren=Math.max(0,u.aren-dt);
+  }
+};}
+addEventListener('load',()=>{try{if(typeof alActo==='function')alActo((id,ns)=>alzaArmas23(id,ns))}catch(e){}});
