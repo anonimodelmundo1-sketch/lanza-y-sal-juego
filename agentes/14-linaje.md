@@ -15,6 +15,8 @@
 - [x] Cuando los tuyos rechazan un ataque estando tú fuera, sale una pantalla con lo que pasó.
 - [x] Mejora priorización de obras considerando coste: `mejora7()` ahora usa razón costo-beneficio para recomendar mejoras más prácticas.
 - [x] Edelmira tiene acompañamiento visual en el mapa: al iniciar la noche de los pozos, su figura aparece junto al pozo con una luz tenue que indica su presencia, y los aliados que combaten junto a ella reciben un pequeño bono de aguante.
+- [x] Al empezar la noche de los pozos, un cartel grande presenta a Edelmira junto al brocal con la frase de ese acto.
+- [ ] Cuando el pozo cae y Edelmira se va con los vecinos, un cartel cuenta qué barrios siguen en pie y cuántas oleadas faltan para el alba.
 
 ## Notas
 - Panel de casa: marca la obra más útil según defensa, capacidad y estado, con su motivo y coste.
@@ -26,3 +28,4 @@
 - Ataje fuera de casa: si no estás y los tuyos rechazan el ataque, sale una pantalla contando qué pasó, cuántos vinieron y cuántos quedan guardando la casa.
 - Mejora prioritización de obras: `mejora7()` ahora usa razón costo-beneficio (coin/coste) para recomendar la mejora más práctica cuando los valores base son similares.
 - Edelmira tiene acompañamiento visual en el mapa: al iniciar la noche de los pozos, su figura aparece junto al pozo con una luz tenue que indica su presencia, y los aliados que combaten junto a ella reciben un pequeño bono de aguante.
+- Al empezar la noche de los pozos, un cartel grande presenta a Edelmira junto al brocal con su frase de ese acto.

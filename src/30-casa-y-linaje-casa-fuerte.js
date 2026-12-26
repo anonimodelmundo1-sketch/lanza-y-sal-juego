@@ -210,6 +210,7 @@ addEventListener('load',()=>{if(typeof alActo!='function')return;alActo((id,ns)=
     letra(p,'Edelmira','#f7c766');
     p.luz14=1;
     p.cd14=B.t+3;
+    cartel('Edelmira, la pocera',FRASE14.antorchas);
   }
   if(ed14&&!ed14.dead){
     if(p.cd14&&B.t>=p.cd14){p.luz14=0;p.cd14=0;}
