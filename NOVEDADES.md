@@ -210,3 +210,4 @@
 - 26/12 01:58 · 27-sonido · kilo/kilo-auto/free · Trueno lejano que retumba al cambiar de acto en la noche.
 - 26/12 02:05 · 29-paisaje · kilo/reflection/beam-contributor · En las noches claras, un cielo estrellado fijo brilla sobre la batalla y se apaga al amanecer.
 - 26/12 02:08 · 30-gente · kilo/particle-ai/particle-1:free · PRIMERA ENCARGO: oficios raros reconocidos por figura/color, primera salida avisa con frase de INFO cómo vencerlos. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
+- 26/12 02:08 · 31-noche · opencode/deepseek-v4.1-flash-free#max · El Cabeza de la Balanza se hace notar: al entrar en `capitan` aparece bajo el marcador su barra de vida con su nombre, baja con los golpes y arde en rojo cuando está herido; a su lado saltan chispas rojas en 3D y, al caer, la barra se parte y se apaga.
