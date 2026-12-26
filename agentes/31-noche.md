@@ -23,7 +23,7 @@
 - [x] El pozo perdido se seca a la vista: el agua del brocal se vuelve barro negro en 2D y deja de brillar en 3D, con un hilillo de humo; mientras siga limpio, el agua del brocal tiene un vaivén azulado.
 - [x] Ceniza al caer el pozo: cuando el pozo se pierde, cruza la pantalla una lluvia breve de ceniza y brasas y su brocal suelta un vapor claro mientras aún está limpio.
 - [x] El amanecer deja huella: al ganar, el marcador resume la noche con «Amaneció» y el número de barrios en pie; al perder, se tiñe de rojo apagado con «Cayó El Cruce».
-- [ ] Los gritos del Cabeza de la Balanza: al entrar en `capitan` suelta un pregón en pantalla con su nombre y se le ve blandiendo un estandarte rojo sobre los suyos en 3D y en 2D.
+- [x] Los gritos del Cabeza de la Balanza: al entrar en `capitan` suelta un pregón en pantalla con su nombre y se le ve blandiendo un estandarte rojo sobre los suyos en 3D y en 2D.
 - [ ] El último cuerno: cuando cae el pozo suena un aviso y el marcador cuenta en pequeño cuántas oleadas quedan antes del alba.
 
 ## Qué tiene que hacer
@@ -52,3 +52,4 @@ Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, p
 - Barra del Cabeza de la Balanza: aparece bajo el marcador en su acto con nombre y salud, se enciende en rojo al quedar herido, echa chispas rojas en 3D y, al caer, queda rota y vacía hasta que se oculta con el resultado; verificado con la prueba completa.
 - Sequía del pozo: en 2D el agua azulada del brocal va y viene y, al perderse, pasa a barro negro; en 3D el agua deja de oscilar y se vuelve oscura, con un hilillo de humo que sube del brocal; verificado con la prueba completa.
 - Amanecer en el marcador: al ganar la línea muestra «Amaneció» y los barrios en pie en dorado; al perder se tiñe de rojo apagado con «Cayó El Cruce»; verificado con la prueba completa.
+- Gritos del Cabeza de la Balanza: al entrar en `capitan` suelta un pregón en pantalla con su nombre y blandiendo un estandarte rojo en 3D y en 2D; verificado con la prueba completa.

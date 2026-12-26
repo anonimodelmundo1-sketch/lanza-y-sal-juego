@@ -114,6 +114,7 @@ function jefe31(dt) {
     if (s) s.textContent = Math.ceil(u.hp || 0) + ' / ' + Math.round(u.max || 0);
   }
   e.classList.toggle('fur31', p <= .25);
+  est31();
   if (dt > 0 && B.v3 && !B.sim && !B.over) {
     ns.ch31 = (ns.ch31 == null ? .1 : ns.ch31) - dt;
     if (ns.ch31 <= 0) {
@@ -138,6 +139,38 @@ function rompe31() {
   const i = e.querySelector('.b31 i'), s = e.querySelector('b span');
   if (i) i.style.width = '0%';
   if (s) s.textContent = '¡caído!';
+}
+
+/* estandarte rojo del Cabeza: ondea en 3D sobre los suyos y se pinta en 2D */
+function est31() {
+  try {
+    const ns = B?.ns, u = ns?.cap;
+    if (!u || u.dead || u.rout || B.ns.id != 'capitan') return;
+    if (B.v3) {
+      if (!u.est31 && V3 && V3.bat && V3.bat.g) {
+        const O = new Geo(0), g0 = new THREE.Group();
+        OBR.asta(O, lugarT(0, 0, 0), 0, 0, 0, 3.6);
+        const pl = new THREE.PlaneGeometry(1.6, 1);
+        pl.translate(.8, 0, 0);
+        g0.add(mallaObra(O), new THREE.Mesh(pl, new THREE.MeshStandardMaterial({ color: 0xc9483f, side: THREE.DoubleSide, roughness: .9 })));
+        V3.bat.g.add(g0);
+        u.est31 = g0;
+      }
+      if (u.est31) {
+        u.est31.position.set(pX(u.x) - Math.sin(u.a) * .32, pY(u.x, u.y, u.mz || 0) + .02, pZ(u.y) - Math.cos(u.a) * .32);
+        u.est31.rotation.y = PI / 2 - (V3.a || 0) + Math.sin((ns.t || 0) * 3) * .25;
+      }
+    } else {
+      const hz = u.m ? 118 : 80;
+      cx.save();
+      cx.translate(u.x, u.y - hz - 10);
+      cx.fillStyle = '#62241e';
+      cx.fillRect(-5, -28, 10, 28);
+      cx.fillStyle = '#c9483f';
+      cx.fillRect(-15, -32, 30, 4);
+      cx.restore();
+    }
+  } catch (e) {}
 }
 
 function estadoFuego31(x, y) {
@@ -273,6 +306,7 @@ function ola31(id) {
       u.arm += 4;
       B.ns.cap = u;
       letra(u, '¡El Cabeza!', '#ffb37a');
+      aviso('¡El Cabeza de la Balanza clama: «' + (GRITO.balanza && GRITO.balanza[0] ? GRITO.balanza[0] : '¡Todo se cobra!') + '»');
     }
   }
 }
