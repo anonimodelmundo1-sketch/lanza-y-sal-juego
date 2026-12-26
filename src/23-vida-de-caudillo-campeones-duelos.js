@@ -182,6 +182,24 @@ function pintaAviso08(c,m,k){
  disc08.visible=aro08.visible=true;
 }
 function apagaAviso08(){if(disc08)disc08.visible=false;if(aro08)aro08.visible=false}
+let barra08=null,barra08hp=0;
+function pintaBarra08(c,s){
+ if(!c)return;
+ if(!barra08){
+  barra08=document.createElement('div');
+  barra08.style.cssText='position:fixed;left:8px;top:8px;z-index:9998;pointer-events:none;width:min(36vw,170px);font-family:Georgia,serif;transition:transform .08s';
+  barra08.innerHTML='<div id="barra08n" style="font-size:11px;color:#ffe2a0;text-shadow:0 1px 2px #000;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">El Cabeza de la Balanza</div><div style="height:9px;background:#1a0d08cc;border:1px solid #e6b450;border-radius:4px;overflow:hidden"><i id="barra08f" style="display:block;height:100%;width:100%;background:#ffb37a;transition:width .15s"></i></div>';
+  document.body.append(barra08);
+  barra08hp=c.hp;
+ }
+ const f=barra08.querySelector('#barra08f'),n=barra08.querySelector('#barra08n');
+ f.style.width=Math.max(0,Math.min(100,c.hp/c.max*100))+'%';
+ f.style.background=s.f2?'#ff6a5a':'#ffb37a';
+ n.textContent='El Cabeza de la Balanza'+(s.f2?' — ¡torbellino!':'');
+ if(c.hp<barra08hp-0.5){barra08.style.transform='translate(3px,1px)';setTimeout(()=>{if(barra08)barra08.style.transform='translate(0,0)'},90)}
+ barra08hp=c.hp;
+}
+function quitaBarra08(){if(barra08){barra08.remove();barra08=null}}
 function centroAro08(c,m){return {x:m.aoe||!m.dash?c.x:(P&&!P.dead?P.x:c.x),y:m.aoe||!m.dash?c.y:(P&&!P.dead?P.y:c.y)}}
 function empiezaCap08(ns){
  creaAviso08();
@@ -236,10 +254,11 @@ function golpea08(c,m){
 }
 function tickCap08(dt){
  const ns=B?.ns;
- if(!ns||ns.id!='capitan'){apagaAviso08();return}
+ if(!ns||ns.id!='capitan'){apagaAviso08();quitaBarra08();return}
  const s=ns.cap08,c=ns.cap;
- if(!s||!c||s.hecho)return;
+ if(!s||!c||s.hecho){quitaBarra08();return}
   if(!c.dead&&c.hp>0){
+   pintaBarra08(c,s);
    if(!s.f2&&c.hp<=c.max*.5){
     s.f2=1;c.dmg*=1.28;c.spd*=1.14;c.reach+=12;c.arm+=2;c.cd=Math.min(c.cd,.2);
     letra(c,'¡Cambio de baile!','#ffcf7a');
@@ -280,7 +299,7 @@ function tickCap08(dt){
    }
   }
  }else if(c.dead){
-  s.hecho=1;apagaAviso08();
+  s.hecho=1;apagaAviso08();quitaBarra08();
   c.tumbado=1;c.x=B.w/2;c.y=B.h/2;
   let n=0;
   for(const u of B.u){
