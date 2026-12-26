@@ -351,3 +351,58 @@ let estrellas29=null;
 function creaEstrellas29(){if(estrellas29&&V3&&V3.esc&&V3.esc.children.indexOf(estrellas29.gr)<0)estrellas29=null;if(estrellas29||!V3||!V3.esc)return estrellas29;try{const q=seeded(2931),N=220,dirs=[],pos=new Float32Array(N*3);for(let i=0;i<N;i++){const y=q(),r=Math.sqrt(Math.max(0,1-y*y)),a=q()*TAU;dirs.push([r*Math.cos(a),y,r*Math.sin(a)]);pos[i*3]=dirs[i][0]*260;pos[i*3+1]=dirs[i][1]*260;pos[i*3+2]=dirs[i][2]*260}const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(pos,3));const mat=new THREE.PointsMaterial({color:0xfff6e0,size:.85,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:false});const pts=new THREE.Points(ge,mat);pts.frustumCulled=false;const gr=new THREE.Group();gr.frustumCulled=false;gr.add(pts);V3.esc.add(gr);estrellas29={gr,pts,ge,pos,dirs,mat,ult:0};return estrellas29}catch(e){estrellas29=null;return null}}
 function estrellasTick29(){const b=creaEstrellas29();if(!b||!V3||!V3.cam)return;const no=V3.u&&V3.u.uNoc?V3.u.uNoc.value:0;const vis=no>.5?cl((no-.5)/.22,0,1):0;b.gr.visible=vis>.01;if(!b.gr.visible){b.mat.opacity=0;return}const cam=V3.cam.position,R=260;for(let i=0;i<b.dirs.length;i++){const d=b.dirs[i];b.pos[i*3]=cam.x+d[0]*R;b.pos[i*3+1]=cam.y+d[1]*R;b.pos[i*3+2]=cam.z+d[2]*R}b.ge.attributes.position.needsUpdate=true;b.mat.opacity=Math.min(.85,vis*.85)*(.82+.18*Math.abs(Math.sin(performance.now()*.0013)))}
 if(typeof pinta3D==='function'&&!pinta3D.p29s){const vp=pinta3D;const w=function(){estrellasTick29();return vp.apply(this,arguments)};w.p29s=1;pinta3D=w}
+
+/* haces de luz del sol bajo al alba y al ocaso (agente 29) */
+let rayos29=null;
+function creaRayos29(){
+  if(rayos29&&V3&&V3.esc&&V3.esc.children.indexOf(rayos29.gr)<0)rayos29=null;
+  if(rayos29||!V3||!V3.esc)return rayos29;
+  try{
+    const cv=mkc(64,256),x=cv.getContext('2d');
+    const gh=x.createLinearGradient(0,0,64,0);
+    gh.addColorStop(0,'rgba(255,220,150,0)');
+    gh.addColorStop(.3,'rgba(255,228,168,.55)');
+    gh.addColorStop(.5,'rgba(255,246,214,1)');
+    gh.addColorStop(.7,'rgba(255,228,168,.55)');
+    gh.addColorStop(1,'rgba(255,220,150,0)');
+    x.fillStyle=gh;x.fillRect(0,0,64,256);
+    x.globalCompositeOperation='destination-in';
+    const gv=x.createLinearGradient(0,256,0,0);
+    gv.addColorStop(0,'rgba(255,255,255,.95)');
+    gv.addColorStop(.45,'rgba(255,255,255,.5)');
+    gv.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=gv;x.fillRect(0,0,64,256);
+    const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+    const m=new THREE.SpriteMaterial({map:tx,transparent:true,opacity:0,depthWrite:false,depthTest:true,blending:THREE.AdditiveBlending,color:0xffe6b0});
+    const s=[];
+    for(let i=0;i<9;i++){const q=new THREE.Sprite(m.clone());q.visible=false;q.scale.set(34,190,1);s.push({s:q,off:(i-4)*17+(i%2?4:-4),w:.8+.4*((i*7)%5)/5,h:.75+.5*((i*3)%4)/4,ph:i*1.7});}
+    const gr=new THREE.Group();gr.frustumCulled=false;for(const a of s)gr.add(a.s);
+    V3.esc.add(gr);
+    rayos29={gr,s,ult:0,dir:new THREE.Vector3(1,0,0),perp:new THREE.Vector3(0,0,1)};
+  }catch(e){rayos29=null}
+  return rayos29;
+}
+function rayosTick29(){
+  const b=creaRayos29();if(!b||!V3||!V3.cam)return;
+  const no=V3.u&&V3.u.uNoc?V3.u.uNoc.value:0;
+  const vis=cl((no-.06)/.22,0,1)*cl((.62-no)/.24,0,1);
+  if(vis<=.01){b.gr.visible=false;return}
+  const cam=V3.cam.position,L=V3.L;
+  b.gr.visible=true;
+  let dx=L&&L.dir?L.dir.x:1,dz=L&&L.dir?L.dir.z:.2;
+  const dl=Math.hypot(dx,dz)||1;dx/=dl;dz/=dl;
+  b.dir.set(dx,0,dz);b.perp.set(-dz,0,dx);
+  const t=performance.now()*.001;
+  for(const a of b.s){
+    const s1=Math.sin(t*.35+a.ph),o=a.off+s1*3;
+    a.s.position.set(cam.x+dx*185-b.perp.x*o,cam.y+78+a.h*26,cam.z+dz*185-b.perp.z*o);
+    a.s.rotation=-dx*.45+o*.006+s1*.02;
+    a.s.scale.set(34*a.w,190*a.h*(.94+.06*Math.sin(t*.8+a.ph)),1);
+    a.s.material.opacity=vis*(.2+.16*Math.sin(t*.6+a.ph*.7))*(.8+.2*s1);
+  }
+}
+if(typeof pinta3D==='function'&&!pinta3D.p29r){
+  const vp=pinta3D;
+  const w=function(){rayosTick29();return vp.apply(this,arguments)};
+  w.p29r=1;pinta3D=w;
+}

@@ -26,6 +26,10 @@
 
 - [x] Al amanecer, una banda dorada y rosa se enciende en el horizonte este.
 
+## Encargos nuevos 3
+- [x] Al alba y al ocaso, haces de luz dorados salen del sol bajo y se abren en abanico por el cielo, temblando y apagándose cuando el sol sube o se pone del todo.
+- [ ] Cuando hay tormenta, la lluvia llega torcida por rachas de viento y el cielo se cierra con nubarrones oscuros que pasan por encima de la batalla.
+
 ## Notas
 - Banda dorada y rosa en el horizonte este: `creaBanda29` y `bandaTick29` (sexavo envoltorio de `pinta3D`) con un sprite 512x128 que se enciende entre las horas 5.72 y 6.05 y se apaga al cerrarse el alba, con temblor lento.
 - Ajustada la paleta de `luz()` y la sombra solar (más dorada al alba/ocaso, sombras más largas con sol bajo y noches azuladas pero visibles).
@@ -41,3 +45,4 @@
 - `estrellasTick29` y quinto envoltorio de `pinta3D` en `10-terreno-...js`: 220 estrellas fijas en el hemisferio superior que siguen a la cámara, titilan y se apagan al amanecer.
 - Comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN (menú, noche de los pozos cinco actos, campaña, paneles, guardado).
 - Banda dorada y rosa: añadida su posición al este de la cámara y leve respiración de tamaño en `bandaTick29`; comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.
+- Haces de luz al alba y al ocaso: `creaRayos29` y `rayosTick29` (envoltorio de `pinta3D`) despliegan nueve haces aditivos dorados en abanico hacia la dirección del sol bajo, con temblor y parpadeo, visibles solo cuando `uNoc` está entre el ocaso y el alba; comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.

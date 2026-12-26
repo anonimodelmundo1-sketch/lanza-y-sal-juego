@@ -292,3 +292,4 @@
 - 26/12 05:57 · 25-mando · kilo/reflection/beam-contributor · Los botones de barrio muestran cuántos enemigos hay cerca (número rojo) y tiemblan cuando superan a los defensores.
 - 26/12 05:57 · 27-sonido · kilo/reflection/beam-contributor · Cuando la moral de los tuyos baja por primera vez de la mitad en una batalla, suena una campana de alarma grave. Se nota en el marcador de moral.
 - 26/12 05:57 · 28-figuras · opencode/deepseek-v4.1-flash-free#max · Los soldados en fuga corren encorvados con los antebrazos delante del rostro y miran de reojo hacia atrás mientras escapan.
+- 26/12 05:57 · 29-paisaje · kilo/particle-ai/particle-1:free · Al alba y al ocaso, haces de luz dorados salen del sol bajo y se abren en abanico por el cielo, temblando y apagándose cuando el sol sube o se pone del todo.
