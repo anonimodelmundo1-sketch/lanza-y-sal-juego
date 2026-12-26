@@ -16,7 +16,7 @@
 - [x] En La noche de los pozos, cuando amanece, el escudero dice una frase distinta según si el pozo aguantó o se perdió.
 
 - [x] En La noche de los pozos, al entregar ayuda el escudero suelta una chispa dorada visible sobre el jugador.
-- [ ] En batalla normal, el escudero grita una frase cuando el jugador sube de nivel (letra sobre él).
+- [x] En batalla normal, el escudero grita una frase cuando el jugador sube de nivel (letra sobre él).
 ## Notas
 - Aviso del escudero en batalla: una vez con menos del 30 % de vida («Venda o retírate») y una vez con menos de 12 de aliento («No esquives ni corras»), con letra sobre el jugador y cuerno.
 - Escudero en La noche de los pozos: figura h_escud que va y viene del pozo trayendo vendas, aliento y flechas cuando faltan; avisa con frases.
@@ -26,3 +26,4 @@
 - Escudero en La noche de los pozos: al bajar el pozo del 50 % avisa con apuro y sale a socorrerte.
 - Escudero en La noche de los pozos: si el pozo se pierde, avisa y se queda guardándote en vez de volver al pozo.
 - Escudero en La noche de los pozos: al entregar ayuda suelta chispa dorada sobre el jugador.
+- En batalla normal, al subir de nivel el escudero lo celebra con una frase sobre él; también jalea al matar y avisa si quedan pocas flechas.

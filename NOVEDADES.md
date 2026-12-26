@@ -250,3 +250,4 @@
 - 26/12 04:25 · 09-dotes · kilo/nvidia/nemotron-3.5-lightning:free · En la forja, el poder del arma sube en verde también con el nombre del temple, y avisa en rojo si falta hierro o doblas.
 - 26/12 04:25 · 10-nemesis · kilo/reflection/beam-contributor · Si una némesis creada en la noche de los pozos vuelve a aparecer, su rótulo de batalla recuerda "De la noche de los pozos".
 - 26/12 04:25 · 12-objetivos · kilo/particle-ai/particle-1:free · Cuando cae un jefe enemigo con nombre, aparece una cruz dorada donde cayó y su nombre queda en la crónica del resultado.
+- 26/12 04:25 · 13-escudero · kilo/stealth/glyph-cluster · En batalla normal, el escudero grita una frase cuando el jugador sube de nivel (letra sobre él).

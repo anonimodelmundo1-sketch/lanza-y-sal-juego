@@ -53,7 +53,7 @@ function regEsc(q){const e=escE(q),c=q.cab?1:0,v=q.via,u={hp:72+e*17+c*25,dmg:15
  Object.assign(CO.escud,{n:q.n,a:c?'el Leal':q.mu?'la Chica':'el Chico',rol:c?'Caballero de tu casa':ESCT[e],u});for(const k in T.h_escud)delete T.h_escud[k];Object.assign(T.h_escud,{n:q.n,hero:1,sal:0},u);if(q.mu&&c)CO.escud.a='la Leal'}
 regEsc({n:'Martinico',ba:0});
 {const v=registra;registra=function(s){v(s);if(s.esc)regEsc(s.esc)}}
-function escAviso(){if(!S?.esc||!B||B.sim||B.o.quick||P.dead)return;if(!B.u.some(u=>u.k=='h_escud'&&!u.dead&&!u.rout))return;const n=S.esc.n;if(!B.esA1&&P.hp<P.max*.3){B.esA1=1;letra(P,`${n}: «¡Estás malherido! Venda o retírate»`,'#ff9d86');snd('cuerno',.35)}else if(!B.esA2&&P.sta<12){B.esA2=1;letra(P,`${n}: «¡Sin aliento! No esquives ni corras»`,'#ffd9b0');snd('cuerno',.3)}}
+function escAviso(){if(!S?.esc||!B||B.sim||B.o.quick||P.dead)return;const u=B.u.find(z=>z.k=='h_escud'&&!z.dead&&!z.rout);if(!u)return;const n=S.esc.n;if(!B.esA1&&P.hp<P.max*.3){B.esA1=1;letra(P,`${n}: «¡Estás malherido! Venda o retírate»`,'#ff9d86');snd('cuerno',.35)}else if(!B.esA2&&P.sta<12){B.esA2=1;letra(P,`${n}: «¡Sin aliento! No esquives ni corras»`,'#ffd9b0');snd('cuerno',.3)}else if(!B.esA3&&S.eq.arco&&P.bow&&P.arr<=2){B.esA3=1;letra(u,`${n}: «¡Pocas flechas, mi señor!»`,'#ffd9b0');snd('cuerno',.25)}}
 function escuT(){if(!B.es0||B.esF||B.sim||P.dead||B.o.quick||!B.u.some(u=>u.k=='h_escud'&&!u.dead&&!u.rout))return;const e=!P.es,a=S.eq.arco&&P.bow&&P.arr<2;if(!e&&!a)return;B.esF=1;if(e){P.es=Object.assign({},B.es0.e);P.A0=B.es0.A;if(!P.hor)P.A=P.A0}if(S.eq.arco)P.arr+=10;letra(P,`${S.esc.n} te trae ${e?'otro escudo':'flechas'}`,'#ffe2a0');snd('madera')}
 {const v=startBattle;startBattle=function(o){const j=S?.jur?.k,me=S&&o.mine[0]?.me&&!o.quick&&!['arena','instruccion'].includes(o.tipo),q=S?.eq,m0=q?.montura,a0=q?.arco;if(me&&j){if(j=='pie')q.montura=null;if(j=='acero')q.arco=null;o=Object.assign({},o,{moral:(o.moral||0)+({frente:12,pobre:9}[j]||0),moralE:(o.moralE||0)-(j=='cuartel'?10:0)})}
  let r;try{r=v(o)}finally{if(me&&j){q.montura=m0;q.arco=a0}}if(B&&P&&!B.i6){B.i6=1;if(P.es)B.es0={e:Object.assign({},P.es),A:P.A0||P.A};if(me&&j=='acero')P.arm+=4}return r}}
@@ -214,3 +214,7 @@ addEventListener('load',()=>{try{alActo((id,ns)=>{
   }
   snd('cuerno',.3);
 })}catch(e){}});
+/* ---------- escudero: grita al subir de nivel en batalla normal ---------- */
+{const v=gainXp;gainXp=function(n){const nv=S?.lvl;v(n);if(nv!=null&&S&&S.lvl>nv&&B&&!B.ns&&!B.sim&&!B.o?.quick&&!P?.dead){const u=B.u.find(z=>z.k=='h_escud'&&!z.dead&&!z.rout);if(u){letra(u,pick([`${u.n}: «¡Mi señor gana renombre!»`,`${u.n}: «¡Subís de nivel, mi señor!»`,`${u.n}: «¡Más recio os veo, señor!»`]),'#ffe2a0');snd('sube',.45)}}}}
+/* ---------- escudero: jalea al jugador cuando mata en batalla normal ---------- */
+{const v=die;die=function(e,from){v(e,from);if(!B||B.ns||B.sim||B.o?.quick||!e?.dead||!from?.pl||P?.dead)return;const u=B.u.find(z=>z.k=='h_escud'&&!z.dead&&!z.rout);if(!u||(u.escJal13||0)>B.t)return;u.escJal13=B.t+6;letra(u,pick([`${u.n}: «¡Bien dado!»`,`${u.n}: «¡Otro al suelo!»`,`${u.n}: «¡Así, mi señor!»`]),'#ffe2a0')}}
