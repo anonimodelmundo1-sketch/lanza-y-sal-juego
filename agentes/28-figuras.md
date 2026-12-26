@@ -18,6 +18,8 @@
 - [x] Al ver huir al enemigo, los tuyos se giran hacia los que se van y los señalan con el arma entre gritos.
 - [x] Los soldados que llevan mucho tiempo quietos se estiran los brazos por encima de la cabeza y bostezan antes de volver a la guardia.
 - [x] Los soldados, al recibir un golpe cercano, se llevan el antebrazo al rostro y dan un paso atrás.
+- [x] Los soldados en fuga corren encorvados con los antebrazos delante del rostro y miran de reojo hacia atrás mientras escapan.
+- [ ] Los soldados que pasan junto a un compañero caído bajan el arma y se persignan un instante antes de seguir.
 
 ## Notas
 - Soldados quietos: respiro, cambio de peso y mirada alrededor, cada uno a su ritmo (r.se).
@@ -31,3 +33,4 @@
 - Huida enemiga: al ver un enemigo en fuga cerca (r.o28), los tuyos giran el cuerpo hacia él (r.ya28), extienden el arma y el puño (r.fu28) y sueltan gritos con burla en bocadillo.
 - Estiramiento en reposo: tras varios segundos quieto (r.idle28), el soldado sube los brazos por encima de la cabeza y echa la cabeza atrás (str28), para luego volver a la guardia.
 - Golpe cercano: al recibir un impacto cuerpo a cuerpo (e.fl28 desde dmgTo), el soldado sube el antebrazo al rostro, tuerce la cabeza, inclina el cuerpo atrás y arrastra un pie hacia atrás (r.fl28).
+- Huida propia: al perder la moral y huir (r.u28.rout), el soldado se encorva (r.hu28), protege el rostro con ambos antebrazos y gira la cabeza de reojo hacia atrás.
