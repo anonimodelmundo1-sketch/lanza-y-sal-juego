@@ -17,7 +17,7 @@
 - [x] El fanfarrón de la plaza: en las ciudades, un matón local te reta delante del público; si lo vences a solas sale un cartel de hombros y fama, y si caes te despluma.
 - [x] Duelo del Cabeza: los tres golpes llevan su nombre sobre el aro y, al cambiar a torbellino, sus hombres golpean el suelo con las teas al ritmo.
 - [x] Cuando el duelo del capitán empieza y se cierra el corro, cada hombre de la Balanza lanza un aviso sobre su cabeza y el Cabeza espera en el centro; si el jugador lo tumba a solas, un letrero lo nombra tendido en el corro y los suyos se quedan de rodillas hasta el alba.
-- [ ] Si el jugador tumba al Cabeza a solas, al amanecer sale un cartel que dice que El Cruce lo lleva en hombros y los suyos depositan las armas.
+- [x] Si el jugador tumba al Cabeza a solas, al amanecer sale un cartel que dice que El Cruce lo lleva en hombros y los suyos depositan las armas.
 
 ## Notas
 - El reto a duelo abre una ficha del rival con su retrato, su estilo de pelea y un consejo concreto antes de desenvainar.
@@ -31,3 +31,4 @@
 - En cada ciudad, un fanfarrón con nombre propio reta delante del público: si lo vences a solas sale cartel de «¡A hombros por la plaza!» (+4 de fama) o «¡Venciste al fanfarrón!» (+2) y 25 doblas; si caes, te despluma y te deja medio molido.
 - En el duelo del Cabeza, al avisar cada golpe aparece su nombre sobre el aro (`¡La Balanza cae!`/`¡Quita de en medio!`/`¡Que nadie se acerque!`) y al cambiar a torbellino sus hombres marcan tres «¡Thum!» con golpe de tierra y sacudida.
 - En el corro del capitán, los hombres de la Balanza gritan su aviso al cerrarse el círculo y, al caer el Cabeza, un letrero lo nombra tendido en el centro (`src/23-vida-de-caudillo-campeones-duelos.js`).
+- Si el jugador tumba al Cabeza a solas, al llegar el acto `amanece` sale el cartel «El Cruce te lleva en hombros» con la Balanza depositando las armas; además, los gritos del corro ya no fallan si la batalla acaba antes (`comprobar.sh` en BIEN).

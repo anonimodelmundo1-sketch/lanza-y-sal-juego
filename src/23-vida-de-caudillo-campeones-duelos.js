@@ -199,7 +199,7 @@ function empiezaCap08(ns){
   u.a=Math.atan2(cy-u.y,cx-u.x);
   u.stun=999;u.st='idle';u.tg=null;
   u.dmg08=u.dmg;u.dmg=0;u.corro08=1;
-   setTimeout(()=>{if(!u.dead)letra(u,pick(GRITO08),'#f7c766')},i*350);
+   setTimeout(()=>{if(!u.dead&&typeof B!=='undefined'&&B)letra(u,pick(GRITO08),'#f7c766')},i*350);
   });
  ns.cap08={cd:1.8,move:-1,cast:0,f2:0,hecho:0};
  cartel('El Cabeza te reta','Los suyos abren un corro. Tú y él, a solas.');
@@ -307,7 +307,7 @@ function tickCap08(dt){
   tickCap08(dt);
  };
 }
-addEventListener('load',()=>alActo((id,ns)=>{if(id=='capitan')empiezaCap08(ns)}));
+addEventListener('load',()=>alActo((id,ns)=>{if(id=='capitan')empiezaCap08(ns);else if(id=='amanece'&&ns?.cap08?.hecho)cartel('El Cruce te lleva en hombros','La Balanza deposita las armas: El Cabeza yace en el corro y su gente se rinde.');}));
 
 /* ---------- antes de cada ronda del torneo: el rival, su estilo y la paga ---------- */
 const ESTTOR08={infante:'Lanza y escudo: aguanta su primera embestida y contesta.',guardia:'Lancero en formación: no le entres de frente, rodéalo.',espadachin:'Espada y escudo: espera su amago y respóndele al abrir la guarda.',hombrearmas:'Coraza y maza: cánsale el brazo y busca la corva.',mandoblero:'Montante que siega en arco: entra por el costado mientras carga.',doncella:'Danza y escudo: escurridiza como anguila; pisa firme y espera a que se canse.',veterano:'Veterano curtido: amaga, cámbiale de lado y castiga su paso atrás.',t_campeon:'El campeón de la plaza: espada y adarga, de esgrima paciente; no corras y respóndele cuando abra la guarda.'};
