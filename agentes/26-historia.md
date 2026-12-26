@@ -21,7 +21,7 @@
 - [x] El manantial del amanecer: tras la guardia del brocal (cap.9, El Cruce, una vez), un mozo enseña el manantial que descubrió la noche bajo las vigas caídas; se elige cavar un pozo nuevo (+fama y pueblo), alzar una cruz de piedra por los caídos (+fama y reinos) o fletar odres a Pozo Hondo (40 doblas), y queda en `S.hist.manantial26` y en el epílogo.
 - [x] La campana del capítulo: tras el manantial, al volver a El Cruce suena una campana nueva fundida con el metal de la noche; se elige tocar a rebato, a fiesta o guardarla callada y se recuerda en el epílogo.
 - [x] La espada del capítulo: tras la campana (cap.9, El Cruce, una vez) sale `escenaEspada26`; el herrero forja con el hierro de la noche: templar la hoja para el capitán (arma mejor y fama), bendecirla en el brocal (+fama y reinos) o forjar rejas de arado (+fama y libre); queda en `S.hist.espada26` y `espadaEco26` en el epílogo.
-- [ ] La canción del brocal: tras la espada (cap.9, El Cruce, una vez) unos niños cantan la noche junto al pozo; se elige enseñarles los nombres de los caídos (+fama y libre), darles pan por 15 doblas (+fama y reinos) o mandarlos a dormir (+libre); queda en `S.hist.cancion26` y `cancionEco26` en el epílogo.
+- [x] La canción del brocal: tras la espada (cap.9, El Cruce, una vez) unos niños cantan la noche junto al pozo; se elige enseñarles los nombres de los caídos (+fama y libre), darles pan por 15 doblas (+fama y reinos) o mandarlos a dormir (+libre); queda en `S.hist.cancion26` y `cancionEco26` en el epílogo.
 
 - La espada del capítulo: tras la campana (cap.9, El Cruce, una vez) sale `escenaEspada26`; templar/bendecir/rejas queda en `S.hist.espada26` y `espadaEco26` se suma al epílogo.
 - Espada del capítulo: el herrero Blasco forja con el hierro de la noche; templar la hoja (espadón si la tuya es peor, +6 fama), bendecirla en el brocal (+8 fama, +3 reinos) o rejas de arado (+3 fama, +10 libre), guardado en `S.hist.espada26`; `espadaEco26` en `dichoUlpiano`.
@@ -39,3 +39,6 @@
 - Noche de los pozos: amanecer distinto según `S.hist.noche` (todo salvado, barrio perdido, pozo envenenado); cada caso ofrece decisión guardada en `S.hist.nocheDec`, que se recuerda con Rosendo, en los refuerzos de Faro Seco y en Ulpiano y el epílogo.
 - Cap.2: en Pozo Hondo, Edelmira y Nuño se contradicen sobre el agua; el jugador elige a quién creer (o buscar pruebas), queda en `S.hist.pozoDec` y luego decide pagar o prometer; de ahí sale la pista de Las Eras y el cap.3.
 - Cap.3: al tocar la caravana negra (jefe El Aforador) se elige vencer (batalla con él), seguir a Las Eras (cosa su libro) o comprarla (180 doblas); queda en `S.hist.negra` y se recuerda con Rosendo, Ulpiano y en el epílogo.
+
+## Notas
+- Canción del brocal: escena `escenaCancion26` tras la espada (cap.9, El Cruce, una vez); nombres (+7 fama, +8 libre), pan por 15 doblas (+5 fama, +3 reinos) o a dormir (+6 libre), queda en `S.hist.cancion26` y `cancionEco26` en el epílogo.

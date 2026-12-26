@@ -454,3 +454,19 @@ addEventListener('load',()=>{
   const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.campana26&&!h.espada26){escenaEspada26();return true}return false};
   const d=dichoUlpiano;dichoUlpiano=function(){const t=espadaEco26();return d()+(t?' '+t:'')};
 });
+
+/* ---------- La canción del brocal (capítulo 9, tras la espada) ---------- */
+const cancionEco26=()=>({nombres:'Junto al brocal de El Cruce los niños cantan la noche nombrando a cada caído, y el pozo responde como un eco.',pan:'Los niños del brocal cantan la noche con la boca llena: el pan que les dio el capitán les compró una canción más larga.',dormir:'Los niños de El Cruce duermen la noche bajo techo; su canción queda para cuando sean mayores.'}[S?.hist?.cancion26]||'');
+function escenaCancion26(){
+  const h=S.hist,nino={n:'Los niños del brocal',r:()=>({s:24,h:0,piel:1,barba:'#3a2a1a',F:FF('libre')})};
+  const elige=(k,txt,fn)=>{h.cancion26=k;if(fn)fn();save();log('La canción del brocal: '+txt);habla(nino,[txt],[['Seguir camino',closeP]])};
+  habla(nino,['Capitán, capitán, sabemos una canción de la noche de los pozos.','La cantamos junto al brocal, pero no sabemos todos los nombres. ¿Nos los enseñáis, o nos dais pan, o nos mandáis a la cama?'],[
+    ['Enseñarles los nombres de los caídos',()=>elige('nombres','Los niños repiten cada nombre despacio, y lo cantan al brocal hasta que la piedra parece guardarlos. El pueblo deja de llorar por ellos y empieza a cantarlos.',()=>{S.fama+=7;S.rel.libre=Math.min(100,(S.rel.libre||0)+8)})],
+    ['Darles pan claro por 15 doblas',()=>elige('pan','Quince doblas pasan al panadero y una hogaza entera a cada niño. Cantan la noche con la boca llena, y las cocinas de los reinos se acuerdan de tu nombre.',()=>{S.coin=Math.max(0,S.coin-15);S.fama+=5;for(const f of NAC)S.rel[f]=Math.min(100,(S.rel[f]||0)+3)}),()=>S.coin<15],
+    ['Mandarlos a dormir',()=>elige('dormir','«A la cama, que mañana hay que acarrear agua.» Los niños se van riñendo y riendo. El brocal queda en silencio, y ellos duermen a pierna suelta.',()=>{S.rel.libre=Math.min(100,(S.rel.libre||0)+6)})]
+  ]);
+}
+addEventListener('load',()=>{
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.espada26&&!h.cancion26){escenaCancion26();return true}return false};
+  const d=dichoUlpiano;dichoUlpiano=function(){const t=cancionEco26();return d()+(t?' '+t:'')};
+});
