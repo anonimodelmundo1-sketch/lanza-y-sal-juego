@@ -120,6 +120,8 @@ Object.assign(X,{toque(v){toque(v)},ardid(){pArdid()},ardeS(k){if(S.coin<ARD[k][
  vtS(i){S.sg=+i;snd('sube');pComp()},vtL(i){const w=vets().find(q=>q.id==i),c=40+w.ba*10;if(S.coin<c)return;S.coin-=c;quita(S.army,w.k);S.vt=S.vt.filter(q=>q!=w);if(S.sg==w.id)S.sg=0;honra(4);S.fama+=2;log(`${w.n} se queda con una huerta y tres gallinas. Cuenta que sirvió contigo`);save();pComp()},cron(){pCron()},crG(i){vaCron(+i)}});
 /* ---------- la noche de los pozos: salvar a los vecinos ---------- */
 let vec12 = [];
+try{SFX.tintin12=v=>{for(const[f,w,d]of[[1568,0,.22],[2093,.07,.26],[2637,.14,.3]])tone(f,d,.05*v,'triangle',f*1.01,w,.03)}}catch(e){}
+function son12(k,v){try{if(typeof snd==='function')snd(k,v)}catch(e){}}
 function flashPozo12(x,y){
   const d=document.createElement('div');
   d.style.cssText=`position:fixed;left:${x}px;top:${y-34}px;transform:translate(-50%,-50%);pointer-events:none;z-index:50;color:#ffd76a;font:700 13px sans-serif;text-shadow:0 0 7px #000;white-space:nowrap`;
@@ -181,6 +183,11 @@ function tickVec12(dt) {
     if (hyp(px - u.x, py - u.y) < 58) {
       ns.salvados = (ns.salvados || 0) + 1;
       B.mor[0] = Math.min(100, B.mor[0] + 4);
+      let sx = innerWidth / 2, sy = 90;
+      try { if (typeof proy === 'function' && typeof pX === 'function') { const q = proy(pX(px), pY(px, py, 1.1), pZ(py)); if (q) { sx = q[0]; sy = q[1]; } } } catch (e) {}
+      try { flashPozo12(sx, sy); } catch (e) {}
+      son12('tintin12', .6);
+      if (ns.salvados >= 8) son12('clamor', .8);
       aviso(`Vecino a salvo en el pozo (${ns.salvados}/8). Sube la moral`);
       B.u = B.u.filter(q => q !== u);
       vec12.splice(i, 1);

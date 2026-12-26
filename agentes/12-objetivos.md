@@ -18,7 +18,7 @@
 - [x] Cuando cae un jefe enemigo con nombre, aparece una cruz dorada donde cayó y su nombre queda en la crónica del resultado.
 - [x] Cuando un vecino llega al pozo en el acto `barrios`, el brocal del pozo destella dorado un instante y sale un '+1' dorado sobre él; al salvar los ocho, el marcador de arriba pone '¡Pozo a salvo!' en dorado.
 - [x] Cuando el objetivo está a punto de cumplirse, el marcador pequeño de arriba suena un toque corto de cuerno además de parpadear en dorado.
-- [ ] Al salvar a un vecino en el acto `barrios`, el brocal del pozo destella dorado, suena un tintín y sale '+1'; al salvar a los ocho, suena clamor.
+- [x] Al salvar a un vecino en el acto `barrios`, el brocal del pozo destella dorado, suena un tintín y sale '+1'; al salvar a los ocho, suena clamor.
 
 ## Notas
 - 12: el objetivo sale en un cartel grande 5 s al empezar y queda bajo la barra de tropas con barra de progreso, valor y segundos/vida.
@@ -31,3 +31,4 @@
 - 12: al caer un jefe enemigo con nombre queda una cruz dorada en el suelo (3D/2D) y su nombre sale en dorado en la crónica del resultado (jefCro12).
 - 12: destello dorado '+1' sobre el brocal del pozo al salvar a un vecino y '¡Pozo a salvo!' en dorado en el marcador cuando llegan los ocho (fl12).
 - 12: objetivo casi cumplido: además del parpadeo dorado, suena un toque corto de cuerno (objCerca).
+- 12: al salvar a un vecino destella el brocal en dorado con '+1' (flashPozo12) y suena un tintín (SFX.tintin12); al llegar los ocho suena el clamor.
