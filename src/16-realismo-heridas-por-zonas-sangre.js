@@ -10,6 +10,7 @@ if(z=='b'){snd('quejido',.3);e.stun=Math.max(e.stun,.5);letra(e,'Te hieren en el
 const cojo=u=>1-.4*(u.her?.p||0),flojo=u=>1-.3*(u.her?.b||0),fuelle=u=>u.fat==null?1:.7+.3*Math.min(1,u.fat/42);
 /* cada unidad: sangra, se cansa y recupera el aliento */
 function cuerpoU(u,dt,s){const h=u.her;if(h&&u.pl&&(h.c||0)>0){vinet=Math.max(vinet,(h.c||0)*.6);h.c=Math.max(0,(h.c||0)-dt*.015)}if(h&&h.s>0&&!B.over){u.hp-=h.s*dt;h.s=Math.max(0,h.s-dt*(u.pl?.035:.17));if(B.v3&&!B.sim&&OPT.sangre&&rnd()<dt*h.s*.9)gota(u.x+R(-6,6),u.y+R(-6,6),R(1,2.2));if(u.hp<=0){die(u,h.de);return}}
+ if(h&&u.pl&&h.s>0&&!B.over&&typeof agua==='function'&&agua(u.x|0,u.y|0)){h.s=0;letra(u,'El agua te lava la herida','#bfe6c4');snd('chapo27',.6)}
  if(u.pl){if(u.vend>0){if(u.st!='idle'||u.hold>0||u.blk>0||u.stun>0){u.vend=0;aviso('Sueltas la venda a medio atar')}else if((u.vend-=dt)<=0){u.her.s=0;u.her.p*=.65;u.her.b*=.65;S.ven--;snd('pagina');letra(u,'Herida vendada','#bfe6c4')}}return}
  if(!RH()||u.m)return;const v=s/u.spd,c=1+u.arm*.012+(B.o.clima=='calima'?.2:0)+(B.o.kind=='duna'?.12:0);u.fat=cl((u.fat??100)+dt*(v>.55?-1.05*c:v<.2&&u.st=='idle'?2.1:.25),4,100)}
 /* miedo: lo que cada cual ve a su alrededor pesa tanto como lo que manda el capitán */

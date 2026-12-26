@@ -11,6 +11,8 @@
 - [x] Tras la batalla, contar qué heridas quedan y cómo se curan antes.
 - [x] En la noche de los pozos, los heridos que llegan al pozo se curan de verdad: vuelven a la fila con la lanza y se avisa en pantalla; el resultado cuenta los que volvieron al combate.
 - [x] Herida grave: cuando te hieren de cabeza o de brazo, suena un quejido, la figura se tambalea y un aviso corto dice qué te pasa y que te vendas quedándote quieto.
+- [x] Agua que cura: si entras en un río o vado mientras sangras, se te corta la hemorragia, suena un chapoteo y un letrero dice «El agua te lava la herida», y el HUD deja de mostrar «Sangras».
+- [ ] Heridos de noche: los que se arrastran en «La noche de los pozos» sueltan gotas de sangre en el suelo y gimen cada poco, para verlos en la oscuridad.
 
 ## Notas
 - Acumulo herida de cabeza (her.c) y mantengo visión borrosa en bordes; HUD mH lista cojeas/brazo caído/visión borrosa.
@@ -19,3 +21,5 @@
 - Comprobado RESULTADO BIEN: heridas en combate, fin de batalla y noche de los pozos funcionan; encargos ya marcados [x].
 - Herida grave: implementada efecto quejido, tremor en cabeza/brazo y aviso para vendar quite.
 - Noche de los pozos: al llegar al pozo el herido ya no desaparece, se cura (vida llena, sano) y vuelve a la fila; letra y aviso, y el contador del resultado sube.
+- Comprobado RESULTADO BIEN (herramientas/comprobar.sh): primer encargo verificado — herida se nota en combate según zona (cojera, brazo caído, visión borrosa en bordes) con letrero corto y HUD mH; encargos [x].
+- Agua que cura: en cuerpoU, si el jugador sangra y pisa agua (agua(x,y)), h.s=0, letra «El agua te lava la herida» y chapo27; encargo nuevo [x]. Comprobado RESULTADO BIEN.

@@ -204,3 +204,4 @@
 - 26/12 01:54 · 21-lineas · kilo/particle-ai/particle-1:free · El muro de picas: cuando la infantería enemiga con pica forma en muro, la caballería que carga de frente se clava y rebota con «¡Picas!»; por el flanco, el muro se abre.
 - 26/12 01:54 · 22-motor · kilo/stealth/glyph-cluster · El relevo deja al que baja con una pausa y al que sube entra en formación con su arma; se nota que la fila se repone.
 - 26/12 01:54 · 23-batalla-viva · kilo/nvidia/nemotron-3.5-super-vl:free · Al acabar la batalla en victoria, los soldados alzan las armas y saltan vitoreando entre polvo y clamor.
+- 26/12 01:54 · 24-heridas · kilo/particle-ai/particle-1:free · Agua que cura: si entras en un río o vado mientras sangras, se te corta la hemorragia, suena un chapoteo y un letrero dice «El agua te lava la herida», y el HUD deja de mostrar «Sangras».
