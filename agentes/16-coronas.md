@@ -12,6 +12,7 @@
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note: improved threat messages in `w7Res16` to include troop counts (`src/32-la-guerra-de-las-seis.js:54`).
 
 ## Notas
+- [x] Verificada la primera misión: tres frases sobre cómo se gana al empezar y jugada recomendada en src/32-la-guerra-de-las-seis.js:19-20
 - Resumen tras el turno rival: panel con tomas de tus plazas, ataques rechazados o perdidos, y coronas rivales con ejércitos en tus fronteras (w7Res16 en src/32-la-guerra-de-las-seis.js:50).
 - El resumen cierra con «Tú controlas N plazas. El más fuerte es X con M.» (src/32-la-guerra-de-las-seis.js:57).
 - Primer turno: panel con las tres reglas de victoria y jugada recomendada (calcula el mejor ataque vecino según la fuerza).
@@ -20,6 +21,7 @@
 - Resultado de la noche: muestra medalla (oro/plata/bronce) con barrios en pie, pozo, bajas y tiempo, y guarda el récord si mejora el anterior (src/32-la-guerra-de-las-seis.js, startBattle envuelve o.end).
 - Al empezar la noche con récord previo, aviso con la medalla que hay que batir: medalla, barrios en pie, pozo, bajas y tiempo (rep16 en src/32-la-guerra-de-las-seis.js).
 - La primera noche sin récord previo, aviso de bienvenida: 'Es tu primera noche en El Cruce: aguanta hasta el amanecer.' (rep16 en src/32-la-guerra-de-las-seis.js).
+- Saldo de la estación: el resumen tras los rivales abre con rentas cobradas, soldada pagada y doblas en el arca (w7b16 en w7Tur y w7Res16).
 
 ## Nuevos encargos (qué se verá en pantalla)
 - [x] Tras el turno de los rivales, el panel añade al final una línea con cuántas plazas controlas tú y cuántas lleva el rival más fuerte (w7Res16 en src/32-la-guerra-de-las-seis.js:50).
@@ -31,3 +33,5 @@
 - [x] La primera vez que juegas La noche de los pozos, sale una frase de bienvenida antes de empezar (rep16 en src/32-la-guerra-de-las-seis.js).
 - [x] Al acabar La noche de los pozos y batir el récord previo, el resultado anuncia «¡Récord de la noche batido!» con la medalla y las cuentas del anterior (linea 99 de src/32-la-guerra-de-las-seis.js); si no se bate, sigue mostrando el récord antiguo.
 - [x] Al acabar La noche de los pozos y batir el récord previo, el resultado anuncia '¡Récord de la noche batido!' (src/32-la-guerra-de-las-seis.js).
+- [x] Al terminar la estación, el resumen abre con el saldo: lo cobrado de rentas, lo que se lleva la soldada y lo que queda en el arca.
+- [ ] En la Crónica, cada tregua firmada apunta con qué corona y hasta qué estación dura.
