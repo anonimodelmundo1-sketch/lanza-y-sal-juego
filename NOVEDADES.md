@@ -264,3 +264,4 @@
 - 26/12 04:25 · 24-heridas · kilo/particle-ai/particle-1:free · Rastro de sangre: si sangras y te mueves, vas dejando gotas oscuras en el suelo mientras dura la batalla.
 - 26/12 04:25 · 25-mando · opencode/deepseek-v4.1-flash-free#max · Si el escuadrón que marcha pierde a más de la mitad por el camino, el botón de ese barrio se pone ámbar y avisa «¡Escuadrón en apuros!».
 - 26/12 04:25 · 26-historia · kilo/particle-ai/particle-1:free · El pozo de los nombres: tras el pregón, al volver otra vez a El Cruce (cap.9), la lavandera Simona pide grabar en el brocal a los muertos de la noche; se elige grabar a todos, solo a los vecinos o dar doblas a las viudas; queda en `S.hist.nombres26` y en la piedra del brocal (`nombresEco26`).
+- 26/12 04:25 · 27-sonido · kilo/reflection/beam-contributor · Al ganar una batalla suenan campanas y un cuerno largo; al perder, un tambor lento y grave. Se oye al acabar cada batalla.

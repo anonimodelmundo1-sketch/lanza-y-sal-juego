@@ -169,6 +169,11 @@ function tambor27(){if(!AC||!OPT.son)return;let t=0;for(let i=0;i<6;i++){const w
 function pajaros27(){if(!AC||!OPT.son)return;for(let i=0;i<3;i++){const f=R(1900,3000),w=i*.18;tone(f,R(.06,.12),.035,'sine',f*R(1.2,1.4),w)}}
 function trueno27(){if(!AC||!OPT.son)return;tone(38,.9,.22,'sine',26,0,.05);hiss(.6,.18,180,0,.7);hiss(.25,.08,900,.15,1.4)}
 addEventListener('load',()=>{if(typeof alActo!='function')return;alActo((id,ns)=>{if(!ns)return;const acts=['antorchas','muro','barrios','capitan','amanece'];const ix=acts.indexOf(id);if(ix>=0)nsTension27=ix/4;if(id=='antorchas'&&!ns._bell27){ns._bell27=1;campana27()}if(id=='muro'||id=='barrios'||id=='capitan'){if(!ns['_tambor'+id]){ns['_tambor'+id]=1;tambor27()}if(!ns['_trueno'+id]){ns['_trueno'+id]=1;trueno27()}}if(id=='amanece'&&!ns._bird27){ns._bird27=1;pajaros27()}amanece27=(id=='amanece')})})
+/* victoria o derrota sonora al acabar una batalla (agente 27) */
+function victoria27(){if(!AC||!OPT.son)return;campana27();setTimeout(()=>{try{SFX.cuerno?.(.7)}catch(_){}},110);setTimeout(()=>{try{SFX.sube?.(.55)}catch(_){}},260)}
+function derrota27(){if(!AC||!OPT.son)return;hiss(.9,.28,120,0,.8);for(let i=0;i<4;i++){const w=i*.34;tone(48-i*4,.42,.16,'sine',34,w,.05)}}
+addEventListener('load',()=>{if(typeof endBattle!='function'||endBattle.v27)return;const v=endBattle;const w=function(win,fl){const r=v(win,fl);try{if(win)victoria27();else derrota27()}catch(_){}return r};w.v27=27;endBattle=w})
+setTimeout(()=>{if(typeof endBattle!='function'||endBattle.v27)return;const v=endBattle;const w=function(win,fl){const r=v(win,fl);try{if(win)victoria27();else derrota27()}catch(_){}return r};w.v27=27;endBattle=w},900)
 
 /* impactos: escudo, malla o carne según el blanco; flecha que pasa cerca */
 function instalaSon27(){

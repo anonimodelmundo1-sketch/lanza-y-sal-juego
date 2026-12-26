@@ -13,10 +13,12 @@
 - [x] Un chapoteo suave cuando una flecha cae al agua.
 - [x] Trueno lejano que retumba al cambiar de acto en la noche.
 - [x] Pasos de marcha sincronizados cuando la línea avanza.
+- [x] Al ganar una batalla suenan campanas y un cuerno largo; al perder, un tambor lento y grave. Se oye al acabar cada batalla.
+- [ ] Cuando la moral de los tuyos baja por primera vez de la mitad en una batalla, suena una campana de alarma grave. Se nota en el marcador de moral.
 
 ## Notas
 - Misión hecha: campana, tambores, tensión por acto y pájaros al amanecer en src/02.
 - Música: sube al chocar las líneas y baja al ganar o perder, sin cortes, envolviendo `music` y modulando la energía con el estado de la batalla en src/02.
 - Golpes: snd distingue escudo/malla/carne envolviendo `dmgTo` y silba una flecha que pasa cerca del jugador en src/02.
 - Trueno: suena trueno27 al cambiar de acto (muro, barrios, capitan) en src/02.
-- Marcha: battleTick detecta infantería avanzando y dispara pasos sincronizados; orden da toque de tambor en src/02.
+- Victoria/derrota: envuelve `endBattle` y dispara victoria27 (campana+cuerno+sube) o derrota27 (tambor grave) en src/02. RESULTADO BIEN.
