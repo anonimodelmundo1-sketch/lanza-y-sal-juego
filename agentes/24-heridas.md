@@ -13,6 +13,8 @@
 - [x] Herida grave: cuando te hieren de cabeza o de brazo, suena un quejido, la figura se tambalea y un aviso corto dice qué te pasa y que te vendas quedándote quieto.
 - [x] Agua que cura: si entras en un río o vado mientras sangras, se te corta la hemorragia, suena un chapoteo y un letrero dice «El agua te lava la herida», y el HUD deja de mostrar «Sangras».
 - [x] Heridos de noche: los que se arrastran en «La noche de los pozos» sueltan gotas de sangre en el suelo y gimen cada poco, para verlos en la oscuridad.
+- [x] Rastro de sangre: si sangras y te mueves, vas dejando gotas oscuras en el suelo mientras dura la batalla.
+- [ ] Costado herido: un golpe en el costado suena quejido, sacude la pantalla y avisa «Costado abierto: sangras».
 
 ## Notas
 - Acumulo herida de cabeza (her.c) y mantengo visión borrosa en bordes; HUD mH lista cojeas/brazo caído/visión borrosa.
@@ -24,3 +26,5 @@
 - Noche de los pozos: al llegar al pozo el herido ya no desaparece, se cura (vida llena, sano) y vuelve a la fila; letra y aviso, y el contador del resultado sube.
 - Comprobado RESULTADO BIEN (herramientas/comprobar.sh): heridos de noche — los que se arrastran en la noche de los pozos gimen (quejido) y echan gotas de sangre en el suelo (partículas en 3D cerca del jugador) cada poco; RESULTADO BIEN tras el cambio.
 - Agua que cura: en cuerpoU, si el jugador sangra y pisa agua (agua(x,y)), h.s=0, letra «El agua te lava la herida» y chapo27; encargo nuevo [x]. Comprobado RESULTADO BIEN.
+- Rastro de sangre: battleTick envuelto; si el jugador sangra y se mueve suelta una gota 3D oscura en el suelo cada ~0,26 s (rast24). Comprobado RESULTADO BIEN.
+Verificación realizada con `herramientas/comprobar.sh`: RESULTADO BIEN para agente 24 - heridas en combate, fin de batalla y noche de los pozos operativos correctamente.

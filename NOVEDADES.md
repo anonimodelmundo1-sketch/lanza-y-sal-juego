@@ -261,3 +261,4 @@
 - 26/12 04:25 · 21-lineas · kilo/kilo-auto/free · Cuando cae un jefe enemigo, sobre su cuerpo aparece «¡Sin jefe!» y los de alrededor se quedan titubeando un instante; se anuncia «¡El jefe ha caído!»
 - 26/12 04:25 · 22-motor · kilo/kilo-auto/free · Cuando un relevo ocurre cerca del capitán, el mando da un toque de voz y la fila recupera un punto de moral.
 - 26/12 04:25 · 23-batalla-viva · kilo/particle-ai/particle-1:free · La noche de los pozos: cuando el pozo baja de la mitad, suena la campana de alarma, se encienden teas alrededor del brocal y los defensores cercanos alzan las armas con letreros «¡Por el pozo!» y «¡Al brocal!» (en calidad baja, menos letras y menos teas).
+- 26/12 04:25 · 24-heridas · kilo/particle-ai/particle-1:free · Rastro de sangre: si sangras y te mueves, vas dejando gotas oscuras en el suelo mientras dura la batalla.

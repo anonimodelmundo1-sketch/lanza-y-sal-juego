@@ -135,3 +135,21 @@ function ponerShow24(){
     return r;
   };
 }
+/* Rastro de sangre: al sangrar y moverte vas dejando gotas oscuras en el suelo */
+const rast24={t:0};
+{
+  const v = battleTick;
+  battleTick = function(dt){
+    v(dt);
+    if(!B||B.over)return;
+    const p = P;
+    if(!p||p.dead||!(p.her&&p.her.s>0))return;
+    rast24.t -= dt;
+    if(rast24.t>0)return;
+    if(hyp(p.vx,p.vy)<22)return;
+    rast24.t = .26;
+    if(B.v3&&typeof parti==='function'){
+      parti({x:pX(p.x)+R(-.12,.12),y:pY(p.x,p.y,0)+.02,z:pZ(p.y)+R(-.12,.12),vx:0,vy:0,vz:0,t:0,T:R(1.7,2.6),r:R(.05,.1),g:0,gr:0,fu:1,c:[.24,.02,.015],al:.72,ro:rnd()});
+    }
+  };
+}
