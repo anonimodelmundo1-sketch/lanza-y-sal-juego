@@ -281,3 +281,4 @@
 - 26/12 05:57 · 11-siglo · kilo/particle-ai/particle-1:free · Al subir o bajar de rango de honra, un aviso a la vista con el nuevo rango y lo que cambia para la tropa y la iglesia.
 - 26/12 05:57 · 12-objetivos · kilo/kilo-auto/free · Cuando un vecino llega al pozo en el acto `barrios`, el brocal del pozo destella dorado un instante y sale un '+1' dorado sobre él; al salvar los ocho, el marcador de arriba pone '¡Pozo a salvo!' en dorado.
 - 26/12 05:57 · 13-escudero · kilo/reflection/beam-contributor · En batalla normal, al empezar, el escudero se presenta con una frase sobre él y un cuerno corto.
+- 26/12 05:57 · 15-maestros · kilo/stealth/glyph-cluster · Maestría plena visible en batalla: al tener las 8 técnicas el sello se cierra en círculo completo, brilla y late con un halo dorado.

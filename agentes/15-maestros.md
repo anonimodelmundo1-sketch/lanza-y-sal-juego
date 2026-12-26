@@ -15,7 +15,8 @@
 - [x] Parada perfecta visible: si una parada en el último instante te abre hueco, salta un letrero claro («¡Parada maestra!» o «¡Guardia de la torre!» con la técnica), suena campana y recuperas un poco de resuello.
 - [x] El sello de maestría muestra el nombre de la última técnica aprendida junto al contador X/8, para que se sepa cuál se acaba de ganar.
 - [x] Maestría plena: al aprender la octava técnica, el sello se cierra del todo, suena un acorde y aparece el aviso «Maestría plena».
-- [x] El sello de maestría gira despacio en batalla y acelera cuando enlazas golpes, para que se note la cadena.
+- [x] Maestría plena visible en batalla: al tener las 8 técnicas el sello se cierra en círculo completo, brilla y late con un halo dorado.
+- [ ] Al aprender una técnica nueva, el sello lanza un destello dorado y muestra «+Técnica» un instante en batalla.
 
 ## Notas
 - Cada técnica explica al aprenderla (y en «Lo que te han enseñado») cuándo usarla y con qué tecla o botón.
@@ -26,3 +27,4 @@
 - Revancha del maestro (5 técnicas): en plaza de ciudad aparece el reto; victoria en arena da el título «el Maestro» al nombre y la espada única Hoja Maestra (S.est.maesR15, u_maestra15).
 - Sello de maestría: junto a X/8 se muestra la última técnica aprendida (S.ultTec15, src/31).
 - Sello gira: ángulo selloRot15 avanza lento y x6 al enlazar, en el arco del sello (src/31).
+- Maestría plena visible en batalla: con 8/8 el sello dibuja halo dorado pulsante y arco más grueso/brillante; al aprender la octava suena campana+sube+acero y el aviso dice «El sello se cierra.» (src/31).
