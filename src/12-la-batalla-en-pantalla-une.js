@@ -470,3 +470,47 @@ function alzaArmas23(id,ns){
   }
 };}
 addEventListener('load',()=>{try{if(typeof alActo==='function')alActo((id,ns)=>alzaArmas23(id,ns))}catch(e){}});
+
+/* (agent 23 pozo) cuando el pozo baja de la mitad: campana de alarma, teas en el brocal y los defensores alzan las armas */
+let teaA23=0;
+function alarmaPozo23(dt){
+  if(!B||!B.ns||B.sim||B.over||!V3.bat)return;
+  const pz=B.ns.pozo;
+  if(!pz)return;
+  if(pz.perdido||pz.v>=60){B._alarmaP23=0;return}
+  const low=cal23()==='baja',fac=low?.5:1;
+  if(!B._alarmaP23&&pz.v<50){
+    B._alarmaP23=1;
+    try{snd('campana',.5)}catch(e){}
+    try{snd('cuerno',.3)}catch(e){}
+    try{aviso('¡Por el pozo! ¡Al brocal!')}catch(e){}
+    const cerca=[];
+    for(const u of B.u){
+      if(u.dead||u.rout||u.side)continue;
+      if(hyp(u.x-pz.x,u.y-pz.y)>560)continue;
+      cerca.push(u);
+    }
+    const cuantos=Math.min(cerca.length,low?2:4);
+    for(let i=0;i<cuantos;i++){
+      const u=cerca[Math.floor(i*cerca.length/cuantos)];
+      if(!u)continue;
+      u.aren=1.6;u._pz23=1.6;
+      try{letra(u,i%2?'¡Por el pozo!':'¡Al brocal!','#ffe2a0')}catch(e){}
+      try{polvo3(u.x,u.y,low?1:2,.7,1)}catch(e){}
+    }
+    teaA23=0;
+  }
+  if(!B._alarmaP23||!(dt>0))return;
+  const d=Math.min(.12,dt);
+  for(const u of B.u)if(u._pz23>0){u._pz23=Math.max(0,u._pz23-d);if(u._pz23<=0)u.aren=0;}
+  teaA23+=d*(low?5:11)*fac;
+  let guard=0;
+  while(teaA23>=1&&guard<3){
+    teaA23-=1;guard++;
+    const a=rnd()*Math.PI*2,rr=R(1.05,1.45);
+    const X=pX(pz.x)+Math.cos(a)*rr,Z=pZ(pz.y)+Math.sin(a)*rr,Y=pY(pz.x,pz.y)+R(.85,1.25);
+    parti({x:X,y:Y,z:Z,vx:R(-.08,.08),vy:R(.55,.95),vz:R(-.08,.08),t:0,T:R(.28,.5),r:R(.1,.17),g:-.18,fu:1,c:[1,1,1],al:-.78,ro:0});
+    if(rnd()<.3)parti({x:X,y:Y+.2,z:Z,vx:R(-.12,.12),vy:R(.4,.8),vz:R(-.12,.12),t:0,T:R(.9,1.6),r:.14,g:.3,c:[.1,.09,.08],al:.16,ro:rnd()});
+  }
+}
+{const v=battleTick;battleTick=function(dt){v(dt);try{alarmaPozo23(dt)}catch(e){}};}
