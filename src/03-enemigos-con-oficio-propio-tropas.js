@@ -121,3 +121,133 @@ addEventListener('load',()=>{
   const d=die;
   die=function(e,from){const jefe=e.side==1&&!e.dead&&e.k&&T[e.k]&&(T[e.k].con=='mando'||T[e.k].jefe);d(e,from);if(jefe&&!B.sim&&!B.over){for(const o of B.u)if(o.side==1&&!o.dead&&!o.rout&&!o.pl&&o!=e&&hyp(o.x-e.x,o.y-e.y)<320){o.stun=Math.max(o.stun||0,.6);o.st='idle';o.tg=null}letra(e,'¡Sin jefe!','#ffb37a');aviso('¡El jefe enemigo ha caído!');}};
 });
+
+/* Noche de los pozos: cada oleada trae portaestandarte. Si cae, los suyos titubean y otro recoge el pendón */
+function portaDeOleada21(nuevos){
+  const cand=nuevos.filter(u=>u&&u.side==1&&!u.pl&&!u.dead&&u.k!='cabecilla'&&!u.m);
+  if(!cand.length)return null;
+  const rango=k=>k=='sayon'?5:k=='guardia'?4:k=='bandido'?3:k=='quebrantahuesos'?2:1;
+  let best=null,bp=-1;
+  for(const u of cand){const p=rango(u.k)+(u.g=='inf'?.3:0);if(p>bp){bp=p;best=u}}
+  return best;
+}
+addEventListener('load',()=>{
+  if(typeof ola31!='function')return;
+  const v=ola31;
+  ola31=function(id){
+    const ns=B?.ns;
+    if(!ns||!B.u)return v(id);
+    const n0=B.u.length,r=v(id),nuevos=B.u.slice(n0);
+    const gen=(ns.olaGen21=(ns.olaGen21||0)+1);
+    for(const u of nuevos)if(u.side==1)u.oleada21=gen;
+    const p=portaDeOleada21(nuevos);
+    if(p){p.porta21=1;ns.porta21=p;}
+    return r;
+  };
+});
+/* el pendón ondea sobre el portaestandarte en 3D y en 2D */
+function pintaPorta21(){
+  const b=typeof V3!='undefined'&&V3.bat;
+  if(!b||!b.g||!B||!B.ns)return;
+  for(const u of B.u){
+    const on=!!u.porta21&&!u.dead&&!u.rout&&!u.pl;
+    if(!on){if(u.est21){try{b.g.remove(u.est21)}catch(e){}u.est21=null;}continue;}
+    if(!u.est21){
+      try{
+        const g0=new THREE.Group(),O=new Geo(0);
+        OBR.asta(O,lugarT(0,0,0),0,0,0,3.8);
+        g0.add(mallaObra(O),bandera3(0,3.3,0,u.f||'balanza',1.05,0));
+        b.g.add(u.est21=g0);
+      }catch(e){continue;}
+    }
+    const a=PI/2-u.a,c=Math.cos(a),s=Math.sin(a);
+    u.est21.visible=!(u.r3&&u.r3.fi<0);
+    u.est21.position.set(pX(u.x)-s*.34,pY(u.x,u.y,u.mz||0)+.02,pZ(u.y)-c*.34);
+    u.est21.rotation.set(.05,PI/2-(TC.on?TC.a:V3.a),0);
+  }
+}
+{const v=pintaEst;pintaEst=function(){v();try{pintaPorta21()}catch(e){}}}
+addEventListener('load',()=>{
+  if(typeof drawBattle!='function')return;
+  const v=drawBattle;
+  drawBattle=function(dt){
+    const r=v(dt);
+    try{
+      if(!B||B.v3||B.over||!B.ns||typeof cx==='undefined'||!cx)return r;
+      for(const u of B.u){
+        if(!u.porta21||u.dead||u.rout||u.pl)continue;
+        const x=u.x,y=u.y-(u.m?118:80),o=Math.sin((B.t||0)*6+u.id)*2;
+        cx.save();
+        cx.strokeStyle='#3b1c14';cx.lineWidth=2.2;cx.lineCap='round';
+        cx.beginPath();cx.moveTo(x+7,y-32);cx.lineTo(x+7,y+3);cx.stroke();
+        cx.fillStyle='#c9483f';cx.strokeStyle='rgba(28,10,14,.75)';cx.lineWidth=1.2;
+        cx.beginPath();cx.moveTo(x+7,y-32);cx.lineTo(x+27,y-28+o*.4);cx.lineTo(x+23,y-17+o);cx.lineTo(x+7,y-20);cx.closePath();cx.fill();cx.stroke();
+        cx.fillStyle='#f7c766';cx.fillRect(x+12,y-27,2.4,6.5);
+        cx.restore();
+      }
+    }catch(e){}
+    return r;
+  };
+});
+addEventListener('load',()=>{
+  if(typeof die!='function')return;
+  const v=die;
+  die=function(e,from){
+    const era=!!(e&&!e.dead&&e.porta21&&B?.ns&&!B.over);
+    const r=v(e,from);
+    if(!era||!B||B.over)return r;
+    e.porta21=0;
+    if(e.est21){try{if(V3?.bat?.g)V3.bat.g.remove(e.est21)}catch(_){}e.est21=null;}
+    const ola=e.oleada21,R2=460*460;
+    let n=0;
+    for(const o of B.u){
+      if(o===e||o.side!=1||o.dead||o.pl||o.rout)continue;
+      const misma=ola!=null&&o.oleada21===ola;
+      const dx=o.x-e.x,dy=o.y-e.y;
+      if(!misma&&dx*dx+dy*dy>R2)continue;
+      o.stun=Math.max(o.stun||0,.85);
+      o.st='idle';o.tg=null;o.at=null;o.hold=0;o.pend=null;
+      o.vx*=.25;o.vy*=.25;
+      if(!B.sim&&n<2&&misma&&typeof letra=='function'){
+        letra(o,typeof pick=='function'?pick(['¡El pendón!','¿Ahora qué?']):'¡El pendón!','#d7d0c4');n++;
+      }
+    }
+    if(B.mor)B.mor[1]=Math.max(0,(B.mor[1]||0)-4);
+    (B.pend21=B.pend21||[]).push({x:e.x,y:e.y,ola,t:B.t+.85});
+    if(!B.sim&&typeof letra=='function')letra(e,'¡El pendón!','#ffd07a');
+    return r;
+  };
+});
+addEventListener('load',()=>{
+  if(typeof battleTick!='function')return;
+  const v=battleTick;
+  battleTick=function(dt){
+    const b=B;
+    v(dt);
+    if(!B||B!=b||B.over)return;
+    const L=B.pend21;
+    if(!L||!L.length)return;
+    for(let i=L.length-1;i>=0;i--){
+      const p=L[i];
+      if(B.t<p.t)continue;
+      L.splice(i,1);
+      let best=null,bd=1/0;
+      for(const u of B.u){
+        if(u.side!=1||u.dead||u.rout||u.pl||u.porta21)continue;
+        const misma=p.ola!=null&&u.oleada21===p.ola;
+        const d=hyp(u.x-p.x,u.y-p.y),sc=(misma?0:1e6)+d;
+        if(sc<bd){bd=sc;best=u;}
+      }
+      if(!best)continue;
+      best.porta21=1;
+      if(p.ola!=null)best.oleada21=p.ola;
+      best.stun=Math.min(best.stun||0,.12);best.st='idle';best.tg=null;
+      if(B.mor)B.mor[1]=Math.min(100,(B.mor[1]||0)+3);
+      if(!B.sim){
+        if(typeof letra=='function')letra(best,'¡La Balanza no se rinde!','#ffd07a');
+        if(typeof aviso=='function')aviso('Recogen el pendón: «¡La Balanza no se rinde!»');
+        if(typeof snd=='function')snd('cuerno',.28);
+      }
+    }
+  };
+});
