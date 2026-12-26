@@ -12,6 +12,8 @@
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [x] Maestría visible: cada técnica aprendida dibuja un sello dorado alrededor del jugador en batalla y cuenta X/8; al llegar a cuatro, aviso «Maestro consumado» y los golpes cargados pegan un 8 % más.
 - [x] Desafío del maestro: tras cinco técnicas, el maestro te reta a una revancha en arena; si ganas, tu nombre lleva el título «el Maestro» y recibes un arma única.
+- [x] Parada perfecta visible: si una parada en el último instante te abre hueco, salta un letrero claro («¡Parada maestra!» o «¡Guardia de la torre!» con la técnica), suena campana y recuperas un poco de resuello.
+- [ ] El sello de maestría muestra el nombre de la última técnica aprendida junto al contador X/8, para que se sepa cuál se acaba de ganar.
 
 ## Notas
 - Cada técnica explica al aprenderla (y en «Lo que te han enseñado») cuándo usarla y con qué tecla o botón.
@@ -20,3 +22,4 @@
 - Encadenado visible: aviso y letrero sobre el jugador al encadenar (1/3 y "tercero: cambia de golpe"), aviso la primera vez; si te golpean se ve "Cadena rota". Lección muestra la técnica con aviso al empezar. Brecha avisa a mitad de carga.
 - Maestría visible: sello dorado X/8 alrededor del jugador, aviso al cuarto y golpes +8 % (src/31).
 - Revancha del maestro (5 técnicas): en plaza de ciudad aparece el reto; victoria en arena da el título «el Maestro» al nombre y la espada única Hoja Maestra (S.est.maesR15, u_maestra15).
+- Parada perfecta: al lograr parada en el último instante sale «¡Parada maestra!» (o «¡Guardia de la torre!» con la técnica), suena campana y devuelve algo de resuello (src/31, dmgTo).

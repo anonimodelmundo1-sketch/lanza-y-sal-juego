@@ -196,3 +196,4 @@
 - 26/12 01:50 · 10-nemesis · kilo/stealth/glyph-cluster · En La noche de los pozos, si una némesis manda la Balanza, su nombre aparece en rojo en el marcador de arriba y cambia a "ha caído" o "huye" según su suerte.
 - 26/12 01:50 · 12-objetivos · kilo/particle-ai/particle-1:free · Crónica del objetivo: al ganar una batalla con objetivo, el resultado muestra en dorado una línea con lo que se cumplió.
 - 26/12 01:50 · 13-escudero · kilo/reflection/beam-contributor · En La noche de los pozos, cuando amanece, el escudero dice una frase distinta según si el pozo aguantó o se perdió.
+- 26/12 01:50 · 15-maestros · kilo/stealth/glyph-cluster · Parada perfecta visible: si una parada en el último instante te abre hueco, salta un letrero claro («¡Parada maestra!» o «¡Guardia de la torre!» con la técnica), suena campana y recuperas un poco de resuello.
