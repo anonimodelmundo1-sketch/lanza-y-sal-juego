@@ -282,3 +282,42 @@ const ven24 = { last: null };
     ven24.last = n;
   };
 }
+/* Gotas en el borde: si sangras, resbalan gotas oscuras por la pantalla */
+const got24b = { t: 0, el: null, st: 0 };
+function got24Pon() {
+  if (got24b.st) return;
+  got24b.st = 1;
+  const st = document.createElement('style');
+  st.id = 'got24st';
+  st.textContent = '@keyframes got24caer{0%{transform:translateY(-14px);opacity:0}12%{opacity:.9}100%{transform:translateY(46vh);opacity:0}}';
+  document.head.append(st);
+}
+function got24Gota() {
+  got24Pon();
+  if (!got24b.el) {
+    got24b.el = document.createElement('div');
+    got24b.el.id = 'got24';
+    got24b.el.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:41;overflow:hidden';
+    document.body.append(got24b.el);
+  }
+  if (got24b.el.childElementCount > 14) return;
+  const d = document.createElement('i');
+  const x = rnd() < .5 ? R(0, 10) : 100 - R(0, 10);
+  const s = R(4, 8);
+  d.style.cssText = `position:absolute;left:${x.toFixed(1)}%;top:${R(0, 30).toFixed(0)}vh;width:${s.toFixed(0)}px;height:${(s * 1.7).toFixed(0)}px;background:rgba(${R(110, 150).toFixed(0)},${R(8, 20).toFixed(0)},${R(8, 16).toFixed(0)},.85);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;box-shadow:0 0 4px #200;animation:got24caer ${R(1.4, 2.4).toFixed(2)}s linear forwards`;
+  got24b.el.append(d);
+  setTimeout(() => d.remove(), 2600);
+}
+{
+  const v24g = battleTick;
+  battleTick = function (dt) {
+    v24g(dt);
+    if (!B || B.over) return;
+    const p = P;
+    if (!p || p.dead || !(p.her && p.her.s > 0)) { got24b.t = 0; return; }
+    got24b.t -= dt;
+    if (got24b.t > 0) return;
+    got24b.t = R(.28, .55);
+    got24Gota();
+  };
+}

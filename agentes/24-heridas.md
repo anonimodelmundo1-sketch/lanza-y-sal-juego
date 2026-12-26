@@ -20,6 +20,8 @@
 - [x] Vendas a la vista: en la esquina de la batalla, junto a «Heridas: N», se lee «Vendas: N»; al terminar de vendar baja el número y un aviso dice «Venda puesta. Te quedan N».
 - [x] Quejido del jugador: al herirte en cabeza, brazo o costado suena quejido, aparece «Jadeo: quédate quieto a respirar» y luego un quejido de alivio, 1,6 s. Comprobado RESULTADO BIEN.
 - [x] Quejido del jugador: al recibir un golpe que abre herida, el borde de la pantalla se tiñe de rojo un instante y suena un quejido, también en móvil.
+- [x] Gotas en el borde: mientras sangras, resbalan gotas oscuras por los lados de la pantalla y se desvanecen solas; desaparecen al dejar de sangrar.
+- [ ] Contador de heridas en rojo: mientras sangras, el contador «Heridas: N» se pone en tono de alarma y vuelve a su color al cortarse la hemorragia.
 
 ## Notas
 - [x] Heridos en el suelo marcados: her24 sigue el arrastre y suelta partículas de sangre oscura bajo el herido (3D) o charcos/cruz con «gota24» si se ve en 2D; RESULTADO BIEN en herramientas/comprobar.sh.
@@ -37,3 +39,4 @@
 Verificación realizada con `herramientas/comprobar.sh`: RESULTADO BIEN para agente 24 - heridas en combate, fin de batalla y noche de los pozos operativos correctamente. [x] Primer encargo: la herida se nota en el combate según dónde sea (cojera, brazo caído, visión borrosa) — comprobado RESULTADO BIEN en herramientas/comprobar.sh.
 - Vendas a la vista: ven24 añade «· Vendas: N» al contador her24c en cada battleTick y avisa «Venda puesta. Te quedan N» cuando baja S.ven; RESULTADO BIEN en herramientas/comprobar.sh.
 - Quejido del jugador: her24j envuelve hiere; si te abren herida en cabeza, brazo o costado, letra «Jadeo: quédate quieto a respirar» y en battleTick, al pasar 1,6 s, suena un quejido. RESULTADO BIEN.
+- Gotas en el borde: got24b crea capa fija #got24 y en battleTick suelta una gota CSS que resbala por los lados cada ~0,3-0,5 s mientras P.her.s>0; se borran solas.
