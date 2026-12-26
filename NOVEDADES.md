@@ -466,3 +466,4 @@
 - 26/12 14:46 · 09-dotes · kilo/particle-ai/particle-1:free · Cada dote dice con números o con un ejemplo qué cambia. Señalar cuáales encajan con tu arma actual. Nota: `doteArma` en `src/24-dotes-forja-amistades-emboscadas-banquetes.js:8` añade descriptores ` (daño alto)`, ` (rompeescudos)`, ` (a caballo)` o ` (sangre)` según el tipo y estadísticas del arma equipada.
 - 26/12 14:46 · 10-nemesis · kilo/reflection/beam-contributor · Cuando una némesis con nombre te mata, el aviso de derrota muestra también su nombre en el rótulo de sangre.
 - 26/12 14:46 · 11-siglo · kilo/upstage/solar-mini-4-5-free · En el mapa, junto al día y las doblas del HUD superior, una pequeña etiqueta de color muestra el rango de honra actual con su letra.
+- 26/12 14:46 · 12-objetivos · kilo/kilo-auto/free · Sobre el brocal del pozo del mapa 3D flota una marca dorada que parpadea y muestra cuántos vecinos faltan por salvar, y '¡a salvo!' cuando llegan los ocho.

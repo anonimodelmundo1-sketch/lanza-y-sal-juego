@@ -269,8 +269,41 @@ function coronaObj12(){
     setTimeout(()=>b.remove(),1200);
   }catch(e){}
 }
+/* marca dorada flotante sobre el brocal: cuántos vecinos faltan y '¡a salvo!' */
+function marcaPozo12(){
+  try{
+    const ns=B?.ns;
+    if(!ns || ns.salvados==null) return;
+    if(!B.T3 || typeof proy!=='function' || typeof pX!=='function' || typeof pZ!=='function' || !cx || !W || !HV) return;
+    const px=ns.pozo.x, py=ns.pozo.y, f=Math.max(0,8-(ns.salvados||0));
+    let txt,col='#ffd76a';
+    if(f<=0) txt='¡a salvo!';
+    else if(ns.pozo.perdido){ txt='Pozo perdido'; col='#ff9a6a'; }
+    else txt='Faltan '+f+(f==1?' vecino':' vecinos');
+    const p=proy(pX(px),pY(px,py,3.4),pZ(py));
+    if(!p||p[0]<-60||p[0]>W+60||p[1]<-60||p[1]>HV+60) return;
+    const n=performance.now(),s=Math.sin(n*.0075),dx=p[0],dy=p[1]+Math.sin(n*.0042)*6;
+    const a=.45+.55*(.5+.5*Math.sin(n*.011));
+    const p2=proy(pX(px),pY(px,py,1.75),pZ(py));
+    cx.save();
+    cx.globalAlpha=a;
+    if(p2){
+      cx.strokeStyle='rgba(255,215,106,.55)';cx.lineWidth=1.4;
+      cx.beginPath();cx.moveTo(dx,dy+10);cx.lineTo(p2[0],p2[1]-10);cx.stroke();
+    }
+    cx.strokeStyle='#ffd76a';cx.lineWidth=1.6;
+    cx.beginPath();cx.arc(dx,dy,9+3*Math.sin(n*.013),0,TAU);cx.stroke();
+    cx.fillStyle='rgba(34,14,24,.88)';cx.strokeStyle=col;cx.lineWidth=2;
+    cx.shadowColor=col;cx.shadowBlur=8;
+    cx.beginPath();cx.moveTo(dx,dy-15);cx.lineTo(dx+9,dy-6);cx.lineTo(dx,dy+5);cx.lineTo(dx-9,dy-6);cx.closePath();cx.fill();cx.stroke();
+    cx.shadowBlur=0;
+    cx.fillStyle=col;cx.beginPath();cx.arc(dx,dy-5,2.4,0,TAU);cx.fill();
+    if(typeof rotulo==='function')rotulo(cx,txt,dx,dy-30,13,'#ffe2a0','rgba(34,14,24,.88)');
+    cx.restore();
+  }catch(e){}
+}
 addEventListener('load', () => {
-  try{const vh3=hud3;if(typeof vh3==='function')hud3=function(dt){vh3(dt);try{guia12()}catch(e){}}}catch(e){}
+  try{const vh3=hud3;if(typeof vh3==='function')hud3=function(dt){vh3(dt);try{guia12()}catch(e){}try{marcaPozo12()}catch(e){}}}catch(e){}
   try{const vc=objCerca;objCerca=function(o){const antes=o&&o._cumA;vc(o);if(o&&o._cumA&&!antes)coronaObj12()}}catch(e){}
   alActo((id, ns) => { if (id === 'barrios') vecinos12(ns); });
   const vb = battleTick;
