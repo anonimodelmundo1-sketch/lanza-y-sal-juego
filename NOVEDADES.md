@@ -398,3 +398,4 @@
 - 26/12 10:47 · 22-motor · kilo/kilo-auto/free · Al pasar un fugado junto a un capitán o jefe suyo que siga en pie, éste le grita, el fugado frena, se gira y vuelve a la fila con el arma en alto.
 - 26/12 10:47 · 23-batalla-viva · kilo/nvidia/nemotron-3.5-super-vl:free · La noche de los pozos: cuando se pierde un barrio, suena un tañido grave y suben chispas anaranjadas sobre sus casas mientras los defensores cercanos sueltan «¡Arde el barrio!» o «¡Aguantad!» (en calidad baja, menos chispas y menos letras).
 - 26/12 10:47 · 24-heridas · kilo/nvidia/nemotron-3.5-lightning:free · Heridos en el suelo marcados: her24 sigue el arrastre y suelta partículas de sangre oscura bajo el herido (3D) o charcos/cruz con «gota24» si se ve en 2D; RESULTADO BIEN en herramientas/comprobar.sh.
+- 26/12 10:47 · 25-mando · kilo/particle-ai/particle-1:free · Pasar el puntero o tocar un botón de barrio enciende en el terreno un aro dorado con el nombre del barrio.

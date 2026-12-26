@@ -24,6 +24,8 @@
 
 - [x] Si un barrio está atacado y nadie va ni lo guarda, sale humo rojo del barrio en el terreno y su botón muestra «¡Socorro!»; al mandar un escuadrón se apaga.
 - [x] Al ordenar dos veces el mismo barrio, el escuadrón que ya iba acelera el paso y su línea de puntos se vuelve naranja.
+- [x] Pasar el puntero o tocar un botón de barrio enciende en el terreno un aro dorado con el nombre del barrio.
+- [ ] El botón del barrio más castigado lleva un contorno rojo intermitente para señalar dónde apretar primero.
 
 ## Notas
 - Cartel al ordenar barrio: '¡Al X, escuadrón!' (cartel, solo al elegir destino nuevo); botón tachado y aviso 'X ha caído' cuando el barrio se pierde.
@@ -38,3 +40,4 @@
 - Al estar en guardia, el botón muestra el nombre del escuadrón de guardia bajo el título (.n25g25, dorado); busca a un escuadrón inmóvil (o.pen falso, o.aguantar) a menos de 130 del barrio y lo pone en el botón con su nombre o tipo.
 - Socorro: n25sos (en battleTick) marca .sos y la etiqueta .s25 «¡Socorro!» en barrios atacados sin escuadrón en camino ni de guardia; n25sosDibuja alza humo rojo y aro pulsante sobre el barrio hasta que llega ayuda.
 - Doble orden al mismo barrio: el escuadrón que ya iba acelera ×1,6 (marca n25prisa) y su línea de puntos pasa a naranja; se limpia al llegar.
+- Aro dorado con el nombre del barrio (n25hov / n25hovDibuja) en el terreno al pasar el puntero o tocar su botón; n25hov se actualiza con pointerover, pointerdown y pointerleave.
