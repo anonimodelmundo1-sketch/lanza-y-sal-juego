@@ -18,7 +18,7 @@
 - [x] Con `S.hist.c==6` de noche, el mapa marca las tres brechas de El Cruce con un portón rojo que palpita y su nombre, y bajo el nombre de El Cruce corre la cuenta atrás «Al alba: X h Y min».
 - [x] Con `S.hist.c==6`, al acercarse el alba las columnas de antorchas menguan y un resplandor pálido sube por el mapa hasta apagar la amenaza.
 - [x] (nuevo) Con `S.hist.c==6` de noche, junto a El Cruce se ve la barricada del barrio que reforzaste (El Horno, El Molino o La Fuente) con un escudo dorado que late y su nombre; si no reforzaste ninguno, parpadea el aviso «Barrio sin reforzar».
-- [ ] (nuevo) Con `S.hist.c==6` de noche, sobre cada columna de antorchas se lee el número de enemigos que la forma, y ese número baja al acercarse el alba.
+- [x] (nuevo) Con `S.hist.c==6` de noche, sobre cada columna de antorchas se lee el número de enemigos que la forma, y ese número baja al acercarse el alba.
 
 ## Notas
 - Marca dorada del objetivo: haz de luz, estrella giratoria y rombo pulsante en el mapa 3D (src/14-mapa-de-la-cuenca-y.js).
@@ -30,3 +30,4 @@
 - Hecho: tres brechas marcadas con portón rojo palpitante y su nombre junto a El Cruce, y cuenta atrás «Al alba» bajo su rótulo cuando es noche del capítulo 6 (src/14-mapa-de-la-cuenca-y.js, BR02).
 - Hecho: al acercarse el alba (S.hr→5.5) las columnas de antorchas menguan y un resplandor pálido sube por el mapa hasta apagar la amenaza (src/14-mapa-de-la-cuenca-y.js, alba02/fu02).
 - Hecho: escudo dorado latiendo con el nombre del barrio reforzado (S.hist.prep: El Horno/El Molino/La Fuente) junto a El Cruce, o aviso parpadeante «Barrio sin reforzar» si falta (src/14-mapa-de-la-cuenca-y.js, rotulos3_02).
+- Hecho: sobre cada pueblo (TW) se lee en pantalla el número de enemigos de B.ns (bar + pozo) que le dan altura al suceso y baja con el alba (enLanternas02 + rotulos3_n02), sin tocar las listas de datos (src/14-mapa-de-la-cuenca-y.js).
