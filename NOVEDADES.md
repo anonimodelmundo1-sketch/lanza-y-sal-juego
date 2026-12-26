@@ -395,3 +395,4 @@
 - 26/12 10:47 · 18-malavida · kilo/particle-ai/particle-1:free · En los bajos fondos, con temor 25 o más, sale «El golpe de la campana»: mucho botín y mucha multa, con porcentaje, riesgo y ganancia en palabras.
 - 26/12 10:47 · 19-dinero · kilo/reflection/beam-contributor · Al entrar en una ciudad, avisar cuántos días de soldada cubren las doblas de la bolsa.
 - 26/12 10:47 · 21-lineas · kilo/stealth/glyph-cluster · En la noche de los pozos, cuando cae un barrio, los defensores cercanos se repliegan a la brecha más sana con «¡Al [nombre]!», se ve el retroceso y se anuncia el repliegue.
+- 26/12 10:47 · 22-motor · kilo/kilo-auto/free · Al pasar un fugado junto a un capitán o jefe suyo que siga en pie, éste le grita, el fugado frena, se gira y vuelve a la fila con el arma en alto.
