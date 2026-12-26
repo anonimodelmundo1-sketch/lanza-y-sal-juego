@@ -42,6 +42,7 @@ let escB28=null,escT28=-9,escL28=[],gritT28=-9;
 function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.m,cm=r.cr+=((D.comb?1:0)-r.cr)*k(5);
  /* resorte de impactos */r.vx+=(-r.gx*110-r.vx*13)*dt;r.vz+=(-r.gz*110-r.vz*13)*dt;r.gx=cl(r.gx+r.vx*dt,-.7,.7);r.gz=cl(r.gz+r.vz*dt,-.7,.7);
   const mu=D.mue,av28=!!r.sv28&&!D.mue,W0=av28?'una':cla(D.w),t=V3.t+r.se*40;
+  /* 28: bajo la lluvia se encorvan y se cubren */const lluv0=(typeof B!=='undefined'&&B&&B.o&&B.o.clima=='lluvia')?1:0;r.ll28=(r.ll28||0)+((lluv0&&!D.m&&!D.mue?1:0)-r.ll28)*k(3);const ll28=r.ll28;
   const qte=s<.15&&!m&&!mu&&D.q<0&&D.k<=0&&!D.bl&&!D.muro&&!D.pat&&!D.vit;
   /* 28: estiramiento tras largo reposo */r.idle28=(r.idle28||0)+(qte?dt:-dt*2.5);if(r.idle28<0)r.idle28=0;if(r.idle28>12)r.idle28=12;const strT28=qte&&r.idle28>4?cl((r.idle28-4)/3,0,1)*cl((9-r.idle28)/2,0,1):0;r.str28=(r.str28||0)+(strT28-(r.str28||0))*k(strT28>r.str28?5:2);const str28=r.str28;
  /* sin fuerza: se dobla, apoya las manos en las rodillas y jadea antes de volver a moverse */
@@ -91,7 +92,7 @@ function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.
  const ya0=D.tw||0,len=m?(D.len||0):.03+.05*cm+.052*Math.max(0,s-1)*Math.max(0,r.lp)-.02*Math.max(0,-D.vf)+(D.q>0?.12:0)*(D.at=='i'||D.at=='d'?1:1.3),ld=m?0:-.03*D.vs;
  /* giro de torso según el golpe */let tw=0,tx=0;const at=r.atk;if(D.q>=0&&D.q<1.6){const e=ease(D.q*1.15),tb={d:[-.62,.5],i:[.55,-.5],a:[-.22,.16],p:[-.62,.34],l:[-.66,.3],k:[-.45,.12],q:[-.4,.3],v:[-.8,.5]}[at]||[0,0];tw=mix(tb[0],tb[1],e);tx=at=='a'?mix(-.2,.34,e):.08*e}else if(D.k>0){const e=ease(D.k*1.6),tb={d:-.62,i:.55,a:-.22,p:-.62,l:-.66,k:-.45,q:-.4,v:-.8}[at]||0;tw=tb*e;tx=at=='a'?-.2*e:0}else if(W0=='arc'||W0=='ven'&&D.ten)tw=mix(-.35,-1.12,r.ten);else if(!m)tw=-.3*cm*(D.esc?1:.55);if(D.bl&&!(D.q>=0&&D.q<1.6))tw=D.esc?-.1:-.25;
  r.tw+=(tw-r.tw)*k(D.q>=0&&D.q<1.2?38:11);r.ag+=(tx-r.ag)*k(16);
- let cY=ya0*(m?1:.8)+r.tw-.1*Math.sin(ph)*w*ru*sg*(D.k>0||D.q>=0?.2:1),cX=len+r.ag+r.gz*.9+D.stu*.34+(D.pit||0)*-.35+resp,cZ=ld+r.gx*-.9+limp28*sano28*.12;if(D.pat>.02&&!m&&!mu)cX-=.3*D.pat;if(D.k>0&&(W0=='lan'||W0=='pic'))cX+=.24*cl(D.k,0,1);if(ab28)cX+=.16;if(ag28>0)cX+=ag28*(.5+.05*Math.sin(t*4.6+r.se));if(ok28&&r.fu28)cX+=.14*r.fu28;if(hu28>0){cX+=hu28*(.26+.025*Math.sin(ph*2));cZ+=hu28*.03*Math.sin(ph+r.se)}if(sag28>0)cX+=sag28*.08;
+ let cY=ya0*(m?1:.8)+r.tw-.1*Math.sin(ph)*w*ru*sg*(D.k>0||D.q>=0?.2:1),cX=len+r.ag+r.gz*.9+D.stu*.34+(D.pit||0)*-.35+resp,cZ=ld+r.gx*-.9+limp28*sano28*.12;if(D.pat>.02&&!m&&!mu)cX-=.3*D.pat;if(D.k>0&&(W0=='lan'||W0=='pic'))cX+=.24*cl(D.k,0,1);if(ab28)cX+=.16;if(ag28>0)cX+=ag28*(.5+.05*Math.sin(t*4.6+r.se));if(ok28&&r.fu28)cX+=.14*r.fu28;if(hu28>0){cX+=hu28*(.26+.025*Math.sin(ph*2));cZ+=hu28*.03*Math.sin(ph+r.se)}if(sag28>0)cX+=sag28*.08;if(ll28>.01){cX+=ll28*(.11+.02*Math.sin(t*1.2+r.se));pP[0]+=ll28*.012*Math.sin(t*13+r.se*5)}
   /* quieto: respira, cambia el peso y mira alrededor, cada cual a su ritmo */const qt=s<.15&&!m&&!mu&&D.q<0&&D.k<=0&&!D.bl&&!D.muro&&!D.pat&&!D.vit;if(qt){const br=Math.sin(t*1.3+r.se)*(.014+.008*Math.sin(t*.7)),pw=Math.sin(t*.9+r.se*2.3)*(.028+.014*Math.cos(t*.5));pP[1]+=br*.7;cX+=br*.5;cZ+=pw*.4;pP[0]+=pw}
   if(reco28>.01&&!m&&!mu){pP[2]-=.14*reco28;pP[1]-=.035*reco28;cZ-=.16*reco28;cX-=.06*reco28}
   let Rp=rYXZ(pY+ya0*(m?0:.2),pX+len*.35+r.gz*.3,pZ+ld*.5),Rc=rYXZ(cY,cX,cZ),Re=rYXZ((cY+pY)*.5,(cX+pX)*.5,(cZ+pZ)*.5);
@@ -114,6 +115,7 @@ function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.
   if(D.stu>0&&!mu){Rh=mu9(Rh,rYXZ(D.stu*.4,0,0))}
   if(ag28>.01&&!mu)Rh=mu9(Rh,rYXZ(0,ag28*(.46+.05*Math.sin(t*4.6+r.se)),0));
    if(limp28>.01&&!mu)Rh=mu9(Rh,rYXZ(0,limp28*.1,limp28*sano28*.16))
+   if(ll28>.01&&!mu)Rh=mu9(Rh,rYXZ(ll28*.26+(qt?ll28*Math.sin(t*11+r.se*7)*.12:0),0,qt?ll28*Math.sin(t*9+r.se*5)*.09:0))
    if(str28>.01&&!mu)Rh=mu9(Rh,rYXZ(-.35*str28,Math.sin(t*.6+r.se)*.08*str28,.04*str28));
    if(reco28>.01&&!mu)Rh=mu9(Rh,rYXZ(reco28*.32,reco28*.12,reco28*.06));
      if(hu28>.01&&!mu)Rh=mu9(Rh,rYXZ(hu28*(.85*Math.sin(t*1.9+r.se*4)+.15),hu28*.2,hu28*.08*Math.sin(t*2.2+r.se)));
@@ -148,6 +150,8 @@ function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.
   if(ab28){const zh=cl(dh28-2*sh28-.22,.28,.56);arcM=null;oA=0;D.espalda=0;Hd=lo([-.19,1.38+.028*Math.sin(t*5+1),zh]);Hi=lo([.19,1.43+.028*Math.sin(t*5+2),zh*.94]);Wd=v3.n([.02,.99,.08]);En=v3.n([.05,.9,.25])}
   else if(W0=='arc'){const p28=lo([-.28,1.94+.09*Math.max(0,Math.sin(t*5.2)),.04]);arcP=p28;arcM=I9;nM=I9;nP=p28;oN=0;oA=0;D.espalda=0;Hd=p28;Hi=lo([.3,1.88+.09*Math.sin(t*5.2+.8),.07]);Wd=[0,1,0]}
  }
+ /* 28: bajo la lluvia se cubren la cabeza con el escudo o la mano libre */
+ if(ll28>.01&&!mu&&!m&&!act&&!gol&&!D.bl&&!D.vit&&!cel28&&W0!='arc'&&W0!='bal'){const r28=ll28*cl(1-w*.55,0,1),sh28=Math.sin(t*2.1+r.se*3)*.025;if(D.esc){Hi=v3.i(Hi,lo([.1,1.71+sh28,.05]),r28);EN=v3.n(v3.i(EN,[0,.95,.12],r28))}else{Hi=v3.i(Hi,lo([.08+sh28,1.68,.07]),r28);EN=v3.n(v3.i(EN,[.25,.9,.2],r28))}}
  /* sin fuerza: las manos van a las rodillas, el arma cuelga y el pecho sube y baja */
  if(ag28>.01&&!mu){const kn28=(x,z)=>v3.a(gP,ap9(gM,[x,.63,z]));Hd=v3.i(Hd,kn28(-.16,.3),ag28);Hi=v3.i(Hi,kn28(.16,.3),ag28);Wd=v3.n(v3.i(Wd,[-.05,-.35,.93],ag28))}
  /* heridos quietos: la mano va a la herida y aprieta */

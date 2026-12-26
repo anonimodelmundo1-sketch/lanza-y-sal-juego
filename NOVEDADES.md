@@ -401,3 +401,4 @@
 - 26/12 10:47 · 25-mando · kilo/particle-ai/particle-1:free · Pasar el puntero o tocar un botón de barrio enciende en el terreno un aro dorado con el nombre del barrio.
 - 26/12 10:47 · 26-historia · kilo/kilo-auto/free · La campana del capítulo: tras el manantial, al volver a El Cruce suena una campana nueva fundida con el metal de la noche; se elige tocar a rebato, a fiesta o guardarla callada y se recuerda en el epílogo.
 - 26/12 10:47 · 27-sonido · kilo/reflection/beam-contributor · Cuando un barrio baja de la mitad de su vida por primera vez, suena un crujido de vigas y se lee «[nombre] cede».
+- 26/12 10:47 · 28-figuras · kilo/particle-ai/particle-1:free · Bajo la lluvia de la batalla, los soldados se encorvan, agachan la cabeza y se cubren con el escudo o la mano libre; al quedarse quietos se sacuden el agua.

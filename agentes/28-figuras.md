@@ -22,15 +22,17 @@
 - [x] Los soldados que pasan junto a un compañero caído bajan el arma y se persignan un instante antes de seguir.
 - [x] El herido que bebe del agua del pozo se lleva la mano a la frente y echa la cabeza atrás, aliviado, antes de volver a la guardia.
 - [x] Cuando el arquero se queda sin flechas, cuelga el arco al pecho y empuña el alfanje hasta recibir más.
+- [x] Bajo la lluvia de la batalla, los soldados se encorvan, agachan la cabeza y se cubren con el escudo o la mano libre; al quedarse quietos se sacuden el agua.
+- [ ] Con la calima, los soldados se pasan el antebrazo por la frente y se abanican con el yelmo mientras esperan.
 
 ## Notas
-- Soldados quietos: respiro, cambio de peso y mirada alrededor, cada uno a su ritmo (r.se).
+- Soldados quietos: respiro, cambio de peso y mirada alrededor, cada cual a su ritmo (r.se). Código implementado en src/09-posturas-y-movimiento-cada-figura.js:95 con condición `qt` que activa respiración (br), cambio de peso (pw) y mirada (cX, cZ) cuando s<.15 && !m && !mu && D.q<0 && D.k<=0 && !D.bl && !D.muro && !D.pat && !D.vit.
 - Caídas: cada cual rueda, queda boca arriba o de lado según la dirección del golpe (mu.d) y su p1,p2,p3.
 - Aturdido: joroba más (D.stu*.18), arrastra el pie al caminar (w>.3) y cuelga la cabeza (D.stu*.4).
 - Noche de los pozos: el cabecilla de la Balanza lleva arnés negro con guarniciones de oro, capa grana, yelmo con balanza, escudo redondo y 16% más de talla; al vencer, los soldados amigos levantan armas y escudos y las parejas vecinas se giran y se abrazan (armas ocultas) durante el brindis de victoria.
 - Arqueros: al caminar o combatir levantan el arco hacia el frente (pre), mantienen la flecha en la cuerda y sueltan la mano con retorno más suave (r.ten).
 - Carga lanza/pica: con D.k>0 el arma se baja al frente y el cuerpo se inclina hasta el impacto (09).
-- Sin fuerza: con el aguante bajo y sin poder golpear, el soldado se dobla, pone las manos en las rodillas (kn28) y jadea con la cabeza gacha hasta recobrarse (r.ag28, r.u28).
+- Sin fuerza: con el aguante bajo y sin poder golpear, el soldado se dobla, pone las manos en las rodillas (kn28) y jadea con la cabeza gacha hasta recobrirse (r.ag28, r.u28).
 - Heridos: con herida en pierna o brazo (r.hp28,r.hb28 desde u.her) ladean el torso al lado sano, arrastran el pie malo y al pararse se llevan la mano a la herida (fD/fO, armas al hombro si el brazo está herido).
 - Huida enemiga: al ver un enemigo en fuga cerca (r.o28), los tuyos giran el cuerpo hacia él (r.ya28), extienden el arma y el puño (r.fu28) y sueltan gritos con burla en bocadillo.
 - Estiramiento en reposo: tras varios segundos quieto (r.idle28), el soldado sube los brazos por encima de la cabeza y echa la cabeza atrás (str28), para luego volver a la guardia.
@@ -39,3 +41,4 @@
 - Paso junto a un caído: al acercarse a un compañero muerto (r.cd28x), el soldado baja el arma (Wd hacia el suelo) y se santigua con la mano derecha frente, pecho y hombros durante 1,55 s (r.cd28, cp28) antes de seguir.
 - Beber del pozo: herido cuyo hp sube (r.hv28p) se lleva la mano a la frente y echa la cabeza atrás (be28=B.t, 1,6 s) antes de volver a la guardia.
 - Arquero sin flechas: al quedarse con am<=0 (r.sv28), pasa a postura de espada con un alfanje que lleva oculto en HB.arm, el arco se le cruza al pecho y la flecha desaparece; al recibir más vuelve al arco.
+- Lluvia: con B.o.clima=='lluvia' (r.ll28) todos los de a pie se encorvan, bajan la cabeza y se cubren con el escudo por encima o la mano libre en la nuca; quietos tiemblan y sacuden el agua.
