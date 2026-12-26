@@ -21,7 +21,7 @@
 - [x] El fanfarrón de la plaza: al desafiarlo se abre su ficha delante del corro con retrato, mote, bravata, estilo, consejo y la bolsa de 25 doblas; solo entonces se salta al ruedo.
 - [x] El pregón del torneo: al ganar las cinco rondas, el señor te corona con laurel en pantalla, se lee un pregón con tu nombre de campeón y el premio de la armería, y el público corea tu nombre.
 - [x] En el corro del capitán, el Cabeza se planta en el centro y los suyos gritan su aviso sobre la cabeza.
-- [ ] Al caer el Cabeza, su barra se vacía, sale un letrero rojo y los suyos dejan caer polvo al arrodillarse.
+- [x] Al caer el Cabeza, su barra se vacía, sale un letrero rojo y los suyos dejan caer polvo al arrodillarse.
 
 ## Notas
 - El reto a duelo abre una ficha del rival con su retrato, su estilo de pelea y un consejo concreto antes de desenvainar.
@@ -38,3 +38,4 @@
 - Si el jugador tumba al Cabeza a solas, al llegar el acto `amanece` sale el cartel «El Cruce te lleva en hombros» con la Balanza depositando las armas; además, los gritos del corro ya no fallan si la batalla acaba antes (`comprobar.sh` en BIEN).
 - Desafiar al fanfarrón abre ahora su ficha con retrato, mote, bravata propia de su ciudad, estilo, consejo y la bolsa de 25 doblas; al pulsar «Salir al ruedo» empieza el duelo y «Dejarlo pasar» vuelve a la plaza (`comprobar.sh` en BIEN).
 - En el corro del capitán, el Cabeza se planta en el centro y lanza «¡A solas!» mientras sus hombres gritan su aviso sobre la cabeza (`src/23-vida-de-caudillo-campeones-duelos.js`).
+- Al caer el Cabeza, su barra se vacía en rojo y se desvanece, sale el letrero rojo «¡El Cabeza ha caído!» y cada uno de los suyos levanta polvo al hincar la rodilla (`comprobar.sh` en BIEN).

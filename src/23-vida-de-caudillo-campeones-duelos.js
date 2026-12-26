@@ -254,11 +254,22 @@ function golpea08(c,m){
  }
  B.shake=Math.max(B.shake||0,m.aoe?7:5);
 }
+function letreroRojo08(t,f){const e=document.createElement('div');e.style.cssText='position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(.9);z-index:9999;pointer-events:none;text-align:center;padding:10px 24px;background:linear-gradient(180deg,#6a1410ee,#2a0705ee);border:2px solid #ff5a3c;border-radius:6px;box-shadow:0 0 28px #ff3b1a88;opacity:0;transition:opacity .3s,transform .3s;max-width:88vw';e.innerHTML=`<b style="display:block;font-family:Georgia,serif;font-size:clamp(20px,4.4vw,34px);color:#ffd6cc;letter-spacing:1px">${t}</b><i style="display:block;font-size:clamp(11px,2vw,15px);color:#ffb3a6;margin-top:4px">${f}</i>`;document.body.append(e);requestAnimationFrame(()=>{e.style.opacity='1';e.style.transform='translate(-50%,-50%) scale(1)'});setTimeout(()=>{e.style.opacity='0';setTimeout(()=>e.remove(),350)},2400)}
+function vaciaBarra08(c,s){
+ pintaBarra08(c,s);
+ if(!barra08)return;
+ const f=barra08.querySelector('#barra08f'),n=barra08.querySelector('#barra08n');
+ if(f){f.style.width='0%';f.style.background='#ff3b1a'}
+ if(n){n.textContent='El Cabeza ha caído';n.style.color='#ff7a66'}
+ barra08.style.transition='opacity .5s';
+ setTimeout(()=>{if(barra08){barra08.style.opacity='0';setTimeout(quitaBarra08,500)}},1300);
+}
 function tickCap08(dt){
  const ns=B?.ns;
  if(!ns||ns.id!='capitan'){apagaAviso08();quitaBarra08();return}
  const s=ns.cap08,c=ns.cap;
- if(!s||!c||s.hecho){quitaBarra08();return}
+ if(!s||!c){quitaBarra08();return}
+ if(s.hecho)return;
   if(!c.dead&&c.hp>0){
    pintaBarra08(c,s);
    if(!s.f2&&c.hp<=c.max*.5){
@@ -301,17 +312,20 @@ function tickCap08(dt){
    }
   }
  }else if(c.dead){
-  s.hecho=1;apagaAviso08();quitaBarra08();
+  s.hecho=1;apagaAviso08();
   c.tumbado=1;c.x=B.w/2;c.y=B.h/2;
+  vaciaBarra08(c,s);
   let n=0;
   for(const u of B.u){
    if(u.dead||u.side!=1||u===c)continue;
    u.kneel=1;u.rout=1;u.stun=Math.min(u.stun||0,.2);u.dmg=u.dmg08??u.dmg;
-   if(n++<3)letra(u,pick(['¡Nos rendimos!','¡Basta!','¡Tira elarma!']),'#f7c766');
+   if(n++<3)letra(u,pick(['¡Nos rendimos!','¡Basta!','¡Tira el arma!']),'#f7c766');
+   if(typeof polvo3==='function'){const uu=u;setTimeout(()=>{if(typeof B!=='undefined'&&B&&!uu.dead)polvo3(uu.x,uu.y,3,.7,2)},80+n*140)}
   }
   letra(c,'El Cabeza de la Balanza yace','#ffb37a');
+  letreroRojo08('¡El Cabeza ha caído!','La Balanza hinca la rodilla entre el polvo y suelta las armas.');
   aviso('El Cabeza cae: los suyos tiran las armas y se rinden');
-  }
+ }
 }
 {
  const v=dmgTo;

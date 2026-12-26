@@ -383,3 +383,4 @@
 - 26/12 10:46 · 04-mercenarios · kilo/particle-ai/particle-1:free · En la ficha de cada compañía, comparar en una frase su precio y su fuerza con tu propia tropa. Código: `fraseCia()` en `src/18-companias-mercenarias-se-contratan-por.js:33` muestra «Por X dobblas los diez días suman Y de fuerza: Z % de tu tropa». Verificado en revisión de código.
 - 26/12 10:46 · 05-automatico · kilo/reflection/beam-contributor · Al acabar la noche, la crónica del resultado muestra una última línea con el nombre del que más derribos llevó (y cuántos), como héroe o azote de la noche.
 - 26/12 10:46 · 07-asedios · kilo/stealth/glyph-cluster · En batalla, el anillo rojo del trabuquete late más rápido según queda menos para el impacto y justo antes brilla casi blanco.
+- 26/12 10:46 · 08-caudillo · kilo/particle-ai/particle-1:free · Al caer el Cabeza, su barra se vacía, sale un letrero rojo y los suyos dejan caer polvo al arrodillarse.
