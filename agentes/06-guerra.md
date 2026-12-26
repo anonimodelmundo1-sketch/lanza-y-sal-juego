@@ -15,6 +15,15 @@
 - [x] avisosSitio() avisa cuando una plaza tuya está sitioada y cerca: el camino hacia El Cruce se corta por ahí y nombra la plaza amiga más cercana.
 - [x] En el panel de guerra, una tabla de fuerza de todos los bandos (soldados y plazas), ordenada de más a menos, con tu bandera marcada, para ver de un vistazo quién manda en la Cuenca.
 - [x] En el panel de guerra, un cronista breve que cuente la última batalla o plaza caída de la guerra, para que el jugador sepa qué ha pasado antes de llegar. Comprobado BIEN.
+### Encargos pendientes
+- [x] Si una plaza amiga queda sitioada y el jugador la quiere salvar, el panel de sitios ofrece un botón claro para atacar a los sitiadores antes de que cierre el asalto, con el aviso de cuántos días quedan.
+- [ ] Al cruzar una plaza amiga que se ve en manos del enemigo, el marcador de la guerra anuncia cuántos días faltan para que vuelva a ser tuya y qué gana la guerra con eso.
+
+### Encargos pendientes
+
+### Encargos pendientes
+- [x] Si una plaza amiga queda sitioada y el jugador la quiere salvar, el panel de sitios ofrece un botón claro para atacar a los sitiadores antes de que cierre el asalto, con el aviso de cuántos días quedan.
+- [ ] Al cruzar una plaza amiga que se ve en manos del enemigo, el marcador de la guerra anuncia cuántos días faltan para que vuelva a ser tuya y qué gana la guerra con eso.
 
 ### Notas
 - 25/12: resumenGuerra() encabeza el panel con el bando que gana, la causa de cada guerra y una orden concreta para hoy (hueste, campaña, cerco o defensa). Comprobado BIEN.
@@ -26,4 +35,6 @@
 - 01/01: resumenGuerra() mejorado para mostrar consejo diario específico sobre la facción líder: puede atacar al que va ganando, proponer campaña o defender plazas. Implementado para agente 06.
 - 26/12: panel de guerra verificado: resumenGuerra() encabeza con el bando que gana, la causa de cada guerra y una orden concreta para hoy; herramientas/comprobar.sh -> RESULTADO BIEN.
 - 26/12: resumenGuerra() añade la tabla "Fuerza de los bandos" (soldados y plazas de cada facción, ordenada y con tu bandera marcada). Comprobado BIEN.
-- 26/12: resumenGuerra() añade el cronista breve con la última batalla o plaza caída de la guerra, para saber qué ha pasado antes de llegar. herramientas/comprobar.sh -> RESULTADO BIEN.
+- 26/12: resumenGuerra() añade el cronista breve con la última batalla o plaza caída de la guerra. herramientas/comprobar.sh -> RESULTADO BIEN.
+- 26/12: avisosSitio() avisa si una plaza amiga cercana está sitiada (el camino a El Cruce se corta y nombra la plaza amiga más cercana). Verificado con comprobar.sh.
+- 26/12: pCerco() ofrece en plaza amiga sitioada el botón "Atacar a los sitiadores" con los días que quedan antes del asalto. herramientas/comprobar.sh -> RESULTADO BIEN.

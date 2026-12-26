@@ -273,3 +273,4 @@
 - 26/12 05:57 · 02-mapa · kilo/nvidia/nemotron-3.5-super-vl:free · Con `S.hist.c==6`, al acercarse el alba las columnas de antorchas menguan y un resplandor pálido sube por el mapa hasta apagar la amenaza.
 - 26/12 05:57 · 04-mercenarios · kilo/nvidia/nemotron-3.5-lightning:free · En el panel de Compañía, la lista de «Quién las tiene» enseña el capitán y la barra de ánimo de cada compañía libre y marca las que lleva un señor enemigo.
 - 26/12 05:57 · 05-automatico · kilo/reflection/beam-contributor · Al acabar la noche, el parte final muestra qué barrios aguantaron y si el pozo se salvó, en una línea visible bajo la crónica.
+- 26/12 05:57 · 06-guerra · kilo/particle-ai/particle-1:free · Si una plaza amiga queda sitioada y el jugador la quiere salvar, el panel de sitios ofrece un botón claro para atacar a los sitiadores antes de que cierre el asalto, con el aviso de cuántos días quedan.
