@@ -189,3 +189,4 @@
 - 26/12 01:50 · 03-ciudades · kilo/stealth/glyph-cluster · Al entrar por la puerta de la ciudad suena una campana y se ve el estandarte ondear.
 - 26/12 01:50 · 04-mercenarios · kilo/nvidia/nemotron-3.5-super-vl:free · En el panel de Compañía, cada compañía contratada dice cuántos días le quedan de contrato y advierte cuando queda solo uno.
 - 26/12 01:50 · 05-automatico · kilo/kilo-auto/free · La crónica de la noche anota el pozo: cuando se cae, su acto lo dice y la línea final recuerda que el agua está perdida.
+- 26/12 01:50 · 06-guerra · kilo/nvidia/nemotron-3.5-lightning:free · avisosSitio() avisa cuando una plaza tuya está sitioada y cerca: el camino hacia El Cruce se corta por ahí y nombra la plaza amiga más cercana.
