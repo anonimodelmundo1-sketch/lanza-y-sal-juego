@@ -26,9 +26,11 @@
 - [x] Los gritos del Cabeza de la Balanza: al entrar en `capitan` suelta un pregón en pantalla con su nombre y se le ve blandiendo un estandarte rojo sobre los suyos en 3D y en 2D.
 - [x] El último cuerno: cuando cae el pozo suena un aviso y el marcador cuenta en pequeño cuántas oleadas quedan antes del alba.
 
-## Qué tiene que hacer
-1. Botón «La noche de los pozos» en el menú, con `data-a="noche"`, delante de `#menu [data-a=rapida]`, y la acción `X.noche`. Copia cómo lanza su batalla `X.qgo` y añade `noche:1`, `sinD:1`, `tipo:'defensa'`, `brecha:'trabuquete'` y `hora:22.5`.
-2. En la campaña, la batalla de `nochePozos()` también es esta: detéctala envolviendo `startBattle`.
+- [x] Barra del alba: bajo el marcador, una franja que se va llenando acto a acto hasta el amanecer; visible en el menú de la noche y durante la batalla.
+- [ ] Humo de las brechas: cuando los enemigos cruzan una brecha, sale una columna de humo oscuro en 2D y partículas en 3D.
+
+1. [x] Botón «La noche de los pozos» en el menú, con `data-a="noche"`, delante de `#menu [data-a=rapida]`, y la acción `X.noche`. Copia cómo lanza su batalla `X.qgo` y añade `noche:1`, `sinD:1`, `tipo:'defensa'`, `brecha:'trabuquete'` y `hora:22.5`. Tarea completada: menú y configuración de batalla nocturna.
+2. [x] En la campaña, la batalla de `nochePozos()` también es esta: detéctala envolviendo `startBattle`.
 3. `B.ns` se crea en el primer `battleTick`. Los tres barrios van detrás de las tres brechas (`B.wall.gaps`) y el pozo, detrás de los tuyos.
 4. `pasaActo()` avanza al acto siguiente, mete su oleada con `alta`, llama a `cartel` y a las funciones apuntadas con `alActo(f)`. Se pasa de acto cuando queda poca oleada o pasa demasiado tiempo. La prueba también llama a `pasaActo()` sola, cuatro veces, hasta `amanece`.
 5. Las oleadas que faltan esperan en `B.rs[1]`: así el juego no da la batalla por ganada antes de tiempo. Envuelve `refuerzo` para que las muertes no las hagan entrar.
@@ -43,6 +45,7 @@ Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, p
 ## Notas
 - Base de «La noche de los pozos» hecha: botón en el menú, cinco actos con oleadas, carteles en cola, barrios y pozo que se pierden, jefe final y resultado; pasa la prueba completa.
 - [x] 1. Pozo de piedra en 3D con hogueras laterales y en cada barrio: verificado con prueba completa.
+- [x] Botón «La noche de los pozos» en menú y configuración `noche:1 sinD:1 tipo:'defensa' brecha:'trabuquete' hora:22.5`: completado, menú y batalla funcionan.
 - Pozo de piedra en 3D (brocal de sillar, agua, postes con viga, cuerda y cubo) detrás de los tuyos, con dos hogueras a sus lados y una en cada barrio; también se dibuja en el modo 2D y da luz de noche.
 - Oleadas más gordas (13, 17 y 10 más el jefe), barrios y pozo caen al doble de rápido bajo ataque y cada acto dura entre 40 y 68 s; la noche queda en tres a cinco minutos y el que no hace nada la pierde.
 - El cielo amanece con los actos: de noche cerrada a horizonte cobrizo y sol bajo por el este al caer el capitán; luz, estrellas y sombras cambian en 3D y el fondo se rehace en 2D.
@@ -54,3 +57,4 @@ Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, p
 - Amanecer en el marcador: al ganar la línea muestra «Amaneció» y los barrios en pie en dorado; al perder se tiñe de rojo apagado con «Cayó El Cruce»; verificado con la prueba completa.
 - Gritos del Cabeza de la Balanza: al entrar en `capitan` suelta un pregón en pantalla con su nombre y blandiendo un estandarte rojo en 3D y en 2D; verificado con la prueba completa.
 - El último cuerno: al caer el pozo suena el cuerno con un aviso y el marcador muestra en pequeño las oleadas que quedan antes del alba; verificado con la prueba completa.
+- Barra del alba bajo el marcador: se llena acto a acto hasta el amanecer; verificado con la prueba completa.
