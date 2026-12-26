@@ -24,10 +24,14 @@
 - [x] En las noches claras, un cielo estrellado fijo brilla sobre la batalla y se apaga al amanecer.
 - [ ] Al amanecer, una banda dorada y rosa se enciende en el horizonte este.
 
+- [x] Al amanecer, una banda dorada y rosa se enciende en el horizonte este.
+
 ## Notas
+- Banda dorada y rosa en el horizonte este: `creaBanda29` y `bandaTick29` (sexavo envoltorio de `pinta3D`) con un sprite 512x128 que se enciende entre las horas 5.72 y 6.05 y se apaga al cerrarse el alba, con temblor lento.
 - Ajustada la paleta de `luz()` y la sombra solar (más dorada al alba/ocaso, sombras más largas con sol bajo y noches azuladas pero visibles).
 - Añadidos tres grupos de casas con ventanas encendidas detrás de cada brecha en `decorado` y transición de cielo a alba en `amanece` por `amanece29`.
 - En cada golpe, `marca29` deja en el suelo una mancha y hierba aplastada (dos mallas instanciadas con tope de 56 manchas, reutilizadas en anillo) donde se pelea.
+- Banda dorada y rosa en el horizonte este: `creaBanda29` y `bandaTick29` (sexavo envoltorio de `pinta3D`) con un sprite 512x128 que se enciende entre las horas 5.72 y 6.05 y se apaga al cerrarse el alba, con temblor lento.
 - Comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN (menú, batalla de los pozos cinco actos, campaña, paneles, guardado).
 - `creaBicho29` y el envoltorio de `pinta3D` en `10-terreno-...js`: bandada de pájaros en sprites al claro y 44 luciérnagas aditivas que parpadean alrededor de la cámara al anochecer.
 - `cielo29` y segundo envoltorio de `pinta3D` en `10-terreno-...js`: estrellas fugaces que cruzan el cielo de noche y destellos de relámpago lejano cuando la batalla está en tormenta (`lluvia`).

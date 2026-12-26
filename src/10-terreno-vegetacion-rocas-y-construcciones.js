@@ -297,6 +297,52 @@ if(typeof pinta3D==='function'&&!pinta3D.p29l){
   w.p29l=1;pinta3D=w;
 }
 
+/* banda dorada y rosa en el horizonte este al alba (agente 29) */
+let banda29=null;
+function creaBanda29(){
+  if(banda29||!V3||!V3.esc)return banda29;
+  try{
+    const cv=mkc(512,128),x=cv.getContext('2d');
+    const g=x.createLinearGradient(0,0,512,128);
+    g.addColorStop(0,'rgba(255,196,120,0)');
+    g.addColorStop(.18,'rgba(255,178,120,.85)');
+    g.addColorStop(.34,'rgba(255,226,168,.95)');
+    g.addColorStop(.5,'rgba(255,210,178,.8)');
+    g.addColorStop(.68,'rgba(214,150,150,.5)');
+    g.addColorStop(.86,'rgba(180,120,160,0)');
+    g.addColorStop(1,'rgba(160,110,190,0)');
+    x.fillStyle=g;x.fillRect(0,0,512,128);
+    x.globalAlpha=.45;
+    const d=x.createLinearGradient(0,128,0,0);
+    d.addColorStop(0,'rgba(255,214,180,0)');
+    d.addColorStop(.6,'rgba(255,224,196,.5)');
+    d.addColorStop(1,'rgba(255,240,214,0)');
+    x.fillStyle=d;x.fillRect(0,0,512,128);
+    const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+    const m=new THREE.SpriteMaterial({map:tx,transparent:true,opacity:0,depthWrite:false,depthTest:true,color:0xfff0d8});
+    const s=new THREE.Sprite(m);s.visible=false;s.scale.set(260,90,1);
+    const gr=new THREE.Group();gr.frustumCulled=false;gr.add(s);
+    V3.esc.add(gr);
+    banda29={gr,s,mat,m,ult:0};
+  }catch(e){banda29=null}
+  return banda29;
+}
+function bandaTick29(){
+  const b=creaBanda29();if(!b||!V3||!V3.cam)return;
+  const h=typeof hora31==='function'&&B&&B.ns&&B.o&&B.o.noche&&!B.over?hora31(B.ns):null;
+  const vis=h!=null?cl((h-5.72)/.34,0,1)*cl((6.05-h)/.35,0,1):(no29Norm());
+  b.gr.visible=vis>.005;
+  if(!b.gr.visible){b.mat.opacity=0;return}
+  const t=performance.now()*.001;
+  b.mat.opacity=vis*(.55+.45*Math.sin(t*1.7))*(.85+.15*Math.sin(t*.6));
+}
+function no29Norm(){const u=V3.u&&V3.u.uNoc;return u?1-cl(u.value,0,1):0}
+if(typeof pinta3D==='function'&&!pinta3D.p29b){
+  const vp=pinta3D;
+  const w=function(){bandaTick29();return vp.apply(this,arguments)};
+  w.p29b=1;pinta3D=w;
+}
+
 /* cielo estrellado fijo al anochecer (agente 29) */
 let estrellas29=null;
 function creaEstrellas29(){if(estrellas29&&V3&&V3.esc&&V3.esc.children.indexOf(estrellas29.gr)<0)estrellas29=null;if(estrellas29||!V3||!V3.esc)return estrellas29;try{const q=seeded(2931),N=220,dirs=[],pos=new Float32Array(N*3);for(let i=0;i<N;i++){const y=q(),r=Math.sqrt(Math.max(0,1-y*y)),a=q()*TAU;dirs.push([r*Math.cos(a),y,r*Math.sin(a)]);pos[i*3]=dirs[i][0]*260;pos[i*3+1]=dirs[i][1]*260;pos[i*3+2]=dirs[i][2]*260}const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(pos,3));const mat=new THREE.PointsMaterial({color:0xfff6e0,size:.85,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:false});const pts=new THREE.Points(ge,mat);pts.frustumCulled=false;const gr=new THREE.Group();gr.frustumCulled=false;gr.add(pts);V3.esc.add(gr);estrellas29={gr,pts,ge,pos,dirs,mat,ult:0};return estrellas29}catch(e){estrellas29=null;return null}}

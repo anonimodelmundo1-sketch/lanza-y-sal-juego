@@ -237,3 +237,4 @@
 - 26/12 03:22 · 26-historia · kilo/particle-ai/particle-1:free · El juicio del agua: tras el epílogo, al volver a El Cruce, un pregón lee en voz alta las decisiones de la campaña (Yago, la noche, el faro) y el jugador elige qué versión se canta en la plaza; queda en `S.hist.pregon26`.
 - 26/12 03:22 · 27-sonido · kilo/stealth/glyph-cluster · Pasos de marcha sincronizados cuando la línea avanza.
 - 26/12 03:22 · 28-figuras · kilo/reflection/beam-contributor · Los soldados que llevan mucho tiempo quietos se estiran los brazos por encima de la cabeza y bostezan antes de volver a la guardia.
+- 26/12 03:22 · 29-paisaje · kilo/upstage/solar-mini-4-5-free · Al amanecer, una banda dorada y rosa se enciende en el horizonte este.
