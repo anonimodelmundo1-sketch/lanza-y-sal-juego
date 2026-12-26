@@ -16,9 +16,12 @@
 - [x] En la noche de los pozos, cuando un saqueador coge un saco su barrio pierde brío a la vista, y si lo recuperas vuelve a subir con aviso.
 - [x] En la plaza de las ciudades, un cerrajero vende por 120 doblas ganzúas y capa: sube un 15 % el éxito de los trabajos de los bajos fondos, se ve en los porcentajes y se pierde si te meten en la cárcel.
 - [x] En los bajos fondos, cuando el género robado pasa de 150 doblas, el perista avisa del riesgo y ofrece comprarlo todo de golpe por ocho de cada diez.
+- [x] En el diario, cuando tu precio por tu cabeza pasa de 150 doblas, sale «Manchar el pregón»: por 60 doblas un copista te cambia la cara y el precio queda a la mitad, con aviso.
+- [ ] En el diario, cada rehén dice cuántos días quedan para la respuesta y, el último día, sale en rojo con un aviso.
 
 ## Notas
 - Al acabar los tres sacos (recuperados o perdidos) aparece el cartel «La noche se lleva lo suyo» con el número de sacos recuperados y perdidos.
+- En el acto `barrios`, tres saqueadores entran con sacos a la espalda; si el jugador los alcanza antes de que se vayan, recupera el botín y se indica de qué barrio era cada saco.
 
 ## Notas
 - Los trabajos de los bajos fondos y los asaltos de camino ahora avisan en palabras de lo que se gana y del riesgo (multa, guardias y comparación de fuerzas).
@@ -29,3 +32,4 @@
 - En la taberna, con la ronda sobre aviso sale «Sobornar al alguacil» (45 doblas): al pagar baja el celo y los porcentajes de éxito suben al momento.
 - En la plaza de las ciudades, el cerrajero vende ganzúas y capa (120 doblas): sube un 15 % el éxito de los bajos fondos, se ve en el porcentaje y se pierde al caer en la celda.
 - En la noche de los pozos, cuando un saqueador coge un saco su barrio pierde brío a la vista: en la barra del marcador el nombre pone «!» y pasa a rojo, y al derribarlo antes de que se vaya recupera el saco y vuelve a brío.
+- En el diario, con precio por tu cabeza de 150 doblas o más, sale «Manchar el pregón»: el copista cobra 60 doblas y reparte el precio por tu cabeza a la mitad, con aviso.

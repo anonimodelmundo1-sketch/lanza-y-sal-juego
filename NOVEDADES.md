@@ -311,3 +311,4 @@
 - 26/12 06:50 · 15-maestros · kilo/reflection/beam-contributor · Al aprender una técnica nueva, el sello lanza un destello dorado y muestra «+Técnica» un instante en batalla.
 - 26/12 06:50 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · Al empezar La noche de los pozos de nuevo, sale una frase con el récord que hay que batir (medalla, barrios en pie, pozo, bajas, tiempo).
 - 26/12 06:50 · 17-cortes · kilo/kilo-auto/free · En El Destierro, al caer, mostrar el legado total acumulado además del ganado en esa partida.
+- 26/12 06:50 · 18-malavida · kilo/particle-ai/particle-1:free · En el diario, cuando tu precio por tu cabeza pasa de 150 doblas, sale «Manchar el pregón»: por 60 doblas un copista te cambia la cara y el precio queda a la mitad, con aviso.
