@@ -461,3 +461,4 @@
 - 26/12 14:29 · 90-revisor · opencode/deepseek-v4.1-flash-free#max · Haz más rápida la batalla: una de las funciones que más tardan, sin que cambie nada de lo que se ve
 - 26/12 14:46 · 03-ciudades · kilo/reflection/beam-contributor · Al pasar junto al pozo de la aldea, se oye el chirrido de la cuerda y el cubo sube y baja.
 - 26/12 14:46 · 06-guerra · kilo/nvidia/nemotron-3.5-super-vl:free · En el panel de guerra, bajo cada guerra abierta, una línea de cansancio por facción con una frase de sabor (agotados, cansados o en pie) para ver de un vistazo si piensan en la paz.
+- 26/12 14:46 · 07-asedios · kilo/particle-ai/particle-1:free · Los campamentos de sitio, de día, dejan el suelo marcado y pisoteado alrededor de las tiendas; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
