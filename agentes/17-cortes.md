@@ -28,10 +28,11 @@
 - [x] En El Destierro, al terminar, si has llegado más lejos que nunca se verá en pantalla "nueva mejor marca"; si no, se verá cuál era tu mejor marca anterior.
 - [x] En las pesquisas, en el Diario cada pista que falta avisará también si está en la ciudad donde te encuentras ahora.
 - [x] En las pesquisas, al acusar, el Diario muestra también los días que quedan de plazo antes de soltar a los sospechosos.
-- [ ] En las pesquisas, al apuntar una pista, el aviso incluye el rasgo que se ha confirmado con ella.
+- [x] En las pesquisas, al apuntar una pista, el aviso incluye el rasgo que se ha confirmado con ella.
 
 ## Notas
 - Pesquisas: al acusar, se muestra también los días de plazo que quedan antes de soltar a los sospechosos.
+- Pesquisas: al apuntar una pista, el aviso y la ficha de pesquisa muestran el rasgo que señala esa pista.
 - Pesquisas: el Diario y la lista de sospechosos muestran un resumen con las pistas apuntadas, las que faltan y si alguna de las encontradas es mentira (sin nombrar al culpable).
 - Noche de los pozos: en `antorchas` salen dos pistas (llave del mozo y olor a brea en el portillo); en `muro` se abre el portillo y salen 4 cuchillos; si los matas a todos se revela que el traidor era Nuño, mozo del pozo.
 - El Destierro: al morir se muestran la jornada llegada (1 a 21), las completadas, batallas, derribos y el legado ganado, con las mejoras ya alcanzables; LEG.m es la jornada máxima alcanzada.

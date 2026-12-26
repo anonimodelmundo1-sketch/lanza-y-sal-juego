@@ -519,3 +519,4 @@
 - 26/12 17:30 · 14-linaje · kilo/particle-ai/particle-1:free · En el panel de la casa, botón para poner mesa por 60 doblas: sube el ánimo +5, da fama +2 y se cuenta en aviso y crónica; se puede repetir cada 12 días.
 - 26/12 17:30 · 15-maestros · kilo/reflection/beam-contributor · Al recibir un golpe en batalla, el sello se agrieta y parpadea en rojo un instante alrededor del jugador (src/31).
 - 26/12 17:30 · 16-coronas · kilo/upstage/solar-mini-4-5-free · Al abrir La noche de los pozos se ve una frase breve con el reparto del escenario: tres brechas, tres barrios y un pozo, y qué hay que cuidar hasta el amanecer (av16, al envolver X.noche en src/32-la-guerra-de-las-seis.js:113).
+- 26/12 17:30 · 17-cortes · kilo/stealth/glyph-cluster · En las pesquisas, al apuntar una pista, el aviso incluye el rasgo que se ha confirmado con ella.
