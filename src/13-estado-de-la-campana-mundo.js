@@ -413,6 +413,18 @@ addEventListener('load',()=>{
 
 /* ---------- El manantial del amanecer (capítulo 9, tras la guardia) ---------- */
 const manantialEco26=()=>({pozo:'En El Cruce han abierto un pozo nuevo junto al brocal; el agua del manantial corre para todo el que llega con sed.',cruz:'Junto al brocal de El Cruce se alza una cruz de piedra por los caídos de la noche, con un cántaro roto a sus pies.',odres:'Los odres del manantial de El Cruce marchan cada mañana hacia Pozo Hondo, cargados de agua limpia.'}[S?.hist?.manantial26]||'');
+function escenaCampana26(){
+  const h=S.hist,nino={n:'Campanero de El Cruce',r:()=>({s:40,h:0,piel:1,barba:'#3a2a1a',F:FF('libre')})};
+  const elige=(k,txt,fn)=>{h.campana26=k;if(fn)fn();save();log('Campana de El Cruce: '+txt);habla(nino,[txt],[['Seguir camino',closeP]])};
+  habla(nino,['Capitán, la campana nueva ya está fundida con el metal de la noche.','Tres voces puede tener: rebato, fiesta o silencio. Vos decidís cuál canta el pueblo.'],[
+    ['Tocar a rebato',()=>elige('rebato','La campana de El Cruce suena a rebato y el pueblo sabe que el peligro puede volver. Quien la oye, empuña.',()=>{S.fama+=6;S.rel.libre=Math.min(100,(S.rel.libre||0)+6)})],
+    ['Tocar a fiesta',()=>elige('fiesta','La campana de El Cruce suena a fiesta y el pueblo baila. La noche queda atrás, como un mal sueño.',()=>{S.fama+=5;for(const f of NAC)S.rel[f]=Math.min(100,(S.rel[f]||0)+3)})],
+    ['Guardarla callada',()=>elige('silencio','La campana de El Cruce queda callada en el campanario. Su metal recuerda; su voz espera al día en que haga falta.',()=>{S.fama+=3;S.rel.libre=Math.min(100,(S.rel.libre||0)+4)})]
+  ]);
+}
+const campanaEco26=()=>({rebato:'En El Cruce la campana suena a rebato cuando el peligro se acerca; el pueblo ya no duerme.',fiesta:'En El Cruce la campana suena a fiesta los días de mercado; la noche ya es cuento.',silencio:'En El Cruce la campana guarda silencio en el campanario; su metal espera al día en que haga falta.'}[S?.hist?.campana26]||'');
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.manantial26&&!h.campana26){escenaCampana26();return true}return false};
+  const d=dichoUlpiano;dichoUlpiano=function(){const t=campanaEco26();return d()+(t?' '+t:'')};
 function escenaManantial26(){
   const h=S.hist,nino={n:'Tobías, mozo de El Cruce',r:()=>({s:40,h:0,piel:1,barba:'#3a2a1a',F:FF('libre')})};
   const elige=(k,txt,fn)=>{h.manantial26=k;if(fn)fn();save();log('Manantial de El Cruce: '+txt);habla(nino,[txt],[['Seguir camino',closeP]])};
@@ -423,6 +435,6 @@ function escenaManantial26(){
   ]);
 }
 addEventListener('load',()=>{
-  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.guardia26&&!h.manantial26){escenaManantial26();return true}return false};
-  const d=dichoUlpiano;dichoUlpiano=function(){const t=manantialEco26();return d()+(t?' '+t:'')};
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.guardia26&&!h.manantial26){escenaManantial26();return true}if(i==6&&h&&h.c>=9&&h.manantial26&&!h.campana26){escenaCampana26();return true}return false};
+  const d=dichoUlpiano;dichoUlpiano=function(){const t=manantialEco26(),c=campanaEco26();return d()+(t?' '+t:'')+(c?' '+c:'')};
 });

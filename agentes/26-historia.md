@@ -19,9 +19,9 @@
 - [x] El cántaro de la vuelta: tras el tambor, la aguadora Mencía ofrece el primer cántaro del amanecer; se elige llenar las botas gratis (fama y favor del pueblo) o pagar 20 doblas por odres de sobra (mejor relación comercial), y queda en `S.hist.cantaro26`.
 - [x] La guardia del brocal: tras el cántaro, al volver a El Cruce se ve quién monta guardia en el pozo según las decisiones de la noche; se elige dejarles hacer o cambiar el turno, y la elección se recuerda en el epílogo.
 - [x] El manantial del amanecer: tras la guardia del brocal (cap.9, El Cruce, una vez), un mozo enseña el manantial que descubrió la noche bajo las vigas caídas; se elige cavar un pozo nuevo (+fama y pueblo), alzar una cruz de piedra por los caídos (+fama y reinos) o fletar odres a Pozo Hondo (40 doblas), y queda en `S.hist.manantial26` y en el epílogo.
-- [ ] La campana del capítulo: tras el manantial, al volver a El Cruce suena una campana nueva fundida con el metal de la noche; se elige tocar a rebato, a fiesta o guardarla callada y se recuerda en el epílogo.
+- [x] La campana del capítulo: tras el manantial, al volver a El Cruce suena una campana nueva fundida con el metal de la noche; se elige tocar a rebato, a fiesta o guardarla callada y se recuerda en el epílogo.
 
-## Notas
+- Campana del capítulo: tras el manantial (cap.9, El Cruce, una vez) sale `escenaCampana26`; rebato/fiesta/silencio queda en `S.hist.campana26` y `campanaEco26` se suma al epílogo.
 - Manantial del amanecer: tras la guardia (cap.9, El Cruce, una vez) sale `escenaManantial26`; pozo nuevo (+fama/+libre), cruz de piedra (+fama/+reinos) u odres a Pozo Hondo (+40 doblas/+fama); queda en `S.hist.manantial26` y `manantialEco26` se suma al epílogo.
 - Guardia del brocal: tras el cántaro (cap.9, El Cruce, una vez) sale `escenaGuardia26` con el guardia que toca según `nocheDec`; dejarlos hacer (+fama/+libre) o cambiar turno por 25 doblas (+fama), queda en `S.hist.guardia26` y `guardiaEco26` se suma al epílogo.
 - El cántaro de la vuelta: tras el tambor (cap.9, El Cruce, una vez) sale `escenaCantaro26`; Mencía llena botas gratis (+fama/+libre) o vende odres por 20 doblas (+libre); queda en `S.hist.cantaro26` y `cantaroEco26` se suma al epílogo.
