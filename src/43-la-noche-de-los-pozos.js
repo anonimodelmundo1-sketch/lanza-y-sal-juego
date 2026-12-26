@@ -958,3 +958,43 @@ addEventListener('load',()=>setTimeout(()=>{const v=hudBatalla;let u=0,q=null;hu
 
 /* el marcador de la noche no se queda puesto en las demás batallas */
 {const v=startBattle;startBattle=function(o){const r=v(o);for(const k of['ns31','alba31','jefe31']){const e=document.getElementById(k);if(e&&!B?.o?.noche){e.style.display='none';e.dataset.fuera='1'}else if(e?.dataset.fuera){e.style.display='';delete e.dataset.fuera}}return r}}
+
+/* el trabuquete golpea: al entrar en el muro tiembla la pantalla, sube polvo en las brechas y los defensores gritan */
+function sacude31(ns) {
+  const w = B?.wall;
+  if (!w) return;
+  if (ns.shk31 > 0) return;
+  ns.shk31 = 1.6;
+  if (B.sim) return;
+  B.shake = Math.max(B.shake || 0, 11);
+  try { snd('derrumbe', .42); } catch (e) {}
+  const gaps = (w.gaps || []).slice(0, 3);
+  for (const g of gaps) {
+    const y = (g[0] + g[1]) / 2;
+    if (B.v3) {
+      try { polvo3(w.x, y, 16, 2.2, 2.4); } catch (e) {}
+      for (let i = 0; i < 8; i++) {
+        try {
+          parti({
+            x: pX(w.x) + R(-1.3, 1.3), y: pY(w.x, y) + R(0, 1.1), z: pZ(y) + R(-1.3, 1.3),
+            vx: R(-2.4, 2.4), vy: R(1.5, 4.4), vz: R(-2.4, 2.4),
+            gr: 9.8, t: 0, T: R(.7, 1.5), r: R(.55, 1.05), g: .06, c: [.56, .51, .45], al: .5, ro: rnd()
+          });
+        } catch (e) {}
+      }
+    } else {
+      try { polvo(w.x, y, 8, '#b9a68d', 1.4); } catch (e) {}
+    }
+  }
+  for (const u of B.u || []) {
+    if (u.side || u.dead || u.rout || u.pl) continue;
+    if (Math.abs(u.x - w.x) > 460) continue;
+    try { letra(u, pick(['¡Tiembla el muro!', '¡Aguantad!', '¡Es el trabuquete!']), '#ffe2a0'); } catch (e) {}
+  }
+}
+
+addEventListener('load', () => alActo((id, ns) => {
+  if (id != 'muro') return;
+  ns.shk31 = 0;
+  try { sacude31(ns); } catch (e) {}
+}));

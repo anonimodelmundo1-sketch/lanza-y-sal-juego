@@ -31,6 +31,9 @@
 - [x] En el marcador de la noche, una luna que va de creciente a llena acto a acto junto al nombre del acto; al amanecer se convierte en sol dorado.
 - [x] Al terminar la noche, el marcador muestra una línea con la hora del alba y cuánto duró la batalla.
 
+- [x] El trabuquete se siente: al entrar en `muro`, la pantalla tiembla de golpe, sube una nube de polvo en cada brecha y los defensores del muro gritan.
+- [ ] Pendones de El Cruce: junto a cada hoguera ondea un pendón del color de su gente; si el barrio o el pozo caen, el pendón se desploma y lo tapa el humo.
+
 1. [x] Botón «La noche de los pozos» en el menú, con `data-a="noche"`, delante de `#menu [data-a=rapida]`, y la acción `X.noche`. Copia cómo lanza su batalla `X.qgo` y añade `noche:1`, `sinD:1`, `tipo:'defensa'`, `brecha:'trabuquete'` y `hora:22.5`. Tarea completada: menú y configuración de batalla nocturna.
 2. [x] En la campaña, la batalla de `nochePozos()` también es esta: detéctala envolviendo `startBattle`.
 3. [x] `B.ns` se crea en el primer `battleTick`. Los tres barrios van detrás de las tres brechas (`B.wall.gaps`) y el pozo, detrás de los tuyos.
@@ -47,7 +50,7 @@ Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, p
 ## Notas
 - Base de «La noche de los pozos» hecha: botón en el menú, cinco actos con oleadas, carteles en cola, barrios y pozo que se pierden, jefe final y resultado; pasa la prueba completa.
 - [x] 1. Pozo de piedra en 3D con hogueras laterales y en cada barrio: verificado con prueba completa.
-- [x] Botón «La noche de los pozos» en menú y configuración `noche:1 sinD:1 tipo:'defensa' brecha:'trabuquete' hora:22.5`: completado, menú y batalla funcionan.
+- [x] Botón «La noche de los pozos» en menú y configuración `noche:1 sinD:1 tipo:'defensa' brecha:'trabuquete' hora:22.5`: completado, menú y batalla funcionan. Verificado con RESULTADO BIEN.
 - Pozo de piedra en 3D (brocal de sillar, agua, postes con viga, cuerda y cubo) detrás de los tuyos, con dos hogueras a sus lados y una en cada barrio; también se dibuja en el modo 2D y da luz de noche.
 - Oleadas más gordas (13, 17 y 10 más el jefe), barrios y pozo caen al doble de rápido bajo ataque y cada acto dura entre 40 y 68 s; la noche queda en tres a cinco minutos y el que no hace nada la pierde.
 - El cielo amanece con los actos: de noche cerrada a horizonte cobrizo y sol bajo por el este al caer el capitán; luz, estrellas y sombras cambian en 3D y el fondo se rehace en 2D.
@@ -62,3 +65,4 @@ Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, p
 - Barra del alba bajo el marcador: se llena acto a acto hasta el amanecer; verificado con la prueba completa.
 - Luna en el marcador de la noche: creciente a llena acto a acto y sol dorado al amanecer, verificado con RESULTADO BIEN.
 - Marcador final de la noche: línea con hora del alba (6:00) y duración de la batalla en mm:ss.
+- Trabuquete al entrar en `muro`: sacudida de pantalla, polvo en las tres brechas (partículas en 3D, humo en 2D), derrumbe y gritos de los defensores; verificado con RESULTADO BIEN.
