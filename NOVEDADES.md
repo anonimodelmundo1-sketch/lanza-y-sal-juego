@@ -350,3 +350,4 @@
 - 26/12 08:20 · 28-figuras · kilo/nvidia/nemotron-3.5-super-vl:free · El herido que bebe del agua del pozo se lleva la mano a la frente y echa la cabeza atrás, aliviado, antes de volver a la guardia.
 - 26/12 08:20 · 29-paisaje · kilo/kilo-auto/free · Cuando amanece en la noche de los pozos, el brocal del pozo desprende un ligero vapor dorado que sube y se disipa.
 - 26/12 08:20 · 30-gente · kilo/nvidia/nemotron-3.5-super-vl:free · Los jefes con nombre se burlan al vencer: cuando un jefe derriba a uno de los tuyos, suelta una frase suya sobre su cabeza y un aviso con su nombre; se ve en cualquier batalla con jefes.
+- 26/12 08:20 · 31-noche · kilo/particle-ai/particle-1:free · El último cuerno: cuando cae el pozo suena un aviso y el marcador cuenta en pequeño cuántas oleadas quedan antes del alba.
