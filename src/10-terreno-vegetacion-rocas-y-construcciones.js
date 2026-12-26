@@ -729,3 +729,62 @@ if(typeof pinta3D==='function'&&!pinta3D.p29ch){
   const w=function(){chispasTick29();return vp.apply(this,arguments)};
   w.p29ch=1;pinta3D=w;
 }
+/* pilares de luz dorada del alba en la noche de los pozos (agente 29) */
+let pilar29=null;
+function creaPilar29(){
+  if(pilar29&&V3&&V3.esc&&V3.esc.children.indexOf(pilar29.gr)<0)pilar29=null;
+  if(pilar29||!V3||!V3.esc)return pilar29;
+  try{
+    const cv=mkc(64,256),x=cv.getContext('2d');
+    const g=x.createLinearGradient(0,0,0,256);
+    g.addColorStop(0,'rgba(255,236,168,0)');
+    g.addColorStop(.18,'rgba(255,220,120,.55)');
+    g.addColorStop(.5,'rgba(255,200,90,.9)');
+    g.addColorStop(.82,'rgba(255,184,74,.55)');
+    g.addColorStop(1,'rgba(255,170,60,0)');
+    x.fillStyle=g;x.fillRect(0,0,64,256);
+    const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+    const mat=new THREE.SpriteMaterial({map:tx,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffd27a,fog:false});
+    const N=4,sprs=[];
+    const gr=new THREE.Group();gr.frustumCulled=false;
+    for(let i=0;i<N;i++){const s=new THREE.Sprite(mat);s.visible=false;s.scale.set(14,74,1);gr.add(s);sprs.push(s)}
+    V3.esc.add(gr);
+    pilar29={gr,sprs,mat,ult:0,t:0};
+  }catch(e){pilar29=null}
+  return pilar29;
+}
+function pilarTick29(){
+  const b=creaPilar29();
+  if(!b||!V3||!V3.cam)return;
+  const ah=performance.now(),dt=Math.min(.05,Math.max(0,(ah-(b.ult||ah))/1000));
+  b.ult=ah;b.t+=dt;
+  const ns=B&&B.ns&&B.o&&B.o.noche&&!B.over?B.ns:null;
+  const T=V3.bat&&V3.bat.T;
+  let h=5.5;
+  if(ns&&typeof hora31==='function')h=hora31(ns);
+  const vis=ns?cl((h-5.85)/.22,0,1)*cl((6.36-h)/.12,0,1):0;
+  b.gr.visible=vis>.01;
+  if(vis<=.01){for(const s of b.sprs)s.visible=false;b.mat.opacity=0;return}
+  b.mat.opacity=.55*vis*(.85+.15*Math.sin(b.t*1.7));
+  const targets=[];
+  if(ns){
+    targets.push({x:ns.pozo.x,y:ns.pozo.y});
+    for(const z of ns.bar||[])targets.push({x:z.x,y:z.y});
+  }
+  const t=b.t;
+  for(let i=0;i<b.sprs.length;i++){
+    const s=b.sprs[i];
+    if(i>=targets.length){s.visible=false;continue}
+    const q=targets[i];
+    const X=(q.x-B.w/2)/ME,Z=(q.y-B.h/2)/ME;
+    const gy=T&&typeof T.ay==='function'?T.ay(X,Z):0;
+    s.position.set(X,(isFinite(gy)?gy:0)+37,Z);
+    s.scale.set(12+2*Math.sin(t*2+i),70+6*Math.sin(t*1.3+i),1);
+    s.visible=true;
+  }
+}
+if(typeof pinta3D==='function'&&!pinta3D.p29pi){
+  const vp=pinta3D;
+  const w=function(){pilarTick29();return vp.apply(this,arguments)};
+  w.p29pi=1;pinta3D=w;
+}
