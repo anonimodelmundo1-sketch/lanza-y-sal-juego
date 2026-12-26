@@ -23,7 +23,10 @@
 - [x] Al vender despojos en la fragua, avisar las doblas sacadas, los días de soldada que cubren y las doblas que quedan en la bolsa.
 - [x] Al entrar en una ciudad con despojos, avisar cuántos fardos y cuántos caballos sin dueño llevas.
 - [x] Al entrar en una ciudad, avisar cuántos días de soldada cubren las doblas de la bolsa.
-- [ ] Al cobrar rentas, talleres o asignación, avisar cuántos días de soldada cubre lo cobrado.
+- [x] Al cobrar rentas, talleres o asignación, avisar cuántos días de soldada cubre lo cobrado.
+
+- [x] Al pagar la soldada diaria, mostrar en el aviso cuántas doblas quedan y cuántos días de soldada cubren.
+- [ ] Al cobrar un encargo cumplido en una ciudad, avisar las doblas recibidas y los días de soldada que cubren.
 ## Notas
 - Avisos de caja vacía (mercado, armero, despojos y corregidor) ahora señalan la ciudad no hostil más cercana donde vender, vía c9Hacia en 37.
 - Resumen al vender botín (alforjas y despojos): doblas sacadas y días de soldada que cubren, vía aviso en 38.
@@ -34,4 +37,4 @@
 - Venta de mercancía en mercado muestra saldo final en la bolsa (38). Comprobado BIEN.
 - Venta de caballo sin dueño en fragua muestra doblas que quedan en la bolsa (38). Comprobado BIEN.
 - Venta de despojos en la fragua muestra además las doblas que quedan en la bolsa (38). Comprobado BIEN.
-- Al entrar en una ciudad, el aviso de la bolsa incluye los días de soldada que cubren las doblas (37). Comprobado BIEN.
+- Al pagar la soldada diaria, aviso con doblas pagadas, saldo y días que cubren (37). Comprobado BIEN.
