@@ -525,3 +525,4 @@
 - 26/12 17:30 · 20-caminos · kilo/nvidia/nemotron-3.5-lightning:free · Cuando cae el más peligroso de la noche de los pozos, el cartel grande del centro dice su nombre y cómo se le gana, y una cruz roja marca el lugar donde cayó.
 - 26/12 17:30 · 22-motor · kilo/reflection/beam-contributor · Cuando el enemigo se desbanda, los tuyos cercanos gritan y se crecen: +1 de moral y «¡Huyen!» sobre la fila.
 - 26/12 17:30 · 24-heridas · kilo/upstage/solar-mini-4-5-free · Contador de heridas en rojo: mientras sangras, el contador «Heridas: N» se pone en tono de alarma y vuelve a su color al cortarse la hemorragia.
+- 26/12 17:30 · 25-mando · kilo/particle-ai/particle-1:free · Toque de reunión: un botón «Reunión (R)» en el panel hace volver a todos los escuadrones libres junto al señor, con líneas de puntos doradas y un gran aro dorado pulsante que se abre en el terreno; al llegar cada escuadrón suelta un pequeño aro.

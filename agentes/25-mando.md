@@ -29,6 +29,8 @@
 
 - [x] Sobre cada barrio atacado ondea en el terreno una barra de aguante con su nombre y su porcentaje, que se vacía y cambia de color conforme cae.
 - [x] Cuando un barrio cae, en sus ruinas se alza una columna de humo negro y brasas que dura toda la batalla.
+- [x] Toque de reunión: un botón «Reunión (R)» en el panel hace volver a todos los escuadrones libres junto al señor, con líneas de puntos doradas y un gran aro dorado pulsante que se abre en el terreno; al llegar cada escuadrón suelta un pequeño aro.
+- [ ] Si al tocar «Reunión» con el señor herido (o sin señor), los escuadrones forman un corro alrededor del pendón con las picas hacia fuera y suena un redoble.
 
 ## Notas
 - Cartel al ordenar barrio: '¡Al X, escuadrón!' (cartel, solo al elegir destino nuevo); botón tachado y aviso 'X ha caído' cuando el barrio se pierde.
@@ -46,3 +48,4 @@
 - Aro dorado con el nombre del barrio (n25hov / n25hovDibuja) en el terreno al pasar el puntero o tocar su botón; n25hov se actualiza con pointerover, pointerdown y pointerleave.
 - 29: barrio más castigado (menor v; desempate si está atacado) con clase .n25gol, contorno rojo intermitente en su botón, calculado en n25pinta (n25gol).
 - 31: n25ruinaDibuja (en hud3) detecta barrios/perdidos y dibuja humo negro con brasas duradero sobre sus ruinas; n25ruinaCheck reinicia por ns.
+- 33: «Reunión (R)»: botón #n25r en el panel y tecla R; n25reunion manda a los escuadrones libres en arco junto al señor, con cartel '¡A reunión!', líneas de puntos doradas, gran aro pulsante «Reunión» en el terreno y aros al llegar (n25reunDibuja).
