@@ -30,3 +30,8 @@
 - [x] Los campamentos de sitio, de noche, proyectan sobre el mapa un halo naranja que parpadea como fuego vivo.
 - Los campamentos de sitio, de noche, proyectan sobre el mapa un halo naranja que parpadea como fuego vivo; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Al romperse un trabuquete se levanta una gran nube de polvo y saltan astillas al suelo; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- [x] De noche, en el mapa, las hogueras de los campamentos de sitio escupen chispas naranjas que suben y se apagan en el aire, meciéndose con el halo.
+- [ ] En batalla, el anillo rojo del trabuquete late más rápido según queda menos para el impacto y justo antes brilla casi blanco.
+
+## Notas
+- 26/12: de noche las hogueras de los campamentos de sitio del mapa lanzan chispas naranjas que ascienden y se apagan; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
