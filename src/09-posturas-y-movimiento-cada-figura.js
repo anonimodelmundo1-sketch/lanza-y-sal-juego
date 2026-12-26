@@ -37,6 +37,8 @@ function pie(p,st,T,h,ru){if(p<st){const q=p/st,ta=sst(.62,1,q);return[T*(.5-q),
 
 /* 28: reacción de los tuyos al enemigo que huye */
 let escB28=null,escT28=-9,escL28=[],gritT28=-9;
+/* 28: compañeros recién caídos para el gesto de espanto */
+let caidB28=null,caidT28=-9,caidL28=[];
 
 /* D: {vf avance m/s, vs hacia su izquierda, w arma, esc escudo, m montado (marco del caballo), st estado, k 0-1 carga, q 0-1 golpe, at tipo, bl bloqueo, comb en guardia, pit puntería vertical, tw giro del torso, stu aturdido, ten tensión, mue muerte, vac sin proyectil, muro, rel recarga} */
 let k90dt=NaN,k90v=[],k90o=[];
@@ -68,6 +70,15 @@ function poseH(r,D,dt){const k=x=>k90t(dt,x),s=Math.hypot(D.vf,D.vs),m=D.m,cm=r.
  r.cel28=cel28;r.ab28=ab28;
  /* 28: al ver huir al enemigo, los tuyos se giran hacia él, lo señalan con el arma y gritan */
  const b28=(typeof B!=='undefined')?B:null,ub28=r.u28,ok28=!!(b28&&b28.u&&ub28&&ub28.side===0&&!ub28.pl&&!ub28.dead&&!ub28.rout&&!b28.over&&!m&&!mu&&!cel28&&!D.vit&&!D.m&&D.q<0&&D.k<=0&&!D.bl&&D.stu<.55&&ag28<.25);
+ /* 28: al ver caer a un compañero muy cerca, se lleva las manos al casco y retrocede */
+ let scT28=0;
+ if(b28&&b28.u&&typeof b28.t=='number'){if(caidB28!==b28){caidB28=b28;caidT28=-9;caidL28=[]}
+  if(b28.t-caidT28>.12||b28.t<caidT28){caidT28=b28.t;const L=[];for(const e of b28.u){if(!e||!e.dead||e.pl||e.huy)continue;if(e.d28==null){e.d28=b28.t;e.n28=0}if(b28.t-e.d28<1.5)L.push(e)}caidL28=L}}
+ if(caidL28.length&&u28&&!u28.dead&&!u28.pl&&!u28.rout&&!m&&!mu&&!D.vit&&b28.t>=(r.sch28n||0)){
+  for(const e of caidL28){if(e===r.sch28e||e.side!==u28.side)continue;const dx28=e.x-u28.x,dy28=e.y-u28.y;if(dx28*dx28+dy28*dy28<2.9*2.9&&(e.n28||0)<3){e.n28=(e.n28||0)+1;r.sch28=b28.t;r.sch28n=b28.t+6+r.se*2.5;r.sch28e=e;break}}
+ }
+ if(r.sch28!=null){const q28=b28&&typeof b28.t=='number'?(b28.t-r.sch28)/1.7:1;if(q28>=1)r.sch28=null;else scT28=cl(q28*7,0,1)*cl((1-q28)*3.2,0,1)}
+ r.sch28v=(r.sch28v||0)+(scT28-(r.sch28v||0))*k(scT28>r.sch28v?12:6);const sc28=r.sch28v;
  let he28=false;
  if(ok28){
    if(escB28!==b28){escB28=b28;escT28=-9;escL28=[];gritT28=-9}
@@ -101,6 +112,7 @@ function poseH(r,D,dt){const k=x=>k90t(dt,x),s=Math.hypot(D.vf,D.vs),m=D.m,cm=r.
  r.tw+=(tw-r.tw)*k(D.q>=0&&D.q<1.2?38:11);r.ag+=(tx-r.ag)*k(16);
  let cY=ya0*(m?1:.8)+r.tw-.1*Math.sin(ph)*w*ru*sg*(D.k>0||D.q>=0?.2:1),cX=len+r.ag+r.gz*.9+D.stu*.34+(D.pit||0)*-.35+resp,cZ=ld+r.gx*-.9+limp28*sano28*.12;if(D.pat>.02&&!m&&!mu)cX-=.3*D.pat;if(D.k>0&&(W0=='lan'||W0=='pic'))cX+=.24*cl(D.k,0,1);if(ab28)cX+=.16;if(ag28>0)cX+=ag28*(.5+.05*Math.sin(t*4.6+r.se));if(ok28&&r.fu28)cX+=.14*r.fu28;if(hu28>0){cX+=hu28*(.26+.025*Math.sin(ph*2));cZ+=hu28*.03*Math.sin(ph+r.se)}if(sag28>0)cX+=sag28*.08;if(ll28>.01){cX+=ll28*(.11+.02*Math.sin(t*1.2+r.se));pP[0]+=ll28*.012*Math.sin(t*13+r.se*5)}if(cal28>.01&&qte&&!D.bl&&!D.vit){cX+=cal28*(.035+.012*Math.sin(t*1.1+r.se));pP[0]+=cal28*.018*Math.sin(t*.8+r.se*2)}
   /* quieto: respira, cambia el peso y mira alrededor, cada cual a su ritmo */const qt=s<.15&&!m&&!mu&&D.q<0&&D.k<=0&&!D.bl&&!D.muro&&!D.pat&&!D.vit;if(qt){const br=Math.sin(t*1.3+r.se)*(.014+.008*Math.sin(t*.7)),pw=Math.sin(t*.9+r.se*2.3)*(.028+.014*Math.cos(t*.5));pP[1]+=br*.7;cX+=br*.5;cZ+=pw*.4;pP[0]+=pw}
+  if(sc28>.01&&!m&&!mu){cX-=.09*sc28;pP[2]-=.11*sc28;cZ+=.03*sc28*Math.sin(t*8+r.se)}
   if(reco28>.01&&!m&&!mu){pP[2]-=.14*reco28;pP[1]-=.035*reco28;cZ-=.16*reco28;cX-=.06*reco28}
   if(ef28>.01&&!m&&!mu){pP[1]+=.022*ef28;cX-=.12*ef28;cZ*=(1-.7*ef28);pP[0]*=(1-.7*ef28)}
   let Rp=rYXZ(pY+ya0*(m?0:.2),pX+len*.35+r.gz*.3,pZ+ld*.5),Rc=rYXZ(cY,cX,cZ),Re=rYXZ((cY+pY)*.5,(cX+pX)*.5,(cZ+pZ)*.5);
@@ -130,7 +142,8 @@ function poseH(r,D,dt){const k=x=>k90t(dt,x),s=Math.hypot(D.vf,D.vs),m=D.m,cm=r.
    if(reco28>.01&&!mu)Rh=mu9(Rh,rYXZ(reco28*.32,reco28*.12,reco28*.06));
      if(hu28>.01&&!mu)Rh=mu9(Rh,rYXZ(hu28*(.85*Math.sin(t*1.9+r.se*4)+.15),hu28*.2,hu28*.08*Math.sin(t*2.2+r.se)));
      if(sag28>.01&&!mu)Rh=mu9(Rh,rYXZ(sag28*.28,0,0));
-     if(ef28>.01&&!mu)Rh=mu9(Rh,rYXZ(-.06*ef28,0,0));
+      if(ef28>.01&&!mu)Rh=mu9(Rh,rYXZ(-.06*ef28,0,0));
+      if(sc28>.01&&!mu)Rh=mu9(Rh,rYXZ(-.18*sc28,sc28*.22*Math.sin(t*3+r.se),sc28*.1*Math.sin(t*2.4)));
  /* capa: cuelga y ondea con la marcha */r.cap+=((m?.42+.045*Math.min(12,D.vm||0):.05+.085*cl(D.vf,0,5.5))-r.cap)*k(4);{const o=.05*Math.sin(t*3.2+r.se*9)*(1+s*.3),a=mu?0:-r.cap-Math.max(0,cX)*.5+o,P1=v3.a(Pc,ap9(Rc,[0,.13,-.1])),R1=mu9(Rc,rYXZ(0,a*.6,0)),P2=v3.a(P1,ap9(R1,[0,-.45,-.05])),R2=mu9(Rc,rYXZ(0,a*1.35+o*.8,.04*Math.sin(t*2.3)));hu(HB.ca1,R1,P1,I9,[0,1.4,-.1]);hu(HB.ca2,R2,P2,I9,[0,.95,-.15])}
  /* ---- brazos ---- */
  const hoI=v3.a(Pc,ap9(Rc,v3.s(J.hoI,J.pec))),hoD=v3.a(Pc,ap9(Rc,v3.s(J.hoD,J.pec)));
@@ -194,6 +207,8 @@ function poseH(r,D,dt){const k=x=>k90t(dt,x),s=Math.hypot(D.vf,D.vs),m=D.m,cm=r.
   if(reco28>.01&&!mu&&!m){Hd=v3.i(Hd,lo([-.15,1.5+.02*Math.sin(t*17+r.se),.17]),reco28);Wd=v3.n(v3.i(Wd,[-.12,.88,.46],reco28));if(!D.esc)Hi=v3.i(Hi,lo([.27,1.18,.22]),reco28*.6)}
   /* 28: en fuga se tapa el rostro con los antebrazos y el arma baja a la espalda */
   if(hu28>.01&&!mu&&!m){const sw28=Math.sin(t*6+r.se*5);Hd=v3.i(Hd,lo([-.13+.02*sw28,1.48+.025*sw28,.26]),hu28);Hi=v3.i(Hi,lo([.2-.02*sw28,1.42+.02*Math.sin(t*6+1+r.se),.17]),hu28);Wd=v3.n(v3.i(Wd,[.16,-.62,.78],hu28));if(!D.esc&&W0!='arc')En=v3.n(v3.i(En,[-.08,.35,.93],hu28))}
+  /* 28: al ver caer a un compañero cerca, se lleva ambas manos al casco y retrocede */
+  if(sc28>.01&&!mu&&!m){const pu28=Math.sin(t*9+r.se*7)*.012;Hd=v3.i(Hd,lo([-.16,1.67+pu28,.07]),sc28);Hi=v3.i(Hi,lo([.15,1.67-pu28,.09]),sc28);Wd=v3.n(v3.i(Wd,[-.5,.35,.79],sc28));if(!D.esc)En=v3.n(v3.i(En,[.2,.6,.78],sc28))}
   /* 28: se persigna con el arma baja al pasar junto a un caído */
   if(sag28>.01&&!mu&&!m){
    const pr28=cl(cp28/.82,0,1),K28=[[0,-.06,1.08,.2],[.2,-.04,1.72,.16],[.36,.02,1.31,.25],[.5,.22,1.47,.15],[.63,-.2,1.47,.15],[.78,.02,1.31,.25],[.92,-.06,1.08,.2]];let i28=0;while(i28<K28.length-2&&pr28>K28[i28+1][0])i28++;const uu28=cl((pr28-K28[i28][0])/(K28[i28+1][0]-K28[i28][0]),0,1),pt28=[mix(K28[i28][1],K28[i28+1][1],uu28),mix(K28[i28][2],K28[i28+1][2],uu28),mix(K28[i28][3],K28[i28+1][3],uu28)];

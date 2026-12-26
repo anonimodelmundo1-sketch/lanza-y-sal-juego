@@ -26,6 +26,8 @@
 - [x] Con la calima, los soldados se pasan el antebrazo por la frente y se abanican con el yelmo mientras esperan.
 - [x] Tras una caída, el soldado se sacude el polvo y se toca el casco un instante antes de volver a la guardia.
 - [x] Los soldados que reciben una orden de formar se enderezan, juntan los talones y alzan el arma al hombro un instante.
+- [x] Los soldados que ven caer a un compañero muy cerca se llevan ambas manos al casco, echan el cuerpo atrás y retroceden un paso con espanto antes de volver a la guardia.
+- [ ] Los que esperan en fila golpean el escudo con el puño y gritan cuando el enemigo se acerca.
 
 ## Notas
 - Soldados quietos: respiro, cambio de peso y mirada alrededor, cada cual a su ritmo (r.se). Código implementado en src/09-posturas-y-movimiento-cada-figura.js:95 con condición `qt` que activa respiración (br), cambio de peso (pw) y mirada (cX, cZ) cuando s<.15 && !m && !mu && D.q<0 && D.k<=0 && !D.bl && !D.muro && !D.pat && !D.vit.
@@ -46,3 +48,4 @@
 - Lluvia: con B.o.clima=='lluvia' (r.ll28) todos los de a pie se encorvan, bajan la cabeza y se cubren con el escudo por encima o la mano libre en la nuca; quietos tiemblan y sacuden el agua.
 - Caída recuperada: al salir de la caída (wasMu28→lev28=1,35 s) el soldado sube las manos al casco y la cabeza se inclina (poseH, src/09).
 - Formar: al cambiar la formación del escuadrón o recibir «formar allí» (r.fk28), el soldado se yergue, junta los talones y alza el arma al hombro durante 1,25 s (r.fm28, ef28 en src/09).
+- Espanto por un caído: cada 0,12 s se recogen los compañeros caídos hace menos de 1,5 s (caidL28, e.d28 en src/09); hasta 3 soldados a menos de 2,9 m se llevan ambas manos al casco, echan el torso y la cabeza atrás y dan un paso atrás (r.sch28, sc28) durante 1,7 s, con 6-8,5 s de espera.
