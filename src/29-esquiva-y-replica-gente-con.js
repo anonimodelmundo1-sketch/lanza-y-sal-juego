@@ -181,8 +181,9 @@ addEventListener('load',()=>alActo((id,ns)=>{
       if(p.sta < 25) p.sta=Math.min(p.smax||100,p.sta+35);
       if(p.bow && (p.arr||0) < 6) p.arr=(p.arr||0)+8;
       if(!p.es && B.es0){p.es=Object.assign({},B.es0.e);p.A0=B.es0.A;if(!p.hor)p.A=p.A0}
-      letra(p,`${u.n}: «Toma, y no te rindas»`,'#ffe2a0');
-      snd('madera');
+       letra(p,`${u.n}: «Toma, y no te rindas»`,'#ffe2a0');
+       try{chispa(p.x,p.y-40,'#ffd9b0',8)}catch(e){}
+       snd('madera');
     }
     u.escState='volviendo';
   }

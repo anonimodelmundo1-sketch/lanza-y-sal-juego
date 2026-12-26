@@ -221,3 +221,4 @@
 - 26/12 03:20 · 10-nemesis · kilo/stealth/glyph-cluster · Al derrotar a una némesis en cualquier batalla, el aviso final muestra su última frase de rencor en pantalla.
 - 26/12 03:20 · 11-siglo · kilo/nvidia/nemotron-3.5-super-vl:free · Barra de honra en el calendario: los cinco rangos en fila, una marca en el que tienes y lo que falta para el siguiente.
 - 26/12 03:20 · 12-objetivos · kilo/nvidia/nemotron-3.5-super-vl:free · Cuando se cumple el objetivo, el marcador pequeño de arriba pone '¡CUMPLIDO!' en dorado, parpadea y suena un aviso corto.
+- 26/12 03:20 · 13-escudero · kilo/kilo-auto/free · En La noche de los pozos, al entregar ayuda el escudero suelta una chispa dorada visible sobre el jugador.
