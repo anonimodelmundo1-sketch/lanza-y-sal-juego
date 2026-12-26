@@ -354,3 +354,43 @@ function escenaNombres26(){
 addEventListener('load',()=>{
   const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.pregon26&&!h.nombres26){escenaNombres26();return true}return false};
 });
+
+/* ---------- El tambor de los barrios (capítulo 9, tras el epílogo) ---------- */
+const tamborTipo26=()=>['tasa','muralla','cisterna'].includes(S?.hist?.nocheDec)?'infante':'arquero';
+const tamborEco26=()=>{const b=S?.hist?.tambor26;if(!b)return'';return{Horno:'El tambor de Horno marca el paso en tu tropa, seco como pan de campaña.',Arrieros:'El tambor de los Arrieros llama a la marcha con golpe de mula.',Huertas:'El tambor de las Huertas suena terco, como azada en tierra dura.',Ceniza:'Un tambor remendado entre cenizas sigue a tu tropa.'}[b]||''};
+function escenaTambor26(){
+  const h=S.hist,per=h.noche?.perdidos||[],pie=['Horno','Arrieros','Huertas'].filter(x=>!per.includes(x)),tipo=tamborTipo26();
+  const nom=tipo=='infante'?'un infante':'un arquero',tamb={n:'Mozo del tambor',r:()=>({s:58,h:0,piel:1,barba:'#3a2a1a',F:FF('libre')})};
+  const dale=(barrio)=>{
+    h.tambor26=barrio;
+    if(size(S.army)<cap())suma(S.army,tipo);
+    save();
+    log('Tambor de El Cruce: '+barrio+' toca primero ('+nom+')');
+    const entro=size(S.army)<=cap();
+    habla(tamb,[barrio=='Ceniza'?`No queda barrio en pie para reclamar el parche. Un mozo lo cose entre cenizas y ${nom} se suma a tu gente.`:`El parche de ${barrio} suena el primero. ${nom[0].toUpperCase()+nom.slice(1)} de El Cruce se ata las correas y toma sitio en tu fila.`,'Cuando el tambor cambia, la tropa lo nota antes que la orden.'],[['Seguir camino',closeP]]);
+  };
+  const intro=pie.length?['Los barrios que aguantaron la noche han cosido un tambor con piel de cabra y rabia.','Cada barrio quiere tocar el primero. El que toque marcará el paso, y uno de los suyos se alista.']:['De los barrios no queda nadie en pie para discutir un tambor.','Un mozo sale de entre las cenizas con un parche roto y ganas de no quedarse atrás.'];
+  const ops=pie.length?pie.map(b=>[b+' toca primero',()=>dale(b)]):[['Que toque el mozo de las cenizas',()=>dale('Ceniza')]];
+  habla(tamb,[...intro,`La noche dejó su enseñanza: quien queda, toma el arma. Hoy se ofrece ${nom}.`],ops);
+}
+addEventListener('load',()=>{
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.nombres26&&!h.tambor26){escenaTambor26();return true}return false};
+});
+
+/* ---------- El cántaro de la vuelta (capítulo 9, tras el tambor) ---------- */
+const cantaroEco26=()=>({llenar:'La aguadora de El Cruce llena gratis las botas de tu tropa; nadie pregunta de qué barrio vienes.',doblas:'La aguadora de El Cruce vende el agua a tu tropa por doblas contadas, como manda la costumbre nueva.'}[S?.hist?.cantaro26]||'');
+function escenaCantaro26(){
+  const h=S.hist,ag={n:'Mencía, aguadora',r:()=>({s:60,h:0,piel:2,barba:'#cfc2a8',F:FF('libre')})};
+  const k=h.nocheDec,tx=k=='abierto'||k=='acoger'||k=='agua-hondo'||k=='aljibes'
+    ?'Desde la noche el pozo corre más justo. Traigo el primer cántaro de la mañana y sobra para vuestra tropa.'
+    :'Desde la noche el agua se mide. Traigo el primer cántaro de la mañana, pero cada cucharón tiene su precio.';
+  const elige=(k2,txt,fn)=>{h.cantaro26=k2;if(fn)fn();save();log('Cántaro de El Cruce: '+txt);habla(ag,[txt],[['Seguir camino',closeP]])};
+  habla(ag,['Capitán, el brocal ya huele a amanecer y no a ceniza.',tx,'¿Lleno vuestras botas o paso la taza por doblas?'],[
+    ['Llenad las botas de la tropa',()=>elige('llenar','Mencía vuelca el cántaro en vuestras botas. La tropa bebe sin hacer cola ni pagar.',()=>{S.fama+=4;S.rel.libre=Math.min(100,(S.rel.libre||0)+4)})],
+    ['Pagar y llevar odres de sobra',()=>elige('doblas','Cuentas veinte doblas. Mencía ata dos odres más a la mula y no derrama una gota.',()=>{S.coin=Math.max(0,S.coin-20);S.rel.libre=Math.min(100,(S.rel.libre||0)+2)}),()=>S.coin<20]
+  ]);
+}
+addEventListener('load',()=>{
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.tambor26&&!h.cantaro26){escenaCantaro26();return true}return false};
+  const d=dichoUlpiano;dichoUlpiano=function(){const t=tamborEco26(),c=cantaroEco26();return d()+(t?' '+t:'')+(c?' '+c:'')};
+});
