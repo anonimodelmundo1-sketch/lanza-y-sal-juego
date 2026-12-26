@@ -335,3 +335,4 @@
 - 26/12 08:20 · 11-siglo · kilo/nvidia/nemotron-3.5-super-vl:free · Viento en pantalla: bajo el marcador de la noche de los pozos, una línea con la dirección del viento y a quién favorece durante el acto `barrios`; se invierte a mitad de acto.
 - 26/12 08:20 · 12-objetivos · kilo/reflection/beam-contributor · Cuando el objetivo está a punto de cumplirse, el marcador pequeño de arriba suena un toque corto de cuerno además de parpadear en dorado.
 - 26/12 08:20 · 13-escudero · kilo/kilo-auto/free · En batalla normal, el escudero suelta una frase de ánimo sobre el jugador cuando el jugador mata a un enemigo con nombre.
+- 26/12 08:20 · 14-linaje · kilo/nvidia/nemotron-3.5-lightning:free · Mejora priorización de obras considerando coste: `mejora7()` ahora usa razón costo-beneficio para recomendar mejoras más prácticas.

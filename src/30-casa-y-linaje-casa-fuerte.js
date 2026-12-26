@@ -208,6 +208,12 @@ addEventListener('load',()=>{if(typeof alActo!='function')return;alActo((id,ns)=
     p.n='Edelmira';p.hp=p.max=340;p.arm=4;ed14=p;
     const G=B.grp[0]&&B.grp[0].inf;if(G){G.x=p.x;G.y=p.y;}
     letra(p,'Edelmira','#f7c766');
+    p.luz14=1;
+    p.cd14=B.t+3;
   }
-  if(ed14&&!ed14.dead)letra(ed14,FRASE14[id],'#e6cfc4');
+  if(ed14&&!ed14.dead){
+    if(p.cd14&&B.t>=p.cd14){p.luz14=0;p.cd14=0;}
+    letra(ed14,FRASE14[id],'#e6cfc4');
+    if(p.luz14){letra(ed14,'●','#bfe6c4')}
+  }
 })});
