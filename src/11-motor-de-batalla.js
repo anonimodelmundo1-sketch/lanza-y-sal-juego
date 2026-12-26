@@ -379,12 +379,34 @@ function escalas(q){for(const s of[-1,1]){const X=B.wall.x+s*30,m=(q[0]+q[1])/2;
     if(n>0)aviso('¡'+z.n+' cae! Repliegue al pozo');
    }
   }
-   if(!ns._v22&&b.over>0&&b.win){
-    ns._v22=1;
-    if(OPT.lentaV!==false&&!calm){if(!b._cu22){b._cu22=1;snd('cuerno',.72)}b.stop=Math.max(b.stop||0,.5);b.over=Math.max(b.over,.72)}
-   }
-  };
-}
+    if(!ns._v22&&b.over>0&&b.win){
+     ns._v22=1;
+     if(OPT.lentaV!==false&&!calm){if(!b._cu22){b._cu22=1;snd('cuerno',.72)}b.stop=Math.max(b.stop||0,.5);b.over=Math.max(b.over,.72)}
+    }
+   /* 22-motor: grupo que huye cerca del pozo: un mando cercano lo corta y lo devuelve a la defensa */
+    if(!(b._pcT22>b.t)){
+     b._pcT22=b.t+.25;
+    const poz=ns.pozo;
+    for(const u of b.u){
+     if(!u||u.dead||!u.rout||u.side!==0)continue;
+     if(hyp(u.x-poz.x,u.y-poz.y)>210)continue;
+     if((u._pc22||0)>b.t)continue;
+     let md=null,mb=1e9;
+     for(const o of b.u){
+      if(o==u||o.dead||o.rout||o.side!=u.side)continue;
+      if(!(o.pl||o.n||(o.k&&T[o.k]&&(T[o.k].jefe||T[o.k].con=='mando'))))continue;
+      const d=hyp(o.x-u.x,o.y-u.y);
+      if(d<mb){mb=d;md=o}
+     }
+     if(!md||mb>260)continue;
+     u.rout=0;u.st='idle';u.tg=null;u.sl=null;u.rel=0;u.mie=0;u.cd=0;u.blk=.45;u.hold=.35;u.a=Math.atan2(md.y-u.y,md.x-u.x);
+     u._rv22=b.t+18;u._sube22=b.t+1.1;u._pc22=b.t+6;
+     b.mor[u.side]=Math.min(110,b.mor[u.side]+1);
+     if(!b.sim){snd('grito',.32);letra(md,pick(['¡Al pozo!','¡A la fila!','¡No huyas!']),'#ffe2a0');letra(u,pick(['¡Vuelve la línea!','¡De nuevo!']),'#ffe2a0');snd('arenga',.18);b.shake=Math.max(b.shake||0,2);polvo(u.x,u.y,3,'#d8b490',.9)}
+     }
+    }
+    };
+  }
 if(OPT.lentaV===undefined)OPT.lentaV=!calm;
 addEventListener('load',()=>{
  const _pAj=typeof pAj=='function'?pAj:null;if(_pAj){pAj=function(){_pAj();const d=$('pn')?.querySelector('[data-a=aj][data-v=temblor]');if(panel?.t=='Ajustes'&&d&&!$('pn').querySelector('[data-v=lentaV]'))d.insertAdjacentHTML('afterend',bt('aj','Cámara lenta al vencer: '+(OPT.lentaV!==false?'sí':'no'),'lentaV'))}}

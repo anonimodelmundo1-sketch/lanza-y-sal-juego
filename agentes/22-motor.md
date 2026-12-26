@@ -24,7 +24,7 @@
 - [x] Estampida: cuando tres o más del mismo grupo huyen a la vez, corren más, dejan polvo a la carrera y se ve el aviso «¡Huyen en tropel!» con un rumor de pisadas.
 - [x] Al pasar un fugado junto a un capitán o jefe suyo que siga en pie, éste le grita, el fugado frena, se gira y vuelve a la fila con el arma en alto.
 - [x] En La noche de los pozos, cuando los defensores que se repliegan llegan al pozo y rehacen la fila, se ve «¡Al pozo!» sobre los primeros y quedan firmes un momento, de cara al enemigo.
-- [ ] Si en La noche de los pozos un grupo que huye pasa cerca del pozo, un mando cercano lo corta y lo mete de vuelta a la defensa con un grito breve.
+- [x] Si en La noche de los pozos un grupo que huye pasa cerca del pozo, un mando cercano lo corta y lo mete de vuelta a la defensa con un grito breve.
 
 ## Notas
 - 22-motor: `herramientas/comprobar.sh`: RESULTADO BIEN - menú, batalla, campaña nueva, paneles y guardado; `la noche de los pozos` con los cinco actos pasa. `quiebre()` y `relevo()` ya se llaman cada 0,4 s en `battleTick`; el pavor de carga usa `seRompe()` + `desbandada()`, con huida visible, sonido y contagio a los vecinos. Comprobación: RESULTADO BIEN.
@@ -38,4 +38,4 @@
 - 22-motor: Al faltar mando, además de los murmullos, aparece un rótulo central «¡Sin quien mande!» sobre la fila durante ~2,6 s, con el mismo enfriamiento de 14 s. Comprobación: RESULTADO BIEN.
 - 22-motor: En La noche de los pozos, al llegar al pozo los defensores en repliegue muestran `¡Al pozo!` sobre los primeros, suena arenga breve y quedan firmes ~1,1 s de cara al enemigo antes de volver a pelear (`src/11-motor-de-batalla.js`, bloque `_rb22`). Comprobación: RESULTADO BIEN.
 - 22-motor: Revisión "escapar y volver a la línea" (mando en pie, bando no diezmado): al regresar por sí solos se añade cuerno breve, `¡Firmes!` sobre el mando cercano y polvo al reincorporarse; visible en pantalla. Comprobación: RESULTADO BIEN.
-- 22-motor: Al pasar un fugado junto a un capitán/jefe vivo, éste le grita, el fugado frena, se gira y vuelve a la fila con el arma en alto (blk/hold). Comprobación: RESULTADO BIEN.
+- 22-motor: En La noche de los pozos, si un defensor en huida pasa cerca del pozo, un mando cercano lo corta, lo devuelve a la defensa con grito y recupera 1 de moral (`src/11-motor-de-batalla.js`, bloque `_pcT22`). Comprobación: RESULTADO BIEN.
