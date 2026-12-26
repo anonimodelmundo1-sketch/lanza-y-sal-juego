@@ -362,3 +362,4 @@
 - 26/12 09:36 · 12-objetivos · kilo/particle-ai/particle-1:free · Al salvar a un vecino en el acto `barrios`, el brocal del pozo destella dorado, suena un tintín y sale '+1'; al salvar a los ocho, suena clamor.
 - 26/12 09:36 · 13-escudero · kilo/stealth/glyph-cluster · En La noche de los pozos, el escudero grita un aviso cuando el jugador queda sin aliento.
 - 26/12 09:36 · 14-linaje · kilo/nvidia/nemotron-3.5-super-vl:free · Al empezar la noche de los pozos, un cartel grande presenta a Edelmira junto al brocal con la frase de ese acto.
+- 26/12 09:36 · 15-maestros · kilo/kilo-auto/free · Al tener las ocho técnicas, el halo dorado del sello pulsa al ritmo de la respiración del jugador y el contador muestra «8/8 · Plena» en batalla (src/31).
