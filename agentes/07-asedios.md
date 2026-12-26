@@ -25,4 +25,5 @@
 - Al anochecer los campamentos de sitio pintan un halo naranja sobre su posición en el mapa, que crece con la noche; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Cuando el trabuquete dispara, se levanta una nube de polvo en su base; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - [x] En el mapa de campaña, los campamentos de sitio se ven cuando están cerca: de día como tierra pisoteada con tiendas alrededor y, de noche, con el resplandor naranja de las hogueras que crece con el cerco; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
-- [ ] Cuando el trabuquete dispara, la nube de polvo de su base sube densa y se ve desde lejos, y si estás junto a ella el polvo te ciega un instante: aviso '¡Polvo en los ojos!'
+- [x] Cuando el trabuquete dispara, la nube de polvo de su base sube densa y se ve desde lejos, y si estás junto a ella el polvo te ciega un instante: aviso '¡Polvo en los ojos!'
+- Al disparar el trabuquete sube una nube densa y alta de polvo en su base; si el jugador está cerca recibe sacudida y el aviso '¡Polvo en los ojos!'; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
