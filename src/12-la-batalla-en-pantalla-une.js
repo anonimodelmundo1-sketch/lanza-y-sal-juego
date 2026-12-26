@@ -746,3 +746,41 @@ function barrioArde23(){
 }
 {const v=battleTick;battleTick=function(dt){v(dt);try{barrioArde23()}catch(e){}};}
 
+/* (agent 23 brechas) noche de los pozos: al abrirse las brechas del muro, retumba la piedra, saltan cascotes y polvo y los defensores cercanos se cubren */
+const BRECHA23=['¡Se abre la brecha!','¡Al muro!','¡Cubríos!'];
+function brechaMuro23(){
+  if(!B||!B.ns||B.ns.id!=='barrios'||B.sim||B.over)return;
+  const ns=B.ns;
+  if(ns._brecha23)return;
+  ns._brecha23=1;
+  const low=cal23()==='baja',w=B.wall;
+  try{tone(58,1.1,.2,'sine',30);tone(92,.55,.12,'sawtooth',42)}catch(e){}
+  try{aviso('¡Se abren las brechas!')}catch(e){}
+  const gaps=(w&&w.gaps)||[];
+  const pts=[];
+  for(let i=0;i<gaps.length;i++){
+    const g=gaps[i],gy=(g[0]+g[1])/2,wx=w?w.x:0;
+    pts.push([wx,gy]);
+    if(!B.T3)continue;
+    const n=low?2:5;
+    for(let j=0;j<n;j++)try{polvo3(wx+R(-60,60),gy+R(-40,40),1,low?1.1:1.5,2)}catch(e){}
+  }
+  if(!pts.length)return;
+  const cerca=[];
+  for(const u of B.u){
+    if(u.dead||u.rout||u.side)continue;
+    let dm=1e9;
+    for(const p of pts){const d=hyp(u.x-p[0],u.y-p[1]);if(d<dm)dm=d;}
+    if(dm<620)cerca.push([dm,u]);
+  }
+  cerca.sort((a,b)=>a[0]-b[0]);
+  const cuantos=Math.min(cerca.length,low?2:4);
+  for(let i=0;i<cuantos;i++){
+    const u=cerca[i][1];
+    if(!u)continue;
+    u.aren=1.2;
+    try{letra(u,BRECHA23[i%BRECHA23.length],'#ffe2a0')}catch(e){}
+  }
+}
+addEventListener('load',()=>{try{if(typeof alActo==='function')alActo((id,ns)=>{if(id==='barrios')brechaMuro23()})}catch(e){}});
+
