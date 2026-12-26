@@ -125,7 +125,7 @@ addEventListener('load',()=>{
     for(let i=0;i<8;i++){
       const z=B.ns.bar[bar[i]];
       const u=alta([armi[bar[i]],'jugador',0],0,z.x+R(-45,45),cl(z.y+R(-40,40),100,B.h-100),1);
-      if(u){u.home30=[z.x,z.y];u.origen30=[z.x,z.y];u.bar30=bar[i];u.nom30=nom30[i];u.barNom30=z.n}
+      if(u){u.home30=[z.x,z.y];u.origen30=[z.x,z.y];u.bar30=bar[i];u.nom30=nom30[i];u.barNom30=z.n;letra(u,u.nom30,'#e6cfc4')}
     }
     aviso('Los vecinos salen a sus calles: hoz, horca y maza, cada cual defiende su barrio.');
   });
