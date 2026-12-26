@@ -18,7 +18,7 @@
 - [x] Cuando uno de los tres barrios de El Cruce cae (v a 0), un golpe de martillo y un trueno corto; se ve el edificio hundirse y se oye el crujido.
 - [x] Cuando el pozo de El Cruce se abre, un corno de agua y un eco profundo; se ve la superficie agitarse y se oye el gargajo.
 - [x] Cuando el capitán de la campana cae en El Cruce, suena un tañido roto y un lamento metálico; se lee «La campana enmudece».
-- [ ] Cuando un barrio baja de la mitad de su vida por primera vez, suena un crujido de vigas y se lee «[nombre] cede».
+- [x] Cuando un barrio baja de la mitad de su vida por primera vez, suena un crujido de vigas y se lee «[nombre] cede».
 
 ## Notas
 - Misión hecha: campana, tambores, tensión por acto y pájaros al amanecer en src/02.
@@ -28,4 +28,4 @@
 - Alarma moral: campanaGrave27 al cruzar por primera vez los 50 de moral en src/02. RESULTADO BIEN.
 - Barrio: al pasar un barrio a 0 suena el golpe de martillo y trueno de `barro27` envolviendo `battleTick` en src/02. RESULTADO BIEN.
 - Pozo: al bajar la vida del pozo por primera vez (<100) suena corno de agua con eco (`aguaPozo27`), salen ondas en pantalla (`agitaPozo27`) y aviso de gargajo; envuelto en `battleTick` (pozo27) en src/02. RESULTADO BIEN.
-- Capitán: al caer el capitán de la campana (`dead`/`rout`) suena tañido roto y lamento metálico (`campanaRota27`) y aviso «La campana enmudece»; envuelto en `battleTick` (cap27) en src/02. RESULTADO BIEN.
+- Barrio medio: al bajar un barrio por debajo de la mitad suena crujido de vigas (`crujidoVigas27`) y aviso «[nombre] cede»; envuelto en `battleTick` (cm27) en src/02. RESULTADO BIEN.

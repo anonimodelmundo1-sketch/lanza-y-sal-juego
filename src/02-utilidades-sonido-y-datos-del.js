@@ -368,3 +368,30 @@ function instalarCap27(){
 }
 addEventListener('load',instalarCap27);
 setInterval(instalarCap27,1000);
+/* cuando un barrio baja de la mitad de su vida: crujido de vigas (agente 27) */
+function crujidoVigas27(){if(!AC||!OPT.son)return;tone(420,.18,.1,'sawtooth',190,0,.005);tone(280,.24,.09,'triangle',130,.03,.01);tone(160,.3,.07,'sine',90,.06,.02);hiss(.22,.12,720,0,2.2);hiss(.14,.06,320,.08,1.4)}
+let barrioMedio27=null;
+function cedeBarrio27(){
+  if(!B||B.over||B.sim||!B.ns||!B.ns.bar||!B.ns.bar.length)return;
+  if(!barrioMedio27||barrioMedio27._B!==B||barrioMedio27.v.length!==B.ns.bar.length){
+    barrioMedio27={_B:B,v:B.ns.bar.map(b=>b?Math.max(0,b.v||0):0),hecho:B.ns.bar.map(b=>!b||(b.v||0)<50||!!b.perdido)};
+    return;
+  }
+  const st=barrioMedio27;
+  for(let i=0;i<st.v.length;i++){
+    const b=B.ns.bar[i];if(!b)continue;
+    const prev=st.v[i]||0,v=Math.max(0,b.v||0);
+    if(!st.hecho[i]&&prev>=50&&v<50){
+      st.hecho[i]=1;
+      if(AC&&OPT.son){const P0=B.u?.find(u=>u.pl&&!u.dead);PAN=P0?cl((b.x-P0.x)/(B.w/2||1),-1,1):0;crujidoVigas27();}
+      try{if(typeof aviso=='function')aviso((b.n||'Barrio')+' cede.')}catch(_){}
+    }
+    st.v[i]=v;
+  }
+}
+function instalarCede27(){
+  if(typeof battleTick!='function'||battleTick.cm27)return;
+  const b0=battleTick;battleTick=function(dt){b0(dt);try{cedeBarrio27()}catch(_){}};battleTick.cm27=true;
+}
+addEventListener('load',instalarCede27);
+setInterval(instalarCede27,1000);

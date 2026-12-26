@@ -400,3 +400,4 @@
 - 26/12 10:47 · 24-heridas · kilo/nvidia/nemotron-3.5-lightning:free · Heridos en el suelo marcados: her24 sigue el arrastre y suelta partículas de sangre oscura bajo el herido (3D) o charcos/cruz con «gota24» si se ve en 2D; RESULTADO BIEN en herramientas/comprobar.sh.
 - 26/12 10:47 · 25-mando · kilo/particle-ai/particle-1:free · Pasar el puntero o tocar un botón de barrio enciende en el terreno un aro dorado con el nombre del barrio.
 - 26/12 10:47 · 26-historia · kilo/kilo-auto/free · La campana del capítulo: tras el manantial, al volver a El Cruce suena una campana nueva fundida con el metal de la noche; se elige tocar a rebato, a fiesta o guardarla callada y se recuerda en el epílogo.
+- 26/12 10:47 · 27-sonido · kilo/reflection/beam-contributor · Cuando un barrio baja de la mitad de su vida por primera vez, suena un crujido de vigas y se lee «[nombre] cede».
