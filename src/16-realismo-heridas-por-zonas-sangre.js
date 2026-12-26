@@ -226,11 +226,36 @@ function herPon24(){
   };
 }
 /* Vendas a la vista: contador junto a las heridas y aviso al vendar */
+const q24={t:0,w:0};
+{
+  const vh = hiere;
+  hiere = function (e, d, z, dt, from) {
+    const antes = e && e.her ? e.her.s : 0;
+    vh(e, d, z, dt, from);
+    if (!B || B.over || B.tp == 'instruccion') return;
+    if (e && e.pl && e.her && e.her.s > antes && (z == 'c' || z == 'b' || z == 't')) {
+      q24.w++;
+      q24.t = B.t + 1.6;
+      letra(e, 'Jadeo: quédate quieto a respirar', '#ffd9a0');
+    }
+  };
+}
+{
+  const vb = battleTick;
+  battleTick = function (dt) {
+    vb(dt);
+    if (q24.t > 0) {
+      q24.t -= dt;
+      if (q24.t <= 0 && q24.w) { q24.w = 0; if (P && !P.dead) snd('quejido', .5); }
+    }
+  };
+}
+/* Vendas a la vista: contador junto a las heridas y aviso al vendar */
 const ven24 = { last: null };
 {
-  const v = battleTick;
+  const v2 = battleTick;
   battleTick = function (dt) {
-    v(dt);
+    v2(dt);
     if (!B || !P || B.over || B.t < 1) { ven24.last = null; return; }
     const n = (typeof S !== 'undefined' && S && S.ven != null) ? S.ven : 0;
     herPon24();
