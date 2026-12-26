@@ -21,6 +21,9 @@
 - [x] Al cambiar de rango de honra, el botón del Diario parpadea tres veces con el color del nuevo rango (se ve en el mapa mientras juegas).
 - [x] En el mapa, junto al día y las doblas del HUD superior, una pequeña etiqueta de color muestra el rango de honra actual con su letra.
 - [x] **Primer encargo completado:** al cambiar de estación, aviso corto con cambios de caminos, comida y precios (cambio de `log` a `aviso` en daily). Comprobado con `bash herramientas/comprobar.sh`.
+- [ ] En el acto barrios, el polvo del pozo se mueve con el viento (`B.wind`) y se invierte a mitad de acto: se ve rodar hacia el bando favorecido.
+- [x] En el acto barrios, el polvo del pozo se mueve con el viento (`B.wind`) y se invierte a mitad de acto: se ve rodar hacia el bando favorecido. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- [ ] En el calendario, el borde de la franja de estaciones cambia al color de la estación actual.
 
 ## Notas
 - Viento en pantalla bajo el marcador en el acto `barrios`, con dirección y bando favorecido; se invierte a mitad de acto. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
@@ -36,4 +39,5 @@
 - Rango de honra en pantalla: al cruzar rango sale un rótulo grande (`rotulo11`) con el nuevo rango, si sube o baja, y lo que cambia para la tropa y la iglesia. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Santo del día en el calendario: si hoy es día de fiesta (día 5), el panel Diario muestra una línea «Hoy es <santo>.» con su frase. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Insignia de honra junto al botón Diario del mapa: un círculo de color con la letra del rango actual (`I`,`M`,`C`,`D`,`S`) que cambia al subir o bajar de rango; su tooltip muestra el rango y el valor. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- Polvo del pozo en `barrios` (agente 11): las partículas del pozo se desplazan con `B.wind` hacia el bando favorecido y ruedan en sentido inverso al girar el viento a mitad de acto. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Al cambiar de rango de honra, el botón del Diario parpadea tres veces con el color del nuevo rango (se ve en el mapa). Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).

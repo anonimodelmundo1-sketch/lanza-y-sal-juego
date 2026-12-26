@@ -195,7 +195,7 @@ addEventListener('load',()=>{
     const dir=rnd()<.5?-1:1,hacia=dir>0?'derecha':'izquierda',fav=dir>0?'los tuyos':'la Balanza';
     B.wind=dir*R(70,110);
     cartel('El viento arrecia',`Empuja flechas y humo hacia la ${hacia}. Favorece a ${fav}.`);
-    for(let i=0;i<8;i++)parti({x:ns.pozo.x+R(-50,50),y:ns.pozo.y+R(-40,40),z:0,vx:R(-.04,.04),vy:R(.02,.05),vz:R(-.04,.04),t:0,T:R(2.5,5),r:R(.5,1.1),gr:-.04,g:0,c:[.24,.22,.2],al:.35,ro:rnd()});
+    for(let i=0;i<8;i++)parti({x:ns.pozo.x+R(-50,50),y:ns.pozo.y+R(-40,40),z:0,vx:R(-.04,.04)+(B.wind>0?.03:-.03),vy:R(.02,.05),vz:R(-.04,.04),t:0,T:R(2.5,5),r:R(.5,1.1),gr:-.04,g:0,c:[.24,.22,.2],al:.35,ro:rnd()});
   });
   const vt=battleTick;
   battleTick=function(dt){
@@ -206,7 +206,7 @@ addEventListener('load',()=>{
         ns._g11=1;B.wind=-B.wind;
         const hacia=B.wind>0?'derecha':'izquierda',fav=B.wind>0?'los tuyos':'la Balanza';
         aviso(`El viento gira. Ahora sopla hacia la ${hacia}. Favorece a ${fav}.`);
-        for(let i=0;i<8;i++)parti({x:ns.pozo.x+R(-50,50),y:ns.pozo.y+R(-40,40),z:0,vx:R(-.04,.04),vy:R(.02,.05),vz:R(-.04,.04),t:0,T:R(2.5,5),r:R(.5,1.1),gr:-.04,g:0,c:[.24,.22,.2],al:.35,ro:rnd()});
+        for(let i=0;i<8;i++)parti({x:ns.pozo.x+R(-50,50),y:ns.pozo.y+R(-40,40),z:0,vx:R(-.04,.04)+(B.wind>0?.03:-.03),vy:R(.02,.05),vz:R(-.04,.04),t:0,T:R(2.5,5),r:R(.5,1.1),gr:-.04,g:0,c:[.24,.22,.2],al:.35,ro:rnd()});
       }
     }catch(e){}
   };
