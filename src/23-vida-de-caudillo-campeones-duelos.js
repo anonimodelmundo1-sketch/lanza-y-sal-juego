@@ -154,6 +154,7 @@ const MOV08=[
  {t:'¡Que nadie se acerque!',col:'#f7c766',w:1.15,r:205,d:20,aoe:1,dash:0,cd:6.8}
 ];
 let disc08=null,aro08=null;
+const GRITO08=['¡Nadie entra!','A solas con él','¡Él es el nuestro!','Nadie se meta!','¡La plaza mira!'];
 function creaAviso08(){
  if(typeof THREE=='undefined'||!B?.v3?.g)return;
  if(!disc08){
@@ -198,7 +199,8 @@ function empiezaCap08(ns){
   u.a=Math.atan2(cy-u.y,cx-u.x);
   u.stun=999;u.st='idle';u.tg=null;
   u.dmg08=u.dmg;u.dmg=0;u.corro08=1;
- });
+   setTimeout(()=>{if(!u.dead)letra(u,pick(GRITO08),'#f7c766')},i*350);
+  });
  ns.cap08={cd:1.8,move:-1,cast:0,f2:0,hecho:0};
  cartel('El Cabeza te reta','Los suyos abren un corro. Tú y él, a solas.');
 }
@@ -286,7 +288,8 @@ function tickCap08(dt){
    u.kneel=1;u.rout=1;u.stun=Math.min(u.stun||0,.2);u.dmg=u.dmg08??u.dmg;
    if(n++<3)letra(u,pick(['¡Nos rendimos!','¡Basta!','¡Tira elarma!']),'#f7c766');
   }
- aviso('El Cabeza cae: los suyos tiran las armas y se rinden');
+  letra(c,'El Cabeza de la Balanza yace','#ffb37a');
+  aviso('El Cabeza cae: los suyos tiran las armas y se rinden');
   }
 }
 {
