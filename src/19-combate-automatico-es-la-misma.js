@@ -49,13 +49,13 @@ function top05(ns){const e=Object.entries(ns.k05||{}).sort((a,b)=>b[1]-a[1])[0];
 function mejor05(ns){const e0=Object.entries(ns.k05||{}).sort((a,b)=>b[1]-a[1])[0];const e1=Object.entries(ns.k05e||{}).sort((a,b)=>b[1]-a[1])[0];const c0=e0?e0[1]:0,c1=e1?e1[1]:0;if(!c0&&!c1)return null;if(c0>=c1){const[k,n]=e0;const nom=k=='jugador'?(typeof S!='undefined'&&S?.name||'Tú'):(T[k]?.n||'soldado');return{side:0,nom:esc(nom),n}}const[k,n]=e1;const nom=k=='jugador'?(typeof S!='undefined'&&S?.name||'Tú'):(T[k]?.n||'soldado');return{side:1,nom:esc(nom),n}}
 function ponCron05(ns,i,txt){const c=asegCron05(ns);if(!c[i])c[i]=txt;cron05Ult=c.slice();return c}
 function setCron05(ns,i,txt){const c=asegCron05(ns);c[i]=txt;cron05Ult=c.slice();return c}
-function marcaBar05(ns){const perd=(ns.bar||[]).filter(z=>z.perdido);if(perd.length<=(ns.bp05||0))return;const primero=!ns.bp05;ns.bp05=perd.length;const i=actIdx05(ns.id),c=asegCron05(ns),nom=perd.map(z=>z.n).join(', ');if(primero)ns.bar05t=h05(ns.t05||0);if(c[i]&&!/Barrio caído/.test(c[i]))c[i]+=' Barrio caído: '+nom+(primero?' (a '+ns.bar05t+')':'')+'.';cron05Ult=c.slice()}
+function marcaBar05(ns){const perd=(ns.bar||[]).filter(z=>z.perdido);if(perd.length<=(ns.bp05||0))return;const primero=!ns.bp05;ns.bp05=perd.length;const i=actIdx05(ns.id),c=asegCron05(ns);if(primero)ns.bar05t=h05(ns.t05||0);if(!Array.isArray(ns.bp05n)){ns.bp05n=[];ns.bp05t=[];if(c[i]){const m=c[i].match(/Barrio caído:\s*([^.]*)\.?/);if(m)for(const p of m[1].split(',').map(z=>z.trim()).filter(Boolean)){const mm=p.match(/^(.*?)(?:\s*\(a\s+([^)]*)\))?$/);ns.bp05n.push(mm[1]);ns.bp05t.push(mm[2]||ns.bar05t||h05(ns.t05||0))}}}const nuevos=perd.filter(z=>!ns.bp05n.includes(z.n));if(!nuevos.length){cron05Ult=c.slice();return}const nom=nuevos.map(z=>{const k=ns.bp05n.indexOf(z.n);return z.n+' ('+(ns.bp05t[k]||h05(ns.t05||0))+')'}).join(', ');const txt=' Barrio caído: '+nom+'.';if(c[i])c[i]+=txt;else c[i]=h05(ns.t05||0)+' · Barrios: '+txt;cron05Ult=c.slice()}
 function marcaCap05(ns){if(!ns.capDown||ns.cp05)return;ns.cp05=1;const i=actIdx05('capitan'),c=asegCron05(ns),q=ns.capMat?(' a manos de '+esc(ns.capMat)):'';
  const txt=' El Cabeza de la Balanza cae'+q+'.';
  if(c[i]){if(!/Cabeza/.test(c[i]))c[i]+=txt;else if(ns.capMat&&!/a manos de/.test(c[i]))c[i]=c[i].replace(/\.*$/,'')+q+'.'}
  else c[i]=h05(ns.t05||0)+' · Capitán:'+txt;
  cron05Ult=c.slice()}
-function marcaPozo05(ns){if(!ns.pozo||ns.pz05||!ns.pozo.perdido)return;ns.pz05=1;const c=asegCron05(ns),i=actIdx05(ns.id);if(c[i]&&!/pozo (se cae|caído)/i.test(c[i]))c[i]+=' El pozo se cae y se agota.';cron05Ult=c.slice()}
+function marcaPozo05(ns){if(!ns.pozo||ns.pz05||!ns.pozo.perdido)return;ns.pz05=1;ns.pz05t=h05(ns.t05||0);const c=asegCron05(ns),i=actIdx05(ns.id),txt=' El pozo se cae a las '+ns.pz05t+' y se agota.';if(c[i])c[i]+=txt;else c[i]=h05(ns.t05||0)+' · Pozo: '+txt;cron05Ult=c.slice()}
 function cron05Tick(){if(!B?.ns)return;const ns=B.ns;asegCron05(ns);marcaBar05(ns);marcaCap05(ns);marcaPozo05(ns)}
 function nom05(u){if(!u)return 'mano anónima';if(u.pl)return(typeof S!='undefined'&&S?.name||'Tú');return T[u.k]?.n||'soldado'}
 const dieSim0=die;
@@ -70,7 +70,7 @@ function cron05Cierra(ns,win){if(!ns)return;const c=asegCron05(ns),t=h05(ns.t05|
  if(!c[1])c[1]=h05(ns.t05||0)+' · Muro: la Balanza prueba la brecha.';
  if(!c[2]){const perd=(ns.bar||[]).filter(z=>z.perdido).map(z=>z.n);c[2]=h05(ns.t05||0)+' · Barrios: '+(perd.length?'cae '+perd.join(', ')+'.':'los barrios resisten.');}
  if(!c[3])c[3]=h05(ns.t05||0)+' · Capitán: '+(ns.capDown?'el Cabeza cae'+(ns.capMat?' a manos de '+esc(ns.capMat):'')+' ante la muralla.':'el Cabeza no llega a caer.');
-  const pz=ns.pozo?.perdido?'aunque el pozo está caído':'y el pozo sigue en pie';
+  const pz=ns.pozo?.perdido?'aunque el pozo se cayó a las '+(ns.pz05t||'antes del amanecer'):'y el pozo sigue en pie';
   c[4]=t+' · Amanece: '+(win?'El Cruce aguanta':'la defensa cede antes del alba')+' '+pz+'. Más derribos: '+top05(ns)+'.';
   const ma05=mejor05(ns);if(ma05){const et=ma05.side===0?'Héroe de la noche':'Azote de la noche';c[5]=t+' · '+et+': '+ma05.nom+' ('+ma05.n+' '+(ma05.n==1?'derribo':'derribos')+').'}else c[5]='';
   cron05Ult=c.slice();return c}
@@ -97,7 +97,7 @@ addEventListener('load',()=>{
   };
   setTimeout(()=>{
    if(typeof hudBatalla!='function')return;
-   const hb05=hudBatalla;let bar05=null,la05=null,lb05=null,crl05=null,crl05t='',dest05=null,dest05t='';
+   const hb05=hudBatalla;let bar05=null,la05=null,lb05=null,crl05=null,crl05t='',dest05=null,dest05t='',av05=null,av05t='';
    const fuerza05=side=>{let s=0;const U=B.u;for(let i=0;i<U.length;i++){const u=U[i];if(u.side==side&&!u.dead&&!u.rout)s+=(T[u.k]?.p||1)*u.hp/(u.max||1)}const R=B.rs?.[side]||[];for(let i=0;i<R.length;i++)s+=(T[R[i][0]]?.p||1)*(R[i][1]??1);return s};
    hudBatalla=function(){
     hb05();
@@ -112,6 +112,8 @@ addEventListener('load',()=>{
      if(crl05){if(B?.ns){let t='';const c=B.ns.cron||[];for(let i=c.length-1;i>=0;i--)if(c[i]){t=c[i];break}if(!t)t=h05(B.ns.t05||0)+' · La noche comienza.';const vivos=(B.ns.bar||[]).filter(z=>!z.perdido).length,totb=(B.ns.bar||[]).length||3,pz=B.ns.pozo?.perdido?'pozo perdido':'pozo en pie';t='Barrios '+vivos+'/'+totb+' · '+pz+' · '+t;if(t!==crl05t){crl05t=t;crl05.textContent=t}const mal05=B.ns.pozo?.perdido||vivos<totb;crl05.style.color=mal05?'#ff9a8a':'#f0d9b8';crl05.style.fontWeight=mal05?'700':'400';crl05.style.display='block'}else{crl05.style.display='none';crl05t=''}}
     if(!dest05){const f=$('force');if(f&&!f.querySelector('.dest05')){dest05=document.createElement('div');dest05.className='dest05';dest05.style.cssText='margin-top:3px;font-size:10px;line-height:1.25;color:#f0d9b8;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%';f.appendChild(dest05)}}
     if(dest05){if(B?.ns){const d='Destaca: '+top05(B.ns);if(d!==dest05t){dest05t=d;dest05.textContent=d}dest05.style.display='block'}else{dest05.style.display='none';dest05t=''}}
+    if(!av05){const f=$('force');if(f&&!f.querySelector('.av05')){av05=document.createElement('div');av05.className='av05';av05.style.cssText='display:none;margin-top:3px;font-size:10px;line-height:1.25;color:#ffb4a6;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%';f.appendChild(av05)}}
+    if(av05){if(B?.ns){let txt='',mal=0;if(B.ns.pozo?.perdido){txt='¡El agua del pozo se ha perdido! ('+(B.ns.pz05t||'antes del amanecer')+')';mal=1}else if(Array.isArray(B.ns.bp05n)&&B.ns.bp05n.length){const k=B.ns.bp05n.length-1;txt='¡Barrio caído: '+B.ns.bp05n[k]+'! ('+(B.ns.bp05t[k]||'')+')';mal=1}if(txt){if(txt!==av05t){av05t=txt;av05.textContent=txt}av05.style.display='block';av05.style.fontWeight='700';av05.style.color=mal?'#ff9a8a':'#f0d9b8'}else{av05.style.display='none';av05t=''}}else{av05.style.display='none';av05t=''}}
    };
   },0);
 });
