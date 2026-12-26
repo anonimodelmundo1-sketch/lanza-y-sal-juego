@@ -19,7 +19,7 @@
 - [x] Heridos en el suelo marcados: los tuyos que quedan heridos en «La noche de los pozos» llevan una cruz roja sobre la cabeza y un charco oscuro bajo ellos mientras esperan ser curados.
 - [x] Vendas a la vista: en la esquina de la batalla, junto a «Heridas: N», se lee «Vendas: N»; al terminar de vendar baja el número y un aviso dice «Venda puesta. Te quedan N».
 - [x] Quejido del jugador: al herirte en cabeza, brazo o costado suena quejido, aparece «Jadeo: quédate quieto a respirar» y luego un quejido de alivio, 1,6 s. Comprobado RESULTADO BIEN.
-- [ ] Quejido del jugador: al recibir un golpe que abre herida, el borde de la pantalla se tiñe de rojo un instante y suena un quejido, también en móvil.
+- [x] Quejido del jugador: al recibir un golpe que abre herida, el borde de la pantalla se tiñe de rojo un instante y suena un quejido, también en móvil.
 
 ## Notas
 - [x] Heridos en el suelo marcados: her24 sigue el arrastre y suelta partículas de sangre oscura bajo el herido (3D) o charcos/cruz con «gota24» si se ve en 2D; RESULTADO BIEN en herramientas/comprobar.sh.
@@ -27,7 +27,7 @@
 - Acumulo herida de cabeza (her.c) y mantengo visión borrosa en bordes; HUD mH lista cojeas/brazo caído/visión borrosa.
 - Noche de los pozos: her24 herido en suelo (40 % de caídas amigas no mortales), letra al caer, 2 s junto al jugador para levantarse y llevarlo al pozo; aviso y cuenta en el resultado final.
 - Resultado de la noche de los pozos: her24fin muestra 'Te quedan: cojeas (N días) y brazo herido (N días)' tras la batalla.
-- Comprobado RESULTADO BIEN: heridas en combate, fin de batalla y noche de los pozos funcionan; encargos ya marcados [x].
+- Comprobado RESULTADO BIEN (herramientas/comprobar.sh): heridas en combate con flash rojo en pantalla - nuevo encargo completado.
 - Heridos de noche: cada poco el arrastrado gime (quejido) y suelta una gota de sangre en el suelo (partícula 3D) mientras está cerca del jugador, para verlos en la oscuridad.
 - Herida grave: implementada efecto quejido, tremor en cabeza/brazo y aviso para vendar quite.
 - Noche de los pozos: al llegar al pozo el herido ya no desaparece, se cura (vida llena, sano) y vuelve a la fila; letra y aviso, y el contador del resultado sube.
