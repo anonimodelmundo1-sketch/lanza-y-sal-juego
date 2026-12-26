@@ -15,7 +15,7 @@
 - [x] La crónica de la noche se ve en vivo durante la batalla en el HUD (último suceso y estado de barrios/pozo), sin tapar el centro.
 - [x] Al acabar la noche, el parte final muestra qué barrios aguantaron y si el pozo se salvó, en una línea visible bajo la crónica.
 - [x] Durante la noche, el HUD muestra quién lleva más derribos (nombre y oficio) bajo la barra de fuerza, actualizado al instante.
-- [ ] Al acabar, el panel de resultado remarca con el nombre propio quién derribó al Cabeza de la Balanza si cayó.
+- [x] Al acabar, el panel de resultado remarca con el nombre propio quién derribó al Cabeza de la Balanza si cayó.
 
 ## Notas
 - HUD en vivo: añade 'Destaca: nombre (oficio · n derribos)' bajo la fuerza durante la noche.
@@ -26,3 +26,4 @@
 - La crónica nombra al que derriba al Cabeza de la Balanza (capturado en `die`) y lo refleja en la línea del capitán y en el cierre. `bash herramientas/comprobar.sh`: RESULTADO BIEN.
 - Durante la noche, el HUD muestra en vivo barrios/pozo y el último suceso de la crónica (línea pequeña bajo la barra de fuerza, solo en `B.ns`). `bash herramientas/comprobar.sh`: RESULTADO BIEN.
 - El parte final de la noche añade bajo la crónica una línea con los barrios que aguantaron y el estado del pozo (precalculada en `cron05Cierra`). `bash herramientas/comprobar.sh`: RESULTADO BIEN.
+- El panel de resultado remarca con nombre propio quién derribó al Cabeza de la Balanza (`mat05`, insertado en `cron05Cierra`/`parteFinal05`). `bash herramientas/comprobar.sh`: RESULTADO BIEN.
