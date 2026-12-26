@@ -22,6 +22,9 @@
 - [x] Los botones de barrio muestran cuántos enemigos hay cerca (número rojo) y tiemblan cuando superan a los defensores.
 - [x] Cuando un barrio está en guardia, el botón muestra el nombre del escuadrón de guardia bajo el título.
 
+- [x] Si un barrio está atacado y nadie va ni lo guarda, sale humo rojo del barrio en el terreno y su botón muestra «¡Socorro!»; al mandar un escuadrón se apaga.
+- [ ] Al ordenar dos veces el mismo barrio, el escuadrón que ya iba acelera el paso y su línea de puntos se vuelve naranja.
+
 ## Notas
 - Cartel al ordenar barrio: '¡Al X, escuadrón!' (cartel, solo al elegir destino nuevo); botón tachado y aviso 'X ha caído' cuando el barrio se pierde.
 - Flecha de orden en el terreno (color del bando, aro que se abre y se borra sola) al mandar, trazar frente o atacar.
@@ -33,3 +36,4 @@
 - Contador dorado en el botón (.g25): suma enPie de los escuadrones en camino a ese barrio y se oculta al llegar o caer.
 - Contador rojo en el botón (.e25): enemigos cercanos al barrio; el botón tiembla (.env) cuando superan a los defensores.
 - Al estar en guardia, el botón muestra el nombre del escuadrón de guardia bajo el título (.n25g25, dorado); busca a un escuadrón inmóvil (o.pen falso, o.aguantar) a menos de 130 del barrio y lo pone en el botón con su nombre o tipo.
+- Socorro: n25sos (en battleTick) marca .sos y la etiqueta .s25 «¡Socorro!» en barrios atacados sin escuadrón en camino ni de guardia; n25sosDibuja alza humo rojo y aro pulsante sobre el barrio hasta que llega ayuda.
