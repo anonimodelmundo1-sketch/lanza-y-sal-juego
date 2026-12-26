@@ -19,7 +19,7 @@
 - [x] Heridos en el suelo marcados: los tuyos que quedan heridos en «La noche de los pozos» llevan una cruz roja sobre la cabeza y un charco oscuro bajo ellos mientras esperan ser curados.
 
 ## Notas
-- Heridos en el suelo marcados: her24 sigue el arrastre y suelta partículas de sangre oscura bajo el herido (3D) o charcos/cruz con «gota24» si se ve en 2D; RESULTADO BIEN en herramientas/comprobar.sh.
+- [x] Heridos en el suelo marcados: her24 sigue el arrastre y suelta partículas de sangre oscura bajo el herido (3D) o charcos/cruz con «gota24» si se ve en 2D; RESULTADO BIEN en herramientas/comprobar.sh.
 - Contador de heridas: her24c suma cada herida del jugador en hiere, muestra «Heridas: N» en esquina inferior y letrero «Herido» sobre la figura; RESULTADO BIEN en herramientas/comprobar.sh.
 - Acumulo herida de cabeza (her.c) y mantengo visión borrosa en bordes; HUD mH lista cojeas/brazo caído/visión borrosa.
 - Noche de los pozos: her24 herido en suelo (40 % de caídas amigas no mortales), letra al caer, 2 s junto al jugador para levantarse y llevarlo al pozo; aviso y cuenta en el resultado final.
@@ -31,4 +31,4 @@
 - Comprobado RESULTADO BIEN (herramientas/comprobar.sh): heridos de noche — los que se arrastran en la noche de los pozos gimen (quejido) y echan gotas de sangre en el suelo (partículas en 3D cerca del jugador) cada poco; RESULTADO BIEN tras el cambio.
 - Agua que cura: en cuerpoU, si el jugador sangra y pisa agua (agua(x,y)), h.s=0, letra «El agua te lava la herida» y chapo27; encargo nuevo [x]. Comprobado RESULTADO BIEN.
 - Rastro de sangre: battleTick envuelto; si el jugador sangra y se mueve suelta una gota 3D oscura en el suelo cada ~0,26 s (rast24). Comprobado RESULTADO BIEN.
-Verificación realizada con `herramientas/comprobar.sh`: RESULTADO BIEN para agente 24 - heridas en combate, fin de batalla y noche de los pozos operativos correctamente.
+Verificación realizada con `herramientas/comprobar.sh`: RESULTADO BIEN para agente 24 - heridas en combate, fin de batalla y noche de los pozos operativos correctamente. [x] Primer encargo: la herida se nota en el combate según dónde sea (cojera, brazo caído, visión borrosa).
