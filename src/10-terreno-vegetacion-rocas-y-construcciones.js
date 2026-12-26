@@ -786,5 +786,54 @@ if(typeof pinta3D==='function'&&!pinta3D.p29pi){
   const w=function(){pilarTick29();return vp.apply(this,arguments)};
   w.p29pi=1;pinta3D=w;
 }
+/* Vía Láctea: banda luminosa que cruza el cielo de las noches claras y se apaga al amanecer (agente 29) */
+let viaLactea29=null;
+function creaViaLactea29(){
+  if(viaLactea29&&V3&&V3.esc&&V3.esc.children.indexOf(viaLactea29.gr)<0)viaLactea29=null;
+  if(viaLactea29||!V3||!V3.esc)return viaLactea29;
+  try{
+    const q=seeded(2951),N=360;
+    const pos=new Float32Array(N*3),dirs=[],fas=[];
+    for(let i=0;i<N;i++){
+      const k=i/(N-1),a=k*PI-PI/2,el=Math.sin(a)*1.05+.35,co=Math.cos(el);
+      dirs.push([Math.cos(a)*co,Math.sin(el),Math.sin(a)*co]);
+      fas.push(.7+q()*1.3);
+      pos[i*3]=dirs[i][0]*310;pos[i*3+1]=dirs[i][1]*310+55;pos[i*3+2]=dirs[i][2]*310;
+    }
+    const ge=new THREE.BufferGeometry();
+    ge.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    const mat=new THREE.PointsMaterial({map:puntoRed(),color:0xe4eefc,size:1.35,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:false});
+    const pts=new THREE.Points(ge,mat);pts.frustumCulled=false;
+    const gr=new THREE.Group();gr.frustumCulled=false;gr.add(pts);
+    V3.esc.add(gr);
+    viaLactea29={gr,pts,ge,pos,dirs,fas,mat,ult:0};
+  }catch(e){viaLactea29=null}
+  return viaLactea29;
+}
+function viaLacteaTick29(){
+  const b=creaViaLactea29();if(!b||!V3||!V3.cam)return;
+  const ah=performance.now(),dt=Math.min(.05,Math.max(0,(ah-(b.ult||ah))/1000));b.ult=ah;
+  const cam=V3.cam.position,no=V3.u&&V3.u.uNoc?V3.u.uNoc.value:0;
+  const clara=B&&B.o&&B.o.clima==='claro';
+  const vis=clara&&no>.42?cl((no-.42)/.35,0,1):0;
+  b.gr.visible=vis>.005;
+  if(!b.gr.visible){b.mat.opacity=0;return}
+  b.gr.position.set(cam.x,cam.y+48,cam.z);
+  const t=ah*.001;
+  for(let i=0;i<b.dirs.length;i++){
+    const d=b.dirs[i];
+    const fl=.55+.45*Math.sin(t*2.6+i+b.fas[i]);
+    b.pos[i*3]=cam.x+d[0]*310;
+    b.pos[i*3+1]=cam.y+48+d[1]*310*fl;
+    b.pos[i*3+2]=cam.z+d[2]*310;
+  }
+  b.ge.attributes.position.needsUpdate=true;
+  b.mat.opacity=vis*(.5+.4*Math.sin(t*1.4))*.85;
+}
+if(typeof pinta3D==='function'&&!pinta3D.p29vl){
+  const vp=pinta3D;
+  const w=function(){viaLacteaTick29();return vp.apply(this,arguments)};
+  w.p29vl=1;pinta3D=w;
+}
 /* un punto sin textura se ve como un cuadrado: este es redondo y difuminado */
 let PTR=null;function puntoRed(){if(PTR)return PTR;const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return PTR=new THREE.CanvasTexture(c)}
