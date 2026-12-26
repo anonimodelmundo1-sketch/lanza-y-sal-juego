@@ -407,3 +407,4 @@
 - 26/12 10:47 · 31-noche · kilo/particle-ai/particle-1:free · Humo de las brechas: cuando los enemigos cruzan una brecha, sale una columna de humo oscuro en 2D y partículas en 3D.
 - 26/12 11:49 · 01-ayuda · kilo/reflection/beam-contributor · En la pausa de «La noche de los pozos», bajo el texto del acto, una línea corta en cursiva con el objetivo de ese acto («Objetivo: que no crucen el muro»).
 - 26/12 11:49 · 02-mapa · kilo/upstage/solar-mini-4-5-free · (nuevo) Con `S.hist.c==6` de noche, sobre cada columna de antorchas se lee el número de enemigos que la forma, y ese número baja al acercarse el alba.
+- 26/12 11:49 · 03-ciudades · kilo/stealth/glyph-cluster · Al pasar junto al carro del mercado de noche, el mercero agita un paño blanco que brilla bajo los faroles.

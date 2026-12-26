@@ -23,7 +23,7 @@
 - [x] Al pasar junto a la taberna se oye un murmullo de voces y risas.
 
 - [x] Al anochecer, las ventanas de las casas de la ciudad se encienden una a una con luz amarilla cálida y se reflejan en el pavimento.
-- [ ] Al pasar junto al carro del mercado de noche, el mercero agita un paño blanco que brilla bajo los faroles.
+- [x] Al pasar junto al carro del mercado de noche, el mercero agita un paño blanco que brilla bajo los faroles.
 
 ## Notas
 - 03-ciudades: luciérnagas nocturnas sobre el césped (InstancedMesh) en ciudades y aldeas. Comprobado BIEN.
@@ -34,3 +34,4 @@
 - 03-ciudades: al pasar junto a un mercader del mercado levanta la mano y pregona su mercancía en bocadillo. Comprobado BIEN.
 - 03-ciudades: al pasar junto a la taberna suena `taberna03()` (murmullo de voces y risas), con cooldown por distancia. Comprobado BIEN.
 - 03-ciudades: al anochecer las ventanas de las casas de la ciudad se encienden con luz amarilla cálida (PointLight por casa, max 16). Comprobado BIEN.
+- 03-ciudades: de noche, el carro del mercado muestra un paño blanco que se agita y brilla bajo los faroles. Comprobado BIEN.
