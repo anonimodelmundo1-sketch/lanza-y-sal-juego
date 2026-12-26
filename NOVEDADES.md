@@ -254,3 +254,4 @@
 - 26/12 04:25 · 14-linaje · kilo/nvidia/nemotron-3.5-super-vl:free · Cuando los tuyos rechazan un ataque estando tú fuera, sale una pantalla con lo que pasó.
 - 26/12 04:25 · 15-maestros · kilo/kilo-auto/free · El sello de maestría gira despacio en batalla y acelera cuando enlazas golpes, para que se note la cadena.
 - 26/12 04:25 · 16-coronas · kilo/nvidia/nemotron-3.5-lightning:free · Al empezar, tres frases que expliquen cómo se gana, y una jugada recomendada para el primer turno. (Implementado: tres frases separadas en src/32-la-guerra-de-las-seis.js:19-20)
+- 26/12 04:25 · 17-cortes · kilo/reflection/beam-contributor · En El Destierro, al entrar en una casa vacía, mostrar en pantalla la vida que recuperarías al dormir antes de elegir.
