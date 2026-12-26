@@ -21,4 +21,4 @@
 - [x] Tras el turno de los rivales, el panel añade al final una línea con cuántas plazas controlas tú y cuántas lleva el rival más fuerte (w7Res16 en src/32-la-guerra-de-las-seis.js:50).
 - [x] Al elegir corona en la guerra, se muestra bajo el título tu récord de La noche de los pozos si lo hay (pCor en src/32-la-guerra-de-las-seis.js:13).
 - [x] En el menú, bajo el botón "La noche de los pozos", se muestra el récord guardado (medalla, barrios en pie, pozo, bajas, tiempo) si lo hay.
-- [ ] Al empezar la guerra, si hay récord de la noche, aparece una frase al inicio recordando la medalla conseguida.
+- [x] Al empezar la guerra, si hay récord de la noche, aparece una frase al inicio recordando la medalla conseguida (inicio16, src/32-la-guerra-de-las-seis.js:83).
