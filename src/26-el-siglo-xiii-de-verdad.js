@@ -117,6 +117,12 @@ const finM=t=>{for(const b of document.querySelectorAll('#pn [data-a=entie],#pn 
 HZ.push(['pal','Palabra de capitán','Gana 40 de honra',()=>hon()>=40,10],['per','Pies de peregrino','Cumple un voto',()=>S.est.per>0,8],['jus','Buen señor','Dicta cinco sentencias',()=>(S.est.jus||0)>=5,12]);
 trasX('igF',()=>{S.est.per=(S.est.per||0)+1});trasX('juz',()=>{S.est.jus=(S.est.jus||0)+1});
 
+/* ---------- rango de honra: aviso al subir o bajar ---------- */
+const RAN11=['Infame','Mala fama','Como la de cualquiera','De fiar','Sin tacha'],rango11=h=>h<-60?0:h<-25?1:h<25?2:h<60?3:4;
+{const v=honra;honra=function(n,t){const r0=rango11(hon());v(n,t);if(!S)return;const r1=rango11(hon());if(r1===r0)return;
+ const que={0:'El obispo te mira de reojo y tus soldados te esquivan.',1:'Tus soldados desconfían y las plazas cierran la bolsa.',2:'Nadie se asusta de tu nombre, pero la tropa te obedece.',3:'Los tuyos pelean con más ganas y las plazas te abren las puertas.',4:'Tu palabra vale más que un sello. La tropa se parte la cara por ti.'}[r1];
+ aviso(`Honra: ${r1>r0?'subes':'bajas'} a ${RAN11[r1]}. ${que}`);if(r1>r0)snd('sube')}}
+
 /* ---------- la noche de los pozos: el viento cambia en el acto barrios ---------- */
 addEventListener('load',()=>{
   if(typeof alActo!='function')return;
