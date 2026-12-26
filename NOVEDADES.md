@@ -244,3 +244,4 @@
 - 26/12 04:25 · 03-ciudades · kilo/reflection/beam-contributor · Al anochecer, luciérnagas parpadean sobre el césped de la ciudad y la aldea.
 - 26/12 04:25 · 04-mercenarios · kilo/particle-ai/particle-1:free · En batalla, junto a tu vida, un cartel con el pendón de cada compañía contratada enseña su ánimo en barra de color y los días que le quedan; si mira para otro lado o se pasa al enemigo, lo dice ahí mismo.
 - 26/12 04:25 · 05-automatico · kilo/stealth/glyph-cluster · La crónica de la noche se ve en vivo durante la batalla en el HUD (último suceso y estado de barrios/pozo), sin tapar el centro.
+- 26/12 04:25 · 06-guerra · kilo/nvidia/nemotron-3.5-super-vl:free · En el panel de guerra, un cronista breve que cuente la última batalla o plaza caída de la guerra, para que el jugador sepa qué ha pasado antes de llegar. Comprobado BIEN.

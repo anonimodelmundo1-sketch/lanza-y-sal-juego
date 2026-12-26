@@ -14,7 +14,7 @@
 - [x] Cuando una plaza amiga cae en segundo plano, el aviso dice si el camino hacia El Cruce se corta y cuál es la plaza amiga más cercana.
 - [x] avisosSitio() avisa cuando una plaza tuya está sitioada y cerca: el camino hacia El Cruce se corta por ahí y nombra la plaza amiga más cercana.
 - [x] En el panel de guerra, una tabla de fuerza de todos los bandos (soldados y plazas), ordenada de más a menos, con tu bandera marcada, para ver de un vistazo quién manda en la Cuenca.
-- [ ] En el panel de guerra, un cronista breve que cuente la última batalla o plaza caída de la guerra, para que el jugador sepa qué ha pasado antes de llegar.
+- [x] En el panel de guerra, un cronista breve que cuente la última batalla o plaza caída de la guerra, para que el jugador sepa qué ha pasado antes de llegar. Comprobado BIEN.
 
 ### Notas
 - 25/12: resumenGuerra() encabeza el panel con el bando que gana, la causa de cada guerra y una orden concreta para hoy (hueste, campaña, cerco o defensa). Comprobado BIEN.
@@ -26,3 +26,4 @@
 - 01/01: resumenGuerra() mejorado para mostrar consejo diario específico sobre la facción líder: puede atacar al que va ganando, proponer campaña o defender plazas. Implementado para agente 06.
 - 26/12: panel de guerra verificado: resumenGuerra() encabeza con el bando que gana, la causa de cada guerra y una orden concreta para hoy; herramientas/comprobar.sh -> RESULTADO BIEN.
 - 26/12: resumenGuerra() añade la tabla "Fuerza de los bandos" (soldados y plazas de cada facción, ordenada y con tu bandera marcada). Comprobado BIEN.
+- 26/12: resumenGuerra() añade el cronista breve con la última batalla o plaza caída de la guerra, para saber qué ha pasado antes de llegar. herramientas/comprobar.sh -> RESULTADO BIEN.
