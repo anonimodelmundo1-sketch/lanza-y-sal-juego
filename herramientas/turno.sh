@@ -13,6 +13,7 @@ fs.writeFileSync("reglas-opencode.json",JSON.stringify({share:"disabled",permiss
 P="Eres el agente $A. Lee AGENTS.md y agentes/$A.md. Haz AHORA el primer encargo sin marcar, solo en tus archivos. Escribe el código, ejecuta 'bash herramientas/comprobar.sh' (es la única orden de terminal permitida; para buscar y leer usa tus herramientas) y, si sale RESULTADO BIEN, marca el encargo con [x] y apunta una línea en Notas."
 printf 'src/01-three-NO-TOCAR.js\nLanza_y_Sal.html\ncss/\nregistro.txt\n' > .ignore # el buscador no soporta sus líneas gigantes
 grep -q pasaActo src/43-*.js || [ "${A%%-*}" = 31 ] || P="$P OJO: la base de «La noche de los pozos» aún no existe. Salta la misión del gran salto y haz el primer encargo sin marcar de «Encargos, por orden»."
+[ "${A%%-*}" = 90 ] && P="Eres el revisor. Lee agentes/90-revisor.md: trae el informe del repaso automático con los fallos, su archivo y su línea. Haz AHORA el encargo sin marcar: busca la causa de cada fallo y arréglala con cambios pequeños. No añadas nada nuevo al juego. Ejecuta 'bash herramientas/comprobar.sh' (es la única orden de terminal permitida; para buscar y leer usa tus herramientas) y, si sale RESULTADO BIEN, marca el encargo con [x] y apunta en Notas qué has arreglado."
 FIN=$(( $(date +%s) + MIN*60 )); : > registro.txt
 queda() { echo $(( FIN - $(date +%s) )); }
 saturado() { sed "/^[[:space:]]*$/d" registro.txt | tail -1 | grep -qiE "rate-limited|rate limit"; }
