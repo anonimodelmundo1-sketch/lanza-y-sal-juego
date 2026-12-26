@@ -15,7 +15,8 @@
 - [x] Al aparecer la marca roja del trabuquete, saltan chispas del suelo y el anillo se ensancha con un pulso visible.
 - [x] Cuando una piedra del trabuquete cae en el suelo, deja un cráter humeante que sigue soltando vapor unos segundos.
 - [x] El trabuquete, al disparar, levanta una nube de polvo en su base que se ve desde lejos.
-- [ ] Los campamentos de sitio, de día, dejan el suelo marcado y pisoteado alrededor de las tiendas.
+- [x] Los campamentos de sitio, de día, dejan el suelo marcado y pisoteado alrededor de las tiendas.
+- Los campamentos de sitio, de día, dejan el suelo marcado y pisoteado alrededor de las tiendas; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Al aparecer la marca roja del trabuquete saltan chispas del suelo y el anillo pulsa; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - La piedra del trabuquete al dar en el muro deja cráteres oscuros con grietas, lanza cascotes que botan y una nube de polvo de piedra; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - El trabuquete avisa en el suelo con un anillo rojo unos segundos antes del disparo y, al romperlo, suena cartel y sube la moral; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
