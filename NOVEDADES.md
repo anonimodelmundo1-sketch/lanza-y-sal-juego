@@ -441,3 +441,4 @@
 - 26/12 13:14 · 08-caudillo · kilo/stealth/glyph-cluster · En el torneo, si ganas una ronda con más de la mitad de la vida, la plaza te despide con un cartel de «¡Sin un rasguño!» y el señor dobla la paga de esa ronda.
 - 26/12 13:14 · 10-nemesis · kilo/stealth/glyph-cluster · En batalla, sobre una némesis viva se lee su nombre y, si ya te ha vencido antes, sus muescas de victoria (I, II, III...).
 - 26/12 13:14 · 11-siglo · kilo/nvidia/nemotron-3.5-super-vl:free · Junto al botón del calendario en el mapa, una insignia de color con el rango de honra actual que cambia sola al subir o bajar.
+- 26/12 13:14 · 12-objetivos · kilo/nvidia/nemotron-3.5-super-vl:free · Cuando queda un solo vecino por salvar, el marcador de arriba pone '¡Último vecino!' en dorado, parpadea y suena un toque corto de cuerno.

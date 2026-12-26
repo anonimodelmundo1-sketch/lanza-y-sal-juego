@@ -132,6 +132,11 @@ function flashPozo12(x,y){
   document.body.append(r);
   setTimeout(()=>{try{d.remove()}catch(e){}try{r.remove()}catch(e){}},900);
 }
+(function(){
+  const st=document.createElement('style');st.id='ult12css';
+  st.textContent='#ns31.ult12{animation:ult12 1s steps(2,end) infinite}@keyframes ult12{0%,100%{opacity:1}50%{opacity:.4}}';
+  document.head.appendChild(st);
+})();
 function vecinos12(ns) {
   if (ns.v12) return;
   ns.v12 = 1;
@@ -184,6 +189,7 @@ function tickVec12(dt) {
     if (hyp(px - u.x, py - u.y) < 58) {
       ns.salvados = (ns.salvados || 0) + 1;
       B.mor[0] = Math.min(100, B.mor[0] + 4);
+      if (ns.salvados == 7 && !ns.ult12) { ns.ult12 = 1; aviso('¡Queda un solo vecino por salvar al pozo!'); son12('cuerno', .3); }
       let sx = innerWidth / 2, sy = 90;
       try { if (typeof proy === 'function' && typeof pX === 'function') { const q = proy(pX(px), pY(px, py, 1.1), pZ(py)); if (q) { sx = q[0]; sy = q[1]; } } } catch (e) {}
       try { flashPozo12(sx, sy); } catch (e) {}
@@ -275,9 +281,12 @@ addEventListener('load', () => {
     const e = document.getElementById('ns31');
     if (e && B?.ns && B.ns.salvados != null) {
       e.textContent = '';
+      e.classList.remove('ult12');
       const s = document.createElement('span');
-      s.textContent = `vecinos ${B.ns.salvados}/8`;
-      if (B.ns.salvados >= 8) { s.style.color = '#ffd76a'; s.textContent = '¡Pozo a salvo! ' + s.textContent; }
+      let txt = `vecinos ${B.ns.salvados}/8`;
+      if (B.ns.salvados >= 8 && !B.ns.pozo.perdido) { s.style.color = '#ffd76a'; txt = '¡Pozo a salvo! ' + txt; }
+      else if (B.ns.salvados == 7) { e.classList.add('ult12'); s.style.color = '#ffd76a'; txt = '¡Último vecino! ' + txt; }
+      s.textContent = txt;
       e.appendChild(s);
     }
   };
