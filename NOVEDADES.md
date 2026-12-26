@@ -515,3 +515,4 @@
 - 26/12 17:30 · 10-nemesis · kilo/stealth/glyph-cluster · Cuando una némesis te da un golpe que te deja tirado, su nombre parpadea en rojo arriba a un lado hasta que te levantas o acaba la batalla.
 - 26/12 17:30 · 11-siglo · kilo/nvidia/nemotron-3.5-super-vl:free · En el acto barrios, el polvo del pozo se mueve con el viento (`B.wind`) y se invierte a mitad de acto: se ve rodar hacia el bando favorecido. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - 26/12 17:30 · 12-objetivos · kilo/reflection/beam-contributor · Cada vecino que corre al pozo lleva sobre la cabeza una marca dorada pequeña para distinguirlo entre la pelea.
+- 26/12 17:30 · 13-escudero · kilo/kilo-auto/free · En batalla normal, el escudero suelta una frase y una chispa roja cuando el jugador recibe un golpe que le deja por debajo del 30 % de vida.
