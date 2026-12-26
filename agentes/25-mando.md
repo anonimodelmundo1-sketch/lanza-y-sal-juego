@@ -14,7 +14,10 @@
 - [x] Al ordenar un barrio, cartel breve que dice adónde va el escuadrón («¡Al Horno, escuadrón!»), solo la primera vez que se elige ese destino.
 - [x] Cuando un barrio cae, su botón se tacha como perdido y aparece un aviso («El Horno ha caído»).
 - [x] Al llegar un escuadrón a su barrio, se planta un pendón de tu bando que ondea unos segundos sobre él en el terreno, y el botón de ese barrio luce un escudito dorado mientras haya gente de guardia allí.
-- [ ] Con Mayús y F1..F4 (o manteniendo pulsado un botón) marchan dos escuadrones al mismo barrio: sale una segunda línea de puntos dorada y el botón marca «×2».
+- [x] Con Mayús y F1..F4 (o manteniendo pulsado un botón) marchan dos escuadrones al mismo barrio: sale una segunda línea de puntos dorada y el botón marca «×2».
+
+- [x] Cuando un escuadrón marcha a un barrio, su botón muestra cuántos soldados van en camino («12») y ese número desaparece al llegar.
+- [ ] Si el escuadrón que marcha pierde a más de la mitad por el camino, el botón de ese barrio se pone ámbar y avisa «¡Escuadrón en apuros!».
 
 ## Notas
 - Cartel al ordenar barrio: '¡Al X, escuadrón!' (cartel, solo al elegir destino nuevo); botón tachado y aviso 'X ha caído' cuando el barrio se pierde.
@@ -23,3 +26,5 @@
 - Botones de barrio con barra de aguante (verde/ámbar/rojo) que late en rojo cuando el barrio baja de 30.
 - Botón tachado (clase .per) y aviso 'X ha caído' al caer barrio, ya en n25pinta.
 - Pendón del bando que ondea 2,6 s al llegar el escuadrón (n25ll, n25dibuja) y escudito dorado en el botón (.gu) mientras hay un escuadrón de guardia en el barrio.
+- Doble escuadrón con Mayús+F1..F4 o pulsación larga (450 ms): n25manda(i,dob) elige dos escuadrones, n25cam lleva dos líneas y el botón luce «×2» (.x2).
+- Contador dorado en el botón (.g25): suma enPie de los escuadrones en camino a ese barrio y se oculta al llegar o caer.

@@ -233,3 +233,4 @@
 - 26/12 03:22 · 22-motor · kilo/reflection/beam-contributor · Si la huida del grupo arrastra a muchos, alguno tira el escudo al correr y queda desarmado si vuelve.
 - 26/12 03:22 · 23-batalla-viva · kilo/particle-ai/particle-1:free · Al empezar cada acto suena el cuerno y los tuyos alzan las armas un instante con el letrero del acto.
 - 26/12 03:22 · 24-heridas · kilo/upstage/solar-mini-4-5-free · Heridos de noche: los que se arrastran en «La noche de los pozos» sueltan gotas de sangre en el suelo y gimen cada poco, para verlos en la oscuridad.
+- 26/12 03:22 · 25-mando · kilo/particle-ai/particle-1:free · Con Mayús y F1..F4 (o manteniendo pulsado un botón) marchan dos escuadrones al mismo barrio: sale una segunda línea de puntos dorada y el botón marca «×2».
