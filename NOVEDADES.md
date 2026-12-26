@@ -417,3 +417,4 @@
 - 26/12 11:49 · 10-nemesis · kilo/stealth/glyph-cluster · En el Diario, los días que faltan para que vuelva una némesis se ven como una barra roja que se llena.
 - 26/12 11:49 · 11-siglo · kilo/nvidia/nemotron-3.5-super-vl:free · Santo del día en el calendario: si hoy es día de fiesta (día 5), una línea anuncia el santo y su frase en el panel Diario. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - 26/12 11:49 · 12-objetivos · kilo/particle-ai/particle-1:free · En el resultado de la noche de los pozos, una línea dorada dice cuántos vecinos llegaron al pozo y cuántos cayeron por el camino.
+- 26/12 11:49 · 13-escudero · kilo/reflection/beam-contributor · En batalla normal, el escudero suelta una frase y un cuerno cuando el jugador hace una parada en el último instante.
