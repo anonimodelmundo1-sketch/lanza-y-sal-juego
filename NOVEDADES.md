@@ -266,3 +266,4 @@
 - 26/12 04:25 · 26-historia · kilo/particle-ai/particle-1:free · El pozo de los nombres: tras el pregón, al volver otra vez a El Cruce (cap.9), la lavandera Simona pide grabar en el brocal a los muertos de la noche; se elige grabar a todos, solo a los vecinos o dar doblas a las viudas; queda en `S.hist.nombres26` y en la piedra del brocal (`nombresEco26`).
 - 26/12 04:25 · 27-sonido · kilo/reflection/beam-contributor · Al ganar una batalla suenan campanas y un cuerno largo; al perder, un tambor lento y grave. Se oye al acabar cada batalla.
 - 26/12 04:25 · 28-figuras · kilo/particle-ai/particle-1:free · Los soldados, al recibir un golpe cercano, se llevan el antebrazo al rostro y dan un paso atrás.
+- 26/12 04:25 · 29-paisaje · kilo/particle-ai/particle-1:free · Al amanecer, una banda dorada y rosa se enciende en el horizonte este.

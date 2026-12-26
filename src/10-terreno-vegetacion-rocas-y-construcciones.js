@@ -333,7 +333,10 @@ function bandaTick29(){
   const vis=h!=null?cl((h-5.72)/.34,0,1)*cl((6.05-h)/.35,0,1):(no29Norm());
   b.gr.visible=vis>.005;
   if(!b.gr.visible){b.mat.opacity=0;return}
+  const cam=V3.cam.position;
+  b.gr.position.set(cam.x+230,cam.y+10,cam.z);
   const t=performance.now()*.001;
+  b.s.scale.set(260+8*Math.sin(t*.5),90+4*Math.sin(t*.42),1);
   b.mat.opacity=vis*(.55+.45*Math.sin(t*1.7))*(.85+.15*Math.sin(t*.6));
 }
 function no29Norm(){const u=V3.u&&V3.u.uNoc;return u?1-cl(u.value,0,1):0}

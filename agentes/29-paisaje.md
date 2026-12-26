@@ -22,7 +22,7 @@
 
 ## Encargos nuevos 2
 - [x] En las noches claras, un cielo estrellado fijo brilla sobre la batalla y se apaga al amanecer.
-- [ ] Al amanecer, una banda dorada y rosa se enciende en el horizonte este.
+- [x] Al amanecer, una banda dorada y rosa se enciende en el horizonte este.
 
 - [x] Al amanecer, una banda dorada y rosa se enciende en el horizonte este.
 
@@ -40,3 +40,4 @@
 - Luna de la noche de los pozos: `creaLuna29` y `lunaTick29` (cuarto envoltorio de `pinta3D`) ponen un sprite de luna con halo que sube por encima de la muralla y se oculta al alba, tres luces azules y tres brillos en las brechas que se encienden con la luna y se apagan al amanecer.
 - `estrellasTick29` y quinto envoltorio de `pinta3D` en `10-terreno-...js`: 220 estrellas fijas en el hemisferio superior que siguen a la cámara, titilan y se apagan al amanecer.
 - Comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN (menú, noche de los pozos cinco actos, campaña, paneles, guardado).
+- Banda dorada y rosa: añadida su posición al este de la cámara y leve respiración de tamaño en `bandaTick29`; comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.
