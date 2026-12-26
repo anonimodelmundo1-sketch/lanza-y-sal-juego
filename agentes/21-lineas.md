@@ -22,7 +22,7 @@
 - [x] En la noche de los pozos, cuando cae un barrio, los defensores cercanos se repliegan a la brecha más sana con «¡Al [nombre]!», se ve el retroceso y se anuncia el repliegue.
 - [x] En la noche de los pozos, al empezar el acto del capitán, los defensores de la brecha más débil gritan «¡Aquí viene!» y se aprietan hacia ese lado (se ve el movimiento y un aviso).
 - [x] La cuña de la Balanza: en la noche de los pozos, la infantería de cada oleada se junta en cuña con el portaestandarte en el pico, grita «¡En cuña!», aguanta cinco segundos y carga junta hasta la boca de la brecha; al contacto se abre para pelear.
-- [ ] El último anillo del pozo: en la noche de los pozos, si los enemigos llegan al cerco del pozo, los defensores cercanos corren a rodear el brocal hombro con hombro y lo gritan; si aguantan sin enemigos cerca, se oye «¡El pozo es nuestro!».
+- [x] El último anillo del pozo: en la noche de los pozos, si los enemigos llegan al cerco del pozo, los defensores cercanos corren a rodear el brocal hombro con hombro y lo gritan; si aguantan sin enemigos cerca, se oye «¡El pozo es nuestro!».
 
 ## Notas
 Envuelve flanco y die en 27: un impacto de flanco o una baja en la infantería enemiga abre la fila (formación pasa a dispersa) con aviso.
@@ -40,3 +40,4 @@ Portaestandarte: cada oleada de la noche saca uno (pennón en 3D y 2D); si cae, 
 Repliegue al caer barrio (noche): al perderse un barrio, los defensores cercanos (260 px) retroceden hacia la brecha más sana con «¡Al [nombre]!», se mueven visiblemente y se avisa «¡Repliegue a la brecha del ...!».
 «¡Aquí viene!» (noche, acto del capitán): los defensores junto a la brecha más débil (v más baja) se aprietan hacia su lado durante 3 s, con letra «¡Aquí viene!» y aviso.
 Cuña de la Balanza (noche): al salir cada oleada, su infantería se coloca en V (punta el portaestandarte, letra «¡En cuña!» y escudos al frente), espera 5 s y avanza en formación a 94 px/s hasta la boca de la brecha con letra «¡A la brecha!» y cuerno; al tocar enemigos o llegar, se abre y carga. En 2D y 3D.
+Anillo del pozo (noche): si hay enemigos a 230 px del pozo, hasta 10 defensores cercanos corren a rodear el brocal (radio 54, repartidos en círculo), con letras «¡Al pozo!» / «¡Cerrad el anillo!» y aviso «¡Cierran el anillo del pozo!»; si pasan 5 s sin enemigos cerca, «¡El pozo es nuestro!» (enfriamiento 24 s).

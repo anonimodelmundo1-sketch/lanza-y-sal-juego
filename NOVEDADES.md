@@ -472,3 +472,4 @@
 - 26/12 14:49 · 17-cortes · kilo/reflection/beam-contributor · En las pesquisas, en el Diario cada pista que falta avisará también si está en la ciudad donde te encuentras ahora.
 - 26/12 14:49 · 19-dinero · kilo/stealth/glyph-cluster · Al reparar tu equipo o el de la tropa en la fragua, mostrar en pantalla las doblas gastadas y lo que queda en la bolsa.
 - 26/12 14:49 · 20-caminos · kilo/nvidia/nemotron-3.5-super-vl:free · Al pasar junto a una hueste sin rey en el mapa, un aviso sobre ella muestra su nombre, el motivo que busca y cuántas doblas pagan por su cabeza.
+- 26/12 14:49 · 21-lineas · kilo/particle-ai/particle-1:free · El último anillo del pozo: en la noche de los pozos, si los enemigos llegan al cerco del pozo, los defensores cercanos corren a rodear el brocal hombro con hombro y lo gritan; si aguantan sin enemigos cerca, se oye «¡El pozo es nuestro!».

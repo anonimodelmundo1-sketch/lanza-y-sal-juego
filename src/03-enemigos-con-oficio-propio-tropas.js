@@ -371,3 +371,65 @@ addEventListener('load',()=>{
     }
   };
 });
+
+/* El último anillo del pozo: si los enemigos llegan al cerco, los defensores cercanos rodean el brocal y lo gritan; si aguantan limpios, «¡El pozo es nuestro!» */
+addEventListener('load',()=>{
+  if(typeof battleTick!='function')return;
+  const v=battleTick,R2=230*230;
+  battleTick=function(dt){
+    const b=B;v(dt);
+    if(!B||B!=b||B.over)return;
+    const ns=B.ns,pz=ns&&ns.pozo;
+    if(!pz||ns.acto<2||pz.perdido){if(ns)ns.an21=null;return;}
+    const s=dt>0?dt:0;
+    let A=ns.an21;
+    if(B.t>=(ns.anT21||0)){
+      ns.anT21=B.t+.25;
+      let en=0;
+      for(const u of B.u){if(u.dead||u.rout||u.m||!u.side)continue;const dx=u.x-pz.x,dy=u.y-pz.y;if(dx*dx+dy*dy<=R2)en++;}
+      ns.anE21=en;
+      if(en>0&&!A&&B.t>=(ns.anC21||0)){
+        const cand=[];
+        for(const u of B.u){
+          if(u.side||u.dead||u.rout||u.pl||u.m||(typeof P!='undefined'&&u===P))continue;
+          const dx=u.x-pz.x,dy=u.y-pz.y;if(dx*dx+dy*dy>420*420)continue;
+          cand.push(u);
+        }
+        if(cand.length>=2){
+          cand.sort((a,b)=>Math.atan2(a.y-pz.y,a.x-pz.x)-Math.atan2(b.y-pz.y,b.x-pz.x));
+          const n=Math.min(cand.length,10),b0=Math.atan2(cand[0].y-pz.y,cand[0].x-pz.x);
+          A=ns.an21={mem:cand.slice(0,n).map((u,i)=>({u,ang:b0+i*2*Math.PI/n})),hold:0,av:0};
+          if(!B.sim){
+            let k=0;
+            for(const m of A.mem){if(k<2){if(typeof letra=='function')letra(m.u,k?'¡Cerrad el anillo!':'¡Al pozo!','#bfe6c4');k++;}}
+            if(typeof aviso=='function')aviso('¡Cierran el anillo del pozo!');
+            if(typeof snd=='function')snd('cuerno',.28);
+          }
+        }
+      }
+    }
+    if(!A)return;
+    A.mem=A.mem.filter(m=>m.u&&!m.u.dead&&!m.u.rout&&!m.u.pl);
+    if(!(ns.anE21>0)){
+      A.hold+=s;
+      if(A.hold>=5&&!A.av){
+        A.av=1;
+        if(!B.sim){
+          const d=A.mem[0]&&A.mem[0].u;
+          if(d&&typeof letra=='function')letra(d,'¡El pozo es nuestro!','#bfe6c4');
+          if(typeof aviso=='function')aviso('¡El pozo es nuestro!');
+        }
+        ns.anC21=B.t+24;ns.an21=null;
+        return;
+      }
+    } else A.hold=0;
+    if(!A.mem.length){if(!(ns.anE21>0)){ns.anC21=B.t+8;ns.an21=null;}return;}
+    const paso=Math.min(s,.05)*140;
+    for(const m of A.mem){
+      const u=m.u,tx=cl(pz.x+Math.cos(m.ang)*54,24,B.w-24),ty=cl(pz.y+Math.sin(m.ang)*54,24,B.h-24);
+      const dx=tx-u.x,dy=ty-u.y,D=hyp(dx,dy);
+      if(D>1){const k=Math.min(paso,D);u.x+=dx/D*k;u.y+=dy/D*k;u.vx=(u.vx||0)+dx/D*40;u.vy=(u.vy||0)+dy/D*40;}
+      u.a=m.ang;
+    }
+  };
+});
