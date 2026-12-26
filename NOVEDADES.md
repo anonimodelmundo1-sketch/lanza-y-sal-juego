@@ -517,3 +517,4 @@
 - 26/12 17:30 · 12-objetivos · kilo/reflection/beam-contributor · Cada vecino que corre al pozo lleva sobre la cabeza una marca dorada pequeña para distinguirlo entre la pelea.
 - 26/12 17:30 · 13-escudero · kilo/kilo-auto/free · En batalla normal, el escudero suelta una frase y una chispa roja cuando el jugador recibe un golpe que le deja por debajo del 30 % de vida.
 - 26/12 17:30 · 14-linaje · kilo/particle-ai/particle-1:free · En el panel de la casa, botón para poner mesa por 60 doblas: sube el ánimo +5, da fama +2 y se cuenta en aviso y crónica; se puede repetir cada 12 días.
+- 26/12 17:30 · 15-maestros · kilo/reflection/beam-contributor · Al recibir un golpe en batalla, el sello se agrieta y parpadea en rojo un instante alrededor del jugador (src/31).

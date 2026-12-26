@@ -26,6 +26,10 @@
 - [x] Al ganar una batalla con las ocho técnicas, el sello suelta un breve brillo de oro y el letrero «Plena maestría» sobre el jugador (src/31).
 - [x] Al detenerse dentro de una brecha con el golpe ya listo, el anillo del sello palpita en rojo dorado para avisar de que puede soltarse (src/31).
 
+## Nuevos encargos 2 (qué se verá en pantalla)
+- [x] Al recibir un golpe en batalla, el sello se agrieta y parpadea en rojo un instante alrededor del jugador (src/31).
+- [ ] Al recuperar resuello por una parada maestra, el sello lanza un destello verde y muestra «+Resuello» un instante (src/31).
+
 ## Notas
 - Cada técnica explica al aprenderla (y en «Lo que te han enseñado») cuándo usarla y con qué tecla o botón.
 - Noche de los pozos: en una brecha (B.ns) 8 s cargan un golpe que empuja 3 enemigos, con marca en suelo, aviso y sacudida.
@@ -41,4 +45,4 @@
 - Plena respira: con 8/8 el halo pulsa al ritmo de la respiración del jugador (Math.sin(t*1.3+u.se)) y el contador muestra «8/8 · Plena» (src/31).
 - Parada chispea: al abrir hueco por parada en el último instante (parrySpark15) saltan 3 chispas doradas orbitando el sello ~0.7 s (src/31).
 - Plena victoria: al ganar con 8/8, plenaSeal15 dibuja anillo dorado expansivo con 6 chispas y el letrero «Plena maestría» ~1.2 s; se dispara una vez por batalla (B._plenaSeal15Done, src/31).
-- Golpe de brecha listo: al cargar 8 s ya no se dispara solo; el anillo del sello palpita en rojo dorado y muestra «¡SUELTA!» y la marca en suelo avisa «¡SUELTA! Párate»; se suelta al pararse en la brecha (o en ~1.2 s). (src/31).
+- Sello agrietado: al recibir un golpe (dmgTo, hp baja) sealCrack15 dibuja 3 grietas rojas ~0.6 s alrededor del sello (src/31).
