@@ -193,3 +193,4 @@
 - 26/12 01:50 · 07-asedios · kilo/reflection/beam-contributor · El trabuquete, al disparar, levanta una nube de polvo en su base que se ve desde lejos.
 - 26/12 01:50 · 08-caudillo · kilo/particle-ai/particle-1:free · El fanfarrón de la plaza: en las ciudades, un matón local te reta delante del público; si lo vences a solas sale un cartel de hombros y fama, y si caes te despluma.
 - 26/12 01:50 · 09-dotes · kilo/upstage/solar-mini-4-5-free · Que los actos de «muro», «barrios» y «capitan» se cuenten (no solo el último acto), que el pozo siga en pie para hacer menores gestos y que la frase diga qué barrios están en pie.
+- 26/12 01:50 · 10-nemesis · kilo/stealth/glyph-cluster · En La noche de los pozos, si una némesis manda la Balanza, su nombre aparece en rojo en el marcador de arriba y cambia a "ha caído" o "huye" según su suerte.

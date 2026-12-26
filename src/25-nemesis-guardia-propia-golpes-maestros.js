@@ -131,60 +131,70 @@ music=function(dt,modo,int=0){if(windG&&AC){const w=!OPT.son?0:modo=='mapa'?.14+
 /* ---------- la noche de los pozos: el capitán tiene pasado ---------- */
 addEventListener('load',()=>{
  if(typeof NFR=='object')NFR.noche10=q=>`En la noche de los pozos de ${q.lu||'El Cruce'} te tuve delante. La oscuridad me robó el golpe. No habrá otra noche así.`;
- if(typeof NAP=='object')NAP.noche10='La noche de los pozos';
- const vO=typeof ola31=='function'?ola31:null;
- if(vO)ola31=function(id){
-  if(id=='capitan'&&B?.ns&&S){
-   const q=nemV().find(x=>!x.fin);
-   if(q){
-    regNem(q);
-    const g=B.wall?(B.wall.gaps[1]||B.wall.gaps[0]):[B.h*.46,B.h*.58];
-    const u=alta(['j_nm'+q.id,'balanza',0],1,B.wall.x+(B.v3?380:240),(g[0]+g[1])/2,1);
-    if(u){
-     u.hp=u.max=Math.max(u.max,1100);u.dmg=Math.max(u.dmg*1.3,54);u.arm=(u.arm||0)+4;
-     B.ns.cap=u;B.ns.capNem10=q.id;B.ns.capNom10=q.n;
-     const fr=(NFR[q.mot]?NFR[q.mot](q):'Esta noche te cobro lo mío.');
-     const fc=fr.length>90?fr.slice(0,87)+'...':fr;
-     letra(u,q.n,'#ffb37a');
-     setTimeout(()=>{if(B?.ns?.capNem10===q.id){try{letra(u,fc,'#ffd0a8')}catch(e){}}},900);
-     aviso(q.n+' manda la Balanza: «'+(q.mot=='huida'?'Volví.':'No me olvidé.')+'»');
-     log(q.n+' viene a la noche de los pozos a saldar cuentas.');
-     return;
+  if(typeof NAP=='object')NAP.noche10='La noche de los pozos';
+  const vO=typeof ola31=='function'?ola31:null;
+  if(vO)ola31=function(id){
+   if(id=='capitan'&&B?.ns&&S){
+    const q=nemV().find(x=>!x.fin);
+    if(q){
+     regNem(q);
+     const g=B.wall?(B.wall.gaps[1]||B.wall.gaps[0]):[B.h*.46,B.h*.58];
+     const u=alta(['j_nm'+q.id,'balanza',0],1,B.wall.x+(B.v3?380:240),(g[0]+g[1])/2,1);
+     if(u){
+      u.hp=u.max=Math.max(u.max,1100);u.dmg=Math.max(u.dmg*1.3,54);u.arm=(u.arm||0)+4;
+      u.n=q.n;u.nmMot=(q.marca||'Esta noche te cobro lo mío.');u.nmMarca=1;
+      B.ns.cap=u;B.ns.capNem10=q.id;B.ns.capNom10=q.n;
+      const fr=(NFR[q.mot]?NFR[q.mot](q):'Esta noche te cobro lo mío.');
+      const fc=fr.length>90?fr.slice(0,87)+'...':fr;
+      letra(u,q.n,'#ffb37a');
+      setTimeout(()=>{if(B?.ns?.capNem10===q.id){try{letra(u,fc,'#ffd0a8')}catch(e){}}},900);
+      aviso(q.n+' manda la Balanza: «'+(q.mot=='huida'?'Volví.':'No me olvidé.')+'»');
+      log(q.n+' viene a la noche de los pozos a saldar cuentas.');
+      return;
+     }
+    }
+    vO(id);
+    if(B?.ns?.cap&&!B.ns.capNom10){B.ns.capNem10=0;B.ns.capNom10='El Cabeza de la Balanza'}
+    return;
+   }
+   return vO(id);
+  };
+  /* el marcador muestra el nombre de la némesis que manda la Balanza */
+  const vP10=typeof pinta31=='function'?pinta31:null;
+  if(vP10)pinta31=function(){vP10();const ns=B?.ns,e=document.getElementById('ns31');if(!ns||!e||!ns.capNom10||ns.capNom10==='El Cabeza de la Balanza')return;const c=ns.cap,cae=!c||c.dead||c.hp<=0,huye=c&&!c.dead&&c.rout;const m=cae?'· '+esc(ns.capNom10)+' ha caído':huye?'· '+esc(ns.capNom10)+' huye':'· '+esc(ns.capNom10)+' te busca';e.innerHTML+='<span style="color:'+(cae?'#9a8a84':'#ff9a7a')+';margin-left:6px">'+m+'</span>'};
+  const vT=typeof battleTick=='function'?battleTick:null;
+  if(vT)battleTick=function(dt){
+   vT(dt);
+   const ns=B?.ns;if(!ns||!S)return;
+   const c=ns.cap;
+   /* nombre de némesis en el marcador */
+   if(c&&ns.capNom10&&ns.capNom10!=='El Cabeza de la Balanza'&&!c.dead&&c.hp>0&&!c.rout){
+    const e=document.getElementById('ns31');
+    if(e&&!e.innerHTML.includes('ns31nm10'))e.innerHTML+='<span id="ns31nm10" style="color:#ff9a7a;margin-left:6px">· '+esc(ns.capNom10)+' te busca</span>';
+   }
+   if(!c||ns.capN10Hecho)return;
+   if(ns.capNem10>0){
+    if(!c.dead&&c.hp>0&&c.rout&&!ns.capN10RealHecho){
+     ns.capN10RealHecho=1;
+     const q=nemD('nm'+ns.capNem10);
+     if(q&&!q.fin){q.niv++;q.mot='noche10';q.lu='El Cruce';q.noche10=1;q.vu=(S.day||1)+RI(7,12);q.marca=(typeof NFR=='object'&&NFR.noche10)?NFR.noche10(q):q.marca;log(q.n+' se pierde en la noche de los pozos y jura volver.');aviso(q.n+' huye entre las antorchas')}
+    }
+    return;
+   }
+   if(ns.capNem10!==0)return;
+   const huye=c.rout&&!c.dead&&c.hp>0;
+   const cae=c.dead||c.hp<=0;
+   if(huye||cae){
+    ns.capN10Hecho=1;
+    const q=creaNem('noche10',{n:'Cabeza de la Balanza',mu:0,niv:Math.max(3,2+Math.min(4,(S.day||1)/22|0)),c:5,h:1,pe:'#3b2417',ba:'#1d1412',pi:1,ca:'#7a1f2d',lu:'El Cruce'});
+    if(q){
+     q.noche10=1;q.vu=(S.day||1)+RI(6,10);regNem(q);
+     if(cae)letra(c,'¡Volveré!','#ffb37a');
+     aviso('El Cabeza escapa de la noche y guardará tu cara');
+     log('El Cabeza de la Balanza sobrevive a la noche de los pozos y jura volver.');
     }
    }
-   vO(id);
-   if(B?.ns?.cap&&!B.ns.capNom10){B.ns.capNem10=0;B.ns.capNom10='El Cabeza de la Balanza'}
-   return;
-  }
-  return vO(id);
- };
- const vT=typeof battleTick=='function'?battleTick:null;
- if(vT)battleTick=function(dt){
-  vT(dt);
-  const ns=B?.ns;if(!ns||ns.capN10Hecho||!S)return;
-  const c=ns.cap;if(!c)return;
-  if(ns.capNem10>0){
-   if(!c.dead&&c.hp>0&&c.rout&&!ns.capN10RealHecho){
-    ns.capN10RealHecho=1;
-    const q=nemD('nm'+ns.capNem10);
-    if(q&&!q.fin){q.niv++;q.mot='noche10';q.lu='El Cruce';q.noche10=1;q.vu=(S.day||1)+RI(7,12);q.marca=(typeof NFR=='object'&&NFR.noche10)?NFR.noche10(q):q.marca;log(q.n+' se pierde en la noche de los pozos y jura volver.');aviso(q.n+' huye entre las antorchas')}
-   }
-   return;
-  }
-  if(ns.capNem10!==0)return;
-  const huye=c.rout&&!c.dead&&c.hp>0;
-  const cae=c.dead||c.hp<=0;
-  if(huye||cae){
-   ns.capN10Hecho=1;
-   const q=creaNem('noche10',{n:'Cabeza de la Balanza',mu:0,niv:Math.max(3,2+Math.min(4,(S.day||1)/22|0)),c:5,h:1,pe:'#3b2417',ba:'#1d1412',pi:1,ca:'#7a1f2d',lu:'El Cruce'});
-   if(q){
-    q.noche10=1;q.vu=(S.day||1)+RI(6,10);regNem(q);
-    if(cae)letra(c,'¡Volveré!','#ffb37a');
-    aviso('El Cabeza escapa de la noche y guardará tu cara');
-    log('El Cabeza de la Balanza sobrevive a la noche de los pozos y jura volver.');
-   }
-  }
- };
+  };
 });
 
 /* ---------- rótulo persistente de némesis sobre la figura ---------- */
