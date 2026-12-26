@@ -486,3 +486,35 @@ addEventListener('load',()=>{
   const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.cancion26&&!h.mesa26){escenaMesa26();return true}return false};
   const d=dichoUlpiano;dichoUlpiano=function(){const t=mesaEco26();return d()+(t?' '+t:'')};
 });
+
+/* ---------- El último pliego (capítulo 9, tras la mesa) ---------- */
+const pliegoEco26=()=>({quemar:'El cuaderno de deudas de la Balanza ardió en el brocal de El Cruce; el humo olía a tinta vieja y a deuda perdonada.',leer:'En la plaza de El Cruce se leyó en voz alta el cuaderno de la Balanza; hasta los mudos supieron quién les cobraba de más.',guardar:'El capitán guarda bajo llave el cuaderno de deudas de la Balanza; en El Cruce dicen que el papel también tiene filo.'}[S?.hist?.pliego26]||'');
+function escenaPliego26(){
+  const h=S.hist,esc={n:'Anselmo, escribano',r:()=>({s:38,h:0,piel:1,barba:'#7a6a55',F:FF('libre')})};
+  const elige=(k,txt,fn)=>{h.pliego26=k;if(fn)fn();save();log('El último pliego: '+txt);habla(esc,[txt],[['Seguir camino',closeP]])};
+  habla(esc,['Capitán, hallé esto entre los sacos de la Balanza: un cuaderno de deudas. Nombres, cantidades y amenazas, todo bien atado.','La tinta aún mancha. Si lo quemáis, la deuda muere. Si lo leéis, el pueblo sabrá. Si lo guardáis, cobraréis vos.'],[
+    ['Quemarlo en el brocal',()=>elige('quemar','El cuaderno cae al fuego junto al brocal. La tinta sisea, el papel se riza y la deuda se hace ceniza. El pueblo respira más hondo.',()=>{S.fama+=6;S.rel.libre=Math.min(100,(S.rel.libre||0)+8)})],
+    ['Leerlo ante el pueblo',()=>elige('leer','Anselmo lee nombre por nombre en la plaza. Cada deuda suena como una bofetada vieja. Los reinos toman nota y el pueblo también.',()=>{S.fama+=5;for(const f of NAC)S.rel[f]=Math.min(100,(S.rel[f]||0)+3)})],
+    ['Guardarlo para cobrar',()=>elige('guardar','El cuaderno pasa a tu alforja. Ciento veinte doblas salen despacio de quienes debían a la Balanza. El pueblo mira y aprieta la boca.',()=>{S.coin+=120;S.fama=Math.max(0,S.fama-1);S.rel.libre=Math.max(-100,(S.rel.libre||0)-8)})]
+  ]);
+}
+addEventListener('load',()=>{
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.mesa26&&!h.pliego26){escenaPliego26();return true}return false};
+  const d=dichoUlpiano;dichoUlpiano=function(){const t=pliegoEco26();return d()+(t?' '+t:'')};
+});
+
+/* ---------- La fuente sellada (capítulo 9, tras el pliego) ---------- */
+const fuenteEco26=()=>({sellar:'El brocal viejo de El Cruce quedó sellado con cal blanca; el agua nueva corre limpia y los reinos lo toman por señal de orden.',bestias:'Junto al pozo de El Cruce se abrió una boca baja para las bestias; los arrieros dicen que allí también bebe el pueblo.',nombre:'En el brocal de El Cruce quedó tallado el nombre del capitán; quien bebe agua lee su victoria antes del primer trago.'}[S?.hist?.fuente26]||'');
+function escenaFuente26(){
+  const h=S.hist,can={n:'Teodora, cantero',r:()=>({s:62,h:0,piel:2,barba:'#8a7a6a',F:FF('libre')})};
+  const elige=(k,txt,fn)=>{h.fuente26=k;if(fn)fn();save();log('La fuente sellada: '+txt);habla(can,[txt],[['Seguir camino',closeP]])};
+  habla(can,['Capitán, el brocal viejo sigue abierto y por ahí se cuela polvo de la noche.','Puedo sellarlo con cal, abrir una boca baja para las bestias o tallar vuestro nombre en la piedra. Vos decidís qué queda para los que vengan.'],[
+    ['Sellar el brocal viejo con cal',()=>elige('sellar','Teodora extiende la cal con mano firme. El brocal queda blanco y limpio, y el agua sale sin sabor a ceniza.',()=>{S.fama+=5;for(const f of NAC)S.rel[f]=Math.min(100,(S.rel[f]||0)+3)})],
+    ['Abrir una boca para las bestias',()=>elige('bestias','El cincel muerde la piedra y abre un caño bajo. Mulas, cabras y arrieros beben sin empujar a los niños.',()=>{S.fama+=4;S.rel.libre=Math.min(100,(S.rel.libre||0)+8)})],
+    ['Tallar el nombre del capitán (25 doblas)',()=>elige('nombre','Por veinticinco doblas el hierro graba tu nombre en la piedra mojada. Quien se agache a beber lo leerá en voz baja.',()=>{S.coin=Math.max(0,S.coin-25);S.fama+=8}),()=>S.coin<25]
+  ]);
+}
+addEventListener('load',()=>{
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.pliego26&&!h.fuente26){escenaFuente26();return true}return false};
+  const d=dichoUlpiano;dichoUlpiano=function(){const t=fuenteEco26();return d()+(t?' '+t:'')};
+});
