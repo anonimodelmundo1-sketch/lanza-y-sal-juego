@@ -40,6 +40,7 @@ let escB28=null,escT28=-9,escL28=[],gritT28=-9;
 
 /* D: {vf avance m/s, vs hacia su izquierda, w arma, esc escudo, m montado (marco del caballo), st estado, k 0-1 carga, q 0-1 golpe, at tipo, bl bloqueo, comb en guardia, pit puntería vertical, tw giro del torso, stu aturdido, ten tensión, mue muerte, vac sin proyectil, muro, rel recarga} */
 function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.m,cm=r.cr+=((D.comb?1:0)-r.cr)*k(5);
+ /* 28: tras una caída, el soldado se sacude el polvo y se toca el casco un instante */if(!!D.mue){r.wasMu28=true}else if(r.wasMu28&&!D.mue&&!m){r.lev28=1.35;r.wasMu28=false}if((r.lev28||0)>0){r.lev28=Math.max(0,r.lev28-dt);if(D.m||D.mue)r.lev28=0}const lev28=r.lev28||0;
  /* resorte de impactos */r.vx+=(-r.gx*110-r.vx*13)*dt;r.vz+=(-r.gz*110-r.vz*13)*dt;r.gx=cl(r.gx+r.vx*dt,-.7,.7);r.gz=cl(r.gz+r.vz*dt,-.7,.7);
   const mu=D.mue,av28=!!r.sv28&&!D.mue,W0=av28?'una':cla(D.w),t=V3.t+r.se*40;
   /* 28: bajo la lluvia se encorvan y se cubren */const lluv0=(typeof B!=='undefined'&&B&&B.o&&B.o.clima=='lluvia')?1:0;r.ll28=(r.ll28||0)+((lluv0&&!D.m&&!D.mue?1:0)-r.ll28)*k(3);const ll28=r.ll28;
@@ -190,8 +191,10 @@ function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.
    Hd=v3.i(Hd,lo(pt28),sag28);Wd=v3.n(v3.i(Wd,[.06,-.86,.5],sag28));
    if(!D.esc)Hi=v3.i(Hi,lo([.24,.84,.06]),sag28*.8);
   }
-  /* 28: el herido que bebe lleva la mano a la frente y echa la cabeza atrás un instante */
-  if(r.be28&&B&&typeof B.t=='number'&&!mu&&B.t-r.be28<1.6){const q28=cl((B.t-r.be28)/1.6,0,1);Hd=v3.i(Hd,lo([-.17,1.5+q28*.05,.15]),q28);Wd=v3.n(v3.i(Wd,[-.05,-.4,.95],q28));Rh=mu9(Rh,rYXZ(-q28*.25,0,0))}
+   /* 28: el herido que bebe lleva la mano a la frente y echa la cabeza atrás un instante */
+   if(r.be28&&B&&typeof B.t=='number'&&!mu&&B.t-r.be28<1.6){const q28=cl((B.t-r.be28)/1.6,0,1);Hd=v3.i(Hd,lo([-.17,1.5+q28*.05,.15]),q28);Wd=v3.n(v3.i(Wd,[-.05,-.4,.95],q28));Rh=mu9(Rh,rYXZ(-q28*.25,0,0))}
+   /* 28: tras caer, se sacude el polvo y se toca el casco */
+   if(lev28>.01&&!mu&&!m){const q28=cl(lev28/1.35,0,1),e=Math.sin(q28*PI);Hd=v3.i(Hd,lo([-.18,1.52+.04*e,.12]),q28);Hi=v3.i(Hi,lo([.16,1.46+.03*e,.08]),q28*.7);Rh=mu9(Rh,rYXZ(-.22*q28,.12*q28,0));pP[1]+=q28*.012*Math.sin(q28*PI*2)}
   /* huesos de brazos */
  const brazo=(S0,H1,sd,c,b1,b2,b3,zM)=>{const pol=mu?[sd*.6,.35,-.2]:civ?ap9(Rb,[sd*.3,-.25,-1]):ap9(Rb,D.bl&&sd>0&&D.esc?[.75,-.62,-.1]:act&&sd<0&&(at=='a'||at=='l'||at=='v'||at=='d'||at=='q')&&!gol?[-.95,-.05,-.35]:[sd*.62,-.72,-.32]);const vh=v3.n(v3.s(H1,S0)),mn=v3.a(H1,v3.m(vh,-.066)),[B,C,q]=codo2(S0,mn,LB1,LB2,pol),d1=v3.n(v3.s(B,S0)),d2=v3.n(v3.s(C,B)),fr=v3.m(q,-1),k0=BA['b'+c];hu(b1,marco(d1,fr),S0,k0,J['ho'+c]);hu(b2,marco(d2,fr),B,k0,J['cd'+c]);let M3;if(zM){let y=v3.s(d2,v3.m(zM,v3.d(d2,zM)));if(v3.l(y)<.15)y=v3.s([0,-.4,.9],v3.m(zM,v3.d([0,-.4,.9],zM)));y=v3.n(y);M3=[...v3.x(y,zM),...y,...zM]}else M3=marco(d2,fr);hu(b3,M3,C,k0,c=='I'?J.muI:J.muDr);return[C,M3,d2]};
  const aD=brazo(hoD,Hd,-1,'D',HB.brD,HB.anD,HB.maD,civ?null:Wd),zI=mI||(W0=='bal'||W0=='pic'||W0=='dos'?Wd:D.esc?v3.n(v3.x([0,1,.1],En)):null),aI=brazo(hoI,Hi,1,'I',HB.brI,HB.anI,HB.maI,zI);

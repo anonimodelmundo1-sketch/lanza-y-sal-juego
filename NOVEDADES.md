@@ -456,3 +456,4 @@
 - 26/12 13:15 · 25-mando · kilo/particle-ai/particle-1:free · Sobre cada barrio atacado ondea en el terreno una barra de aguante con su nombre y su porcentaje, que se vacía y cambia de color conforme cae.
 - 26/12 13:15 · 26-historia · kilo/particle-ai/particle-1:free · La canción del brocal: tras la espada (cap.9, El Cruce, una vez) unos niños cantan la noche junto al pozo; se elige enseñarles los nombres de los caídos (+fama y libre), darles pan por 15 doblas (+fama y reinos) o mandarlos a dormir (+libre); queda en `S.hist.cancion26` y `cancionEco26` en el epílogo.
 - 26/12 13:15 · 27-sonido · kilo/stealth/glyph-cluster · Cuando se dispara una flecha aliada, se oye un silbido ascendente corto; se ve la flecha salir del arco.
+- 26/12 13:15 · 28-figuras · kilo/reflection/beam-contributor · Tras una caída, el soldado se sacude el polvo y se toca el casco un instante antes de volver a la guardia.
