@@ -459,3 +459,4 @@
 - 26/12 13:15 · 28-figuras · kilo/reflection/beam-contributor · Tras una caída, el soldado se sacude el polvo y se toca el casco un instante antes de volver a la guardia.
 - 26/12 13:15 · 30-gente · kilo/nvidia/nemotron-3.5-super-vl:free · En la noche de los pozos, si un vecino derriba a un jefe, suelta una frase de asombro sobre su cabeza y se avisa con su nombre.
 - 26/12 14:29 · 90-revisor · opencode/deepseek-v4.1-flash-free#max · Haz más rápida la batalla: una de las funciones que más tardan, sin que cambie nada de lo que se ve
+- 26/12 14:46 · 03-ciudades · kilo/reflection/beam-contributor · Al pasar junto al pozo de la aldea, se oye el chirrido de la cuerda y el cubo sube y baja.
