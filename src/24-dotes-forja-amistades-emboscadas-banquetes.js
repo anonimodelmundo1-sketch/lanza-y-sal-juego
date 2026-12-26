@@ -46,7 +46,25 @@ const embP=()=>dot('zorro')?1:cl(.5+S.sk.rastreo*.05-size(S.army)*.003+(con('jac
 /* ---------- hazañas ---------- */
 const HZ=[['pri','Bautismo de sangre','Gana una batalla',()=>S.est.win>0,3],['seg','Segador','Derriba a diez en una sola batalla',()=>(S.est.max||0)>=10,6],['mat','Uno contra todos','Derriba a veinticinco en una sola batalla',()=>(S.est.max||0)>=25,12,1],['cie','Cien nombres menos','Derriba a cien enemigos',()=>S.est.kill>=100,10,1],['cam','Campaña larga','Gana veinticinco batallas',()=>S.est.win>=25,10,1],['caz','Cazador de cabezas','Acaba con tres jefes de los carteles',()=>Object.keys(S.jm||{}).length>=3,10,1],['tod','No queda cartel','Acaba con los seis jefes',()=>Object.keys(JEFES).every(k=>S.jm?.[k]),25,2],['hor','Rompehordas','Mata a quien dirige una horda',()=>[...S.bag,...Object.values(S.eq)].some(k=>k&&/^u_(corona|quilla|ceniza|testamento)/.test(k)),15,1],['con','Hombre de palabra','Cumple diez encargos',()=>(S.est.enc||0)>=10,8],['ami','Buena compañía','Gánate la amistad de tres señores',()=>Object.values(S.am||{}).filter(a=>a>=50).length>=3,10,1],['bod','Hasta que la sal nos separe','Cásate',()=>!!S.esp,8],['ciu','Llaves de hierro','Toma una ciudad',()=>cities('jugador').length>0,12,1],['rei','Una bandera nueva','Funda un reino',()=>!!S.rei,12,1],['ric','Arca llena','Reúne diez mil doblas',()=>S.coin>=1e4,8],['mae','Obra de reliquia','Lleva un arma de reliquia',()=>g(S.eq.arma)?.q==4,10],['vet','Escuela dura','Ten veinte soldados de élite',()=>Object.entries(S.army).reduce((a,[k,u])=>a+(T[k].p>=4?u.n:0),0)>=20,10,1]];
 function miraHz(){S.hz=S.hz||{};let t='';for(const[k,n,,f,fa,p]of HZ)if(!S.hz[k]&&f()){S.hz[k]=S.day;S.fama+=fa;S.pts+=p||0;t+=`<p class="lead">Hazaña: <b>${n}</b>. Fama +${fa}${p?`, ${pl(p,'punto','puntos')} para tus habilidades`:''}.</p>`;log(`Hazaña: ${n}`)}return t}
-const hazH=()=>`<p>${Object.keys(S.hz||{}).length} de ${HZ.length}. Dan fama y, las grandes, puntos para tus habilidades.</p>`+HZ.map(([k,n,d])=>li(n,d,S.hz?.[k]?`<b>Día ${S.hz[k]}</b>`:'<span class="mute">Pendiente</span>')).join('');
+const hzP09=k=>{const n=(a,b)=>`Llevas ${a} de ${b}`;
+ if(k=='pri')return '';
+ if(k=='seg'||k=='mat')return n(S.est?.max||0,k=='seg'?10:25);
+ if(k=='cie')return n(S.est?.kill||0,100);
+ if(k=='cam')return n(S.est?.win||0,25);
+ if(k=='caz')return n(Object.keys(S.jm||{}).length,3);
+ if(k=='tod')return n(Object.keys(JEFES).filter(j=>S.jm?.[j]).length,6);
+ if(k=='hor')return '';
+ if(k=='con')return n(S.est?.enc||0,10);
+ if(k=='ami')return n(Object.values(S.am||{}).filter(a=>a>=50).length,3);
+ if(k=='bod')return '';
+ if(k=='ciu')return n(cities('jugador').length,1);
+ if(k=='rei')return '';
+ if(k=='ric')return n(S.coin,10000);
+ if(k=='mae')return n(g(S.eq.arma)?.q==4?1:0,1);
+ if(k=='vet')return n(Object.entries(S.army).reduce((a,[t,u])=>a+(T[t].p>=4?u.n:0),0),20);
+ return '';
+};
+function hazH(){return `<p>${Object.keys(S.hz||{}).length} de ${HZ.length}. Dan fama y, las grandes, puntos para tus habilidades.</p>`+HZ.map(([k,n,d,f,fa,p])=>{const pr=hzP09(k);return li(n,d+(S.hz?.[k]?'':(pr?' <span class="mute">'+pr+'.</span>':'')+` <span class="mute">Da fama +${fa}${p?`, ${pl(p,'punto','puntos')}`:''}.</span>`),S.hz?.[k]?`<b style="color:var(--teal)">Día ${S.hz[k]}</b>`:'<span class="mute">Pendiente</span>')}).join('')}
 /* ---------- el final de la conquista ---------- */
 const CIUT=TW.filter(t=>t.k=='c').length,CIUF=Math.ceil(CIUT*.75);
 function epilogo(){S.unif=S.day;snd('clamor');save();const V=S.vasa||[];show('Una sola bandera',`Día ${S.day} de ${esc(S.name)}`,`<p class="lead">Ya no hay fronteras que dibujar. ${cities('jugador').length} ciudades pagan a la misma arca, y los niños de ${TW[pick(cities('jugador'))].n} juegan a ser tú. Ninguno quiere hacer de los otros.</p><p>${V.length?`${listaY(V.map(q=>q.n))} ${V.length>1?'gobiernan':'gobierna'} en tu nombre. `:''}${S.esp?`${S.esp.n} ha mandado quitar los tapices de guerra del salón. Has fingido no darte cuenta. `:''}Alguien pregunta qué harás mañana, y por primera vez no sabes qué contestar.</p><div class="res"><div><b>${S.est.win}</b>batallas ganadas</div><div><b>${S.est.kill}</b>derribados por ti</div><div><b>${Object.keys(S.hz||{}).length}</b>hazañas</div><div><b>${S.fama}</b>de fama</div></div><div class="acts">${bt('cerrar','Seguir reinando','',0,'go')}</div>`,false,null,'t|'+cities('jugador')[0])}

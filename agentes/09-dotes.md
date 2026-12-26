@@ -16,5 +16,7 @@
 - [x] Que en la primera gran prueba el jugador lea lo que ha pasado antes de continuar, en vez de solo el fraseo de un aviso.
 - [x] En el panel de dotes, cada camino enseña cuántas llevas («2 de 7») y las cerradas dicen cuántas aprendidas piden y cuántas tienes; las aprendidas se ven en verde.
 - [x] En la forja, el poder del arma sube en verde también con el nombre del temple, y avisa en rojo si falta hierro o doblas.
+- [x] En el diario, la lista de hazañas enseña cuánto llevas de cada una pendiente («Llevas 3 de 10») y el premio que da (fama y puntos); las cumplidas llevan el día en verde.
+- [ ] En la forja, el botón de templar dice qué hace cada temple sobre la hoja (daño, golpes, escudos) y el de «Puño equilibrado» avisa de que sin templar la forja ofrece la otra opción.
 
-Notas: la noche de los pozos ahora premia también en muro, barrios y capitan; la frase dice qué barrios siguen en pie y el pozo en pie menciona que se puede apagar. El panel de dotes muestra «m de n» por camino y las cerradas explican cuántas aprendidas piden y cuántas llevas. La forja muestra el nombre del temple y avisa en rojo si falta hierro o doblas.
+Notas: la noche de los pozos ahora premia también en muro, barrios y capitan; la frase dice qué barrios siguen en pie y el pozo en pie menciona que se puede apagar. El panel de dotes muestra «m de n» por camino y las cerradas explican cuántas aprendidas piden y cuántas llevas. La forja muestra el nombre del temple y avisa en rojo si falta hierro o doblas. Las hazañas pendientes del diario dicen cuánto llevas y qué dan (fama y puntos), y las cumplidas salen con el día en verde.

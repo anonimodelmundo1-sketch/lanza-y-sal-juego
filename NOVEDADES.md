@@ -276,3 +276,4 @@
 - 26/12 05:57 · 06-guerra · kilo/particle-ai/particle-1:free · Si una plaza amiga queda sitioada y el jugador la quiere salvar, el panel de sitios ofrece un botón claro para atacar a los sitiadores antes de que cierre el asalto, con el aviso de cuántos días quedan.
 - 26/12 05:57 · 07-asedios · kilo/stealth/glyph-cluster · Cuando el trabuquete dispara, la nube de polvo de su base sube densa y se ve desde lejos, y si estás junto a ella el polvo te ciega un instante: aviso '¡Polvo en los ojos!'
 - 26/12 05:57 · 08-caudillo · kilo/particle-ai/particle-1:free · Si el jugador tumba al Cabeza a solas, al amanecer sale un cartel que dice que El Cruce lo lleva en hombros y los suyos depositan las armas.
+- 26/12 05:57 · 09-dotes · kilo/particle-ai/particle-1:free · En el diario, la lista de hazañas enseña cuánto llevas de cada una pendiente («Llevas 3 de 10») y el premio que da (fama y puntos); las cumplidas llevan el día en verde.
