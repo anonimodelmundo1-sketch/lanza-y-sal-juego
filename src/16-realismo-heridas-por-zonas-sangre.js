@@ -160,12 +160,12 @@ function herPon24(){
   her24c.el=document.createElement('div');
   her24c.el.id='her24c';
   const s=her24c.el.style;
-  s.position='fixed';s.left='10px';s.bottom='10px';
+  s.position='fixed';s.left='10px';s.bottom=touch?'10px':'126px';/* encima de las barras, no sobre ellas */
   s.font='700 14px/1.2 "Grenze Gotisch",serif';s.color='#ffb37a';
   s.textShadow='0 1px 4px #000';s.pointerEvents='none';s.zIndex=40;
   s.padding='6px 10px';s.background='rgba(20,10,10,.7)';s.borderRadius='6px';
   s.border='1px solid rgba(255,179,122,.35)';
-  document.body.append(her24c.el);
+  $('bh').append(her24c.el);/* solo se ve en batalla */
   her24c.el.textContent='Heridas: 0';
 }
 {

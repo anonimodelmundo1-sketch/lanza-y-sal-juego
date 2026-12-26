@@ -211,8 +211,8 @@ function sinMando22(){if(!B||B.over||B.tp=='arena'||B.tp=='instruccion')return;B
  for(const s of[0,1])for(const g of['inf','arc','cab']){
   const L=B.u.filter(u=>!u.dead&&!u.rout&&u.side==s&&u.g==g&&!u.mur);if(L.length<2)continue;
   const k=s+'|'+g,conMando=L.some(u=>u.pl||u.n||(u.k&&T[u.k]&&(T[u.k].jefe||T[u.k].con=='mando')));
-  if(conMando){if(B._sm22d[k]&&!(B._sm22r?.[k]>B.t)){B._sm22d[k]=0;B._sm22n[k]=0;B._sm22r=(B._sm22r||{});B._sm22r[k]=B.t+10;B.mor[s]=Math.min(110,B.mor[s]+1);if(!B.sim){snd('arenga',.22);const u=L.find(o=>!o.pl&&!o.dead);if(u)letra(u,'¡Con el capitán!','#ffe2a0')}}continue}
-   if((B._sm22[k]||0)>B.t)continue;B._sm22[k]=B.t+14;B._sm22d[k]=1;B._sm22n[k]=(B._sm22n[k]||0)+1;
+  if(conMando){(B._sm22h??={})[k]=1;if(B._sm22d[k]&&!(B._sm22r?.[k]>B.t)){B._sm22d[k]=0;B._sm22n[k]=0;B._sm22r=(B._sm22r||{});B._sm22r[k]=B.t+10;B.mor[s]=Math.min(110,B.mor[s]+1);if(!B.sim){snd('arenga',.22);const u=L.find(o=>!o.pl&&!o.dead);if(u)letra(u,'¡Con el capitán!','#ffe2a0')}}continue}
+   if(!B._sm22h?.[k]||(B._sm22[k]||0)>B.t)continue;/* solo si tenían quien mandara y ha caído */B._sm22[k]=B.t+14;B._sm22d[k]=1;B._sm22n[k]=(B._sm22n[k]||0)+1;
    B.mor[s]=cl(B.mor[s]-1,0,110);
    const _cx22=L.reduce((v,u)=>v+u.x,0)/L.length,_cy22=L.reduce((v,u)=>v+u.y,0)/L.length;if(!B.sim)B.fx.push({x:_cx22,y0:_cy22,z0:0,y:_cy22-76,vx:0,vy:-14,t:2.6,s:'¡Sin quien mande!',c:'#f0d9a8'});
    const q=B.grp&&B.grp[s]&&B.grp[s][g],c=centro(s?0:1);let a=s?0:PI;

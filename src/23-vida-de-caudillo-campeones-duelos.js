@@ -134,7 +134,7 @@ Object.assign(X,{campa:pCampa,torneo:pTorneo,apu(n){apu=+n;pTorneo()},torE(){S.c
  vNo(j){const q=S.nob[+j];if(rnd()<.3+(S.sk.labia||0)*.07+S.fama/500){S.nob.splice(+j,1);S.vasa.push({n:q.n,f:q.f});alzaV(q);log(`${q.n} cambia de bandera y te jura lealtad`)}else{S.rel[q.f]=Math.max(-100,S.rel[q.f]-3);log(`${q.n} escupe al suelo. Inténtalo otro día`);q.no=S.day;S.nob.splice(+j,1);S.cau.push({n:q.n,f:q.f,por:'jugador',d:S.day+3})}save();pReino()},
  vFue(j){const q=S.vasa.splice(+j,1)[0];S.pt=S.pt.filter(p=>!(p.f=='jugador'&&p.n==q.n&&!p.bt));if(q.co)S.co[q.co]={d:S.day,ko:0,ev:1};log(`${q.n} entrega su hueste${q.co?' y vuelve a la compañía':''}`);save();pReino()},
  vSig(id){const p=deId(+id);if(p){p.sig=S.day+3;p.t=-1;log(`${p.n} viene a tu encuentro`)}pReino()}});
-{const v=X.aceptar;X.aceptar=function(){const q=S.tw[cur].q;if(q.k=='convoy'){const o=S.tw[cur].o,p=P0({k:'caravana',cv:1,f:o,n:'Caravana a tu cargo',x:S.x+30,y:S.y+10,sig:S.day+q.pl+1,a:A_({infante:3,arquero:2})});q.pid=p.id}v()}}
+{const v=X.aceptar;X.aceptar=function(){const q=S.tw[cur].q;if(q?.k=='convoy'){const o=S.tw[cur].o,p=P0({k:'caravana',cv:1,f:o,n:'Caravana a tu cargo',x:S.x+30,y:S.y+10,sig:S.day+q.pl+1,a:A_({infante:3,arquero:2})});q.pid=p.id}v()}}
 {const v=X.guardar;X.guardar=function(){v();ponRei()}}
 /* sucesos propios de los compañeros nuevos */
 Object.assign(CEV,{

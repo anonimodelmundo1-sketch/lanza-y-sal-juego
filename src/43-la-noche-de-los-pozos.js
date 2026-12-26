@@ -945,3 +945,10 @@ X.noche = function () {
   b.textContent = 'La noche de los pozos';
   document.querySelector('#menu [data-a=rapida]').before(b);
 }
+
+/* el marcador se refresca diez veces por segundo, no en cada imagen: lo han ido envolviendo muchas piezas y pesaba.
+   Va al final, cuando ya están puestas todas */
+addEventListener('load',()=>setTimeout(()=>{const v=hudBatalla;let u=0,q=null;hudBatalla=function(){const n=performance.now();if(q===B&&n-u<95)return;u=n;q=B;hbT=0;v()}},400));
+
+/* el marcador de la noche no se queda puesto en las demás batallas */
+{const v=startBattle;startBattle=function(o){const r=v(o);for(const k of['ns31','alba31','jefe31']){const e=document.getElementById(k);if(e&&!B?.o?.noche){e.style.display='none';e.dataset.fuera='1'}else if(e?.dataset.fuera){e.style.display='';delete e.dataset.fuera}}return r}}

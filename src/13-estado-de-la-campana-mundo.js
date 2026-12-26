@@ -15,7 +15,7 @@ const min1=s=>s[0].toLowerCase()+s.slice(1),plural=w=>/s$/.test(w)?w:/[aeiouáé
 const listArmy=a=>Object.entries(a).filter(e=>e[1].n>0).map(([k,u])=>T[k].jefe||T[k].hero||T[k].uno?T[k].n:`${u.n} ${tropas(k,u.n)}${u.h?` (${pl(u.h,'herido','heridos')})`:''}`).join(', ')||'nadie';
 const cities=f=>TW.map((t,i)=>i).filter(i=>TW[i].k=='c'&&S.tw[i].o==f),plazas=f=>TW.map((t,i)=>i).filter(i=>S.tw[i].o==f);
 const verR=()=>(430+S.sk.rastreo*26+(con('jacinto')?90:0))*(S.wx.k=='calima'?.66:1)*(S.hr<5.5||S.hr>20.5?.76:1);
-function aviso(t){if(B?.sim)return simDi(/[!?.]$/.test(t)?t:t+'.');const p=document.createElement('p');p.textContent=t;const L=$('log');L.append(p);while(L.children.length>4)L.firstChild.remove();setTimeout(()=>p.remove(),6500)}
+function aviso(t){if(B?.sim)return simDi(/[!?.]$/.test(t)?t:t+'.');const L=$('log'),ya=[...L.children].find(q=>q.textContent===String(t));if(ya)return;/* el mismo aviso no se amontona */const p=document.createElement('p');p.textContent=t;L.append(p);while(L.children.length>4)L.firstChild.remove();setTimeout(()=>p.remove(),6500)}
 function log(t){aviso(t);if(S){S.log.unshift(`Día ${S.day}: ${t}`);S.log.length=Math.min(S.log.length,40)}}
 
 /* ---------- partidas guardadas ---------- */
