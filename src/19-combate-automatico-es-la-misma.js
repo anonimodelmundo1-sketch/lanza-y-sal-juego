@@ -48,12 +48,17 @@ function actIdx05(id){return{antorchas:0,muro:1,barrios:2,capitan:3,amanece:4}[i
 function top05(ns){const e=Object.entries(ns.k05||{}).sort((a,b)=>b[1]-a[1])[0];if(!e)return 'sin nombre señalado';const[k,n]=e;const nom=k=='jugador'?(typeof S!='undefined'&&S?.name||'Tú'):(T[k]?.n||'soldado');return esc(nom)+' ('+n+' '+(n==1?'derribo':'derribos')+')'}
 function ponCron05(ns,i,txt){const c=asegCron05(ns);if(!c[i])c[i]=txt;cron05Ult=c.slice();return c}
 function setCron05(ns,i,txt){const c=asegCron05(ns);c[i]=txt;cron05Ult=c.slice();return c}
-function marcaBar05(ns){const perd=(ns.bar||[]).filter(z=>z.perdido);if(perd.length<=(ns.bp05||0))return;ns.bp05=perd.length;const i=actIdx05(ns.id),c=asegCron05(ns),nom=perd.map(z=>z.n).join(', ');if(c[i]&&!/Barrio caído/.test(c[i]))c[i]+=' Barrio caído: '+nom+'.';cron05Ult=c.slice()}
-function marcaCap05(ns){if(!ns.capDown||ns.cp05)return;ns.cp05=1;const i=actIdx05('capitan'),c=asegCron05(ns);if(c[i]&&!/Cabeza/.test(c[i]))c[i]+=' El Cabeza de la Balanza cae.';cron05Ult=c.slice()}
+function marcaBar05(ns){const perd=(ns.bar||[]).filter(z=>z.perdido);if(perd.length<=(ns.bp05||0))return;const primero=!ns.bp05;ns.bp05=perd.length;const i=actIdx05(ns.id),c=asegCron05(ns),nom=perd.map(z=>z.n).join(', ');if(primero)ns.bar05t=h05(ns.t05||0);if(c[i]&&!/Barrio caído/.test(c[i]))c[i]+=' Barrio caído: '+nom+(primero?' (a '+ns.bar05t+')':'')+'.';cron05Ult=c.slice()}
+function marcaCap05(ns){if(!ns.capDown||ns.cp05)return;ns.cp05=1;const i=actIdx05('capitan'),c=asegCron05(ns),q=ns.capMat?(' a manos de '+esc(ns.capMat)):'';
+ const txt=' El Cabeza de la Balanza cae'+q+'.';
+ if(c[i]){if(!/Cabeza/.test(c[i]))c[i]+=txt;else if(ns.capMat&&!/a manos de/.test(c[i]))c[i]=c[i].replace(/\.*$/,'')+q+'.'}
+ else c[i]=h05(ns.t05||0)+' · Capitán:'+txt;
+ cron05Ult=c.slice()}
 function marcaPozo05(ns){if(!ns.pozo||ns.pz05||!ns.pozo.perdido)return;ns.pz05=1;const c=asegCron05(ns),i=actIdx05(ns.id);if(c[i]&&!/pozo (se cae|caído)/i.test(c[i]))c[i]+=' El pozo se cae y se agota.';cron05Ult=c.slice()}
 function cron05Tick(){if(!B?.ns)return;const ns=B.ns;asegCron05(ns);marcaBar05(ns);marcaCap05(ns);marcaPozo05(ns)}
+function nom05(u){if(!u)return 'mano anónima';if(u.pl)return(typeof S!='undefined'&&S?.name||'Tú');return T[u.k]?.n||'soldado'}
 const dieSim0=die;
-die=function(e,from){if(B?.sim&&SIM&&from&&from.side!=null&&!e.dead&&(from.k||from.pl)){const k=from.pl?'jugador':from.k;SIM.top[from.side+'|'+k]=(SIM.top[from.side+'|'+k]||0)+1}if(B?.ns&&from&&from.side===0&&!e.dead&&(from.k||from.pl)){const ns=B.ns;asegCron05(ns);const k=from.pl?'jugador':from.k;ns.k05[k]=(ns.k05[k]||0)+1;cron05Ult=ns.cron.slice()}return dieSim0(e,from)};
+die=function(e,from){if(B?.sim&&SIM&&from&&from.side!=null&&!e.dead&&(from.k||from.pl)){const k=from.pl?'jugador':from.k;SIM.top[from.side+'|'+k]=(SIM.top[from.side+'|'+k]||0)+1}if(B?.ns&&from&&from.side===0&&!e.dead&&(from.k||from.pl)){const ns=B.ns;asegCron05(ns);const k=from.pl?'jugador':from.k;ns.k05[k]=(ns.k05[k]||0)+1;cron05Ult=ns.cron.slice()}if(B?.ns&&!e.dead&&e===B.ns.cap&&!B.ns.capMat){B.ns.capMat=nom05(from);B.ns.capMatSide=from?.side??null}return dieSim0(e,from)};
 function resumenSim(b,win,flee){let d;if(flee)d='La retirada decidió el campo: los tuyos dejaron de pelear.';else if(b.noche)d=win?'Cayó la noche y el enemigo cedió el campo.':'Cayó la noche y el enemigo aguantó el campo.';else{const mf=win?b.mor[1]:b.mor[0];if(mf<36)d=win?'Se quebró la moral enemiga antes que sus filas.':'Se quebró la moral de los tuyos antes que sus filas.';else d=win?'El empuje de los tuyos rompió la línea enemiga.':'El empuje enemigo rompió la línea de los tuyos.'}
  const top=Object.entries(SIM?.top||{}).sort((a,b)=>b[1]-a[1])[0];let q;if(top){const[lado,k]=top[0].split('|'),n=k=='jugador'?S.name:(T[k]?.n||'soldado');q=lado=='0'?`Destacó ${esc(n)} con ${pl(top[1],'derribo','derribos')}.`:`Del enemigo destacó ${esc(n)} con ${pl(top[1],'derribo','derribos')}.`}else q='Nadie tuvo tiempo de destacar.';const bajas=Object.values(b.cas||{}).reduce((a,n)=>a+n,0);let p=!bajas?'No se perdió a nadie de los tuyos.':`Se perdió a ${bajas} ${bajas==1?'hombre':'hombres'} de los tuyos.`;if(!win)p+=' Se perdió el campo.';return[d,q,p]}
 function muestraResumenSim(lin){const p=$('pn');if(!p)return;const c=p.querySelector('.in'),e=document.createElement('div');e.className='simres';e.style.cssText='margin:10px 0 14px;padding:10px 12px;border-left:3px solid #b9975b;background:rgba(185,151,91,.13)';e.innerHTML=lin.map(t=>`<p style="margin:2px 0">${t}</p>`).join('');c?c.insertBefore(e,c.firstChild):p.insertBefore(e,p.firstChild)}
@@ -63,7 +68,7 @@ function cron05Cierra(ns,win){if(!ns)return;const c=asegCron05(ns),t=h05(ns.t05|
  if(!c[0])c[0]=h05(0)+' · Antorchas: El Cruce enciende fuegos y aguanta la primera embestida.';
  if(!c[1])c[1]=h05(ns.t05||0)+' · Muro: la Balanza prueba la brecha.';
  if(!c[2]){const perd=(ns.bar||[]).filter(z=>z.perdido).map(z=>z.n);c[2]=h05(ns.t05||0)+' · Barrios: '+(perd.length?'cae '+perd.join(', ')+'.':'los barrios resisten.');}
- if(!c[3])c[3]=h05(ns.t05||0)+' · Capitán: '+(ns.capDown?'el Cabeza cae ante la muralla.':'el Cabeza no llega a caer.');
+ if(!c[3])c[3]=h05(ns.t05||0)+' · Capitán: '+(ns.capDown?'el Cabeza cae'+(ns.capMat?' a manos de '+esc(ns.capMat):'')+' ante la muralla.':'el Cabeza no llega a caer.');
  const pz=ns.pozo?.perdido?'aunque el pozo está caído':'y el pozo sigue en pie';
  c[4]=t+' · Amanece: '+(win?'El Cruce aguanta':'la defensa cede antes del alba')+' '+pz+'. Más derribos: '+top05(ns)+'.';
  cron05Ult=c.slice();return c}

@@ -213,3 +213,4 @@
 - 26/12 02:08 · 31-noche · opencode/deepseek-v4.1-flash-free#max · El Cabeza de la Balanza se hace notar: al entrar en `capitan` aparece bajo el marcador su barra de vida con su nombre, baja con los golpes y arde en rojo cuando está herido; a su lado saltan chispas rojas en 3D y, al caer, la barra se parte y se apaga.
 - 26/12 03:10 · 01-ayuda · kilo/particle-ai/particle-1:free · En la pausa de «La noche de los pozos», sobre el croquis, una barra con los cinco actos de la noche (Antorchas, El muro, Los barrios, El capitán, Amanece): el actual en dorado y los pasados tenues.
 - 26/12 03:15 · 03-ciudades · kilo/reflection/beam-contributor · Al pasar junto a un mercader del mercado, levanta la mano y pregona su mercancía en un bocadillo.
+- 26/12 03:17 · 05-automatico · kilo/stealth/glyph-cluster · La crónica dice quién derribó al Cabeza de la Balanza, con el nombre del que lo hizo.
