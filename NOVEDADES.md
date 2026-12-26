@@ -298,3 +298,4 @@
 - 26/12 06:50 · 02-mapa · kilo/particle-ai/particle-1:free · (nuevo) Con `S.hist.c==6` de noche, junto a El Cruce se ve la barricada del barrio que reforzaste (El Horno, El Molino o La Fuente) con un escudo dorado que late y su nombre; si no reforzaste ninguno, parpadea el aviso «Barrio sin reforzar».
 - 26/12 06:50 · 03-ciudades · kilo/stealth/glyph-cluster · Al pasar junto a la fuente, el agua muestra ondas concéntricas y refleja el cielo.
 - 26/12 06:50 · 04-mercenarios · kilo/nvidia/nemotron-3.5-super-vl:free · Cuando una compañía tuya termina contrato o se marcha por bajo ánimo, un aviso en pantalla (no solo en el log) dice su nombre, su capitán y por qué se va, para que el jugador lo vea al instante.
+- 26/12 06:50 · 05-automatico · kilo/kilo-auto/free · Durante la noche, el HUD muestra quién lleva más derribos (nombre y oficio) bajo la barra de fuerza, actualizado al instante.
