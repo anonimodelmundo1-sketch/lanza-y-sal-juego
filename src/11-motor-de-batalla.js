@@ -182,6 +182,7 @@ function relevo(){if(!B||B.over)return;const G=new Map();
   for(let i=n-1;i>=n-nr;i--){const u=L[i];if(u.hp>u.max*.82&&!(u.stun>0)&&(u.fat==null||u.fat>55)&&u.sta>45){if(ri<0||u.hp/u.max>L[ri].hp/L[ri].max)ri=i}}
   if(ri<0||ri<=fi)continue;const a=L[fi],b=L[ri];if((a.rel||0)>B.t-.3||(b.rel||0)>B.t||(a._baja22||0)>B.t||(b._sube22||0)>B.t)continue;
   const t0=a.so;a.so=b.so;b.so=t0;const s0=a.si;a.si=b.si;b.si=s0;a.rel=B.t+(B.v3?2.5:1.8);a.st='idle';a.t=0;a.fin=0;a.rs=0;a.at=null;a.hold=0;a.tg=null;a.cd=Math.max(a.cd,.85);a._baja22=B.t+1.1;a._sube22=0;b.cd=0;b.st='idle';b.t=0;b.rs=0;b.at=null;b.blk=0;b._sube22=B.t+.9;b._baja22=0;
+  if((capCerca(a)||capCerca(b))&&!(B._cv22||0)>B.t){B.mor[a.side]=Math.min(110,B.mor[a.side]+1);if(!B.sim){snd('arenga',.35);letra(a,'¡Ánimo!','#ffe2a0')}B._cv22=B.t+4}
   if(!B.sim){if(a.pl||rnd()<.18)letra(a,'Toma resuello','#e8dcc8');if(b.pl||rnd()<.18)letra(b,'¡A la fila!','#ffe2a0');if(rnd()<.22)snd('paso',.12)}}}
 /* capitán, portaestandarte o compañero con nombre vivo cerca: sostiene a los que lo ven */
 function capCerca(u){const r=B.v3?540:310;for(const o of B.u){if(o==u||o.dead||o.rout||o.side!=u.side)continue;if(!(o.pl||o.n||o.k&&T[o.k]&&(T[o.k].jefe||T[o.k].con=='mando')))continue;if(hyp(o.x-u.x,o.y-u.y)<r)return 1}return 0}

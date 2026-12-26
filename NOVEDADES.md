@@ -259,3 +259,4 @@
 - 26/12 04:25 · 19-dinero · kilo/stealth/glyph-cluster · Al vender mercancía en el mercado, mostrar el saldo final de plata.
 - 26/12 04:25 · 20-caminos · kilo/nvidia/nemotron-3.5-super-vl:free · Pregón del mercado: al entrar en una ciudad amiga, el pregonero canta qué hueste sin rey anda más cerca y cuántas doblas dan por acabar con ella.
 - 26/12 04:25 · 21-lineas · kilo/kilo-auto/free · Cuando cae un jefe enemigo, sobre su cuerpo aparece «¡Sin jefe!» y los de alrededor se quedan titubeando un instante; se anuncia «¡El jefe ha caído!»
+- 26/12 04:25 · 22-motor · kilo/kilo-auto/free · Cuando un relevo ocurre cerca del capitán, el mando da un toque de voz y la fila recupera un punto de moral.
