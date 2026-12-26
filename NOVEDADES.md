@@ -367,3 +367,4 @@
 - 26/12 09:36 · 17-cortes · kilo/reflection/beam-contributor · En El Destierro, cuando la vida baja de la mitad, el camino avisa de que vas herido y que una casa vacía te curaría.
 - 26/12 09:36 · 18-malavida · kilo/particle-ai/particle-1:free · Al ganar la noche de los pozos, el marcador reparte qué se ha recuperado y qué se ha perdido, y avisa si el mapa se deja a mitad de los tres sacos.
 - 26/12 09:36 · 19-dinero · kilo/stealth/glyph-cluster · Al entrar en una ciudad con despojos, avisar cuántos fardos y cuántos caballos sin dueño llevas.
+- 26/12 09:36 · 20-caminos · kilo/nvidia/nemotron-3.5-super-vl:free · Cuando cae el más peligroso de la noche de los pozos, su nombre y cómo se le gana aparecen en el cartel grande del centro de la pantalla.
