@@ -348,3 +348,4 @@
 - 26/12 08:20 · 26-historia · kilo/particle-ai/particle-1:free · La guardia del brocal: tras el cántaro, al volver a El Cruce se ve quién monta guardia en el pozo según las decisiones de la noche; se elige dejarles hacer o cambiar el turno, y la elección se recuerda en el epílogo.
 - 26/12 08:20 · 27-sonido · kilo/stealth/glyph-cluster · Cuando el pozo de El Cruce se abre, un corno de agua y un eco profundo; se ve la superficie agitarse y se oye el gargajo.
 - 26/12 08:20 · 28-figuras · kilo/nvidia/nemotron-3.5-super-vl:free · El herido que bebe del agua del pozo se lleva la mano a la frente y echa la cabeza atrás, aliviado, antes de volver a la guardia.
+- 26/12 08:20 · 29-paisaje · kilo/kilo-auto/free · Cuando amanece en la noche de los pozos, el brocal del pozo desprende un ligero vapor dorado que sube y se disipa.

@@ -548,3 +548,56 @@ if(typeof pinta3D==='function'&&!pinta3D.p29re){
   const w=function(){resTick29();return vp.apply(this,arguments)};
   w.p29re=1;pinta3D=w;
 }
+/* vapor dorado del brocal del pozo al amanecer (agente 29) */
+let vapor29=null;
+function creaVapor29(){
+  if(vapor29||!V3||!V3.esc)return vapor29;
+  try{
+    const q=seeded(2951),cv=mkc(64,64),x=cv.getContext('2d');
+    const g=x.createRadialGradient(32,32,4,32,32,30);
+    g.addColorStop(0,'rgba(255,222,136,.6)');
+    g.addColorStop(.4,'rgba(238,176,90,.22)');
+    g.addColorStop(1,'rgba(200,138,58,0)');
+    x.fillStyle=g;x.fillRect(0,0,64,64);
+    const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+    const mat=new THREE.SpriteMaterial({map:tx,transparent:true,opacity:0,depthWrite:false,color:0xffd890});
+    const N=14,ps=[];
+    for(let i=0;i<N;i++)ps.push({s:new THREE.Sprite(mat),k:0,ph:q()*TAU,sp:.13+q()*.2,sv:.22+q()*.4,sz:.85+q()*1.1,wa:(q()-.5)*.06});
+    const gr=new THREE.Group();gr.frustumCulled=false;V3.esc.add(gr);
+    vapor29={gr,ps,mat,ult:0,t:0,q};
+  }catch(e){vapor29=null}
+  return vapor29;
+}
+function vaporTick29(){
+  const b=creaVapor29();if(!b||!V3||!V3.cam)return;
+  const ah=performance.now(),dt=Math.min(.05,Math.max(0,(ah-(b.ult||ah))/1000));
+  b.ult=ah;b.t+=dt;
+  const ns=B&&B.ns&&B.o&&B.o.noche&&!B.over?B.ns:null;
+  let aman=false,h=null;
+  if(ns){aman=ns.id==='amanece';if(typeof hora31==='function'){h=hora31(ns);aman=aman||(h>=6&&h<6.4)}}
+  if(!aman){b.gr.visible=false;return}
+  const T=V3.bat&&V3.bat.T;
+  const X=(ns.pozo.x-B.w/2)/ME,Z=(ns.pozo.y-B.h/2)/ME,gy=T&&T.ay?T.ay(X,Z):0;
+  if(!isFinite(gy)){b.gr.visible=false;return}
+  b.gr.visible=true;
+  const t=b.t;
+  for(const p of b.ps){
+    p.k=(p.k||0)+dt*(p.sp||.15);
+    if(p.k>=1){p.k=0;p.ph=b.q()*TAU;}
+    const k=p.k;
+    const y=gy+1.05+k*(3.4+p.sv*2.2);
+    const dx=Math.sin(t*.5+p.ph)*(.4+p.wa);
+    const dz=Math.cos(t*.38+p.ph*1.4)*(.4+p.wa);
+    const r=.55+p.sz*(.6+k*2);
+    const op=(1-k)*(.5+.4*Math.sin(t*2.2+p.ph));
+    p.s.position.set(X+dx,y,Z+dz);
+    p.s.scale.set(r*2,r*2.4,1);
+    p.s.material.opacity=op;
+    p.s.visible=true;
+  }
+}
+if(typeof pinta3D==='function'&&!pinta3D.p29v){
+  const vp=pinta3D;
+  const w=function(){vaporTick29();return vp.apply(this,arguments)};
+  w.p29v=1;pinta3D=w;
+}
