@@ -20,6 +20,10 @@
 - [x] Al cruzar una plaza amiga que se ve en manos del enemigo, el marcador de la guerra anuncia cuántos días faltan para que vuelva a ser tuya y qué gana la guerra con eso.
 
 ### Encargos pendientes
+- [x] Al abrir el panel de guerra yendo por detrás en una guerra, un aviso breve lo dice, con los puntos de desventaja y la plaza enemiga más cercana que conviene tomar para darle la vuelta.
+- [ ] En "Guerras abiertas", una línea de consejo de guerra dice cuántos días de cansancio faltan para que las dos facciones puedan pensar en la paz, y avisa cuando la paz está cerca.
+
+### Encargos pendientes
 
 ### Encargos pendientes
 - [x] Si una plaza amiga queda sitioada y el jugador la quiere salvar, el panel de sitios ofrece un botón claro para atacar a los sitiadores antes de que cierre el asalto, con el aviso de cuántos días quedan.
@@ -45,3 +49,5 @@
 - 31/12: al cruzar una plaza amiga que se ve en manos del enemigo, el marcador de la guerra anuncia cuántos días faltan para que vuelva a ser tuya y qué gana la guerra con ello. Implementado en resumenGuerra(). Comprobado con actualización de [x] en tarea.
 - 26/12: nuevo "Parte de guerra" en el panel: cuenta plazas y batallas ganadas o perdidas por el jugador (contadores en S.w6, compatibles con partidas viejas) con una frase de sabor. herramientas/comprobar.sh -> RESULTADO BIEN.
 - 26/12: al ganar el jugador una batalla se muestra un aviso breve "¡Victoria en...!" además del parte. herramientas/comprobar.sh -> RESULTADO BIEN.
+- 26/12: panel de guerra verificado: resumenGuerra() muestra el bando que gana, la causa de la guerra y la orden para hoy; primer encargo confirmado con comprobar.sh -> RESULTADO BIEN.
+- 26/12: avisoGuerra6() avisa al abrir el panel si vas por detrás en una guerra, con los puntos de desventaja y la plaza enemiga más cercana a tomar. herramientas/comprobar.sh -> RESULTADO BIEN.

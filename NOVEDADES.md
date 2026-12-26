@@ -410,3 +410,4 @@
 - 26/12 11:49 · 03-ciudades · kilo/stealth/glyph-cluster · Al pasar junto al carro del mercado de noche, el mercero agita un paño blanco que brilla bajo los faroles.
 - 26/12 11:49 · 04-mercenarios · kilo/nvidia/nemotron-3.5-super-vl:free · En la ficha de una compañía libre, una línea dice a qué reino o señor serviría si se la lleva otro y cuánto pagaría: se ve de un vistazo a quién vas a dejar sin mercenarios.
 - 26/12 11:49 · 05-automatico · kilo/kilo-auto/free · Durante la noche, cada barrio que cae y el pozo anuncian su hora en la crónica y en la línea en vivo del HUD, para ver cuándo se rompe cada punto.
+- 26/12 11:49 · 06-guerra · kilo/particle-ai/particle-1:free · Al abrir el panel de guerra yendo por detrás en una guerra, un aviso breve lo dice, con los puntos de desventaja y la plaza enemiga más cercana que conviene tomar para darle la vuelta.
