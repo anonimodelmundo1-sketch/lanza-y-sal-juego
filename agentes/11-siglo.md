@@ -14,8 +14,11 @@
 - [x] Barra de honra en el calendario: los cinco rangos en fila, una marca en el que tienes y lo que falta para el siguiente.
 - [x] Al subir o bajar de rango de honra, un aviso a la vista con el nuevo rango y lo que cambia para la tropa y la iglesia.
 - [x] En el calendario, una franja con las cuatro estaciones marca la actual y dice cuántos días faltan para la siguiente.
+- [x] Viento en pantalla: bajo el marcador de la noche de los pozos, una línea con la dirección del viento y a quién favorece durante el acto `barrios`; se invierte a mitad de acto.
+- [ ] Rango de honra en pantalla: al subir o bajar de rango de honra, un rótulo grande anuncia el nuevo rango y lo que cambia para la tropa y la iglesia.
 
 ## Notas
+- Viento en pantalla bajo el marcador en el acto `barrios`, con dirección y bando favorecido; se invierte a mitad de acto. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Aviso al cambiar de estación (envolviendo daily): caminos, comida y precios de cada estación; la primera vez solo guarda cuál es sin avisar. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Honra: `honra()` siempre avisa con el motivo, suba o baje; motivo concreto en las llamadas de su archivo (limosna, diezmo, entierro, despojo, cautivo, ataque sin enemistad...).
 - Viento en barrios (agente 11): al entrar en `barrios` sopla fuerte hacia un lado al azar (favorece a los tuyos o a la Balanza), a mitad de acto (`ns.t>=34`) gira y vuelve a avisar; `B.wind` desvía flechas y polvo.

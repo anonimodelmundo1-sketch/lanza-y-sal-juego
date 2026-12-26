@@ -150,3 +150,31 @@ addEventListener('load',()=>{
     }catch(e){}
   };
 });
+
+/* viento en pantalla: bajo el marcador de la noche, durante el acto barrios */
+addEventListener('load',()=>{
+  const force=document.getElementById('force');
+  if(!force||typeof alActo!='function')return;
+  const s=document.createElement('style');
+  s.textContent='#viento11{font:700 11px/1.2 "Grenze Gotisch",serif;letter-spacing:.05em;color:#f7c766;text-shadow:0 1px 4px #000;margin:7px 0 2px}';
+  document.head.append(s);
+  const e=document.createElement('div');
+  e.id='viento11';
+  e.style.display='none';
+  force.append(e);
+  const viento11=()=>{
+    const ns=B?.ns;
+    if(!ns||ns.id!=='barrios'){e.style.display='none';return;}
+    const dir=B.wind>0?'derecha':'izquierda',fav=B.wind>0?'los tuyos':'la Balanza';
+    e.innerHTML=`Viento hacia la ${dir} &middot; Favorece a ${fav}`;
+    e.style.display='block';
+  };
+  alActo((id)=>{if(id!=='barrios')e.style.display='none';});
+  const vt=battleTick;
+  battleTick=function(dt){
+    vt(dt);
+    try{viento11();}catch(err){}
+  };
+  const ve=endBattle;
+  endBattle=function(w,fl){e.style.display='none';return ve(w,fl);};
+});
