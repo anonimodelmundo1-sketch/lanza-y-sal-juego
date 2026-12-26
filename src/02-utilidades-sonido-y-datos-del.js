@@ -270,7 +270,16 @@ function tamborOrden27(){
 }
 addEventListener('load',tamborOrden27);
 setInterval(tamborOrden27,1000);
-/* campana de alarma grave cuando la moral de los tuyos baja por primera vez de la mitad (agente 27) */
+function gritoPerdido27(){if(!AC||!OPT.son)return;tone(320,.45,.18,'saw',220,0,.03);tone(260,.5,.12,'triangle',180,.08,.04);hiss(.35,.12,800,.02,.6)}
+function polvoHuida27(u){if(!B||!B.v3||!u)return;try{const x=pX(u.x),y=pY(u.x,u.y),z=pZ(u.y);for(let i=0;i<8;i++)parti({x:x+R(-.6,.6),y:y+R(.1,.5),z:z+R(-.6,.6),vx:R(-.4,.4),vy:R(.3,.8),vz:R(-.4,.4),t:0,T:R(.5,.9),r:R(.12,.22),g:.6,fu:1,c:[.7,.65,.55],al:.55,ro:0})}catch(_){}}
+function instalarHuida27(){
+  if(typeof huye!='function'||huye.hu27)return;
+  const h0=huye;
+  huye=function(u){const r=h0.apply(this,arguments);if(r&&u&&u.side===1){try{gritoPerdido27()}catch(_){};try{polvoHuida27(u)}catch(_){}}return r};
+  huye.hu27=true;
+}
+addEventListener('load',instalarHuida27);
+setInterval(instalarHuida27,1000);
 function campanaGrave27(){if(!AC||!OPT.son)return;tone(130,1.4,.16,'sine',130,0,.02);tone(195,1.1,.08,'sine',195,.03);tone(98,.6,.09,'triangle',98,.06);hiss(.5,.07,420,0,.9)}
 function alarmaMor27(){
   if(!B||B.over||!AC||!OPT.son)return;

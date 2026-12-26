@@ -23,7 +23,9 @@
 - [x] Cuando el jugador recibe un golpe, suena una campana rota y la pantalla tiembla un instante; se ve el borde rojo del impacto.
 - [x] Cuando se dispara una flecha aliada, se oye un silbido ascendente corto; se ve la flecha salir del arco.
 - [x] Cuando un soldado aliado cae en combate, suena un lamento corto y se ve una chispa roja. Se nota en el campo de batalla.
-- [ ] Cuando una tropa enemiga huye del campo, suena un grito perdido y se ve polvo al alejarse. Se nota en el marcador de moral.
+- [x] Cuando una tropa enemiga huye del campo, suena un grito perdido y se ve polvo al alejarse. Se nota en el marcador de moral.
+...
+- Huida enemiga: grito perdido y polvo al huir envolviendo `huye` en src/02. RESULTADO BIEN.
 - Misión hecha: campana, tambores, tensión por acto y pájaros al amanecer en src/02.
 - Música: sube al chocar las líneas y baja al ganar o perder, sin cortes, envolviendo `music` y modulando la energía con el estado de la batalla en src/02.
 - Golpes: snd distingue escudo/malla/carne envolviendo `dmgTo` y silba una flecha que pasa cerca del jugador en src/02.
