@@ -295,3 +295,4 @@
 - 26/12 05:57 · 29-paisaje · kilo/particle-ai/particle-1:free · Al alba y al ocaso, haces de luz dorados salen del sol bajo y se abren en abanico por el cielo, temblando y apagándose cuando el sol sube o se pone del todo.
 - 26/12 05:57 · 31-noche · kilo/particle-ai/particle-1:free · El amanecer deja huella: al ganar, el marcador resume la noche con «Amaneció» y el número de barrios en pie; al perder, se tiñe de rojo apagado con «Cayó El Cruce».
 - 26/12 06:50 · 01-ayuda · kilo/reflection/beam-contributor · En la Ayuda, al abrir un apartado, los demás se cierran solos, para que solo uno esté abierto a la vez.
+- 26/12 06:50 · 02-mapa · kilo/particle-ai/particle-1:free · (nuevo) Con `S.hist.c==6` de noche, junto a El Cruce se ve la barricada del barrio que reforzaste (El Horno, El Molino o La Fuente) con un escudo dorado que late y su nombre; si no reforzaste ninguno, parpadea el aviso «Barrio sin reforzar».
