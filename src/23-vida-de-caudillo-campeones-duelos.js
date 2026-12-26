@@ -219,8 +219,10 @@ function empiezaCap08(ns){
   u.dmg08=u.dmg;u.dmg=0;u.corro08=1;
    setTimeout(()=>{if(!u.dead&&typeof B!=='undefined'&&B)letra(u,pick(GRITO08),'#f7c766')},i*350);
   });
- ns.cap08={cd:1.8,move:-1,cast:0,f2:0,hecho:0};
- cartel('El Cabeza te reta','Los suyos abren un corro. Tú y él, a solas.');
+    ns.cap08={cd:1.8,move:-1,cast:0,f2:0,hecho:0};
+    c.x=cl(cx,24,B.w-24);c.y=cl(cy,24,B.h-24);c.vx=0;c.vy=0;c.tg=null;c.st='idle';
+    letra(c,'¡A solas!','#ffb37a');
+    cartel('El Cabeza te reta','Los suyos abren un corro. Tú y él, a solas.');
 }
 function eligeMov08(c,s){
  if(!P||P.dead)return -1;
