@@ -27,5 +27,6 @@
 - [x] En el mapa de campaña, los campamentos de sitio se ven cuando están cerca: de día como tierra pisoteada con tiendas alrededor y, de noche, con el resplandor naranja de las hogueras que crece con el cerco; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - [x] Cuando el trabuquete dispara, la nube de polvo de su base sube densa y se ve desde lejos, y si estás junto a ella el polvo te ciega un instante: aviso '¡Polvo en los ojos!'
 - [x] Al romperse un trabuquete, la carcasa se viene abajo con una gran nube de polvo y astillas que saltan al suelo, visible en la batalla.
-- [ ] Los campamentos de sitio, de noche, proyectan sobre el mapa un halo naranja que parpadea como fuego vivo.
+- [x] Los campamentos de sitio, de noche, proyectan sobre el mapa un halo naranja que parpadea como fuego vivo.
+- Los campamentos de sitio, de noche, proyectan sobre el mapa un halo naranja que parpadea como fuego vivo; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Al romperse un trabuquete se levanta una gran nube de polvo y saltan astillas al suelo; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
