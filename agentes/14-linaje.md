@@ -17,6 +17,8 @@
 - [x] Edelmira tiene acompañamiento visual en el mapa: al iniciar la noche de los pozos, su figura aparece junto al pozo con una luz tenue que indica su presencia, y los aliados que combaten junto a ella reciben un pequeño bono de aguante.
 - [x] Al empezar la noche de los pozos, un cartel grande presenta a Edelmira junto al brocal con la frase de ese acto.
 - [x] Cuando el pozo cae y Edelmira se va con los vecinos, un cartel cuenta qué barrios siguen en pie y cuántas oleadas faltan para el alba.
+- [x] En el panel de la casa, cada hijo dice cuántos días faltan para su próximo rasgo (a los 6 y a los 14 años).
+- [ ] Al amanecer en la noche de los pozos, un aviso cuenta cuántos de los tuyos aguantaron junto a Edelmira.
 
 ## Notas
 - Panel de casa: marca la obra más útil según defensa, capacidad y estado, con su motivo y coste.
@@ -30,3 +32,4 @@
 - Edelmira tiene acompañamiento visual en el mapa: al iniciar la noche de los pozos, su figura aparece junto al pozo con una luz tenue que indica su presencia, y los aliados que combaten junto a ella reciben un pequeño bono de aguante.
 - Al empezar la noche de los pozos, un cartel grande presenta a Edelmira junto al brocal con su frase de ese acto.
 - Si el pozo cae, la salida de Edelmira ahora lleva un cartel con cuántos barrios quedan en pie y cuántas oleadas faltan hasta el alba (más un aviso de las oleadas que faltan).
+- Cada hijo del panel de casa muestra «a los 6 en N días» o «a los 14 en N días» según lo que le falte para su próximo rasgo.
