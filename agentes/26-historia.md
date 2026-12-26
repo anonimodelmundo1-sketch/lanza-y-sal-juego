@@ -17,9 +17,10 @@
 - [x] El pozo de los nombres: tras el pregón, al volver otra vez a El Cruce (cap.9), la lavandera Simona pide grabar en el brocal a los muertos de la noche; se elige grabar a todos, solo a los vecinos o dar doblas a las viudas; queda en `S.hist.nombres26` y en la piedra del brocal (`nombresEco26`).
 - [x] El tambor de los barrios: tras el epílogo, los barrios en pie de El Cruce ofrecen un hombre al tambor de la tropa; se elige qué barrio toca primero y se alista un arquero o un infante según la decisión de la noche.
 - [x] El cántaro de la vuelta: tras el tambor, la aguadora Mencía ofrece el primer cántaro del amanecer; se elige llenar las botas gratis (fama y favor del pueblo) o pagar 20 doblas por odres de sobra (mejor relación comercial), y queda en `S.hist.cantaro26`.
-- [ ] La guardia del brocal: tras el cántaro, al volver a El Cruce se ve quién monta guardia en el pozo según las decisiones de la noche; se elige dejarles hacer o cambiar el turno, y la elección se recuerda en el epílogo.
+- [x] La guardia del brocal: tras el cántaro, al volver a El Cruce se ve quién monta guardia en el pozo según las decisiones de la noche; se elige dejarles hacer o cambiar el turno, y la elección se recuerda en el epílogo.
 
 ## Notas
+- Guardia del brocal: tras el cántaro (cap.9, El Cruce, una vez) sale `escenaGuardia26` con el guardia que toca según `nocheDec`; dejarlos hacer (+fama/+libre) o cambiar turno por 25 doblas (+fama), queda en `S.hist.guardia26` y `guardiaEco26` se suma al epílogo.
 - El cántaro de la vuelta: tras el tambor (cap.9, El Cruce, una vez) sale `escenaCantaro26`; Mencía llena botas gratis (+fama/+libre) o vende odres por 20 doblas (+libre); queda en `S.hist.cantaro26` y `cantaroEco26` se suma al epílogo.
 - El tambor de los barrios: tras el epílogo y el pozo de los nombres (cap.9, El Cruce, una vez) sale `escenaTambor26`; los barrios en pie ofrecen tocar primero y un recluta (arquero por defecto, infante si la noche fue dura: tasa/muralla/cisterna); queda en `S.hist.tambor26` y `tamborEco26` se suma al epílogo.
 - Pozo de los nombres: al volver a El Cruce con el pregón ya cantado (cap.9, una vez) sale `escenaNombres26`; grabar a todos (+fama y libre), solo a los vecinos (+fama) o doblas a las viudas (60 doblas, +libre); queda en `S.hist.nombres26` y `nombresEco26`.

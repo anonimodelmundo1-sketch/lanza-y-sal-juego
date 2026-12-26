@@ -345,3 +345,4 @@
 - 26/12 08:20 · 22-motor · kilo/reflection/beam-contributor · La señal de "sin mando" deja un rótulo breve sobre la fila ("¡Sin quien mande!") y dura unos segundos sin repetirse a lo loco.
 - 26/12 08:20 · 23-batalla-viva · kilo/particle-ai/particle-1:free · Los heridos que siguen en pie se apoyan en el arma y sueltan quejidos cortos con letreros («¡Ay de mí!», «¡No puedo más!»), menos en calidad baja.
 - 26/12 08:20 · 25-mando · kilo/particle-ai/particle-1:free · Si un barrio está atacado y nadie va ni lo guarda, sale humo rojo del barrio en el terreno y su botón muestra «¡Socorro!»; al mandar un escuadrón se apaga.
+- 26/12 08:20 · 26-historia · kilo/particle-ai/particle-1:free · La guardia del brocal: tras el cántaro, al volver a El Cruce se ve quién monta guardia en el pozo según las decisiones de la noche; se elige dejarles hacer o cambiar el turno, y la elección se recuerda en el epílogo.

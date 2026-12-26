@@ -394,3 +394,19 @@ addEventListener('load',()=>{
   const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.tambor26&&!h.cantaro26){escenaCantaro26();return true}return false};
   const d=dichoUlpiano;dichoUlpiano=function(){const t=tamborEco26(),c=cantaroEco26();return d()+(t?' '+t:'')+(c?' '+c:'')};
 });
+
+/* ---------- La guardia del brocal (capítulo 9, tras el cántaro) ---------- */
+const guardiaCual26=()=>{const k=S?.hist?.nocheDec;return({abierto:['Los vecinos del pozo','Se turnan con un palo y buena voluntad, sin que nadie les pague.','Mozo del brocal'],tasa:['Un sayón de la Balanza','Cobra el cántaro y apunta cada cubo en un registro de cuero.','Sayón del brocal'],acoger:['Los del barrio perdido','Duermen junto al brocal y se turnan para que nadie toque el agua de noche.','Guardia del barrio'],hondo:['Dos familias que iban a Pozo Hondo','Se quedaron a guardar el pozo que dejaron atrás, por si El Cruce cambia de idea.','Vecino del brocal'],muralla:['Los que apilan piedras por un cántaro','Guardan el brocal entre viaje y viaje, con la azada todavía en las manos.','Cantero de guardia'],'agua-hondo':['Los arrieros de Pozo Hondo','Vigilan el brocal mientras las cubas esperan el primer viaje del día.','Arriero del brocal'],cisterna:['Un guardia pagado con el precio de la cisterna','Mide el agua dos veces y vigila que nadie llene de más.','Guardia de la cisterna'],aljibes:['Una familia por noche','Cada familia pone un hombre de guardia y anota los dedos de agua que toca a cada casa.','Vecino de turno']}[k]||['Los vecinos del Cruce','Se turnan junto al brocal con un palo y mucha sed.','Vecino del Cruce'])};
+const guardiaEco26=()=>({dejar:'En El Cruce el brocal sigue a cargo de los suyos, con sus turnos y su palo; nadie de fuera manda en el pozo.',cambiar:'En El Cruce el brocal tiene candado nuevo y un sargento tuyo a la puerta; los vecinos duermen sin oír cubos.'}[S?.hist?.guardia26]||'');
+function escenaGuardia26(){
+  const h=S.hist,[quien,que,nom]=guardiaCual26(),vig={n:nom,r:()=>({s:60,h:0,piel:1,barba:'#3a2a1a',F:FF('libre')})};
+  const elige=(k,txt,fn)=>{h.guardia26=k;if(fn)fn();save();log('Guardia del brocal: '+txt);habla(vig,[txt],[['Seguir camino',closeP]])};
+  habla(vig,[`Capitán, hay guardia en el brocal. ${quien}.`,que,'¿Los dejáis hacer a su manera o les cambiáis el turno?'],[
+    ['Dejarlos hacer',()=>elige('dejar','Los dejáis hacer. Los suyos se guardan el pozo a su manera y no quieren sargento de fuera.',()=>{S.rel.libre=Math.min(100,(S.rel.libre||0)+6);S.fama+=3})],
+    ['Cambiar el turno',()=>elige('cambiar','Pagáis un candado de hierro y ponéis a un sargento tuyo. Los vecinos duermen, y el pozo obedece a tu rueda.',()=>{S.coin=Math.max(0,S.coin-25);S.fama+=5;S.rel.libre=Math.min(100,(S.rel.libre||0)+2)}),()=>S.coin<25]
+  ]);
+}
+addEventListener('load',()=>{
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.cantaro26&&!h.guardia26){escenaGuardia26();return true}return false};
+  const d=dichoUlpiano;dichoUlpiano=function(){const t=guardiaEco26();return d()+(t?' '+t:'')};
+});
