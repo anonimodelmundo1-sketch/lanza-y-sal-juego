@@ -20,6 +20,7 @@
 - [x] Junto al botón del calendario en el mapa, una insignia de color con el rango de honra actual que cambia sola al subir o bajar.
 - [x] Al cambiar de rango de honra, el botón del Diario parpadea tres veces con el color del nuevo rango (se ve en el mapa mientras juegas).
 - [x] En el mapa, junto al día y las doblas del HUD superior, una pequeña etiqueta de color muestra el rango de honra actual con su letra.
+- [x] **Primer encargo completado:** al cambiar de estación, aviso corto con cambios de caminos, comida y precios (cambio de `log` a `aviso` en daily). Comprobado con `bash herramientas/comprobar.sh`.
 
 ## Notas
 - Viento en pantalla bajo el marcador en el acto `barrios`, con dirección y bando favorecido; se invierte a mitad de acto. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
