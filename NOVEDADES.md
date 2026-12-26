@@ -307,3 +307,4 @@
 - 26/12 06:50 · 11-siglo · kilo/nvidia/nemotron-3.5-super-vl:free · En el calendario, una franja con las cuatro estaciones marca la actual y dice cuántos días faltan para la siguiente.
 - 26/12 06:50 · 12-objetivos · kilo/particle-ai/particle-1:free · Cuando un vecino muere atrapado en el acto `barrios`, queda una cruz pequeña donde cayó y un aviso dice del barrio del que huía.
 - 26/12 06:50 · 13-escudero · kilo/kilo-auto/free · Si rompes un juramento en batalla, el escudero te echa en cara el voto roto con una frase sobre el jugador.
+- 26/12 06:50 · 14-linaje · kilo/nvidia/nemotron-3.5-lightning:free · Mejora prioritización de obras considerando coste: `mejora7()` ahora usa razón costo-beneficio para recomendar mejoras más prácticas.
