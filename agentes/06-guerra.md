@@ -21,7 +21,7 @@
 
 ### Encargos pendientes
 - [x] Al abrir el panel de guerra yendo por detrás en una guerra, un aviso breve lo dice, con los puntos de desventaja y la plaza enemiga más cercana que conviene tomar para darle la vuelta.
-- [ ] En "Guerras abiertas", una línea de consejo de guerra dice cuántos días de cansancio faltan para que las dos facciones puedan pensar en la paz, y avisa cuando la paz está cerca.
+- [x] En "Guerras abiertas", una línea de consejo de guerra dice cuántos días de cansancio faltan para que las dos facciones puedan pensar en la paz, y avisa cuando la paz está cerca.
 
 ### Encargos pendientes
 
@@ -51,3 +51,4 @@
 - 26/12: al ganar el jugador una batalla se muestra un aviso breve "¡Victoria en...!" además del parte. herramientas/comprobar.sh -> RESULTADO BIEN.
 - 26/12: panel de guerra verificado: resumenGuerra() muestra el bando que gana, la causa de la guerra y la orden para hoy; primer encargo confirmado con comprobar.sh -> RESULTADO BIEN.
 - 26/12: avisoGuerra6() avisa al abrir el panel si vas por detrás en una guerra, con los puntos de desventaja y la plaza enemiga más cercana a tomar. herramientas/comprobar.sh -> RESULTADO BIEN.
+- 03/01: en "Guerras abiertas", resumenGuerra() muestra cuántos días faltan para que las facciones puedan pensar en la paz. herramientas/comprobar.sh -> RESULTADO BIEN.

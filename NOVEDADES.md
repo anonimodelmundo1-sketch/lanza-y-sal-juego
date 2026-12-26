@@ -436,3 +436,4 @@
 - 26/12 13:06 · 01-ayuda · kilo/kilo-auto/free · En la pausa de «La noche de los pozos», bajo el croquis, un aviso con las oleadas que quedan antes del alba («Oleadas: 2»), o «Sin oleadas» si ya no queda ninguna.
 - 26/12 13:09 · 03-ciudades · kilo/stealth/glyph-cluster · Al acercarte a los caballos del apeadero, resoplan y sacuden la cabeza, soltando una nube de vaho.
 - 26/12 13:12 · 05-automatico · kilo/kilo-auto/free · Al acabar la noche, el parte final incluye la hora del amanecer y los derribos de cada bando, junto a los barrios y el pozo.
+- 26/12 13:12 · 06-guerra · kilo/nvidia/nemotron-3.5-lightning:free · En "Guerras abiertas", una línea de consejo de guerra dice cuántos días de cansancio faltan para que las dos facciones puedan pensar en la paz, y avisa cuando la paz está cerca.
