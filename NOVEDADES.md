@@ -317,3 +317,4 @@
 - 26/12 06:50 · 22-motor · kilo/stealth/glyph-cluster · Si un grupo se queda sin nadie que lo mande, los suyos miran alrededor, dan un paso atrás y pierden un punto de moral; se ve el gesto y se oye la duda.
 - 26/12 06:50 · 23-batalla-viva · kilo/particle-ai/particle-1:free · La noche de los pozos: al llegar el amanecer asoma un resplandor dorado por el horizonte, canta un gallo lejano y los tuyos se yerguen con letreros «¡Amanece!» y «¡Gloria al pozo!» (en calidad baja, menos letras y resplandor más tenue).
 - 26/12 06:50 · 24-heridas · kilo/nvidia/nemotron-3.5-super-vl:free · Contador de heridas: cada vez que te hieren aparece un letrero rojo «Herido» sobre tu figura y un contador «Heridas: N» en la esquina de la batalla, visible también en móvil.
+- 26/12 06:50 · 25-mando · kilo/upstage/solar-mini-4-5-free · Cuando un barrio está en guardia, el botón muestra el nombre del escuadrón de guardia bajo el título.

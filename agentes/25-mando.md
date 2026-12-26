@@ -20,7 +20,7 @@
 - [x] Si el escuadrón que marcha pierde a más de la mitad por el camino, el botón de ese barrio se pone ámbar y avisa «¡Escuadrón en apuros!».
 
 - [x] Los botones de barrio muestran cuántos enemigos hay cerca (número rojo) y tiemblan cuando superan a los defensores.
-- [ ] Cuando un barrio está en guardia, el botón muestra el nombre del escuadrón de guardia bajo el título.
+- [x] Cuando un barrio está en guardia, el botón muestra el nombre del escuadrón de guardia bajo el título.
 
 ## Notas
 - Cartel al ordenar barrio: '¡Al X, escuadrón!' (cartel, solo al elegir destino nuevo); botón tachado y aviso 'X ha caído' cuando el barrio se pierde.
@@ -32,3 +32,4 @@
 - Doble escuadrón con Mayús+F1..F4 o pulsación larga (450 ms): n25manda(i,dob) elige dos escuadrones, n25cam lleva dos líneas y el botón luce «×2» (.x2).
 - Contador dorado en el botón (.g25): suma enPie de los escuadrones en camino a ese barrio y se oculta al llegar o caer.
 - Contador rojo en el botón (.e25): enemigos cercanos al barrio; el botón tiembla (.env) cuando superan a los defensores.
+- Al estar en guardia, el botón muestra el nombre del escuadrón de guardia bajo el título (.n25g25, dorado); busca a un escuadrón inmóvil (o.pen falso, o.aguantar) a menos de 130 del barrio y lo pone en el botón con su nombre o tipo.
