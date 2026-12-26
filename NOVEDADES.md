@@ -445,3 +445,4 @@
 - 26/12 13:14 · 13-escudero · kilo/kilo-auto/free · En La noche de los pozos, cuando el Cabeza se le acerca al escudero que está fuera del pozo, este se esconde y corre a tu lado gritando «¡Rescatame, mi señor!», con chispa y cuerno; si el Cabeza se aleja, vuelve al pozo.
 - 26/12 13:14 · 14-linaje · kilo/particle-ai/particle-1:free · En el panel de la casa, cada hijo dice cuántos días faltan para su próximo rasgo (a los 6 y a los 14 años).
 - 26/12 13:14 · 15-maestros · kilo/reflection/beam-contributor · Al ganar una batalla con las ocho técnicas, el sello suelta un breve brillo de oro y el letrero «Plena maestría» sobre el jugador (src/31).
+- 26/12 13:15 · 17-cortes · kilo/stealth/glyph-cluster · En El Destierro, al terminar, si has llegado más lejos que nunca se verá en pantalla "nueva mejor marca"; si no, se verá cuál era tu mejor marca anterior.
