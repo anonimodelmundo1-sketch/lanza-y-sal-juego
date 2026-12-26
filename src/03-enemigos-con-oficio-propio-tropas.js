@@ -251,3 +251,27 @@ addEventListener('load',()=>{
     }
   };
 });
+
+/* Noche de los pozos: al caer un barrio, los defensores cercanos se repliegan a la brecha más sana */
+addEventListener('load',()=>{
+  if(typeof battleTick!='function')return;
+  const v=battleTick;
+  battleTick=function(dt){const b=B;v(dt);if(!B||B!=b||B.over)return;const ns=B.ns;if(!ns||!ns.bar)return;
+    let sano=null;for(const z of ns.bar)if(!z.perdido&&(!sano||z.v>sano.v))sano=z;
+    for(const z of ns.bar){
+      if(!z.perdido||z.rp21)continue;z.rp21=1;
+      if(!sano||sano===z)continue;
+      let n=0;
+      for(const u of B.u){
+        if(u.side||u.dead||u.rout||u.pl||u.m)continue;
+        const dx=u.x-z.x,dy=u.y-z.y;if(dx*dx+dy*dy>260*260)continue;
+        const a=Math.atan2(sano.y-u.y,sano.x-u.x);
+        u.vx=(u.vx||0)+Math.cos(a)*220;u.vy=(u.vy||0)+Math.sin(a)*220;
+        u.x=cl(u.x+Math.cos(a)*70,40,B.w-40);u.y=cl(u.y+Math.sin(a)*70,40,B.h-40);
+        u.st='idle';u.tg=null;
+        if(!B.sim&&n<2){letra(u,'¡Al '+sano.n+'!','#bfe6c4');n++;}
+      }
+      if(!B.sim){aviso('¡Repliegue a la brecha del '+sano.n+'!');if(typeof snd=='function')snd('cuerno',.3)}
+    }
+  };
+});
