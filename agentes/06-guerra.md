@@ -17,7 +17,7 @@
 - [x] En el panel de guerra, un cronista breve que cuente la última batalla o plaza caída de la guerra, para que el jugador sepa qué ha pasado antes de llegar. Comprobado BIEN.
 ### Encargos pendientes
 - [x] Si una plaza amiga queda sitioada y el jugador la quiere salvar, el panel de sitios ofrece un botón claro para atacar a los sitiadores antes de que cierre el asalto, con el aviso de cuántos días quedan.
-- [ ] Al cruzar una plaza amiga que se ve en manos del enemigo, el marcador de la guerra anuncia cuántos días faltan para que vuelva a ser tuya y qué gana la guerra con eso.
+- [x] Al cruzar una plaza amiga que se ve en manos del enemigo, el marcador de la guerra anuncia cuántos días faltan para que vuelva a ser tuya y qué gana la guerra con eso.
 
 ### Encargos pendientes
 
@@ -38,3 +38,4 @@
 - 26/12: resumenGuerra() añade el cronista breve con la última batalla o plaza caída de la guerra. herramientas/comprobar.sh -> RESULTADO BIEN.
 - 26/12: avisosSitio() avisa si una plaza amiga cercana está sitiada (el camino a El Cruce se corta y nombra la plaza amiga más cercana). Verificado con comprobar.sh.
 - 26/12: pCerco() ofrece en plaza amiga sitioada el botón "Atacar a los sitiadores" con los días que quedan antes del asalto. herramientas/comprobar.sh -> RESULTADO BIEN.
+- 31/12: al cruzar una plaza amiga que se ve en manos del enemigo, el marcador de la guerra anuncia cuántos días faltan para que vuelva a ser tuya y qué gana la guerra con ello. Implementado en resumenGuerra().

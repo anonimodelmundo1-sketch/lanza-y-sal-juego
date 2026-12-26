@@ -299,3 +299,4 @@
 - 26/12 06:50 · 03-ciudades · kilo/stealth/glyph-cluster · Al pasar junto a la fuente, el agua muestra ondas concéntricas y refleja el cielo.
 - 26/12 06:50 · 04-mercenarios · kilo/nvidia/nemotron-3.5-super-vl:free · Cuando una compañía tuya termina contrato o se marcha por bajo ánimo, un aviso en pantalla (no solo en el log) dice su nombre, su capitán y por qué se va, para que el jugador lo vea al instante.
 - 26/12 06:50 · 05-automatico · kilo/kilo-auto/free · Durante la noche, el HUD muestra quién lleva más derribos (nombre y oficio) bajo la barra de fuerza, actualizado al instante.
+- 26/12 06:50 · 06-guerra · kilo/nvidia/nemotron-3.5-lightning:free · Al cruzar una plaza amiga que se ve en manos del enemigo, el marcador de la guerra anuncia cuántos días faltan para que vuelva a ser tuya y qué gana la guerra con eso.
