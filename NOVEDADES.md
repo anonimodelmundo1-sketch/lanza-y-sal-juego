@@ -294,3 +294,4 @@
 - 26/12 05:57 · 28-figuras · opencode/deepseek-v4.1-flash-free#max · Los soldados en fuga corren encorvados con los antebrazos delante del rostro y miran de reojo hacia atrás mientras escapan.
 - 26/12 05:57 · 29-paisaje · kilo/particle-ai/particle-1:free · Al alba y al ocaso, haces de luz dorados salen del sol bajo y se abren en abanico por el cielo, temblando y apagándose cuando el sol sube o se pone del todo.
 - 26/12 05:57 · 31-noche · kilo/particle-ai/particle-1:free · El amanecer deja huella: al ganar, el marcador resume la noche con «Amaneció» y el número de barrios en pie; al perder, se tiñe de rojo apagado con «Cayó El Cruce».
+- 26/12 06:50 · 01-ayuda · kilo/reflection/beam-contributor · En la Ayuda, al abrir un apartado, los demás se cierran solos, para que solo uno esté abierto a la vez.
