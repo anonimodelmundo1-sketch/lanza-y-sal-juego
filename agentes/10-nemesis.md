@@ -28,7 +28,7 @@
 - [x] En el Diario, cuando una némesis ya debería haber vuelto, se ve «A la vista» con la barra roja llena.
 - [x] Al volver una némesis en batalla, el aviso de entrada recuerda cuántas veces te ha vencido.
 - [x] En batalla, sobre una némesis viva se lee su nombre y, si ya te ha vencido antes, sus muescas de victoria (I, II, III...).
-- [ ] Cuando una némesis con nombre te mata, el aviso de derrota muestra también su nombre en el rótulo de sangre.
+- [x] Cuando una némesis con nombre te mata, el aviso de derrota muestra también su nombre en el rótulo de sangre.
 
 ## Notas
 - El primer jefe de cartel derrotado escapa malherido con una amenaza, no suelta botín y vuelve después como némesis con su nombre.
@@ -46,3 +46,4 @@
 - Al reaparecer una némesis en batalla, el aviso de entrada añade cuántas veces te ha vencido (si ya lo hizo).
 - En batalla, sobre una némesis viva se ve su nombre y, si ya te ha vencido antes, sus muescas (I, II...) sobre el rótulo de rencor.
 - En el Diario, cuando una némesis ya debería haber vuelto, muestra «A la vista» y la barra roja llena.
+- Al caer derrotado ante una némesis con nombre, el panel de Derrota muestra su nombre en rojo (rótulo de sangre) y un aviso.
