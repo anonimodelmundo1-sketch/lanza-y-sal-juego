@@ -22,7 +22,9 @@
 - [x] Al enlazar tres golpes seguidos, el sello de maestría gira de golpe y suelta un destello dorado expansivo con el letrero «¡Maestría en cadena!» (src/31).
 - [x] Al tener las ocho técnicas, el halo dorado del sello pulsa al ritmo de la respiración del jugador y el contador muestra «8/8 · Plena» en batalla (src/31).
 - [x] Parada maestra chispea: al lograr una parada en el último instante, tres chispas doradas giran y se abren alrededor del sello (src/31).
-- [ ] Al soltar el golpe de brecha, una onda dorada sale del sello y aparece el letrero «¡Rompebrecha!» junto al jugador (src/31).
+- [x] Al soltar el golpe de brecha, una onda dorada sale del sello y aparece el letrero «¡Rompebrecha!» junto al jugador (src/31).
+- [ ] Al ganar una batalla con las ocho técnicas, el sello suelta un breve brillo de oro y el letrero «Plena maestría» sobre el jugador (src/31).
+- [ ] Al detenerse dentro de una brecha con el golpe ya listo, el anillo del sello palpita en rojo dorado para avisar de que puede soltarse (src/31).
 
 ## Notas
 - Cada técnica explica al aprenderla (y en «Lo que te han enseñado») cuándo usarla y con qué tecla o botón.
@@ -38,3 +40,4 @@
 - Maestría plena visible en batalla: con 8/8 el sello dibuja halo dorado pulsante y arco más grueso/brillante; al aprender la octava suena campana+sube+acero y el aviso dice «El sello se cierra.» (src/31).
 - Plena respira: con 8/8 el halo pulsa al ritmo de la respiración del jugador (Math.sin(t*1.3+u.se)) y el contador muestra «8/8 · Plena» (src/31).
 - Parada chispea: al abrir hueco por parada en el último instante (parrySpark15) saltan 3 chispas doradas orbitando el sello ~0.7 s (src/31).
+- Rompebrecha visible: al soltar el golpe de brecha (brechaSeal15) sale una onda dorada doble del sello con 3 chispas y el letrero «¡Rompebrecha!» ~1.1 s; también aparece sobre el jugador (src/31).

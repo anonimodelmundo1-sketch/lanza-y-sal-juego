@@ -419,3 +419,4 @@
 - 26/12 11:49 · 12-objetivos · kilo/particle-ai/particle-1:free · En el resultado de la noche de los pozos, una línea dorada dice cuántos vecinos llegaron al pozo y cuántos cayeron por el camino.
 - 26/12 11:49 · 13-escudero · kilo/reflection/beam-contributor · En batalla normal, el escudero suelta una frase y un cuerno cuando el jugador hace una parada en el último instante.
 - 26/12 11:49 · 14-linaje · kilo/upstage/solar-mini-4-5-free · Cuando el pozo cae y Edelmira se va con los vecinos, un cartel cuenta qué barrios siguen en pie y cuántas oleadas faltan para el alba.
+- 26/12 11:49 · 15-maestros · kilo/stealth/glyph-cluster · Al soltar el golpe de brecha, una onda dorada sale del sello y aparece el letrero «¡Rompebrecha!» junto al jugador (src/31).
