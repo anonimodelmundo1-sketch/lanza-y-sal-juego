@@ -14,10 +14,12 @@
 - [x] Los campamentos de sitio, al anochecer, muestran un resplandor naranja en las hogueras que se ve desde lejos en el mapa.
 - [x] Al aparecer la marca roja del trabuquete, saltan chispas del suelo y el anillo se ensancha con un pulso visible.
 - [x] Cuando una piedra del trabuquete cae en el suelo, deja un cráter humeante que sigue soltando vapor unos segundos.
+- [x] El trabuquete, al disparar, levanta una nube de polvo en su base que se ve desde lejos.
+- [ ] Los campamentos de sitio, de día, dejan el suelo marcado y pisoteado alrededor de las tiendas.
 - Al aparecer la marca roja del trabuquete saltan chispas del suelo y el anillo pulsa; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - La piedra del trabuquete al dar en el muro deja cráteres oscuros con grietas, lanza cascotes que botan y una nube de polvo de piedra; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - El trabuquete avisa en el suelo con un anillo rojo unos segundos antes del disparo y, al romperlo, suena cartel y sube la moral; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Los campamentos de sitio encienden hogueras con llamas y humo oscuro al anochecer, y cada día de cerco suman una hoguera y una tienda más; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Al caer una piedra cercana sale aviso "¡Piedra al aire! ¡Apartaos!"; al iniciar batalla con trabuquetes se avisa de buscar la marca y derribarlos, y al romperlo los aliados cercanos vitorean; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Al anochecer los campamentos de sitio pintan un halo naranja sobre su posición en el mapa, que crece con la noche; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
-- Cuando una piedra del trabuquete cae en suelo, deja un cráter oscuro que humea y suelta vapor unos segundos; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- Cuando el trabuquete dispara, se levanta una nube de polvo en su base; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
