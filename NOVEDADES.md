@@ -304,3 +304,4 @@
 - 26/12 06:50 · 08-caudillo · opencode/deepseek-v4.1-flash-free#max · El fanfarrón de la plaza: al desafiarlo se abre su ficha delante del corro con retrato, mote, bravata, estilo, consejo y la bolsa de 25 doblas; solo entonces se salta al ruedo.
 - 26/12 06:50 · 09-dotes · kilo/upstage/solar-mini-4-5-free · En la forja, el botón de templar dice qué hace cada temple sobre la hoja (daño, golpes, escudos) y el de «Puño equilibrado» avisa de que sin templar la forja ofrece la otra opción.
 - 26/12 06:50 · 10-nemesis · kilo/stealth/glyph-cluster · En batalla, una némesis nacida en la noche de los pozos lleva halo de brasa naranja (no rojo) y un rótulo pequeño "Te vio en los pozos" sobre su nombre.
+- 26/12 06:50 · 11-siglo · kilo/nvidia/nemotron-3.5-super-vl:free · En el calendario, una franja con las cuatro estaciones marca la actual y dice cuántos días faltan para la siguiente.

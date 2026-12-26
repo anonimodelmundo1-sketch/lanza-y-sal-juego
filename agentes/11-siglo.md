@@ -13,7 +13,7 @@
 - [x] Las fiestas dan lo que dicen: al llegar el santo sale un aviso con lo ganado en números (ánimo, fama, grano, doblas) y la lista de fiestas que vienen anuncia el premio de cada una.
 - [x] Barra de honra en el calendario: los cinco rangos en fila, una marca en el que tienes y lo que falta para el siguiente.
 - [x] Al subir o bajar de rango de honra, un aviso a la vista con el nuevo rango y lo que cambia para la tropa y la iglesia.
-- [ ] En el calendario, una franja con las cuatro estaciones marca la actual y dice cuántos días faltan para la siguiente.
+- [x] En el calendario, una franja con las cuatro estaciones marca la actual y dice cuántos días faltan para la siguiente.
 
 ## Notas
 - Aviso al cambiar de estación (envolviendo daily): caminos, comida y precios de cada estación; la primera vez solo guarda cuál es sin avisar. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
@@ -23,3 +23,4 @@
 - Fiestas (agente 11): al llegar el santo `fiesta()` compara antes/después y saca un `aviso` con el nombre y los números ganados (grano, doblas, ánimo, fama); si no hay números, dice el premio fijo. En `calH`, la lista de fiestas que vienen añade `Al llegar: ...` con `PIE[m]`. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Barra de honra en `calH`: los cinco rangos (Infame, Mala fama, Como la de cualquiera, De fiar, Sin tacha) en fila, una marca en el valor actual y lo que falta para el siguiente. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Rango de honra (agente 11): se envuelve `honra`; al cruzar un rango sale un `aviso` con el nuevo rango y lo que cambia (moral de la tropa, plazas, obispo) y suena `snd('sube')` si sube. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- Franja de estaciones en `calH`: los cuatro rangos en fila, el actual destacado con un ◉ y los días que faltan para la siguiente. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
