@@ -438,3 +438,19 @@ addEventListener('load',()=>{
   const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.guardia26&&!h.manantial26){escenaManantial26();return true}if(i==6&&h&&h.c>=9&&h.manantial26&&!h.campana26){escenaCampana26();return true}return false};
   const d=dichoUlpiano;dichoUlpiano=function(){const t=manantialEco26(),c=campanaEco26();return d()+(t?' '+t:'')+(c?' '+c:'')};
 });
+
+/* ---------- La espada del capítulo (capítulo 9, tras la campana) ---------- */
+const espadaEco26=()=>({templar:'El herrero de El Cruce templó con el hierro de la noche una espada para tu mano; su filo corta como la de un rey.',bendecir:'La espada de la noche cuelga bendecida sobre el brocal de El Cruce, y los peregrinos la besan al pasar.',rejas:'Con el hierro de la noche se forjaron rejas de arado para los barrios de El Cruce; el pan del año que viene nace de allí.'}[S?.hist?.espada26]||'');
+function escenaEspada26(){
+  const h=S.hist,herr={n:'Blasco, herrero',r:()=>({s:62,h:0,piel:2,barba:'#5a4a3a',F:FF('libre')})};
+  const elige=(k,txt,fn)=>{h.espada26=k;if(fn)fn();save();log('La espada del capítulo: '+txt);habla(herr,[txt],[['Seguir camino',closeP]])};
+  habla(herr,['Capitán, del hierro de la noche he sacado una hoja limpia, sin una gota de veneno.','Tres usos le veo: vuestra mano, el brocal o la tierra. Decid, que el fuego no espera.'],[
+    ['Templarla para mi mano',()=>elige('templar','Blasco templa la hoja en agua de manantial y os la entrega. Pesa justo, corta mucho y la noche no volverá a tocaros por la espalda.',()=>{if(!S.eq.arma||(g(S.eq.arma)?.dmg||0)<38)S.eq.arma='espadon';S.fama+=6})],
+    ['Bendecirla y colgarla en el brocal',()=>elige('bendecir','La espada queda clavada sobre el brocal con un lazo negro. Quien jure junto al pozo, jura por la noche que pasó y por los que no volvieron.',()=>{S.fama+=8;for(const f of NAC)S.rel[f]=Math.min(100,(S.rel[f]||0)+3)})],
+    ['Forjar rejas de arado con el hierro',()=>elige('rejas','Del hierro de la noche salen cuarenta rejas de arado. Los barrios labran con lo que antes mataba, y el capitán no cobra una dobla por ello.',()=>{S.fama+=3;S.rel.libre=Math.min(100,(S.rel.libre||0)+10)})]
+  ]);
+}
+addEventListener('load',()=>{
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.campana26&&!h.espada26){escenaEspada26();return true}return false};
+  const d=dichoUlpiano;dichoUlpiano=function(){const t=espadaEco26();return d()+(t?' '+t:'')};
+});
