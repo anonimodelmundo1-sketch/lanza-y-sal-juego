@@ -14,8 +14,11 @@
 - [x] Los pozos de la Cuenca: al pasar por un pozo del mapa después del epílogo, un vecino cuenta cómo le fue con la decisión de El Cruce y ofrece llenar odres gratis o vender agua a la tropa según `S.hist.yagoDec26`.
 - [x] El vigía de Faro Seco: al llegar por primera vez al faro (cap.7), un vigía desertor de la Balanza sale al encuentro; se elige sobornarle (trabuquete listo), amenazarle (ariete listo) o dejarle marchar (se alista de arquero). Queda en `S.hist.faroDec26` y se recuerda en el epílogo.
 - [x] El juicio del agua: tras el epílogo, al volver a El Cruce, un pregón lee en voz alta las decisiones de la campaña (Yago, la noche, el faro) y el jugador elige qué versión se canta en la plaza; queda en `S.hist.pregon26`.
+- [x] El pozo de los nombres: tras el pregón, al volver otra vez a El Cruce (cap.9), la lavandera Simona pide grabar en el brocal a los muertos de la noche; se elige grabar a todos, solo a los vecinos o dar doblas a las viudas; queda en `S.hist.nombres26` y en la piedra del brocal (`nombresEco26`).
+- [ ] El tambor de los barrios: tras el epílogo, los barrios en pie de El Cruce ofrecen un hombre al tambor de la tropa; se elige qué barrio toca primero y se alista un arquero o un infante según la decisión de la noche.
 
 ## Notas
+- Pozo de los nombres: al volver a El Cruce con el pregón ya cantado (cap.9, una vez) sale `escenaNombres26`; grabar a todos (+fama y libre), solo a los vecinos (+fama) o doblas a las viudas (60 doblas, +libre); queda en `S.hist.nombres26` y `nombresEco26`.
 - El juicio del agua: al volver a El Cruce tras el epílogo (cap.9) sale `escenaPregon26`; el pregonero lee las decisiones de Yago, la noche y el faro y el jugador elige versión (verdad/gloria/pueblo), guardada en `S.hist.pregon26` y recordada con `pregonEco26`.
 - Vigía de Faro Seco: al abrir el panel del faro por primera vez en el cap.7 sale `escenaFaro26`; soborno (40 doblas) deja el trabuquete listo, amenaza el ariete, hogaza alista un arquero; `S.hist.faroDec26` sale en el epílogo vía `dichoUlpiano`.
 - Pozos de la Cuenca: tras el epílogo (cap.9), al acercarse a cualquiera de los dos pozos del mapa (`POZOS02`) un vecino cuenta qué hizo Yago; si es `guarda` o `soldado` llena los odres gratis, si es `tasa` cobra 20 doblas. Cada pozo se visita una vez (`S.hist.pozos26`).

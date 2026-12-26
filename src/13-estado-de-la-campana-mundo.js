@@ -338,3 +338,19 @@ function escenaPregon26(){
 addEventListener('load',()=>{
   const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&!h.pregon26){escenaPregon26();return true}return false};
 });
+
+/* ---------- El pozo de los nombres: la losa del brocal (capítulo 9, tras el pregón) ---------- */
+const nombresEco26=()=>({todos:'En el brocal de El Cruce hay una losa con los nombres de los muertos de la noche, sayones incluidos.',propios:'En el brocal de El Cruce solo grabaron los nombres de los vecinos; los sayones no tienen rezo.',viudas:'El brocal de El Cruce sigue liso, pero las viudas de la noche tienen pan hasta la cosecha.'}[S?.hist?.nombres26]||'');
+function escenaNombres26(){
+  const h=S.hist,sim={n:'Simona, lavandera',r:()=>({s:62,h:0,piel:2,barba:'#d8d2c4',F:FF('libre')})};
+  const grabar=(k,txt,fn)=>{h.nombres26=k;if(fn)fn();save();log('Pozo de El Cruce: '+txt);habla(sim,[txt],[['Seguir camino',closeP]])};
+  habla(sim,['Capitán, el brocal está liso como pan recién sacado del horno. Yo lavo la ropa de los muertos y sé sus nombres de memoria.',
+    'Esa noche cayeron vecinos y sayones. ¿A quién grabamos en la piedra? Decidid una sola voz, que a mí ya no me quedan fuerzas para dos letras.'],[
+    ['Grabar a todos, también a los sayones',()=>grabar('todos','Simona pide la maza al cantero: los nombres de los tuyos y los de los sayones ocupan la misma losa. Nadie discute bajo el brocal.',()=>{S.fama+=8;S.rel.libre=Math.min(100,(S.rel.libre||0)+8);for(const f of NAC)S.rel[f]=Math.min(100,(S.rel[f]||0)+2)})],
+    ['Grabar solo a los nuestros',()=>grabar('propios','Una losa corta, de renglones apretados: los nombres de los vecinos y ni uno de los sayones. Simona escupe al suelo antes de dar la vuelta.',()=>{S.fama+=12;S.rel.libre=Math.min(100,(S.rel.libre||0)+3)})],
+    ['Ni piedra ni nombres: doblas para las viudas',()=>grabar('viudas','Sin letras en el brocal. Sesenta doblas pasan de tu bolsa a manos de las viudas, y cada una compra pan sin mirar el precio.',()=>{S.coin-=60;S.rel.libre=Math.min(100,(S.rel.libre||0)+12);S.fama+=2}),()=>S.coin<60]
+  ]);
+}
+addEventListener('load',()=>{
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.pregon26&&!h.nombres26){escenaNombres26();return true}return false};
+});
