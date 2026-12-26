@@ -20,6 +20,8 @@
 - [x] Al vender mercancía en el mercado, mostrar el saldo final de plata.
 - [x] Al comprar mercancía en el mercado, avisar cuánto has pagado y cuántas doblas quedan en la bolsa.
 - [x] Al vender un caballo sin dueño en la fragua, mostrar también las doblas que quedan en la bolsa.
+- [x] Al vender despojos en la fragua, avisar las doblas sacadas, los días de soldada que cubren y las doblas que quedan en la bolsa.
+- [ ] Al entrar en una ciudad con despojos, avisar cuántos fardos y cuántos caballos sin dueño llevas.
 ## Notas
 - Avisos de caja vacía (mercado, armero, despojos y corregidor) ahora señalan la ciudad no hostil más cercana donde vender, vía c9Hacia en 37.
 - Resumen al vender botín (alforjas y despojos): doblas sacadas y días de soldada que cubren, vía aviso en 38.
@@ -29,3 +31,4 @@
 - Al entrar en una ciudad, aviso con las doblas de la bolsa (enterTown envuelto en 37). Comprobado BIEN.
 - Venta de mercancía en mercado muestra saldo final en la bolsa (38). Comprobado BIEN.
 - Venta de caballo sin dueño en fragua muestra doblas que quedan en la bolsa (38). Comprobado BIEN.
+- Venta de despojos en la fragua muestra además las doblas que quedan en la bolsa (38). Comprobado BIEN.
