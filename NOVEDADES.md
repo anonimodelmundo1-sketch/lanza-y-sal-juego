@@ -437,3 +437,4 @@
 - 26/12 13:09 · 03-ciudades · kilo/stealth/glyph-cluster · Al acercarte a los caballos del apeadero, resoplan y sacuden la cabeza, soltando una nube de vaho.
 - 26/12 13:12 · 05-automatico · kilo/kilo-auto/free · Al acabar la noche, el parte final incluye la hora del amanecer y los derribos de cada bando, junto a los barrios y el pozo.
 - 26/12 13:12 · 06-guerra · kilo/nvidia/nemotron-3.5-lightning:free · En "Guerras abiertas", una línea de consejo de guerra dice cuántos días de cansancio faltan para que las dos facciones puedan pensar en la paz, y avisa cuando la paz está cerca.
+- 26/12 13:12 · 07-asedios · kilo/reflection/beam-contributor · En batalla, la piedra del trabuquete deja una estela de polvo que sigue su vuelo.

@@ -35,8 +35,8 @@
 35: - En batalla, el anillo rojo del trabuquete late más rápido según queda menos para el impacto y justo antes brilla casi blanco; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 
 - [x] En batalla, el anillo rojo del trabuquete escupe chispas del suelo que se intensifican al acercarse el impacto.
-- [ ] En batalla, la piedra del trabuquete deja una estela de polvo que sigue su vuelo.
+- [x] En batalla, la piedra del trabuquete deja una estela de polvo que sigue su vuelo.
 
 ## Notas
 - 26/12: de noche las hogueras de los campamentos de sitio del mapa lanzan chispas naranjas que ascienden y se apagan; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
-- 26/12: en batalla el anillo rojo del trabuquete escupe chispas del suelo que se intensifican al acercarse el impacto; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- 26/12: en batalla la piedra del trabuquete deja ahora una estela de polvo continua que sigue su vuelo; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
