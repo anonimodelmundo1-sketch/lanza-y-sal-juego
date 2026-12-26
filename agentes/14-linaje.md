@@ -12,7 +12,7 @@
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [x] El panel de la casa muestra la fuerza de su defensa, lo que aporta la cerca y si aguantará a los que vienen.
-- [ ] Cuando los tuyos rechazan un ataque estando tú fuera, sale una pantalla con lo que pasó.
+- [x] Cuando los tuyos rechazan un ataque estando tú fuera, sale una pantalla con lo que pasó.
 
 ## Notas
 - Panel de casa: marca la obra más útil según defensa, capacidad y estado, con su motivo y coste.
@@ -21,3 +21,4 @@
 - Mejoré las descripciones de las obras: patio, fragua, cuadra y granero ahora explican su beneficio de forma más clara y útil para la toma de decisiones del jugador.
 - Pozo de El Cruce: Edelmira, la pocera, es una figura propia junto al brocal con una frase distinta en cada acto, da más aguante a los tuyos que pelean a su lado y se va con los vecinos si el pozo cae.
 - Defensa de la casa: el panel muestra la fuerza de los que guardan la puerta (con la cerca contada), la de los atacantes que vienen y si aguantarán o peligran.
+- Ataje fuera de casa: si no estás y los tuyos rechazan el ataque, sale una pantalla contando qué pasó, cuántos vinieron y cuántos quedan guardando la casa.
