@@ -413,3 +413,4 @@
 - 26/12 11:49 · 06-guerra · kilo/particle-ai/particle-1:free · Al abrir el panel de guerra yendo por detrás en una guerra, un aviso breve lo dice, con los puntos de desventaja y la plaza enemiga más cercana que conviene tomar para darle la vuelta.
 - 26/12 11:49 · 07-asedios · kilo/reflection/beam-contributor · En batalla, el anillo rojo del trabuquete escupe chispas del suelo que se intensifican al acercarse el impacto.
 - 26/12 11:49 · 08-caudillo · opencode/deepseek-v4.1-flash-free#max · En la riña del foso, una barra de «Clamor del público» sube con cada tumbo y se enfría si te lo piensas; al pasar de sesenta la grada ruge, te tira doblas a la arena y al llegar a noventa corea tu nombre.
+- 26/12 11:49 · 09-dotes · kilo/upstage/solar-mini-4-5-free · En el panel de dotes, un resumen arriba dice cuántas dotes llevas en total, cuántas te faltan para la siguiente elección y qué nivel la da.
