@@ -392,3 +392,4 @@
 - 26/12 10:47 · 15-maestros · kilo/stealth/glyph-cluster · Parada maestra chispea: al lograr una parada en el último instante, tres chispas doradas giran y se abren alrededor del sello (src/31).
 - 26/12 10:47 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · En la Crónica, cada tregua firmada apunta con qué corona y hasta qué estación dura.
 - 26/12 10:47 · 17-cortes · kilo/kilo-auto/free · En El Destierro, al caer, decir en qué etapa y jornada se perdió y cuántas jornadas quedan para las 21, para que se vea la distancia que falta.
+- 26/12 10:47 · 18-malavida · kilo/particle-ai/particle-1:free · En los bajos fondos, con temor 25 o más, sale «El golpe de la campana»: mucho botín y mucha multa, con porcentaje, riesgo y ganancia en palabras.

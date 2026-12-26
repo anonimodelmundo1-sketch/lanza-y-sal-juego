@@ -136,3 +136,12 @@ addEventListener('load',()=>alActo((id,ns)=>{
   };
 }
 Object.assign(X,{m8x(i){const m=mal8();if(m.ga||S.coin<120)return;S.coin-=120;m.ga=1;log('Compras ganzúas y una capa que no hace preguntas');snd('moneda');save();pTown()}});
+/* El golpe de la campana: trabajo gordo de los bajos fondos (agente 18) */
+const camp18=['campana','El golpe de la campana',()=>.24,()=>RI(420,780),9,190,4,320,14];
+{
+  const v=fondos8;
+  fondos8=function(i){
+    if(S.mal&&S.mal.t>=25&&!GRE8.some(q=>q[0]=='campana'))GRE8.push(camp18);
+    return v(i);
+  };
+}

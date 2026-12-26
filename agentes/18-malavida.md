@@ -37,3 +37,8 @@
 - En la noche de los pozos, cuando un saqueador coge un saco su barrio pierde brío a la vista: en la barra del marcador el nombre pone «!» y pasa a rojo, y al derribarlo antes de que se vaya recupera el saco y vuelve a brío.
 - En el diario, con precio por tu cabeza de 150 doblas o más, sale «Manchar el pregón»: el copista cobra 60 doblas y reparte el precio por tu cabeza a la mitad, con aviso.
 - En el diario, cada rehén dice cuántos días quedan para la respuesta y, el último día, sale en rojo con un aviso.
+- En los bajos fondos, al llegar a 25 de temor aparece el trabajo «El golpe de la campana», con 420 a 780 doblas, multa de 320 y 14 guardias a la puerta, explicado en palabras.
+
+## Encargos nuevos
+- [x] En los bajos fondos, con temor 25 o más, sale «El golpe de la campana»: mucho botín y mucha multa, con porcentaje, riesgo y ganancia en palabras.
+- [ ] En la guarida del diario, se ve cuánto falta para el siguiente nivel y, al ampliarla, sale un aviso.
