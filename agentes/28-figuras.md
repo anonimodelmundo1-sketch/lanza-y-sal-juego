@@ -17,7 +17,7 @@
 - [x] Los heridos cojean a la vista: cargan el cuerpo sobre el lado sano, arrastran el pie y, al pararse, se aprietan la herida.
 - [x] Al ver huir al enemigo, los tuyos se giran hacia los que se van y los señalan con el arma entre gritos.
 - [x] Los soldados que llevan mucho tiempo quietos se estiran los brazos por encima de la cabeza y bostezan antes de volver a la guardia.
-- [ ] Los soldados, al recibir un golpe cercano, se llevan el antebrazo al rostro y dan un paso atrás.
+- [x] Los soldados, al recibir un golpe cercano, se llevan el antebrazo al rostro y dan un paso atrás.
 
 ## Notas
 - Soldados quietos: respiro, cambio de peso y mirada alrededor, cada uno a su ritmo (r.se).
@@ -30,3 +30,4 @@
 - Heridos: con herida en pierna o brazo (r.hp28,r.hb28 desde u.her) ladean el torso al lado sano, arrastran el pie malo y al pararse se llevan la mano a la herida (fD/fO, armas al hombro si el brazo está herido).
 - Huida enemiga: al ver un enemigo en fuga cerca (r.o28), los tuyos giran el cuerpo hacia él (r.ya28), extienden el arma y el puño (r.fu28) y sueltan gritos con burla en bocadillo.
 - Estiramiento en reposo: tras varios segundos quieto (r.idle28), el soldado sube los brazos por encima de la cabeza y echa la cabeza atrás (str28), para luego volver a la guardia.
+- Golpe cercano: al recibir un impacto cuerpo a cuerpo (e.fl28 desde dmgTo), el soldado sube el antebrazo al rostro, tuerce la cabeza, inclina el cuerpo atrás y arrastra un pie hacia atrás (r.fl28).

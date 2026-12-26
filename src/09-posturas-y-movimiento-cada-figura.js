@@ -48,6 +48,8 @@ function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.
  const u28=r.u28,aq28=u28&&!m&&!mu&&!u28.dead&&!(u28.stun>0)?cl(1-(u28.sta??100)/28,0,1)*cl(1.6-s,0,1)*(D.bl||D.q>=0||D.k>0?0:1):0;r.ag28=(r.ag28||0)+(aq28-(r.ag28||0))*k(aq28>r.ag28?8:4);const ag28=r.ag28;
  /* heridos: cargan el peso en el lado sano, arrastran el pie malo y se aprietan la herida al parar */
  const hp28=u28&&!m&&!mu&&!u28.dead?cl(u28.her?.p||0,0,1):0,hb28=u28&&!m&&!mu&&!u28.dead?cl(u28.her?.b||0,0,1):0;r.hp28=(r.hp28||0)+(hp28-(r.hp28||0))*k(6);r.hb28=(r.hb28||0)+(hb28-(r.hb28||0))*k(6);const limp28=r.hp28,sano28=r.se>.5?1:-1;
+ /* 28: golpe cercano, antebrazo al rostro y paso atrás */
+ const fl28=u28&&!m&&!mu&&!u28.dead&&u28.fl28!=null&&typeof B!=='undefined'&&B?cl(1-(B.t-u28.fl28)/.55,0,1):0;r.fl28=(r.fl28||0)+(fl28-(r.fl28||0))*k(fl28>r.fl28?16:5);const reco28=r.fl28;
  const cel28=!!(typeof B!=='undefined'&&B&&B.over>0&&B.win&&r.side28===0&&!r.pl28&&!mu);let ab28=false,dh28=0,sh28=0;
  if(cel28&&parB28!==B)prepara28(B);
  if(cel28&&r.pareja28&&r.pareja28u&&!r.pareja28u.dead&&!m){const a28=r.pareja28,d28=r.wx==null||a28.wx==null?null:[(a28.wx-r.wx)/ME,(a28.wy-r.wy)/ME];if(d28){dh28=Math.hypot(d28[0],d28[1]);if(dh28>.12&&dh28<4){ab28=true;const ya28=Math.atan2(-d28[0],d28[1]);r.ya=ya28;gM=rYXZ(r.ya,0,0);sh28=cl((dh28-.42)*.44,0,.3);gP=[gP[0]+d28[0]/dh28*sh28,gP[1],gP[2]+d28[1]/dh28*sh28]}}}
@@ -75,13 +77,15 @@ function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.
  r.tw+=(tw-r.tw)*k(D.q>=0&&D.q<1.2?38:11);r.ag+=(tx-r.ag)*k(16);
  let cY=ya0*(m?1:.8)+r.tw-.1*Math.sin(ph)*w*ru*sg*(D.k>0||D.q>=0?.2:1),cX=len+r.ag+r.gz*.9+D.stu*.34+(D.pit||0)*-.35+resp,cZ=ld+r.gx*-.9+limp28*sano28*.12;if(D.pat>.02&&!m&&!mu)cX-=.3*D.pat;if(D.k>0&&(W0=='lan'||W0=='pic'))cX+=.24*cl(D.k,0,1);if(ab28)cX+=.16;if(ag28>0)cX+=ag28*(.5+.05*Math.sin(t*4.6+r.se));if(ok28&&r.fu28)cX+=.14*r.fu28;
   /* quieto: respira, cambia el peso y mira alrededor, cada cual a su ritmo */const qt=s<.15&&!m&&!mu&&D.q<0&&D.k<=0&&!D.bl&&!D.muro&&!D.pat&&!D.vit;if(qt){const br=Math.sin(t*1.3+r.se)*(.014+.008*Math.sin(t*.7)),pw=Math.sin(t*.9+r.se*2.3)*(.028+.014*Math.cos(t*.5));pP[1]+=br*.7;cX+=br*.5;cZ+=pw*.4;pP[0]+=pw}
- let Rp=rYXZ(pY+ya0*(m?0:.2),pX+len*.35+r.gz*.3,pZ+ld*.5),Rc=rYXZ(cY,cX,cZ),Re=rYXZ((cY+pY)*.5,(cX+pX)*.5,(cZ+pZ)*.5);
+  if(reco28>.01&&!m&&!mu){pP[2]-=.14*reco28;pP[1]-=.035*reco28;cZ-=.16*reco28;cX-=.06*reco28}
+  let Rp=rYXZ(pY+ya0*(m?0:.2),pX+len*.35+r.gz*.3,pZ+ld*.5),Rc=rYXZ(cY,cX,cZ),Re=rYXZ((cY+pY)*.5,(cX+pX)*.5,(cZ+pZ)*.5);
  if(cel28&&!ab28)pP[1]+=.035*Math.max(0,Math.sin(t*5.2));
  let hI,hD,pI=[.45,-.02,1],pD=[-.45,-.02,1],tI,tD,fI,fDr,HV0=null;
  if(m){tI=[.335,.885,.14];tD=[-.335,.885,.14];const e=D.bot||0;tI[1]+=e*.3;tD[1]+=e*.3;pP[1]+=e;fI=fDr=.12;pI=[.75,.1,.8];pD=[-.75,.1,.8]}
  else{const dx=s>.05?D.vs/s:0,dz=s>.05?D.vf/s:1,Q=[[1,0],[-1,.5]].map(([sd,o])=>{const q=pie(frac((D.vf<-.2?1-r.fa:r.fa)+o),st,T0,.06+.05*se+.13*ru,ru),bx=sd*mix(.1,.075,ru),i0=cm>.5?[sd>0?.12:-.14,sd>0?.15:-.17]:[sd*.105,sd*.03];return{p:[mix(i0[0],bx+q[0]*dx,w),.085+q[1]*w,mix(i0[1]*(D.bl?1.2:1),q[0]*dz-.01+.04*ru,w)],a:q[2]*w*(D.vf<-.2?-.5:1),ap:q[3]}});tI=Q[0].p;tD=Q[1].p;fI=Q[0].a;fDr=Q[1].a;if(V3.paso&&w>.5){const n=(Q[0].ap?1:0)+(Q[1].ap?2:0);if(n&~r.ap)V3.paso(r,s,0);r.ap=n}}
    if(limp28>.01&&!m&&!mu){if(sano28>0){tI[2]-=limp28*.14*Math.max(0,Math.sin(ph));fI*=1-limp28*.6}else{tD[2]-=limp28*.14*Math.max(0,Math.sin(ph));fDr*=1-limp28*.6}}
-  if(D.pat>.02&&!m&&!mu){const e=D.pat;tD=v3.i(tD,[-.1,.78,.74],e);fDr=mix(fDr,.75,e);pD=v3.i(pD,[-.25,.7,1],e);tI=v3.i(tI,[.1,.085,-.06],e);fI=mix(fI,0,e);
+     if(reco28>.01&&!m&&!mu){tI[2]-=.18*reco28;tI[1]+=.03*Math.sin(reco28*PI);fI*=1-.5*reco28}
+   if(D.pat>.02&&!m&&!mu){const e=D.pat;tD=v3.i(tD,[-.1,.78,.74],e);fDr=mix(fDr,.75,e);pD=v3.i(pD,[-.25,.7,1],e);tI=v3.i(tI,[.1,.085,-.06],e);fI=mix(fI,0,e);
   }
   if(!mu&&D.stu>0&&w>.3){tI[1]*=1-D.stu*.35;tD[1]*=1-D.stu*.35}
  /* caída */let bz=0;if(mu){const u=mu.t,fz=mu.a||0,e1=ease(u/.62),e2=ease((u-.1)/.72),e3=eO(u/.9),dir=mu.d,A=e2*1.5,ro=mu.ro;const fx=Math.sin(dir),fzz=Math.cos(dir);/* cae hacia (fx,fzz) local */const px=A*fzz,rz=-A*fx;Rp=rYXZ(mu.g*e2,px*1.02,rz);Rc=rYXZ(mu.g*1.4*e2+ro*.15*e2,px*mix(1,1.04,e2)-.12*Math.sin(u*3)*(1-e2),rz*1.02+ro*.1*e2);Re=rYXZ(mu.g*1.2*e2,px,rz);const ha=mix(.93-cro,.13,Math.pow(e1,1.25)),ds=.55*e2;pP=[fx*ds,ha+(mu.y0||0)*Math.max(0,1-(u/.42)*(u/.42))+Math.sin(cl((u-.62)/.3,0,1)*PI)*.035,fzz*ds];tI=v3.i(tI,[-fx*.38*mu.p1+.13+mu.p2*.12,.075,-fzz*.38*mu.p1+.05],e3);tD=v3.i(tD,[-fx*.52*mu.p3-.15,.075,-fzz*.5*mu.p3],e3);if(mu.y0&&u<.42){const h=mu.y0*Math.max(0,1-(u/.42)*(u/.42));tI[1]+=h*.8;tD[1]+=h*.8}pI=v3.i(pI,[.5+mu.p2*.5,.9,fzz*.5],e2);pD=v3.i(pD,[-.6,.8-mu.p2*.5,fzz*.5],e2);fI=mix(fI,-.7+dir*0,e2);fDr=mix(fDr,-.6,e2);bz=e2}
@@ -95,6 +99,7 @@ function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.
   if(ag28>.01&&!mu)Rh=mu9(Rh,rYXZ(0,ag28*(.46+.05*Math.sin(t*4.6+r.se)),0));
    if(limp28>.01&&!mu)Rh=mu9(Rh,rYXZ(0,limp28*.1,limp28*sano28*.16))
    if(str28>.01&&!mu)Rh=mu9(Rh,rYXZ(-.35*str28,Math.sin(t*.6+r.se)*.08*str28,.04*str28));
+   if(reco28>.01&&!mu)Rh=mu9(Rh,rYXZ(reco28*.32,reco28*.12,reco28*.06));
  /* capa: cuelga y ondea con la marcha */r.cap+=((m?.42+.045*Math.min(12,D.vm||0):.05+.085*cl(D.vf,0,5.5))-r.cap)*k(4);{const o=.05*Math.sin(t*3.2+r.se*9)*(1+s*.3),a=mu?0:-r.cap-Math.max(0,cX)*.5+o,P1=v3.a(Pc,ap9(Rc,[0,.13,-.1])),R1=mu9(Rc,rYXZ(0,a*.6,0)),P2=v3.a(P1,ap9(R1,[0,-.45,-.05])),R2=mu9(Rc,rYXZ(0,a*1.35+o*.8,.04*Math.sin(t*2.3)));hu(HB.ca1,R1,P1,I9,[0,1.4,-.1]);hu(HB.ca2,R2,P2,I9,[0,.95,-.15])}
  /* ---- brazos ---- */
  const hoI=v3.a(Pc,ap9(Rc,v3.s(J.hoI,J.pec))),hoD=v3.a(Pc,ap9(Rc,v3.s(J.hoD,J.pec)));
@@ -141,7 +146,9 @@ function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.
    letra(ub28,pick(['¡Huyen! ¡A por ellos!','¡Dad la cara, cobardes!','¡Vuelven la espalda!','¡No os escapáis!','¡Corren como liebres!','¡Mirad cómo huyen!','¡Cobardes! ¡Volved aquí!']),'#ffe2a0');
   }
  }
- /* huesos de brazos */
+  /* 28: golpe cercano, el antebrazo sube al rostro */
+  if(reco28>.01&&!mu&&!m){Hd=v3.i(Hd,lo([-.15,1.5+.02*Math.sin(t*17+r.se),.17]),reco28);Wd=v3.n(v3.i(Wd,[-.12,.88,.46],reco28));if(!D.esc)Hi=v3.i(Hi,lo([.27,1.18,.22]),reco28*.6)}
+  /* huesos de brazos */
  const brazo=(S0,H1,sd,c,b1,b2,b3,zM)=>{const pol=mu?[sd*.6,.35,-.2]:civ?ap9(Rb,[sd*.3,-.25,-1]):ap9(Rb,D.bl&&sd>0&&D.esc?[.75,-.62,-.1]:act&&sd<0&&(at=='a'||at=='l'||at=='v'||at=='d'||at=='q')&&!gol?[-.95,-.05,-.35]:[sd*.62,-.72,-.32]);const vh=v3.n(v3.s(H1,S0)),mn=v3.a(H1,v3.m(vh,-.066)),[B,C,q]=codo2(S0,mn,LB1,LB2,pol),d1=v3.n(v3.s(B,S0)),d2=v3.n(v3.s(C,B)),fr=v3.m(q,-1),k0=BA['b'+c];hu(b1,marco(d1,fr),S0,k0,J['ho'+c]);hu(b2,marco(d2,fr),B,k0,J['cd'+c]);let M3;if(zM){let y=v3.s(d2,v3.m(zM,v3.d(d2,zM)));if(v3.l(y)<.15)y=v3.s([0,-.4,.9],v3.m(zM,v3.d([0,-.4,.9],zM)));y=v3.n(y);M3=[...v3.x(y,zM),...y,...zM]}else M3=marco(d2,fr);hu(b3,M3,C,k0,c=='I'?J.muI:J.muDr);return[C,M3,d2]};
  const aD=brazo(hoD,Hd,-1,'D',HB.brD,HB.anD,HB.maD,civ?null:Wd),zI=mI||(W0=='bal'||W0=='pic'||W0=='dos'?Wd:D.esc?v3.n(v3.x([0,1,.1],En)):null),aI=brazo(hoI,Hi,1,'I',HB.brI,HB.anI,HB.maI,zI);
  /* arma, escudo, arco y flecha */{let z=v3.s(W0=='bal'?ap9(Rb,[0,1,0]):aD[2],v3.m(Wd,v3.d(W0=='bal'?ap9(Rb,[0,1,0]):aD[2],Wd)));if(v3.l(z)<.1)z=v3.s([0,.3,1],v3.m(Wd,v3.d([0,.3,1],Wd)));z=v3.n(z);if(gol&&(at=='d'||at=='i')){const c0=v3.n(v3.x([0,1,0],Wd)),q=v3.m(c0,at=='d'?1:-1);z=v3.n(v3.i(z,q,.75));z=v3.n(v3.s(z,v3.m(Wd,v3.d(z,Wd))))}const M=[...v3.x(Wd,z),...Wd,...z];r.pA=Hd;r.mA=M;if(D.alt){hu(HB.arm,I9,Z0,I9,Z0,0);r.altM=M;r.altP=Hd;r.altV=oA}else{r.altM=null;hu(HB.arm,M,Hd,I9,Z0,D.bajo?0:oA)}}
@@ -166,6 +173,11 @@ addEventListener('load',()=>{
  crea3=function(u){const q=c328(u),r=q.r;if(r){r.side28=u.side?1:0;r.pl28=!!u.pl;r.id28=u.id||0;r.u28=u}
   if(u.k=='cabecilla'&&u.f=='balanza'){const o=Object.assign({},q.o,{cap28:1,capa:[.34,.055,.065]});q.o=o;q.mk=molde3('u_cap28',o);q.c=Object.assign({},q.c,{p:[.085,.09,.115],s:[.84,.65,.25],sec:[.84,.65,.25],sa:0});if(q.fi>=0)tinteFila(V3.tr.d,q.fi*TW0*4,q.c);if(r){r.cap28=true;r.capa28=o.capa}}
   return q};
+});
+/* 28: marca el golpe cercano para que la figura se proteja y dé un paso atrás */
+addEventListener('load',()=>{
+ if(typeof dmgTo!=='function'||dmgTo.fl28)return;
+ const v=dmgTo,w=function(e,raw,from,q={}){const res=v(e,raw,from,q);try{if(raw>0&&e&&!e.dead&&from&&typeof B!=='undefined'&&B&&typeof B.t==='number'&&!q.fle){const a=from.by||from;if(a&&isFinite(a.x)&&isFinite(e.x)&&Math.hypot(a.x-e.x,a.y-e.y)<170)e.fl28=B.t}}catch(_){}return res};w.fl28=1;w.p29=dmgTo.p29;dmgTo=w;
 });
 
 /* ---------- caballo ---------- */
