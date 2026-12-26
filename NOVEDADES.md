@@ -423,3 +423,4 @@
 - 26/12 11:49 · 16-coronas · kilo/particle-ai/particle-1:free · En el panel de la guerra, si una corona rival junta 11 plazas o más, sale un aviso: cuántas lleva y que con catorce gana (pW7 en src/32-la-guerra-de-las-seis.js).
 - 26/12 11:49 · 17-cortes · kilo/kilo-auto/free · En las pesquisas, el Diario mostrará el orden en que se han apuntado las pistas, de la primera a la última, para que se vea la investigación avanzar.
 - 26/12 11:49 · 19-dinero · kilo/reflection/beam-contributor · Al cobrar rentas, talleres o asignación, avisar cuántos días de soldada cubre lo cobrado.
+- 26/12 11:49 · 21-lineas · kilo/particle-ai/particle-1:free · En la noche de los pozos, al empezar el acto del capitán, los defensores de la brecha más débil gritan «¡Aquí viene!» y se aprietan hacia ese lado (se ve el movimiento y un aviso).

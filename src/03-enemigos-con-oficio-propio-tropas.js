@@ -275,3 +275,37 @@ addEventListener('load',()=>{
     }
   };
 });
+
+/* Noche de los pozos: al empezar el acto del capitán, los defensores de la brecha más débil se aprietan hacia ella */
+addEventListener('load',()=>{
+  if(typeof alActo!='function')return;
+  alActo((id,ns)=>{
+    if(id!=='capitan'||!ns||!ns.bar||!B||!B.u||ns.ap21)return;
+    let deb=null;for(const z of ns.bar)if(!z.perdido&&(!deb||z.v<deb.v))deb=z;
+    if(!deb)return;
+    ns.ap21={y:deb.y,t:3.2,n:0};
+    for(const u of B.u){
+      if(u.side||u.dead||u.rout||u.pl||u.m||(typeof P!='undefined'&&u===P))continue;
+      const dx=u.x-deb.x,dy=u.y-deb.y;if(dx*dx+dy*dy>380*380)continue;
+      if(!B.sim&&ns.ap21.n<3){if(typeof letra=='function')letra(u,'¡Aquí viene!','#ffd07a');ns.ap21.n++;}
+    }
+    if(!B.sim){if(typeof aviso=='function')aviso('¡Aquí viene! Aprietan la brecha del '+deb.n);if(typeof snd=='function')snd('cuerno',.28);}
+  });
+});
+
+addEventListener('load',()=>{
+  if(typeof battleTick!='function')return;
+  const v=battleTick;
+  battleTick=function(dt){
+    const b=B;v(dt);if(!B||B!=b||B.over)return;const ns=B.ns,a=ns&&ns.ap21;
+    if(!a||a.t<=0)return;
+    const s=dt||0;a.t-=s;
+    const paso=Math.min(s,.05)*85;
+    for(const u of B.u){
+      if(u.side||u.dead||u.rout||u.pl||u.m||(typeof P!='undefined'&&u===P))continue;
+      const dy=a.y-u.y;if(Math.abs(dy)>300)continue;
+      const k=Math.min(paso,Math.abs(dy));
+      if(k>0){u.y+=dy>0?k:-k;u.vy=(u.vy||0)+(dy>0?70:-70);u.x=cl(u.x,40,B.w-40);u.y=cl(u.y,40,B.h-40);}
+    }
+  };
+});
