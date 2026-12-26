@@ -88,7 +88,7 @@ function croObj12(b){const o=b?.obj;if(!o)return'';const n=o.u?.n||o.n||'el jefe
 
 /* ---------- caravanas propias ---------- */
 const carR=i=>{const s=S.tw[i],L=[];for(const k of MK)TW.forEach((t,j)=>{if(j==i||t.k!='c'||hostile(S.tw[j].o))return;const d=hyp(t.x-TW[i].x,t.y-TW[i].y),c=pBuy(k,s)*20,v=Math.round(price(k,S.tw[j])*.92*20);L.push({k,b:j,c,v,d:Math.max(2,Math.ceil(d/300)+1)})});return L.sort((x,y)=>(y.v-y.c)/y.d-(x.v-x.c)/x.d).slice(0,5)};
-function pCar(i){const n=S.car?.length||0;show('Fletar una caravana',TW[i].n,`<p>Compras veinte fardos y los mandas con arrieros. El precio de allí puede cambiar por el camino. Con guardia, los asaltos son mucho más raros.</p>`+(carR(i).map(q=>li(`${M[q.k][0]} a ${TW[q.b].n}`,`Cuesta ${q.c}, allí se vende hoy por unas ${pl(q.v,'dobla','doblas')}. ${q.d} días`,bt('carG','Mandar',[i,q.k,q.b,q.c,q.d,0]+'',S.coin<q.c||n>=3)+bt('carG','Con guardia (+70)',[i,q.k,q.b,q.c,q.d,1]+'',S.coin<q.c+70||n>=3,'go'))).join('')||'<p>No hay ciudad amiga a la que mandar nada.</p>')+`<div class="acts">${bt('pmenu','Volver')}</div>`,true)}
+function pCar(i){return}
 function carDia(){for(const c of[...(S.car||[])]){const en=hostile(S.tw[c.b].o);if(rnd()<(c.g?.022:.075)*(S.wx.k=='claro'?1:1.3)){S.car=S.car.filter(z=>z!=c);const a=TW[c.a],b=TW[c.b],f=R(.3,.7),x=cl(a.x+(b.x-a.x)*f,40,MW-40),y=cl(a.y+(b.y-a.y)*f,40,MH-40);P0({k:'bandido',f:'salteador',n:'Ladrones de tu caravana',x,y,hx:x,hy:y,lo:Math.round(c.c*.9),a:deTropas(cl(ppow()*R(.4,.7),6,60),{bandido:.6,hondero:.2,cuatrero:.2})});log(`Han asaltado tu caravana de ${M[c.k][0].toLowerCase()} cerca de ${lugarDe(x,y).n}. Si los alcanzas, recuperas la carga`);continue}
  if(c.d>S.day)continue;S.car=S.car.filter(z=>z!=c);if(en){log(`Tu caravana encuentra cerradas las puertas de ${TW[c.b].n}. Los arrieros malvenden la carga`);S.coin+=Math.round(c.c*.5);continue}const v=Math.round(price(c.k,S.tw[c.b])*.92*20);S.coin+=v;S.cue.push(['Caravana',v-c.c]);S.tw[c.b].p[c.k]=Math.max(.35,S.tw[c.b].p[c.k]*.8);log(`Tu caravana llega a ${TW[c.b].n}: ${pl(v,'dobla','doblas')}, ${v>=c.c?'ganas':'pierdes'} ${Math.abs(v-c.c)}`);snd('moneda')}}
 {const v=daily;daily=function(){v();carDia();vetsAl()}}
@@ -109,7 +109,7 @@ const CRO=[
 let CRS={};try{CRS=JSON.parse(localStorage.getItem('lys-cronicas')||'{}')}catch{}
 const crE=()=>CRO.reduce((a,_,i)=>a+(CRS[i]||0),0),est3=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 function pCron(){show('Crónicas',`Diez batallas célebres. ${crE()} de ${CRO.length*3} estrellas`,`<p>Una estrella por ganar, otra por salvar a más de la mitad de los tuyos y otra por hacerlo a tiempo y seguir en pie. Se juegan con la dificultad de Ajustes.</p>`+CRO.map((c,i)=>{const ab=!i||CRS[i-1]>0;return li(`${c.n}, ${c.a}`,ab?`${c.t} ${est3(CRS[i]||0)}`:'Gana la anterior para leer esta página',bt('crG',CRS[i]?'Repetir':'Pelear',i,!ab,'go'))}).join('')+`<div class="acts">${bt('cerrar','Volver')}</div>`,true)}
-function vaCron(i){const c=CRO[i];closeP();ranura=0;newState({name:form.name||'Capitán',org:'soldado',piel:form.piel,pelo:form.pelo,mujer:form.mujer,barba:form.barba?form.pelo:0});const[a,b,e,h,u,m]=c.eq;S.eq={arma:a,arco:b,escudo:e,casco:h,cuerpo:u,montura:m};S.lvl=3+i;S.sk.fuerza=1+(i/4|0);S.sk.vigor=1+(i/3|0);S.sk.tiro=1;S.sk.monta=2;S.hp=maxHp();S.co={};startBattle({quick:1,tipo:c.tp||'campo',mine:[{a:A_(c.m),f:'jugador',me:1}],foe:[{a:A_(c.e),f:c.f}],obj:c.o?Object.assign({},c.o):null,heroes:[],kind:c.k,hora:c.h,clima:'claro',brecha:'ariete',end(w,b,fl){const me=b.u.find(q=>q.pl),ba=Object.values(b.cas).reduce((x,y)=>x+y,0),n=size(A_(c.m)),q=w?1+(ba<n*.5?1:0)+(b.t<=c.p&&!me?.dead?1:0):0;S=null;inicio();if(q>(CRS[i]||0)){CRS[i]=q;try{localStorage.setItem('lys-cronicas',JSON.stringify(CRS))}catch{}}
+function vaCron(i){const c=CRO[i];closeP();ranura=0;newState({name:form.name||'Capitán',org:'soldado',piel:form.piel,pelo:form.pelo,mujer:form.mujer,barba:form.barba?form.pelo:0});const eq=c.eq;S.eq={arma:eq[0],arco:eq[1],escudo:eq[2],casco:eq[3],cuerpo:eq[4],montura:eq[5]};S.lvl=3+i;S.sk.fuerza=1+(i/4|0);S.sk.vigor=1+(i/3|0);S.sk.tiro=1;S.sk.monta=2;S.hp=maxHp();S.co={};startBattle({quick:1,tipo:c.tp||'campo',mine:[{a:A_(c.m),f:'jugador',me:1}],foe:[{a:A_(c.e),f:c.f}],obj:c.o?Object.assign({},c.o):null,heroes:[],kind:c.k,hora:c.h,clima:'claro',brecha:'ariete',end(w,b,fl){const me=b.u.find(q=>q.pl),ba=Object.values(b.cas).reduce((x,y)=>x+y,0),n=size(A_(c.m)),q=w?1+(ba<n*.5?1:0)+(b.t<=c.p&&!me?.dead?1:0):0;S=null;inicio();if(q>(CRS[i]||0)){CRS[i]=q;try{localStorage.setItem('lys-cronicas',JSON.stringify(CRS))}catch{}}
  show(w?est3(q):fl?'Retirada':'Derrota',c.n,`<div class="res"><div><b>${b.kills}</b>derribados por ti</div><div><b>${ba} de ${n}</b>bajas propias</div><div><b>${Math.round(b.t)} s</b>para tres estrellas, ${c.p}</div></div><p>${w?'Así quedó escrito.':'No fue así como lo contaron. Aún puedes corregirlo.'}</p>${w?croObj12(b):''}<div class="acts">${w&&CRO[i+1]?bt('crG','Siguiente página',i+1,0,'go'):''}${bt('crG','Repetir',i)}${bt('cron','Ver las crónicas')}</div>`)}})}
 {const b=document.createElement('button');b.dataset.a='cron';b.textContent='Crónicas';document.querySelector('#menu [data-a=rapida]').before(b)}
 
@@ -120,6 +120,16 @@ Object.assign(X,{toque(v){toque(v)},ardid(){pArdid()},ardeS(k){if(S.coin<ARD[k][
  vtS(i){S.sg=+i;snd('sube');pComp()},vtL(i){const w=vets().find(q=>q.id==i),c=40+w.ba*10;if(S.coin<c)return;S.coin-=c;quita(S.army,w.k);S.vt=S.vt.filter(q=>q!=w);if(S.sg==w.id)S.sg=0;honra(4);S.fama+=2;log(`${w.n} se queda con una huerta y tres gallinas. Cuenta que sirvió contigo`);save();pComp()},cron(){pCron()},crG(i){vaCron(+i)}});
 /* ---------- la noche de los pozos: salvar a los vecinos ---------- */
 let vec12 = [];
+function flashPozo12(x,y){
+  const d=document.createElement('div');
+  d.style.cssText=`position:fixed;left:${x}px;top:${y-34}px;transform:translate(-50%,-50%);pointer-events:none;z-index:50;color:#ffd76a;font:700 13px sans-serif;text-shadow:0 0 7px #000;white-space:nowrap`;
+  d.textContent='+1';
+  document.body.append(d);
+  const r=document.createElement('div');
+  r.style.cssText=`position:fixed;left:${x}px;top:${y}px;transform:translate(-50%,-50%);width:14px;height:14px;border:2px solid #ffd76a;border-radius:50%;box-shadow:0 0 10px #ffd76a;pointer-events:none;z-index:49`;
+  document.body.append(r);
+  setTimeout(()=>{try{d.remove()}catch(e){}try{r.remove()}catch(e){}},900);
+}
 function vecinos12(ns) {
   if (ns.v12) return;
   ns.v12 = 1;
@@ -159,7 +169,7 @@ function tickVec12(dt) {
         const gy = (q[0] + q[1]) / 2, dist = Math.abs(gy - u.y) + (u.x - w.x) * .1;
         if (dist < best) { best = dist; g = q; }
       }
-      if (g) { tx = w.x + 24; ty = (g[0] + g[1]) / 2; }
+      if (g) { tx = w.x + 24; ty = (g[0] + q[1]) / 2; }
     }
     const dx = tx - u.x, dy = ty - u.y, d = hyp(dx, dy);
     if (d > 2) {
@@ -205,7 +215,13 @@ addEventListener('load', () => {
   pinta31 = function () {
     vp();
     const e = document.getElementById('ns31');
-    if (e && B?.ns && B.ns.salvados != null) e.textContent += ` · vecinos ${B.ns.salvados}/8`;
+    if (e && B?.ns && B.ns.salvados != null) {
+      e.textContent = '';
+      const s = document.createElement('span');
+      s.textContent = `vecinos ${B.ns.salvados}/8`;
+      if (B.ns.salvados >= 8) { s.style.color = '#ffd76a'; s.textContent = '¡Pozo a salvo! ' + s.textContent; }
+      e.appendChild(s);
+    }
   };
   const vs = startBattle;
   startBattle = function (o) {

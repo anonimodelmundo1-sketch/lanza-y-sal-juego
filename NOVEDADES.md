@@ -279,3 +279,4 @@
 - 26/12 05:57 · 09-dotes · kilo/particle-ai/particle-1:free · En el diario, la lista de hazañas enseña cuánto llevas de cada una pendiente («Llevas 3 de 10») y el premio que da (fama y puntos); las cumplidas llevan el día en verde.
 - 26/12 05:57 · 10-nemesis · kilo/kilo-auto/free · Si una némesis de la noche de los pozos escapa en batalla, el aviso de amenaza incluye "De la noche de los pozos".
 - 26/12 05:57 · 11-siglo · kilo/particle-ai/particle-1:free · Al subir o bajar de rango de honra, un aviso a la vista con el nuevo rango y lo que cambia para la tropa y la iglesia.
+- 26/12 05:57 · 12-objetivos · kilo/kilo-auto/free · Cuando un vecino llega al pozo en el acto `barrios`, el brocal del pozo destella dorado un instante y sale un '+1' dorado sobre él; al salvar los ocho, el marcador de arriba pone '¡Pozo a salvo!' en dorado.
