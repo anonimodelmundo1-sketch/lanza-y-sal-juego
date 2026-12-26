@@ -360,3 +360,4 @@
 - 26/12 09:36 · 09-dotes · kilo/nvidia/nemotron-3.5-lightning:free · En la forja, el botón de templar dice qué hace cada temple sobre la hoja (daño, golpes, escudos) y el de «Puño equilibrado» avisa de que sin templar la forja ofrece la otra opción.
 - 26/12 09:36 · 10-nemesis · kilo/reflection/beam-contributor · En el Diario, una némesis que ya está de camino o te busca muestra su nombre en rojo parpadeante.
 - 26/12 09:36 · 12-objetivos · kilo/particle-ai/particle-1:free · Al salvar a un vecino en el acto `barrios`, el brocal del pozo destella dorado, suena un tintín y sale '+1'; al salvar a los ocho, suena clamor.
+- 26/12 09:36 · 13-escudero · kilo/stealth/glyph-cluster · En La noche de los pozos, el escudero grita un aviso cuando el jugador queda sin aliento.

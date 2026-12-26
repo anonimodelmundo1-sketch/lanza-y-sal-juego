@@ -151,6 +151,7 @@ addEventListener('load',()=>alActo((id,ns)=>{
   if(!u.escCap13&&ns.cap){u.escCap13=1;letra(u,`${u.n}: «¡Ahí viene el Cabeza!»`,'#ffb37a');if(p&&!p.dead)letra(p,`${u.n}: «¡Cuidado con ese bruto!»`,'#ffd9b0')}
   if(u.escCap13==1&&ns.cap&&(ns.cap.dead||ns.cap.hp<=0||ns.cap.rout)){u.escCap13=2;letra(u,`${u.n}: «¡Cayó el Cabeza! ¡Aguantad!»`,'#bfe6c4');if(p&&!p.dead)letra(p,`${u.n}: «¡Lo tumbamos!»`,'#ffe2a0');snd('cuerno',.3)}
   if(!u.escPozo13&&pz.v<50){u.escPozo13=1;letra(u,`${u.n}: «¡El pozo está a medias!»`,'#ff9d86');if(p&&!p.dead)letra(p,`${u.n}: «¡Defiende el pozo o nos quedamos sin agua!»`,'#ff9d86');snd('cuerno',.3);if(u.escState==='en_pozo'){u.escState='yendo';u.escCD=0}}
+  if(!u.escAl13&&p&&!p.dead&&p.sta<12){u.escAl13=1;letra(u,`${u.n}: «¡Sin resuello, mi señor!»`,'#ffd9b0');if(p)letra(p,`${u.n}: «¡Respirad! ¡Yo os cubro!»`,'#ffe2a0');snd('cuerno',.3)}
   if(u.escState==='guardando'){
     if(!p||p.dead) return [0,0];
     const dx=p.x-u.x,dy=p.y-u.y,d=hyp(dx,dy)||1;
