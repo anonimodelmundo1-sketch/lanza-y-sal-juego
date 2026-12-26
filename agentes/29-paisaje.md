@@ -40,7 +40,10 @@
 - [x] Al amanecer en la noche de los pozos, pilares de luz dorada descienden sobre el pozo y los tres barrios y se desvanecen con el sol.
 - [x] En las noches claras, la Vía Láctea cruza el cielo como una banda luminosa y se apaga al amanecer.
 
-## Notas
+## Encargos nuevos 6
+- [x] En la noche de los pozos, al amanecer, el rocío brilla en la hierba alrededor del pozo como puntos dorados que se apagan con el sol.
+- [x] En la noche de los pozos, un murciélago cruza el cielo al anochecer y se oculta al amanecer.
+
 - Banda dorada y rosa en el horizonte este: `creaBanda29` y `bandaTick29` (sexavo envoltorio de `pinta3D`) con un sprite 512x128 que se enciende entre las horas 5.72 y 6.05 y se apaga al cerrarse el alba, con temblor lento.
 - Ajustada la paleta de `luz()` y la sombra solar (más dorada al alba/ocaso, sombras más largas con sol bajo y noches azuladas pero visibles).
 - Añadidos tres grupos de casas con ventanas encendidas detrás de cada brecha en `decorado` y transición de cielo a alba en `amanece` por `amanece29`.
@@ -62,3 +65,5 @@
 - Niebla baja del alba en la noche de los pozos: `creaNiebla29`/`nieblaTick29` (séptimo envoltorio de `pinta3D`, `p29n`) con 22 jirones dorados que se arrastran despacio alrededor de la cámara y se disipan en cuanto sube el sol; comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.
 - Pilares de luz del alba en la noche de los pozos: `creaPilar29` y `pilarTick29` (envoltorio de `pinta3D`, `p29pi`) con 4 sprites aditivos verticales sobre el pozo y los tres barrios, visibles entre las horas 5.85 y 6.36 y desvanecidos con el sol; comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.
 - Vía Láctea en las noches claras: `creaViaLactea29` y `viaLacteaTick29` (envoltorio de `pinta3D`, `p29vl`) con 360 puntos aditivos en banda que sigue a la cámara, visibles solo con `uNoc` alto y `clima==='claro'`, titilando y apagándose al alba; comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN (menú, noche de los pozos cinco actos, campaña, paneles, guardado).
+- Rocío dorado al amanecer en la noche de los pozos: comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.
+- Murciélago nocturno en la noche de los pozos: `creaMurci29` y `murciTick29` (último envoltorio de `pinta3D`, `p29mu`) con un sprite de silueta de murciélago que cruza el cielo batiendo las alas en diagonal y se desvanece antes del alba; comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.

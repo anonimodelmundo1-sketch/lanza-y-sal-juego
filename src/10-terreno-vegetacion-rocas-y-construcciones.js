@@ -837,3 +837,67 @@ if(typeof pinta3D==='function'&&!pinta3D.p29vl){
 }
 /* un punto sin textura se ve como un cuadrado: este es redondo y difuminado */
 let PTR=null;function puntoRed(){if(PTR)return PTR;const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return PTR=new THREE.CanvasTexture(c)}
+/* murciélago que cruza el cielo de la noche de los pozos y se oculta al amanecer (agente 29) */
+let murci29=null;
+function creaMurci29(){
+  if(murci29&&V3&&V3.esc&&V3.esc.children.indexOf(murci29.gr)<0)murci29=null;
+  if(murci29||!V3||!V3.esc)return murci29;
+  try{
+    const cv=mkc(128,64),x=cv.getContext('2d');
+    x.fillStyle='#120e18';
+    x.beginPath();x.ellipse(64,34,7,12,0,0,TAU);x.fill();
+    x.beginPath();x.moveTo(59,24);x.lineTo(56,12);x.lineTo(64,22);x.closePath();x.fill();
+    x.beginPath();x.moveTo(69,24);x.lineTo(72,12);x.lineTo(64,22);x.closePath();x.fill();
+    x.beginPath();
+    x.moveTo(60,30);
+    x.bezierCurveTo(46,15,30,7,8,16);
+    x.bezierCurveTo(21,22,25,28,23,35);
+    x.bezierCurveTo(34,32,40,38,46,45);
+    x.bezierCurveTo(50,40,56,40,60,42);
+    x.closePath();x.fill();
+    x.beginPath();
+    x.moveTo(68,30);
+    x.bezierCurveTo(82,15,98,7,120,16);
+    x.bezierCurveTo(107,22,103,28,105,35);
+    x.bezierCurveTo(94,32,88,38,82,45);
+    x.bezierCurveTo(78,40,72,40,68,42);
+    x.closePath();x.fill();
+    const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+    const mat=new THREE.SpriteMaterial({map:tx,transparent:true,opacity:0,depthWrite:false,color:0x2a2036,fog:false});
+    const s=new THREE.Sprite(mat);s.visible=false;
+    const gr=new THREE.Group();gr.frustumCulled=false;gr.add(s);
+    V3.esc.add(gr);
+    murci29={gr,s,mat,ult:0,t:0};
+  }catch(e){murci29=null}
+  return murci29;
+}
+function murciTick29(){
+  const b=creaMurci29();if(!b||!V3||!V3.cam)return;
+  const ah=performance.now(),dt=Math.min(.05,Math.max(0,(ah-(b.ult||ah))/1000));
+  b.ult=ah;b.t+=dt;
+  const ns=B&&B.ns&&B.o&&B.o.noche&&!B.over?B.ns:null;
+  const no=V3.u&&V3.u.uNoc?V3.u.uNoc.value:0;
+  let h=5,aman=true;
+  if(ns){
+    if(typeof hora31==='function')h=hora31(ns);
+    aman=ns.id==='amanece';
+  }
+  const oculta=cl((5.72-h)/.32,0,1);
+  const vis=!!ns&&!aman&&no>.35&&oculta>.02;
+  b.gr.visible=vis;
+  if(!vis){b.mat.opacity=0;return}
+  const cam=V3.cam.position;
+  const T=26,cy=(b.t+8)%T,k=cy/T,dir=(Math.floor((b.t+8)/T)%2===0)?1:-1;
+  const X=cam.x+dir*(-34+68*k);
+  const Y=cam.y+21+Math.sin(b.t*1.6)*1.3+Math.sin(b.t*.7)*.7;
+  const Z=cam.z+28+Math.cos(b.t*.45)*12;
+  b.s.position.set(X,Y,Z);
+  const fl=.55+.45*Math.abs(Math.sin(b.t*9));
+  b.s.scale.set(dir*6.6,3.6*fl,1);
+  b.mat.opacity=.92*cl((no-.3)/.35,0,1)*oculta;
+}
+if(typeof pinta3D==='function'&&!pinta3D.p29mu){
+  const vp=pinta3D;
+  const w=function(){murciTick29();return vp.apply(this,arguments)};
+  w.p29mu=1;pinta3D=w;
+}
