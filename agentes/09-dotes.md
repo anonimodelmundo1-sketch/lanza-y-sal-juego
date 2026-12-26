@@ -2,6 +2,7 @@
 
 ## Misión del gran salto (va primero)
 - [x] La noche de los pozos. Al superar cada acto, un premio que se nota y depende de cómo haya ido: sin barrios perdidos, los tuyos recuperan aliento; si los derribas tú, tu próximo golpe carga antes. Que se vea sobre las tropas y se diga en una frase, sin parar la batalla.
+- [x] Que los actos de «muro», «barrios» y «capitan» se cuenten (no solo el último acto), que el pozo siga en pie para hacer menores gestos y que la frase diga qué barrios están en pie.
 
 ## Tus archivos (no toques otros)
 - src/24-dotes-forja-amistades-emboscadas-banquetes.js
@@ -10,9 +11,8 @@
 - [x] Cada dote dice con números o con un ejemplo qué cambia. Señalar cuáales encajan con tu arma actual.
 - [x] La forja compara el arma antes y después de mejorarlo, con lo que sube en verde.
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note: los dotes que coinciden con el arma ahora incluyen una nota descriptiva (« (daño alto)», « (rompeescudos)», « (a caballo)» o « (sangre)»), para que el jugador entienda por qué coincide.
+- [x] Que los actos de «muro», «barrios» y «capitan» se cuenten (no solo el último acto), que el pozo siga en pie para hacer menores gestos y que la frase diga qué barrios están en pie.
+- [x] Que la noche de los pozos, cuando un barrio cae, diga al instante cuántos quedan y cuántos ha roto el jugador en ese acto, y que el pozo en pie lo nombre en una frase corta.
+- [x] Que en la primera gran prueba el jugador lea lo que ha pasado antes de continuar, en vez de solo el fraseo de un aviso.
 
-## Notas
-- Cada dote explica su efecto con cifras o ejemplo; las que van con el arma o montura se marcan en verde azulado («Encaja con tu…»).
-- La forja muestra el poder del arma antes y después de mejorarlo, con el valor subido en verde.
-- Los dotes que coinciden con el arma ahora incluyen una nota descriptiva: « (daño alto)», « (rompeescudos)», « (a caballo)» o « (sangre)», para que el jugador entienda por qué coincide.
-- Noche de los pozos: al superar cada acto se da un premio —si no cayó ningún barrio, las tropas recuperan el aliento (se ve sobre ellas) y si el jugador derribó enemigos, su próximo golpe carga antes— dicho en una frase sin parar la batalla.
+Notas: la noche de los pozos ahora premia también en muro, barrios y capitan; la frase dice qué barrios siguen en pie y el pozo en pie menciona que se puede apagar.

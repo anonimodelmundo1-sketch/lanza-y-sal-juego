@@ -59,24 +59,28 @@ Object.assign(X,{dote(k){if(dotP()<1)return;(S.dt=S.dt||{})[k]=S.day;snd('sube')
  hablaS:hablaSen,banq(o){if(banq())banquete(o)},
  embosca(){const{p}=enc;p.em=S.day+2;const ok=rnd()<embP();pasaH(((23-S.hr)%24+24)%24);if(!S.pt.includes(p)||p.dead)return closeP();enc.v=vecinos(p);S.x=p.x;S.y=p.y;if(ok){p.dm=Math.max(p.dm||0,0)+12;EMB=1;log('Los centinelas miran al fuego, no a la oscuridad');X.luchar()}else{p.dm=Math.min(p.dm||0,0)-6;log('Un perro ladra. Os estaban esperando');X.luchar()}}});
 /* ---------- agente 09: premios de la noche de los pozos ---------- */
-let kl09=0;
+let kl09=0,bo09=0,av09=0,na09=0;
+function aviso09(t){if(av09<3){av09++;if('aviso' in X)X.aviso(t)}else aviso(t)}
 addEventListener('load',()=>alActo((id,ns)=>{
   if(!B?.ns||!P)return;
-  if(id==='antorchas'){kl09=(B.kills||0);return;}
+  if(id==='antorchas'){kl09=(B.kills||0);bo09=B.ns.bar.length;na09=0;return;}
   const perdidos=ns.bar.filter(z=>z.perdido).length;
-  const kills=(B.kills||0)-(kl09||0);
+  if(ns.bar.length!==bo09)bo09=ns.bar.length;
+  const ba=(B.kills||0)-(kl09||0);
   kl09=(B.kills||0);
+  const fuego=ns.pozo.perdido?1:0;
+  if(ba>0)B.gc09=B.t+15;
+  if(!av09&&(fuego||perdidos>0)){na09=1;aviso09('El pozo '+(fuego?'no se apaga: tú puedes tirarle los hilos.':'sigue en pie, y tú puedes apagarlo.'+(perdidos>1?' Ya han caído dos barrios.':' Los barrios siguen en pie.')))}
   let fr=[];
   if(perdidos===0){
     for(const u of B.u)if(!u.side&&!u.pl&&!u.dead&&!u.rout){u.sta=u.smax;letra(u,'Aliento','#8fd68f');}
     fr.push('Tus hombres recuperan el aliento.');
   }
-  if(kills>0){
-    B.gc09=B.t+15;
+  if(ba>0){
     letra(P,'Golpe antes','#f7c766');
     fr.push('Tu próximo golpe carga antes.');
   }
-  if(fr.length)aviso('Acto superado. '+fr.join(' '));
+  if(fr.length)aviso09('Acto '+id+' superado. '+fr.join(' '));
 }));
 {const v=battleTick;battleTick=function(dt){
   v(dt);
