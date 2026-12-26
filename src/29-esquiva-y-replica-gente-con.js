@@ -184,7 +184,7 @@ addEventListener('load',()=>alActo((id,ns)=>{
     if(!p.es && B.es0) need=true;
   }
   if(u.escState==='en_pozo'){
-    if(need && u.escCD<=0){u.escState='yendo';letra(u,`${u.n}: «Voy por agua y vendas»`,'#ffd9b0')}
+    if(need && u.escCD<=0){u.escState='yendo';letra(u,`${u.n}: «Voy por agua y vendas»`,'#ffd9b0');try{chispa(pz.x,pz.y-20,'#9fd8ff',8)}catch(e){}}
     if(u.escState==='en_pozo') return [0,0];
   }
   if(u.escState==='yendo'){

@@ -24,6 +24,9 @@
 - [x] En batalla normal, el escudero suelta una frase y un cuerno cuando el jugador hace una parada en el último instante.
 - [x] En La noche de los pozos, cuando el Cabeza se le acerca al escudero que está fuera del pozo, este se esconde y corre a tu lado gritando «¡Rescatame, mi señor!», con chispa y cuerno; si el Cabeza se aleja, vuelve al pozo.
 - [x] En La noche de los pozos, cuando el escudero vuelve al pozo tras ayudarte, suelta una frase de regreso y el brocal se enciende un instante, para ver que ya está en su ruta.
+
+- [x] En La noche de los pozos, cuando el escudero sale del pozo hacia ti, suelta una frase de salida y una chispa azul sobre el pozo.
+- [ ] En batalla normal, el escudero suelta una frase y una chispa roja cuando el jugador recibe un golpe que le deja por debajo del 30 % de vida.
 ## Notas
 - Aviso del escudero en batalla: una vez con menos del 30 % de vida («Venda o retírate») y una vez con menos de 12 de aliento («No esquives ni corras»), con letra sobre el jugador y cuerno.
 - Escudero en La noche de los pozos: figura h_escud que va y viene del pozo trayendo vendas, aliento y flechas cuando faltan; avisa con frases.
@@ -36,4 +39,4 @@
 - Escudero en batalla: al matar a un jefe suelta frase sobre él y cuerno.
 - Escudero en batalla: al parar en el último instante grita frase sobre él y suena cuerno.
 - Escudero en La noche de los pozos: si el Cabeza se le acerca y está fuera del pozo, huye hasta ti gritando y, cuando se aleja, vuelve a su ruta; comprobado RESULTADO BIEN.
-- Escudero en La noche de los pozos: al volver al pozo tras ayudarte dice «Vuelvo al pozo, mi señor», chispa azul y el brocal se aviva un instante (rebate31 envuelve luz); RESULTADO BIEN.
+- Escudero en La noche de los pozos: al salir del pozo hacia ti suelta chispa azul sobre el brocal; RESULTADO BIEN.
