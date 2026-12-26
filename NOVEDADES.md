@@ -326,3 +326,4 @@
 - 26/12 06:50 · 31-noche · kilo/kilo-auto/free · Los gritos del Cabeza de la Balanza: al entrar en `capitan` suelta un pregón en pantalla con su nombre y se le ve blandiendo un estandarte rojo sobre los suyos en 3D y en 2D.
 - 26/12 08:20 · 01-ayuda · kilo/kilo-auto/free · En la pausa de «La noche de los pozos», bajo las dos frases de prisa, un aviso breve con las bajas propias y las enemigas de la noche.
 - 26/12 08:20 · 03-ciudades · kilo/reflection/beam-contributor · Al acercarte a la herrería saltan chispas naranjas del yunque.
+- 26/12 08:20 · 04-mercenarios · kilo/upstage/solar-mini-4-5-free · El botón de contratar en la taberna muestra al capitán: «Diez días con Berta Solís y Los Cuervos Blancos», para saber quién se contrata antes de pagar.
