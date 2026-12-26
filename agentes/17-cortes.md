@@ -26,7 +26,7 @@
 - [x] En El Destierro, al caer, decir en qué etapa y jornada se perdió y cuántas jornadas quedan para las 21, para que se vea la distancia que falta.
 - [x] En las pesquisas, el Diario mostrará el orden en que se han apuntado las pistas, de la primera a la última, para que se vea la investigación avanzar.
 - [x] En El Destierro, al terminar, si has llegado más lejos que nunca se verá en pantalla "nueva mejor marca"; si no, se verá cuál era tu mejor marca anterior.
-- [ ] En las pesquisas, en el Diario cada pista que falta avisará también si está en la ciudad donde te encuentras ahora.
+- [x] En las pesquisas, en el Diario cada pista que falta avisará también si está en la ciudad donde te encuentras ahora.
 
 ## Notas
 - Pesquisas: el Diario y la lista de sospechosos muestran un resumen con las pistas apuntadas, las que faltan y si alguna de las encontradas es mentira (sin nombrar al culpable).
@@ -41,4 +41,5 @@
 - El Destierro: en el camino, si la vida baja de la mitad, se avisa de que vas herido y de que una casa vacía te curaría.
 - El Destierro: al caer se dice la etapa, la jornada y las jornadas que faltan para las 21 (deFin, con ACT8 y DE.n).
 - Pesquisas: el Diario numera las pistas apuntadas de la primera a la última y deja al final las que faltan; el orden se guarda en el caso y las partidas antiguas sin él se leen en el orden de las pistas.
+- Pesquisas: en el Diario, cada pista que falta avisa si está en la ciudad donde te encuentras.
 - El Destierro: al terminar se muestra si la jornada alcanzada es nueva mejor marca o se recuerda la mejor marca anterior.
