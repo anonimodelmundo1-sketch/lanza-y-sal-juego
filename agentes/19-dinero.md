@@ -29,6 +29,8 @@
 - [x] Al cobrar un encargo cumplido en una ciudad, avisar las doblas recibidas y los días de soldada que cubren.
 - [x] Al reparar tu equipo o el de la tropa en la fragua, mostrar en pantalla las doblas gastadas y lo que queda en la bolsa.
 - [x] Al dejar doblas en manos del cambista, mostrar también lo que queda en la bolsa.
+- [x] Al vender equipo en la fragua, mostrar también las doblas que quedan en la bolsa.
+- [ ] Al comprar equipo en la fragua, avisar las doblas gastadas y el saldo que queda en la bolsa.
 ## Notas
 - Avisos de caja vacía (mercado, armero, despojos y corregidor) ahora señalan la ciudad no hostil más cercana donde vender, vía c9Hacia en 37.
 - Resumen al vender botín (alforjas y despojos): doblas sacadas y días de soldada que cubren, vía aviso en 38.
@@ -41,4 +43,4 @@
 - Venta de despojos en la fragua muestra además las doblas que quedan en la bolsa (38). Comprobado BIEN.
 - Al pagar la soldada diaria, aviso con doblas pagadas, saldo y días que cubren (37). Comprobado BIEN.
 - Al reparar tu equipo o el de la tropa en la fragua, el aviso muestra doblas gastadas y saldo restante (37). Comprobado BIEN.
-- Al dejar doblas al cambista, el aviso muestra la comisión y las doblas que quedan en la bolsa (38). Comprobado BIEN.
+- Al vender equipo en la fragua, el aviso incluye ahora las doblas que quedan en la bolsa (38). Comprobado BIEN.

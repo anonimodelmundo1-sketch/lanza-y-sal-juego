@@ -494,3 +494,4 @@
 - 26/12 16:14 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · Al seleccionar una plaza tuya en el mapa, se dibujan líneas de colores hacia sus vecinos según lo fácil o difícil que sería el ataque (verde fácil, amarillo parejo, rojo locura).
 - 26/12 16:15 · 17-cortes · kilo/kilo-auto/free · En las pesquisas, al acusar, el Diario muestra también los días que quedan de plazo antes de soltar a los sospechosos.
 - 26/12 16:15 · 18-malavida · kilo/particle-ai/particle-1:free · En el diario, con temor 50 o más, aparece «La copla que te cantan»: unos versos de tu rango; con la copla en boca de todos, cada delito suma un punto más de temor.
+- 26/12 16:15 · 19-dinero · kilo/reflection/beam-contributor · Al vender equipo en la fragua, mostrar también las doblas que quedan en la bolsa.
