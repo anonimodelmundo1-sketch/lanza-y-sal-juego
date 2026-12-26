@@ -39,6 +39,9 @@
 - Noche de los pozos: amanecer distinto según `S.hist.noche` (todo salvado, barrio perdido, pozo envenenado); cada caso ofrece decisión guardada en `S.hist.nocheDec`, que se recuerda con Rosendo, en los refuerzos de Faro Seco y en Ulpiano y el epílogo.
 - Cap.2: en Pozo Hondo, Edelmira y Nuño se contradicen sobre el agua; el jugador elige a quién creer (o buscar pruebas), queda en `S.hist.pozoDec` y luego decide pagar o prometer; de ahí sale la pista de Las Eras y el cap.3.
 - Cap.3: al tocar la caravana negra (jefe El Aforador) se elige vencer (batalla con él), seguir a Las Eras (cosa su libro) o comprarla (180 doblas); queda en `S.hist.negra` y se recuerda con Rosendo, Ulpiano y en el epílogo.
+- [x] La mesa del amanecer: tras la canción del brocal (cap.9, El Cruce, una vez) sale `escenaMesa26`; los vecinos tienden mesas junto al pozo y se elige poner sitio a todos (+fama y libre), cobrar 30 doblas a los forasteros (+30 doblas, -libre) o reservar la mesa a la tropa (+fama y reinos); queda en `S.hist.mesa26` y `mesaEco26` se suma al epílogo.
+- [ ] El último pliego: tras la mesa (cap.9, El Cruce, una vez) sale `escenaPliego26`; un escribano trae el cuaderno de deudas de la Balanza y se elige quemarlo en el brocal (+fama y libre), leerlo ante el pueblo (+fama y reinos) o guardarlo para cobrar (+120 doblas, -libre); queda en `S.hist.pliego26` y `pliegoEco26` se suma al epílogo.
 
 ## Notas
 - Canción del brocal: escena `escenaCancion26` tras la espada (cap.9, El Cruce, una vez); nombres (+7 fama, +8 libre), pan por 15 doblas (+5 fama, +3 reinos) o a dormir (+6 libre), queda en `S.hist.cancion26` y `cancionEco26` en el epílogo.
+- Mesa del amanecer: escena `escenaMesa26` tras la canción (cap.9, El Cruce, una vez); todos (+6 fama, +8 libre), cobrar 30 doblas a forasteros (+30 doblas, -4 libre) o solo tropa (+4 fama, +3 reinos), queda en `S.hist.mesa26` y `mesaEco26` en el epílogo.

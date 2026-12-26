@@ -470,3 +470,19 @@ addEventListener('load',()=>{
   const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.espada26&&!h.cancion26){escenaCancion26();return true}return false};
   const d=dichoUlpiano;dichoUlpiano=function(){const t=cancionEco26();return d()+(t?' '+t:'')};
 });
+
+/* ---------- La mesa del amanecer (capítulo 9, tras la canción del brocal) ---------- */
+const mesaEco26=()=>({todos:'En El Cruce la mesa del amanecer se tiende en la plaza para vecinos y forasteros; el caldo alcanza para todos.',cobrar:'En El Cruce la mesa del amanecer tiene precio para el forastero; el caldo humea y la bolsa pesa.',tropa:'En El Cruce la mesa del amanecer se sirvió primero a la tropa; los vecinos aún recuerdan el olor.'}[S?.hist?.mesa26]||'');
+function escenaMesa26(){
+  const h=S.hist,mes={n:'Úrsula, mesonera',r:()=>({s:55,h:0,piel:2,barba:'#cfc2a8',F:FF('libre')})};
+  const elige=(k,txt,fn)=>{h.mesa26=k;if(fn)fn();save();log('Mesa del amanecer: '+txt);habla(mes,[txt],[['Seguir camino',closeP]])};
+  habla(mes,['Capitán, tras la canción los vecinos han sacado las mesas a la plaza y cada casa trae lo que tiene.','Hay pan, aceitunas y un caldo que humea más que la noche. ¿Ponemos sitio a todos, cobramos a los forasteros o guardamos la mesa para la tropa?'],[
+    ['Poner mesa para todos, también forasteros',()=>elige('todos','Se corren las mesas hasta la puerta de la muralla. Forasteros y vecinos mojan el mismo pan en el mismo caldo, y El Cruce amanece más ancho.',()=>{S.fama+=6;S.rel.libre=Math.min(100,(S.rel.libre||0)+8)})],
+    ['Cobrar 30 doblas a los forasteros',()=>elige('cobrar','Treinta doblas pasan de mano en mano antes de que el forastero pruebe el caldo. La caja engorda y la puerta queda a medio abrir.',()=>{S.coin+=30;S.rel.libre=Math.max(-100,(S.rel.libre||0)-4)})],
+    ['Reservar la mesa para la tropa',()=>elige('tropa','Los tuyos comen caliente mientras los vecinos miran desde las puertas. La tropa te lo agradece; el pueblo no lo olvida.',()=>{S.fama+=4;for(const f of NAC)S.rel[f]=Math.min(100,(S.rel[f]||0)+3)})]
+  ]);
+}
+addEventListener('load',()=>{
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.cancion26&&!h.mesa26){escenaMesa26();return true}return false};
+  const d=dichoUlpiano;dichoUlpiano=function(){const t=mesaEco26();return d()+(t?' '+t:'')};
+});
