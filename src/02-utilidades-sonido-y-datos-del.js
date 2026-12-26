@@ -395,3 +395,4 @@ function instalarCede27(){
 }
 addEventListener('load',instalarCede27);
 setInterval(instalarCede27,1000);
+addEventListener('load',()=>{if(typeof dmgTo!=='function'||dmgTo.golpe27)return;const _dmgTo=dmgTo;dmgTo=function(e,raw,from,q){const r=_dmgTo(e,raw,from,q);try{if(e&&e.pl&&raw>0){tone(180,.22,.12,'square',90);tone(95,.35,.08,'sine',40,.05)}}catch(_){}return r};dmgTo.golpe27=true});

@@ -20,7 +20,8 @@
 - [x] Cuando el capitán de la campana cae en El Cruce, suena un tañido roto y un lamento metálico; se lee «La campana enmudece».
 - [x] Cuando un barrio baja de la mitad de su vida por primera vez, suena un crujido de vigas y se lee «[nombre] cede».
 
-## Notas
+- [x] Cuando el jugador recibe un golpe, suena una campana rota y la pantalla tiembla un instante; se ve el borde rojo del impacto.
+- [ ] Cuando se dispara una flecha aliada, se oye un silbido ascendente corto; se ve la flecha salir del arco.
 - Misión hecha: campana, tambores, tensión por acto y pájaros al amanecer en src/02.
 - Música: sube al chocar las líneas y baja al ganar o perder, sin cortes, envolviendo `music` y modulando la energía con el estado de la batalla en src/02.
 - Golpes: snd distingue escudo/malla/carne envolviendo `dmgTo` y silba una flecha que pasa cerca del jugador en src/02.
@@ -28,4 +29,5 @@
 - Alarma moral: campanaGrave27 al cruzar por primera vez los 50 de moral en src/02. RESULTADO BIEN.
 - Barrio: al pasar un barrio a 0 suena el golpe de martillo y trueno de `barro27` envolviendo `battleTick` en src/02. RESULTADO BIEN.
 - Pozo: al bajar la vida del pozo por primera vez (<100) suena corno de agua con eco (`aguaPozo27`), salen ondas en pantalla (`agitaPozo27`) y aviso de gargajo; envuelto en `battleTick` (pozo27) en src/02. RESULTADO BIEN.
-- Barrio medio: al bajar un barrio por debajo de la mitad suena crujido de vigas (`crujidoVigas27`) y aviso «[nombre] cede»; envuelto en `battleTick` (cm27) en src/02. RESULTADO BIEN.
+## Notas
+- Golpe recibido: campana rota (tone) al recibir daño, envolviendo `dmgTo` en src/02. RESULTADO BIEN.

@@ -429,3 +429,4 @@
 - 26/12 11:49 · 24-heridas · kilo/particle-ai/particle-1:free · Vendas a la vista: en la esquina de la batalla, junto a «Heridas: N», se lee «Vendas: N»; al terminar de vendar baja el número y un aviso dice «Venda puesta. Te quedan N».
 - 26/12 11:49 · 25-mando · kilo/kilo-auto/free · El botón del barrio más castigado lleva un contorno rojo intermitente para señalar dónde apretar primero.
 - 26/12 11:49 · 26-historia · kilo/particle-ai/particle-1:free · La espada del capítulo: tras la campana (cap.9, El Cruce, una vez) sale `escenaEspada26`; el herrero forja con el hierro de la noche: templar la hoja para el capitán (arma mejor y fama), bendecirla en el brocal (+fama y reinos) o forjar rejas de arado (+fama y libre); queda en `S.hist.espada26` y `espadaEco26` en el epílogo.
+- 26/12 11:49 · 27-sonido · kilo/kilo-auto/free · Cuando el jugador recibe un golpe, suena una campana rota y la pantalla tiembla un instante; se ve el borde rojo del impacto.
