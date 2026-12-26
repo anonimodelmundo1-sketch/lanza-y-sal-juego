@@ -511,3 +511,4 @@
 - 26/12 17:30 · 05-automatico · kilo/stealth/glyph-cluster · Al acabar, el parte final incluye una línea con el oficio que más derribos logró en cada bando.
 - 26/12 17:30 · 06-guerra · kilo/nvidia/nemotron-3.5-super-vl:free · Al pasar cada amanecer en campaña con una guerra abierta, un aviso breve en pantalla recuerda quién va ganando y cuántos días faltan para que las facciones piensen en la paz.
 - 26/12 17:30 · 07-asedios · kilo/reflection/beam-contributor · El trabuquete avisa en el suelo con un anillo rojo unos segundos antes del disparo y, al romperlo, suena cartel y sube la moral; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- 26/12 17:30 · 08-caudillo · kilo/particle-ai/particle-1:free · El reto a duelo abre una ficha del rival con su retrato, su estilo de pelea y un consejo concreto antes de desenvainar.

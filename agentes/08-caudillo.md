@@ -29,7 +29,7 @@
 - [x] Si ganas una ronda del torneo por los pelos (con un cuarto de vida o menos), sale un cartel de «¡Por los pelos!» y la grada te tira 10 doblas.
 - [x] Si pierdes una ronda del torneo pero dejas al rival más fuerte por debajo de un cuarto de vida, la grada abuchea al juez y el señor te devuelve 20 doblas por el coraje.
 
-- El reto a duelo abre una ficha del rival con su retrato, su estilo de pelea y un consejo concreto antes de desenvainar.
+- [x] El reto a duelo abre una ficha del rival con su retrato, su estilo de pelea y un consejo concreto antes de desenvainar.
 - Antes de apuntarse al torneo se ve cada ronda con sus rivales (por tropa y número), sus doblas y que la quinta da además la pieza de la armería.
 - El Cabeza de la Balanza reta en su acto: sus hombres forman un corro quieto, él avisa con letrero de «¡La Balanza cae!», «¡Quita de en medio!» y «¡Que nadie se acerque!», y a media vida acelera y barre en torbellino; si cae, los suyos se rinden.
 - La noche en vela de una aldea cumple su promesa: el cartel avisa de los cuatro mozos y, si aguantas la banda, se alistan contigo (+4 levas) y se ve en el resultado.
@@ -48,5 +48,6 @@
 - En el torneo, ganar una ronda con más de la mitad de la vida dispara el cartel «¡Sin un rasguño!», dobla la paga de esa ronda y lo refleja en el resumen y la entrega del señor (`src/23-vida-de-caudillo-campeones-duelos.js`, `comprobar.sh` en BIEN).
 
 ## Notas
+- Ficha del rival: el reto a duelo y la justa amistosa abren una ficha con retrato, estilo y consejo antes de desenvainar, con el número de hombres del rival (`comprobar.sh`: RESULTADO BIEN).
 - Por los pelos: al ganar una ronda del torneo con un cuarto de vida o menos, sale el cartel «¡Por los pelos!» y la grada tira 10 doblas al jugador (comprobado con `comprobar.sh`: RESULTADO BIEN).
 - Coraje en el torneo: al perder una ronda dejando al rival más fuerte por debajo de un cuarto de vida, sale el cartel «¡Abucheos al juez!», el resultado lo anota y el señor devuelve 20 doblas (comprobado con `comprobar.sh`: RESULTADO BIEN).
