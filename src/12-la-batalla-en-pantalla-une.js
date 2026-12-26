@@ -852,5 +852,47 @@ function hogueraPozo23(dt){
     if(rnd()<.22)parti({x:X,y:Y+.8,z:Z,vx:R(-.12,.12),vy:R(.5,.9),vz:R(-.12,.12),t:0,T:R(1.6,2.6),r:.2,g:.35,c:[.1,.09,.08],al:.18,ro:rnd()});
   }
 }
-{const v=battleTick;battleTick=function(dt){v(dt);try{hogueraPozo23(dt)}catch(e){}};}
+{const v=battleTick;battleTick=function(dt){v(dt);try{hogueraPozo23(dt)}catch(e){}}}
+
+/* (agent 23 empujan) noche de los pozos: en el acto «muro» retumba un golpe sordo, salta polvo de las brechas y los defensores cercanos empujan */
+const EMPUJ23=['¡Empujan!','¡Firmes!'];
+let empT23=0,empI23=0;
+function golpeMuro23(dt){
+  if(!B||!B.ns||B.sim||B.over||!V3.bat)return;
+  const ns=B.ns;
+  if(ns.id!=='muro'){empT23=0;return}
+  if(!(dt>0))return;
+  empT23-=Math.min(.12,dt);
+  if(empT23>0)return;
+  const low=cal23()==='baja';
+  empT23=low?4.2+rnd()*2.4:2.4+rnd()*1.8;
+  try{tone(56,.34,.19,'sine',36);tone(44,.5,.13,'sine',28,.05)}catch(e){}
+  const w=B.wall,gaps=((w&&w.gaps)||[]).slice(0,3);
+  const pts=[];
+  for(let i=0;i<gaps.length;i++){
+    const g=gaps[i],gy=(g[0]+g[1])/2,wx=w?w.x:0;
+    pts.push([wx,gy]);
+    const n=low?1:(i===0?3:2);
+    for(let j=0;j<n;j++)try{polvo3(wx+R(-60,60),gy+R(-40,40),1,low?1:1.35,1)}catch(e){}
+  }
+  if(!pts.length)return;
+  const cerca=[];
+  for(const u of B.u){
+    if(u.dead||u.rout||u.side)continue;
+    let dm=1e9;
+    for(const p of pts){const d=hyp(u.x-p[0],u.y-p[1]);if(d<dm)dm=d;}
+    if(dm<620)cerca.push([dm,u]);
+  }
+  if(!cerca.length)return;
+  cerca.sort((a,b)=>a[0]-b[0]);
+  const cuantos=Math.min(cerca.length,low?1:2);
+  for(let i=0;i<cuantos;i++){
+    const u=cerca[(empI23+i)%Math.min(cerca.length,cuantos+2)][1];
+    if(!u)continue;
+    u.aren=.9;
+    try{letra(u,EMPUJ23[(empI23+i)%2],'#ffe2a0')}catch(e){}
+  }
+  empI23++;
+}
+{const v=battleTick;battleTick=function(dt){v(dt);try{golpeMuro23(dt)}catch(e){}};}
 
