@@ -21,6 +21,8 @@
 - [x] El agua del pozo da vida: mientras el pozo siga limpio, los defensores que estén a su lado y el jugador recobran vida cada pocos segundos, con gotas y un aviso; si el pozo cae, se acaba el agua.
 - [x] El Cabeza de la Balanza se hace notar: al entrar en `capitan` aparece bajo el marcador su barra de vida con su nombre, baja con los golpes y arde en rojo cuando está herido; a su lado saltan chispas rojas en 3D y, al caer, la barra se parte y se apaga.
 - [x] El pozo perdido se seca a la vista: el agua del brocal se vuelve barro negro en 2D y deja de brillar en 3D, con un hilillo de humo; mientras siga limpio, el agua del brocal tiene un vaivén azulado.
+- [x] Ceniza al caer el pozo: cuando el pozo se pierde, cruza la pantalla una lluvia breve de ceniza y brasas y su brocal suelta un vapor claro mientras aún está limpio.
+- [ ] El amanecer deja huella: al ganar, el marcador resume la noche con «Amaneció» y el número de barrios en pie; al perder, se tiñe de rojo apagado con «Cayó El Cruce».
 
 ## Qué tiene que hacer
 1. Botón «La noche de los pozos» en el menú, con `data-a="noche"`, delante de `#menu [data-a=rapida]`, y la acción `X.noche`. Copia cómo lanza su batalla `X.qgo` y añade `noche:1`, `sinD:1`, `tipo:'defensa'`, `brecha:'trabuquete'` y `hora:22.5`.

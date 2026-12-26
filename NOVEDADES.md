@@ -268,3 +268,4 @@
 - 26/12 04:25 · 28-figuras · kilo/particle-ai/particle-1:free · Los soldados, al recibir un golpe cercano, se llevan el antebrazo al rostro y dan un paso atrás.
 - 26/12 04:25 · 29-paisaje · kilo/particle-ai/particle-1:free · Al amanecer, una banda dorada y rosa se enciende en el horizonte este.
 - 26/12 04:25 · 30-gente · kilo/upstage/solar-mini-4-5-free · Cuando un vecino cae, se anuncia su nombre y su barrio en un aviso.
+- 26/12 04:25 · 31-noche · kilo/stealth/glyph-cluster · Ceniza al caer el pozo: cuando el pozo se pierde, cruza la pantalla una lluvia breve de ceniza y brasas y su brocal suelta un vapor claro mientras aún está limpio.
