@@ -283,3 +283,4 @@
 - 26/12 05:57 · 13-escudero · kilo/reflection/beam-contributor · En batalla normal, al empezar, el escudero se presenta con una frase sobre él y un cuerno corto.
 - 26/12 05:57 · 15-maestros · kilo/stealth/glyph-cluster · Maestría plena visible en batalla: al tener las 8 técnicas el sello se cierra en círculo completo, brilla y late con un halo dorado.
 - 26/12 05:57 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · Al acabar La noche de los pozos, el resultado muestra la medalla de la noche (oro, plata o bronce) con barrios en pie, pozo, bajas y tiempo, y el récord guardado si lo hay (startBattle envuelve o.end en src/32-la-guerra-de-las-seis.js).
+- 26/12 05:57 · 17-cortes · kilo/reflection/beam-contributor · En las pesquisas, cuando ya están las cuatro pistas apuntadas, el Diario avisa de que se puede acusar hoy.
