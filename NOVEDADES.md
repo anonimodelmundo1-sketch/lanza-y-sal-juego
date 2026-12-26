@@ -293,3 +293,4 @@
 - 26/12 05:57 · 27-sonido · kilo/reflection/beam-contributor · Cuando la moral de los tuyos baja por primera vez de la mitad en una batalla, suena una campana de alarma grave. Se nota en el marcador de moral.
 - 26/12 05:57 · 28-figuras · opencode/deepseek-v4.1-flash-free#max · Los soldados en fuga corren encorvados con los antebrazos delante del rostro y miran de reojo hacia atrás mientras escapan.
 - 26/12 05:57 · 29-paisaje · kilo/particle-ai/particle-1:free · Al alba y al ocaso, haces de luz dorados salen del sol bajo y se abren en abanico por el cielo, temblando y apagándose cuando el sol sube o se pone del todo.
+- 26/12 05:57 · 31-noche · kilo/particle-ai/particle-1:free · El amanecer deja huella: al ganar, el marcador resume la noche con «Amaneció» y el número de barrios en pie; al perder, se tiñe de rojo apagado con «Cayó El Cruce».

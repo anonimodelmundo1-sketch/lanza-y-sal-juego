@@ -22,7 +22,9 @@
 - [x] El Cabeza de la Balanza se hace notar: al entrar en `capitan` aparece bajo el marcador su barra de vida con su nombre, baja con los golpes y arde en rojo cuando está herido; a su lado saltan chispas rojas en 3D y, al caer, la barra se parte y se apaga.
 - [x] El pozo perdido se seca a la vista: el agua del brocal se vuelve barro negro en 2D y deja de brillar en 3D, con un hilillo de humo; mientras siga limpio, el agua del brocal tiene un vaivén azulado.
 - [x] Ceniza al caer el pozo: cuando el pozo se pierde, cruza la pantalla una lluvia breve de ceniza y brasas y su brocal suelta un vapor claro mientras aún está limpio.
-- [ ] El amanecer deja huella: al ganar, el marcador resume la noche con «Amaneció» y el número de barrios en pie; al perder, se tiñe de rojo apagado con «Cayó El Cruce».
+- [x] El amanecer deja huella: al ganar, el marcador resume la noche con «Amaneció» y el número de barrios en pie; al perder, se tiñe de rojo apagado con «Cayó El Cruce».
+- [ ] Los gritos del Cabeza de la Balanza: al entrar en `capitan` suelta un pregón en pantalla con su nombre y se le ve blandiendo un estandarte rojo sobre los suyos en 3D y en 2D.
+- [ ] El último cuerno: cuando cae el pozo suena un aviso y el marcador cuenta en pequeño cuántas oleadas quedan antes del alba.
 
 ## Qué tiene que hacer
 1. Botón «La noche de los pozos» en el menú, con `data-a="noche"`, delante de `#menu [data-a=rapida]`, y la acción `X.noche`. Copia cómo lanza su batalla `X.qgo` y añade `noche:1`, `sinD:1`, `tipo:'defensa'`, `brecha:'trabuquete'` y `hora:22.5`.
@@ -49,3 +51,4 @@ Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, p
 - El agua del pozo da vida: cada pocos segundos, mientras el pozo siga limpio, los defensores a su lado y el jugador recobran salud con gotas azules (partículas en 3D y rocío en pantalla), un letrero «+agua» y un aviso; si el pozo cae, deja de curar.
 - Barra del Cabeza de la Balanza: aparece bajo el marcador en su acto con nombre y salud, se enciende en rojo al quedar herido, echa chispas rojas en 3D y, al caer, queda rota y vacía hasta que se oculta con el resultado; verificado con la prueba completa.
 - Sequía del pozo: en 2D el agua azulada del brocal va y viene y, al perderse, pasa a barro negro; en 3D el agua deja de oscilar y se vuelve oscura, con un hilillo de humo que sube del brocal; verificado con la prueba completa.
+- Amanecer en el marcador: al ganar la línea muestra «Amaneció» y los barrios en pie en dorado; al perder se tiñe de rojo apagado con «Cayó El Cruce»; verificado con la prueba completa.
