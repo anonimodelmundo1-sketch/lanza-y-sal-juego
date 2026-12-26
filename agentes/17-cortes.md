@@ -16,6 +16,9 @@
 
 - [x] En El Destierro, al elegir el camino, muestra de antemano la fuerza de lo que te espera en cada salida, aunque no lleves el espejo.
 - [x] En las pesquisas, al apuntar una pista, que el Diario avise si la ciudad ya tiene las cuatro y si la investigación se puede cerrar hoy.
+- [x] En las pesquisas, mostrar en el Diario y en la ciudad cuántos días quedan antes de que se acabe el plazo, para que el jugador note si le corre prisa.
+- [x] En El Destierro, al elegir el camino, la fuerza de cada salida se ve con una palabra clara (leve, recio, duro, mortal) junto a los números.
+- [ ] En El Destierro, al entrar en una casa vacía, mostrar en pantalla la vida que recuperarías al dormir antes de elegir.
 
 ## Notas
 - Pesquisas: el Diario y la lista de sospechosos muestran un resumen con las pistas apuntadas, las que faltan y si alguna de las encontradas es mentira (sin nombrar al culpable).
@@ -24,3 +27,5 @@
 - Acusación de pesquisas: cada sospechoso muestra ahora cuántos de sus rasgos cuadran con las pistas apuntadas, para no tener que recordarlo de memoria (una pista puede ser mentira, así que no revela al culpable).
 - Pesquisas: el Diario muestra los rasgos confirmados por las pistas veraces apuntadas.
 - Pesquisas: al apuntar la cuarta pista se avisa de que la ciudad ya tiene las cuatro y la investigación se puede cerrar hoy.
+- Pesquisas: el Diario y la ciudad muestran los días que quedan antes de que se acabe el plazo de la pesquisa.
+- El Destierro: al elegir camino, el riesgo de cada salida se ve con palabra clara (leve, recio, duro, mortal) junto a la fuerza.

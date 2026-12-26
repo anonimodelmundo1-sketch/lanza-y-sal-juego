@@ -225,3 +225,4 @@
 - 26/12 03:20 · 14-linaje · kilo/particle-ai/particle-1:free · El panel de la casa muestra la fuerza de su defensa, lo que aporta la cerca y si aguantará a los que vienen.
 - 26/12 03:20 · 15-maestros · kilo/reflection/beam-contributor · El sello de maestría muestra el nombre de la última técnica aprendida junto al contador X/8, para que se sepa cuál se acaba de ganar.
 - 26/12 03:20 · 16-coronas · kilo/upstage/solar-mini-4-5-free · Al empezar la guerra, si hay récord de la noche, aparece una frase al inicio recordando la medalla conseguida (inicio16, src/32-la-guerra-de-las-seis.js:83).
+- 26/12 03:22 · 17-cortes · kilo/stealth/glyph-cluster · En las pesquisas, mostrar en el Diario y en la ciudad cuántos días quedan antes de que se acabe el plazo, para que el jugador note si le corre prisa.
