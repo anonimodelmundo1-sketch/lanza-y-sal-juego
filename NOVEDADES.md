@@ -379,3 +379,4 @@
 - 26/12 09:36 · 30-gente · kilo/nvidia/nemotron-3.5-super-vl:free · Al empezar el acto barrios, cada vecino brand su herramienta y grita su mote sobre su cabeza una vez, para que se sepa de qué barrio es cada cual.
 - 26/12 09:36 · 31-noche · kilo/reflection/beam-contributor · Barra del alba: bajo el marcador, una franja que se va llenando acto a acto hasta el amanecer; visible en el menú de la noche y durante la batalla.
 - 26/12 10:46 · 01-ayuda · kilo/stealth/glyph-cluster · En la Ayuda, la nota «Recuerda» añade el atajo de pausa <kbd>P</kbd>.
+- 26/12 10:46 · 03-ciudades · kilo/kilo-auto/free · Al anochecer, las ventanas de las casas de la ciudad se encienden una a una con luz amarilla cálida y se reflejan en el pavimento.
