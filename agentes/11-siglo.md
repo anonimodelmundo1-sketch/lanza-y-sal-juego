@@ -16,6 +16,8 @@
 - [x] En el calendario, una franja con las cuatro estaciones marca la actual y dice cuántos días faltan para la siguiente.
 - [x] Viento en pantalla: bajo el marcador de la noche de los pozos, una línea con la dirección del viento y a quién favorece durante el acto `barrios`; se invierte a mitad de acto. Implementado en `src/26-el-siglo-xiii-de-verdad.js:154-179`, muestra dirección y bando favorecido, e invierte en `ns.t>=34`.
 - [x] Rango de honra en pantalla: al subir o bajar de rango de honra, un rótulo grande anuncia el nuevo rango y lo que cambia para la tropa y la iglesia.
+- [x] Santo del día en el calendario: si hoy es día de fiesta (día 5), una línea anuncia el santo y su frase en el panel Diario. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- [ ] Junto al botón del calendario en el mapa, una insignia de color con el rango de honra actual que cambia sola al subir o bajar.
 
 ## Notas
 - Viento en pantalla bajo el marcador en el acto `barrios`, con dirección y bando favorecido; se invierte a mitad de acto. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
@@ -29,3 +31,4 @@
 - Rango de honra (agente 11): se envuelve `honra`; al cruzar un rango sale un `aviso` con el nuevo rango y lo que cambia (moral de la tropa, plazas, obispo) y suena `snd('sube')` si sube. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Franja de estaciones en `calH`: los cuatro rangos en fila, el actual destacado con un ◉ y los días que faltan para la siguiente. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Rango de honra en pantalla: al cruzar rango sale un rótulo grande (`rotulo11`) con el nuevo rango, si sube o baja, y lo que cambia para la tropa y la iglesia. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- Santo del día en el calendario: si hoy es día de fiesta (día 5), el panel Diario muestra una línea «Hoy es <santo>.» con su frase. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
