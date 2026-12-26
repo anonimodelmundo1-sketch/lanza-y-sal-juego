@@ -15,7 +15,7 @@
 - [x] Cuando una némesis está en batalla, un halo rojo parpadea bajo sus pies (2D y 3D).
 - [x] Cuando una némesis cae derrotada, su nombre se tacha en rojo sobre el suelo hasta el final de la batalla.
 - [x] En La noche de los pozos, si una némesis manda la Balanza, su nombre aparece en rojo en el marcador de arriba y cambia a "ha caído" o "huye" según su suerte.
-- [ ] Al derrotar a una némesis en cualquier batalla, el aviso final muestra su última frase de rencor en pantalla.
+- [x] Al derrotar a una némesis en cualquier batalla, el aviso final muestra su última frase de rencor en pantalla.
 - [ ] Si una némesis creada en la noche de los pozos vuelve a aparecer, su rótulo de batalla recuerda "De la noche de los pozos".
 
 ## Notas
@@ -25,4 +25,4 @@
 - Al volver una némesis, su figura muestra el motivo de rencor sobre la cabeza durante toda la batalla (2D y 3D).
 - Al caer una némesis, su nombre se tacha en rojo sobre el suelo (2D y 3D) hasta el final de la batalla.
 - En la noche de los pozos, el marcador superior muestra en rojo el nombre de la némesis que manda la Balanza y su estado (te busca / huye / ha caído).
-
+- Al derrotar una némesis en cualquier batalla, salta aviso y se añade al panel de victoria su última frase de rencor con su nombre.

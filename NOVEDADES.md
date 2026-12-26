@@ -218,3 +218,4 @@
 - 26/12 03:17 · 07-asedios · kilo/kilo-auto/free · Los campamentos de sitio, de día, dejan el suelo marcado y pisoteado alrededor de las tiendas.
 - 26/12 03:17 · 08-caudillo · kilo/stealth/glyph-cluster · Duelo del Cabeza: los tres golpes llevan su nombre sobre el aro y, al cambiar a torbellino, sus hombres golpean el suelo con las teas al ritmo.
 - 26/12 03:20 · 09-dotes · kilo/particle-ai/particle-1:free · En el panel de dotes, cada camino enseña cuántas llevas («2 de 7») y las cerradas dicen cuántas aprendidas piden y cuántas tienes; las aprendidas se ven en verde.
+- 26/12 03:20 · 10-nemesis · kilo/stealth/glyph-cluster · Al derrotar a una némesis en cualquier batalla, el aviso final muestra su última frase de rencor en pantalla.
