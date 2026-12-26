@@ -31,5 +31,8 @@
 - La pausa de «La noche de los pozos» añade bajo el croquis un aviso con barrios en pie y estado del pozo.
 - En la Ayuda, al abrir un apartado los demás se cierran solos, de modo que solo uno queda abierto. Comprobado con RESULTADO BIEN.
 
-## Notas
+- [x] En la pausa de «La noche de los pozos», sobre el croquis, se lee el acto actual en texto («Acto: El muro») en dorado.
+- [ ] En la Ayuda, la nota «Recuerda» añade el atajo de pausa <kbd>P</kbd>.
+
+- La pausa de «La noche de los pozos» muestra ahora el acto actual en texto bajo el título del croquis. RESULTADO BIEN.
 - 01: pausa de «La noche de los pozos» añade bajo el croquis un aviso con bajas de la noche (propias y enemigas) usando B.cas y B.down. RESULTADO BIEN.
