@@ -287,3 +287,4 @@
 - 26/12 05:57 · 19-dinero · kilo/stealth/glyph-cluster · Al comprar mercancía en el mercado, avisar cuánto has pagado y cuántas doblas quedan en la bolsa.
 - 26/12 05:57 · 21-lineas · kilo/nvidia/nemotron-3.5-lightning:free · Cuando cae uno de los tuyos, su nombre queda sobre el cuerpo con «Caído» y se anuncia su baja
 - 26/12 05:57 · 22-motor · kilo/particle-ai/particle-1:free · Al caer un jefe, alférez o tamborilero de un bando, los suyos lo notan: grito sobre la fila, temblor de cámara y la moral se les hunde; si cae el enemigo, los tuyos celebran y se crecen. El jugador no cuenta.
+- 26/12 05:57 · 23-batalla-viva · kilo/particle-ai/particle-1:free · La noche de los pozos: tras la primera caída de la noche, un par de cuervos negros sobrevuelan el campo graznando hasta el amanecer.

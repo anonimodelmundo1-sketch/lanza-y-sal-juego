@@ -17,7 +17,7 @@
 - [x] Cuando un barrio se pierde, su hoguera se apaga y queda humo negro y ceniza que se eleva y se ve desde lejos hasta el final; en calidad baja, menos ceniza.
 - [x] Al empezar cada acto suena el cuerno y los tuyos alzan las armas un instante con el letrero del acto.
 - [x] La noche de los pozos: cuando el pozo baja de la mitad, suena la campana de alarma, se encienden teas alrededor del brocal y los defensores cercanos alzan las armas con letreros «¡Por el pozo!» y «¡Al brocal!» (en calidad baja, menos letras y menos teas).
-- [ ] La noche de los pozos: tras la primera caída de la noche, un par de cuervos negros sobrevuelan el campo graznando hasta el amanecer.
+- [x] La noche de los pozos: tras la primera caída de la noche, un par de cuervos negros sobrevuelan el campo graznando hasta el amanecer.
 
 ## Notas
 - [x] Las flechas quedan clavadas en el suelo y en escudos y cuerpos con límites por lote (sin bajar el rendimiento), sueltan un poco de polvo al clavarse y el jugador puede recoger las del suelo; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
@@ -30,3 +30,4 @@
 - [x] Cuando un barrio se pierde, su hoguera se apaga y queda humo negro y ceniza que se eleva y se ve desde lejos hasta el final, con aviso; en calidad baja sale menos ceniza; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - [x] Al empezar cada acto de «La noche de los pozos» suena el cuerno y todos los tuyos alzan las armas un instante (pose de victoria) con el letrero del acto sobre unos cuantos; en calidad baja salen menos letreros; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - [x] Cuando el pozo de «La noche de los pozos» baja de la mitad, suena una campana de alarma, se encienden teas en todo el brocal (llamas y humo continuos) y hasta cuatro defensores cercanos (dos en calidad baja) alzan las armas con letreros «¡Por el pozo!» o «¡Al brocal!»; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- [x] En «La noche de los pozos», tras la primera caída y hasta el amanecer, un par de cuervos negros (siluetas SVG con alas que baten) sobrevuelan el campo en la parte alta de la pantalla graznando cada pocos segundos (menos en calidad baja); aviso «Grajos negros sobre el campo: mal presagio»; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).

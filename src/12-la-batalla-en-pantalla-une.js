@@ -514,3 +514,72 @@ function alarmaPozo23(dt){
   }
 }
 {const v=battleTick;battleTick=function(dt){v(dt);try{alarmaPozo23(dt)}catch(e){}};}
+
+/* (agent 23 cuervos) tras la primera caída de la noche, un par de cuervos negros sobrevuelan el campo graznando hasta el amanecer */
+let cueT23=0,cueG23=0,cueVis23=0;
+function graznido23(){
+  try{
+    tone(190,.16,.05,'sawtooth',115);
+    tone(172,.14,.045,'sawtooth',102,.17);
+  }catch(e){}
+}
+function cajaCuervos23(){
+  let box=document.getElementById('cuervos23');
+  if(box)return box;
+  box=document.createElement('div');
+  box.id='cuervos23';
+  for(let i=0;i<2;i++){
+    const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('viewBox','0 0 64 34');
+    s.innerHTML='<g class="av23"><path d="M32 18 Q16 2 2 6 Q14 12 26 20 Z"/><path d="M32 18 Q48 2 62 6 Q50 12 38 20 Z"/></g><ellipse cx="32" cy="18" rx="6" ry="3.6"/><circle cx="38" cy="15.6" r="2.6"/><path d="M40 15 L47.5 16 L40 17.6 Z"/><path d="M26 18 L18 22 L27 21 Z"/>';
+    box.append(s);
+  }
+  document.body.append(box);
+  return box;
+}
+function cuervosTick23(dt){
+  if(!B||!B.v3&&B.sim)return;
+  const ns=B?.ns;
+  if(!ns||B.sim)return;
+  if(!ns._cue23||B.over||ns.id==='amanece'){
+    if(cueVis23){const box=document.getElementById('cuervos23');if(box)box.style.display='none';cueVis23=0;}
+    if(B.over||ns.id==='amanece')ns._cue23=0;
+    return;
+  }
+  const box=cajaCuervos23();
+  if(!cueVis23){box.style.display='block';cueVis23=1;cueT23=0;cueG23=.8;}
+  const d=Math.min(.1,dt||0),low=cal23()==='baja';
+  cueT23+=d;
+  const s=box.children,P=performance.now()*.001;
+  for(let i=0;i<s.length;i++){
+    const ph=P*(i?.27:.31)+i*2.1;
+    const x=(.5+Math.sin(ph)*.42)*innerWidth;
+    const y=(i?.24:.16+(Math.sin(ph*.7)*.05))*innerHeight;
+    const dir=Math.cos(ph)>=0?-1:1;
+    const fl=Math.sin(P*(i?.53:.47)+i)*.12;
+    s[i].style.transform=`translate(${(x-23).toFixed(1)}px,${(y-12).toFixed(1)}px) rotate(${(fl*18).toFixed(1)}deg) scaleX(${dir})`;
+  }
+  cueG23-=d;
+  if(cueG23<=0){
+    cueG23=low?9:5.2+rnd()*2.4;
+    if(!low||rnd()<.5)graznido23();
+  }
+}
+{const v=die;die=function(e,from){const antes=e&&e.dead;const r=v(e,from);try{
+  if(!antes&&e&&e.dead&&B&&B.ns&&!B.sim&&!B.over&&!B.ns._cue23){
+    B.ns._cue23=1;
+    try{aviso('Grajos negros sobre el campo: mal presagio')}catch(err){}
+  }
+}catch(err){}return r;};}
+{const v=battleTick;battleTick=function(dt){v(dt);try{cuervosTick23(dt)}catch(e){}};}
+{
+  const s=document.createElement('style');
+  s.id='cuervos23css';
+  s.textContent='#cuervos23{position:fixed;inset:0;pointer-events:none;z-index:44;overflow:hidden;display:none}#cuervos23 svg{position:absolute;left:0;top:0;width:46px;height:25px;will-change:transform;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}#cuervos23 svg path,#cuervos23 svg ellipse,#cuervos23 svg circle{fill:#0b0a0d}#cuervos23 .av23{transform-origin:32px 18px;animation:av23 .38s ease-in-out infinite alternate}#cuervos23 svg:nth-child(2) .av23{animation-delay:-.19s}@keyframes av23{from{transform:scaleY(1.05)}to{transform:scaleY(-.45)}}';
+  document.head.append(s);
+  const v=endBattle;
+  endBattle=function(w,fl){
+    if(cueVis23){const box=document.getElementById('cuervos23');if(box)box.style.display='none';cueVis23=0;}
+    return v(w,fl);
+  };
+}
