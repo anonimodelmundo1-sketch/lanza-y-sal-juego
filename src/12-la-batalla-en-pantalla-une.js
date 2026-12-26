@@ -234,14 +234,13 @@ function fuego23(dt){
     }
   }
   for(const z of B.ns.bar){
-    if(!z.perdido){z._a23=0;z._burn23=0;continue}
-    if(!z._burn23){z._burn23=1;z._a23=0}
-    z._a23=(z._a23||0)+dt*(low?10:20)*fac;
+    if(!z.perdido){z._a23=0;z._burn23=0;z._humo23=0;continue}
+    if(!z._humo23){z._humo23=1;try{aviso('El humo de '+z.n+' se ve desde lejos')}catch(e){}}
+    z._a23=(z._a23||0)+dt*(low?6:12)*fac;
     let guard=0;
-    while(z._a23>=1&&guard<6){z._a23-=1;guard++;
-      parti({x:pX(z.x)+R(-.6,.6),y:pY(z.x,z.y,0)+R(.1,.6),z:pZ(z.y)+R(-.6,.6),vx:R(-.25,.25),vy:R(.8,1.6),vz:R(-.25,.25),t:0,T:R(.45,.85),r:R(.22,.4),g:-.22,fu:1,c:[1,1,1],al:-.85,ro:0});
-      if(rnd()<.55) parti({x:pX(z.x)+R(-.8,.8),y:pY(z.x,z.y,.2)+R(.2,.9),z:pZ(z.y)+R(-.8,.8),vx:R(-.3,.3),vy:R(.5,1.1),vz:R(-.3,.3),t:0,T:R(1.8,3.4),r:R(.28,.5),g:.4,c:[.1,.09,.09],al:.22,ro:rnd()});
-      if(rnd()<.35) parti({x:pX(z.x)+R(-.5,.5),y:pY(z.x,z.y,.4)+R(.1,.6),z:pZ(z.y)+R(-.5,.5),vx:R(-2,2),vy:R(1,2.8),vz:R(-2,2),gr:9,t:0,T:R(.25,.55),r:R(.01,.025),g:0,c:[14,8,3],al:1,ro:0});
+    while(z._a23>=1&&guard<4){z._a23-=1;guard++;
+      parti({x:pX(z.x)+R(-1.2,1.2),y:pY(z.x,z.y,.2)+R(0,1.2),z:pZ(z.y)+R(-1.2,1.2),vx:R(-.25,.25),vy:R(.15,.55),vz:R(-.25,.25),t:0,T:R(2.5,5),r:R(.35,.7),g:-.08,c:[.11,.095,.09],al:.12,ro:rnd()});
+      if(rnd()<.45)parti({x:pX(z.x)+R(-.8,.8),y:pY(z.x,z.y,.4)+R(.3,1),z:pZ(z.y)+R(-.8,.8),vx:R(-.5,.5),vy:R(.4,.9),vz:R(-.5,.5),t:0,T:R(1,2.2),r:R(.18,.35),g:.35,c:[.22,.2,.18],al:.28,ro:rnd()});
     }
   }
 }
@@ -307,7 +306,7 @@ function pintaEst23(){
 {const v=pintaEst;pintaEst=function(){v();try{pintaEst23()}catch(e){}};}
 {const v=die;die=function(e,from){const was=e&&e.dead;const r=v(e,from);try{if(!was && e && e.dead && B && (((e.k&&T[e.k]&&T[e.k].con=='mando')||e._est23))){if(e._est23)e._est23=false;caeEstandarte23(e,from);}}catch(err){}return r;};}
 const batalla3D23=batalla3D;
-batalla3D=function(dtR){try{fuego23(Math.min(.1,Math.max(0,dtR||0)))}catch(e){}return batalla3D23(dtR)};
+batalla3D=function(dtR){try{fuego23(Math.min(.1,Math.max(0,dtR||0)))}catch(e){}try{vicTick23(dtR)}catch(e){}return batalla3D23(dtR)};
 /* (agent 23 gritos) */
 const GRIT23={
   grito:['¡A ellos!','¡Santiago!','¡Adelante!','¡No pasarán!','¡Cierren filas!','¡Por el rey!'],
@@ -406,3 +405,36 @@ function caeCaudillo23(e){
 {const v=die;die=function(e,from){const antes=e&&e.dead;const r=v(e,from);try{
   if(!antes&&e&&e.dead&&B&&!B.sim&&!B.over)caeCaudillo23(e);
 }catch(err){}return r;};}
+
+/* (agent 23 victoria) al acabar en victoria, los tuyos alzan las armas, saltan entre polvo y clamor */
+const VICG23=['¡Victoria!','¡El Cruce resiste!','¡Les hemos ganado!','¡A ellos les dimos!','¡Salve el alba!','¡Aún estamos en pie!'];
+let vic23=0;
+function saltaVictoria23(){
+  if(!B||!B.ns||vic23)return;
+  vic23=1;
+  try{snd('clamor',.55)}catch(e){}
+  const low=cal23()==='baja';
+  for(const u of B.u){
+    if(u.side||u.dead||u.rout)continue;
+    const fl=B.T3?B.T3.alt(u.x,u.y):0;
+    u.zz=fl+300;u.vc=0;
+    if(rnd()<(low?.35:.6))try{letra(u,VICG23[(rnd()*VICG23.length)|0],'#ffe2a0')}catch(e){}
+    polvo3(u.x,u.y,low?2:5,1,1);
+  }
+  try{aviso('¡Victoria! El Cruce resiste')}catch(e){}
+}
+function vicTick23(dt){
+  if(!vic23||!B||B.sim||!B.ns||B.over<=0)return;
+  const ahora=B.t||0,low=cal23()==='baja';
+  for(const u of B.u){
+    if(u.side||u.dead||u.rout)continue;
+    if(!u._vjt23||ahora-(u._vjt23||-9)>1.5){
+      u._vjt23=ahora;
+      const fl=B.T3?B.T3.alt(u.x,u.y):0;
+      u.zz=fl+260;u.vc=0;
+      if(rnd()<(low?.3:.5))try{letra(u,VICG23[(rnd()*VICG23.length)|0],'#ffe2a0')}catch(e){}
+      polvo3(u.x,u.y,low?2:4,1,1);
+    }
+  }
+}
+{const v=endBattle;endBattle=function(w,f){try{if(w&&B)saltaVictoria23()}catch(e){}return v(w,f)};}
