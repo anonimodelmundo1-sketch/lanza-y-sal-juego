@@ -30,7 +30,8 @@
 - [x] En batalla, sobre una némesis viva se lee su nombre y, si ya te ha vencido antes, sus muescas de victoria (I, II, III...).
 - [x] Cuando una némesis con nombre te mata, el aviso de derrota muestra también su nombre en el rótulo de sangre.
 - [x] Cuando una némesis entra en batalla, su nombre brilla en rojo sobre el centro de la pantalla con su motivo de rencor debajo, como un aviso de presentación.
-- [ ] Cuando una némesis te da un golpe que te deja tirado, su nombre parpadea en rojo arriba a un lado hasta que te levantas o acaba la batalla.
+- [x] Cuando una némesis te da un golpe que te deja tirado, su nombre parpadea en rojo arriba a un lado hasta que te levantas o acaba la batalla.
+- [x] Cuando una némesis te hiere (sin tirarte) o derriba a uno de los tuyos, su nombre aparece en rojo arriba a la derecha un instante para que sepas quién ha sido.
 
 ## Notas
 - Nemesis de entrada: aviso en pantalla con nombre, muescas de victoria y motivo de rencor al aparecer en batalla (src/25-nemesis-guardia-propia-golpes-maestros.js, battleTick).
@@ -50,3 +51,4 @@
 - En batalla, sobre una némesis viva se ve su nombre y, si ya te ha vencido antes, sus muescas (I, II...) sobre el rótulo de rencor.
 - En el Diario, cuando una némesis ya debería haber vuelto, muestra «A la vista» y la barra roja llena.
 - Al caer derrotado ante una némesis con nombre, el panel de Derrota muestra su nombre en rojo (rótulo de sangre) y un aviso.
+- Si una némesis te tira al suelo con una carga, su nombre parpadea en rojo arriba a la derecha con "te ha tirado al suelo" hasta que te levantas o acaba la batalla (2D y 3D). Si te hiere o derriba a uno de los tuyos, se ve un instante "te ha herido" / "ha derribado a uno de los tuyos".
