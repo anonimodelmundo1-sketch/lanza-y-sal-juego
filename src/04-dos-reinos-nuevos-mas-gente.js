@@ -124,10 +124,11 @@ addEventListener('load',()=>{
     const nom30=['Tomas el hornero','Mari la panadera','Gil el carretero','Sancha la hilandera','Blas el hortelano','Ursula la lechera','Roque el hojalatero','Alda la tejedora'];
     const dicho30=['¡Pan y hoz, y a trabajar!','¡Que no falte el pan!','¡Rueda y acero!','¡Hilo y aguja!','¡A podar la mala hierba!','¡A por los ladrones!','¡Tapón y mazo!','¡Punto tras punto!'];
     const mote30=['¡A la hornada!','¡Recién hecho!','¡A la cuneta!','¡Hecho un ovillo!','¡Mala hierba!','¡Se acabó la leche!','¡A golpe de estaño!','¡Trama rasa!'];
+    const asombro30=['¡Por los santos!','¡Ha caído!','¡Un golpe y al suelo!','¡Qué golpe le he dado!','¡Por Tomas, abajo!','¡Se rinde el acero!','¡Así se parte!','¡Abajo, tirano!'];
     for(let i=0;i<8;i++){
       const z=B.ns.bar[bar[i]];
       const u=alta([armi[bar[i]],'jugador',0],0,z.x+R(-45,45),cl(z.y+R(-40,40),100,B.h-100),1);
-      if(u){u.home30=[z.x,z.y];u.origen30=[z.x,z.y];u.bar30=bar[i];u.nom30=nom30[i];u.barNom30=z.n;u.dicho30=dicho30[i];u.mote30=mote30[i];u.agua30=0;letra(u,u.nom30,'#e6cfc4');setTimeout(()=>{if(u&&!u.dead&&!u.rout)letra(u,u.mote30,'#f7c766')},600+i*90)}
+      if(u){u.home30=[z.x,z.y];u.origen30=[z.x,z.y];u.bar30=bar[i];u.nom30=nom30[i];u.barNom30=z.n;u.dicho30=dicho30[i];u.mote30=mote30[i];u.asombro30=asombro30[i];u.agua30=0;letra(u,u.nom30,'#e6cfc4');setTimeout(()=>{if(u&&!u.dead&&!u.rout)letra(u,u.mote30,'#f7c766')},600+i*90)}
     }
     aviso('Los vecinos salen a sus calles: hoz, horca y maza, cada cual defiende su barrio.');
   });
@@ -194,6 +195,11 @@ addEventListener('load',()=>{
       from.bur30=B.t+4;
       letra(from,from.mote30,'#ffd0a0');
       if(from.nom30&&!(B.ns.bur30>B.t)){B.ns.bur30=B.t+5;aviso(from.nom30.split(' ')[0]+' derriba a un enemigo: «'+from.mote30+'»')}
+    }
+    if(from&&from.side===0&&VEC30.includes(from.k)&&e&&e.k&&T[e.k].jefe&&B?.ns&&!(from.aso30>B.t)){
+      from.aso30=B.t+6;
+      letra(from,from.asombro30,'#ffe9b8');
+      aviso(from.nom30+' derriba a un jefe.')
     }
     return _die30(e,from);
   };

@@ -20,7 +20,7 @@
 - [x] Al empezar el acto barrios, cada vecino brand su herramienta y grita su mote sobre su cabeza una vez, para que se sepa de qué barrio es cada cual.
 - [x] Cuando el pozo reparte agua, los vecinos que están en su calle muestran «¡El agua!» sobre su cabeza brevemente. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
 - [x] Cuando cae un vecino, los de su barrio que quedan sueltan su mote sobre la cabeza medio segundo después del «¡Por...!», para ver que están enfurecidos. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
-- [ ] En la noche de los pozos, si un vecino derriba a un jefe, suelta una frase de asombro sobre su cabeza y se avisa con su nombre.
+- [x] En la noche de los pozos, si un vecino derriba a un jefe, suelta una frase de asombro sobre su cabeza y se avisa con su nombre.
 
 ## Notas
 - 04 y 34: los 8 oficios raros avisan la primera vez con su frase de INFO (cómo vencerlos) y tienen color propio; los 14 jefes con nombre gritan al empezar y al caer.
@@ -37,3 +37,4 @@
 - vecinos (04): al salir a su calle cada vecino grita su mote sobre su cabeza tras su nombre, para reconocer su barrio y su oficio.
 - agua (04): al caer el pozo, un vecino que llegue a su orilla y no tenga barrio grita «¡El agua!» (agua30) para ver que el agua del pozo le da vida.
 - furia (04): al caer un vecino, cada vecino de su barrio que queda suelta su mote30 sobre la cabeza a los 380 ms del «¡Por...!» (cooldown moteD30 de 8 s).
+- jefeCaido (04): si un vecino derriba a un jefe en la noche de los pozos, suelta su asombro30 sobre su cabeza y avisa con su nombre (cooldown aso30 de 6 s por vecino).
