@@ -69,6 +69,12 @@ const h24={cuenta:0,w:[]},HER24='her24';
             h.fase='pozo';
             u.stun=0;u.kd=0;
             letra(u,'Se levanta y va al pozo','#bfe6c4');
+          }else if(rnd()<dt*1.6){
+            /* gime y deja una gota en el suelo: en la noche se ve */
+            snd('quejido',.14);
+            if(B.v3&&typeof parti=='function'){
+              parti({x:u.x+R(-10,10),y:1.05,z:u.y+R(-10,10),vx:R(-.1,.1),vy:R(.4,.95),vz:R(-.1,.1),t:0,T:R(.4,.85),r:R(.15,.3),g:-.95,fu:1,c:[.58,.16,.13],al:-.6,ro:0});
+            }
           }
         }
       }else if(h.fase==='pozo'){
@@ -85,7 +91,7 @@ const h24={cuenta:0,w:[]},HER24='her24';
           letra(u,'¡Curado! Vuelvo a la fila','#bfe6c4');
           aviso('Un herido llega al pozo y vuelve a la fila');
         }else{
-          u.x+=dx/d*36*dt;u.y+=dy/d*36*dt;u.vx=0;u.vy=0;
+u.x+=dx/d*36*dt;u.y+=dy/d*36*dt;u.vx=0;u.vy=0;
         }
       }
     }
