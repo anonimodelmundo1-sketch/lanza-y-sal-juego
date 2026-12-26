@@ -233,6 +233,26 @@ function fuego23(dt){
       const n=low?1:2;
       for(let i=0;i<n;i++) parti({x:pX(u.x)+R(-.04,.04),y:pY(u.x,u.y,1.15)+R(0,.12),z:pZ(u.y)+R(-.04,.04),vx:R(-.12,.12),vy:R(.55,1.1),vz:R(-.12,.12),t:0,T:R(.28,.5),r:R(.09,.15),g:-.16,fu:1,c:[1,1,1],al:-.75,ro:0});
       if(rnd()<.3*fac) parti({x:pX(u.x)+R(-.06,.06),y:pY(u.x,u.y,1.3)+R(0,.15),z:pZ(u.y)+R(-.06,.06),vx:R(-.18,.18),vy:R(.35,.7),vz:R(-.18,.18),t:0,T:R(1,2),r:.16,g:.35,c:[.12,.1,.1],al:.18,ro:rnd()});
+      if(rnd()<(low?.05:.12)) chispa3(u.x,u.y,1.25,low?1:2);
+    }
+    const F23=B.ns.tor23;
+    if(F23&&F23.length){
+      for(const f of F23){
+        f.t+=dt;
+        if(f.t<f.T){
+          f._a=(f._a||0)+dt*(low?6:12);
+          let gl=0;
+          while(f._a>=1&&gl<3){f._a-=1;gl++;
+            parti({x:pX(f.x)+R(-.06,.06),y:pY(f.x,f.y,.06)+R(0,.1),z:pZ(f.y)+R(-.06,.06),vx:R(-.08,.08),vy:R(.45,.9),vz:R(-.08,.08),t:0,T:R(.24,.44),r:R(.1,.16),g:-.1,fu:1,c:[1,1,1],al:-.72,ro:0});
+          }
+          if(rnd()<dt*(low?2.5:5)) chispa3(f.x,f.y,.22,1);
+          if(rnd()<dt*.8*fac) parti({x:pX(f.x)+R(-.05,.05),y:pY(f.x,f.y,.5)+R(0,.12),z:pZ(f.y)+R(-.05,.05),vx:R(-.15,.15),vy:R(.4,.8),vz:R(-.15,.15),t:0,T:R(1.1,2),r:.18,g:.3,c:[.1,.09,.09],al:.17,ro:rnd()});
+        } else if(!f.smoked){
+          f.smoked=1;
+          for(let i=0;i<(low?4:6);i++) parti({x:pX(f.x)+R(-.1,.1),y:pY(f.x,f.y,.2)+R(0,.18),z:pZ(f.y)+R(-.1,.1),vx:R(-.15,.15),vy:R(.7,1.5),vz:R(-.15,.15),t:0,T:R(1.8,3.2),r:R(.24,.4),g:.42,c:[.13,.115,.11],al:.28,ro:rnd()});
+        }
+      }
+      B.ns.tor23=F23.filter(f=>f.t<f.T+2.4);
     }
   }
   for(const z of B.ns.bar){
@@ -306,7 +326,14 @@ function pintaEst23(){
   }
 }
 {const v=pintaEst;pintaEst=function(){v();try{pintaEst23()}catch(e){}};}
-{const v=die;die=function(e,from){const was=e&&e.dead;const r=v(e,from);try{if(!was && e && e.dead && B && (((e.k&&T[e.k]&&T[e.k].con=='mando')||e._est23))){if(e._est23)e._est23=false;caeEstandarte23(e,from);}}catch(err){}return r;};}
+function sueltaAntorcha23(e){
+  if(!B||B.sim||!B.ns||!e||B.over||e.side!==1) return;
+  const ns=B.ns;
+  ns.tor23=ns.tor23||[];
+  if(ns.tor23.length>=20) ns.tor23.shift();
+  ns.tor23.push({x:e.x,y:e.y,t:0,T:cal23()==='baja'?2.1:3.3,smoked:0});
+}
+{const v=die;die=function(e,from){const was=e&&e.dead;const r=v(e,from);try{if(!was && e && e.dead && B){if(e.side===1)sueltaAntorcha23(e);if(((e.k&&T[e.k]&&T[e.k].con=='mando')||e._est23)){if(e._est23)e._est23=false;caeEstandarte23(e,from);}}}catch(err){}return r;};}
 const batalla3D23=batalla3D;
 batalla3D=function(dtR){try{fuego23(Math.min(.1,Math.max(0,dtR||0)))}catch(e){}try{vicTick23(dtR)}catch(e){}return batalla3D23(dtR)};
 /* (agent 23 gritos) */
