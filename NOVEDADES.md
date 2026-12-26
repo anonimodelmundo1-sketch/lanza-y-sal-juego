@@ -186,3 +186,4 @@
 - 26/12 00:40 · 30-gente · kilo/upstage/solar-mini-4-5-free · Si el pozo baja de la mitad, los vecinos que queden dejan su calle y corren a defenderlo gritando «¡Al pozo!».
 - 26/12 00:40 · 31-noche · kilo/particle-ai/particle-1:free · El agua del pozo da vida: mientras el pozo siga limpio, los defensores que estén a su lado y el jugador recobran vida cada pocos segundos, con gotas y un aviso; si el pozo cae, se acaba el agua.
 - 26/12 01:50 · 01-ayuda · kilo/reflection/beam-contributor · En la pausa de «La noche de los pozos», bajo el croquis se verá una leyenda pequeña con los colores verde, ámbar y rojo y qué significa cada uno.
+- 26/12 01:50 · 03-ciudades · kilo/stealth/glyph-cluster · Al entrar por la puerta de la ciudad suena una campana y se ve el estandarte ondear.
