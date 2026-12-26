@@ -25,6 +25,9 @@
 - [x] Al anochecer, las ventanas de las casas de la ciudad se encienden una a una con luz amarilla cálida y se reflejan en el pavimento.
 - [x] Al pasar junto al carro del mercado de noche, el mercero agita un paño blanco que brilla bajo los faroles.
 
+- [x] Al acercarte a los caballos del apeadero, resoplan y sacuden la cabeza, soltando una nube de vaho.
+- [ ] Al pasar junto al pozo de la aldea, se oye el chirrido de la cuerda y el cubo sube y baja.
+
 ## Notas
 - 03-ciudades: luciérnagas nocturnas sobre el césped (InstancedMesh) en ciudades y aldeas. Comprobado BIEN.
 - 03-ciudades: `chisme()` ahora elige entre 6 frases de día, 6 de noche y 5 de guerra cercana (por dueño en guerra); 17 frases nuevas. Comprobado BIEN.
@@ -35,3 +38,4 @@
 - 03-ciudades: al pasar junto a la taberna suena `taberna03()` (murmullo de voces y risas), con cooldown por distancia. Comprobado BIEN.
 - 03-ciudades: al anochecer las ventanas de las casas de la ciudad se encienden con luz amarilla cálida (PointLight por casa, max 16). Comprobado BIEN.
 - 03-ciudades: de noche, el carro del mercado muestra un paño blanco que se agita y brilla bajo los faroles. Comprobado BIEN.
+- 03-ciudades: al acercarte a los caballos del apeadero resoplan, sacuden la cabeza y sueltan una nubecilla de vaho. Comprobado BIEN.
