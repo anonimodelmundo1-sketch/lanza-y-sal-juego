@@ -449,3 +449,4 @@
 - 26/12 13:15 · 18-malavida · kilo/nvidia/nemotron-3.5-super-vl:free · En la guarida del diario, se ve cuánto falta para el siguiente nivel y, al ampliarla, sale un aviso.
 - 26/12 13:15 · 19-dinero · kilo/kilo-auto/free · Al cobrar un encargo cumplido en una ciudad, avisar las doblas recibidas y los días de soldada que cubren.
 - 26/12 13:15 · 20-caminos · kilo/nvidia/nemotron-3.5-lightning:free · En el mapa, al pasar junto a una hueste sin rey, un aviso muestra cuántas doblas pagan por su cabeza y el motivo que busca.
+- 26/12 13:15 · 21-lineas · opencode/deepseek-v4.1-flash-free#max · La cuña de la Balanza: en la noche de los pozos, la infantería de cada oleada se junta en cuña con el portaestandarte en el pico, grita «¡En cuña!», aguanta cinco segundos y carga junta hasta la boca de la brecha; al contacto se abre para pelear.

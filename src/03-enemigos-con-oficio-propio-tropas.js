@@ -309,3 +309,65 @@ addEventListener('load',()=>{
     }
   };
 });
+
+/* La cuña de la Balanza: la oleada de la noche se junta en V con el pendón en el pico, aguanta cinco segundos y carga junta hasta la boca de la brecha */
+addEventListener('load',()=>{
+  if(typeof ola31!='function'||typeof battleTick!='function')return;
+  const v=ola31;
+  ola31=function(id){
+    const n0=B&&B.u?B.u.length:0,r=v(id);
+    try{
+      const ns=B?.ns,w=B?.wall;
+      if(!ns||!w||!B.u||B.u.length<=n0)return r;
+      const nuevos=B.u.slice(n0),inf=nuevos.filter(u=>u&&u.side==1&&u.g=='inf'&&!u.pl&&u.k!='cabecilla'&&u!==ns.cap);
+      if(inf.length<4)return r;
+      const x0=w.x+(B.v3?330:200),y0=inf.reduce((s,u)=>s+u.y,0)/inf.length;
+      const lead=(ns.porta21&&inf.includes(ns.porta21))?ns.porta21:inf.slice().sort((a,b)=>(T[b.k]?.p||0)-(T[a.k]?.p||0))[0];
+      const mem=[lead].concat(inf.filter(u=>u!==lead).sort((a,b)=>a.id-b.id)).map((u,i)=>{
+        let f=0;while((f+1)*(f+2)/2<=i)f++;
+        const c=i-f*(f+1)/2;
+        return {u,d:f*38,l:(c-f/2)*46};
+      });
+      const ax=x0+10,ay=y0,tx=w.x+26,ty=y0,D=hyp(tx-ax,ty-ay)||1;
+      B.cuna21={mem,ax,ay,tx,ty,dx:(tx-ax)/D,dy:(ty-ay)/D,x:ax,y:ay,t:0,carga:0,ct:0,lead};
+      if(!B.sim)letra(lead,'¡En cuña!','#ffd07a');
+    }catch(e){if(B)B.cuna21=null}
+    return r;
+  };
+  const t=battleTick;
+  battleTick=function(dt){
+    const b=B;t(dt);
+    if(!B||B!=b||B.over)return;
+    const c=B.cuna21;if(!c)return;
+    const d=dt>0?dt:0;
+    c.t+=d;
+    if(!c.carga){
+      if(c.t<5){c.x=c.ax;c.y=c.ay}
+      else{
+        c.carga=1;c.x=c.ax;c.y=c.ay;
+        if(!B.sim){letra(c.lead,'¡A la brecha!','#ffd07a');if(typeof snd=='function')snd('cuerno',.22)}
+      }
+    }
+    let libre=false;
+    if(c.carga){
+      c.ct+=d;
+      const paso=94*d,D=hyp(c.tx-c.x,c.ty-c.y);
+      if(D<=paso+1){if(c.x!==c.tx||c.y!==c.ty){c.x=c.tx;c.y=c.ty;c.llego=c.t}}
+      else{c.x+=c.dx*paso;c.y+=c.dy*paso}
+      if((c.llego!=null&&c.t-c.llego>1.4)||c.ct>11)libre=true;
+    }
+    for(const m of c.mem){
+      const u=m.u;if(u.dead||u.rout||u.pl||u.g!='inf')continue;
+      const sx=cl(c.x-c.dx*m.d-c.dy*m.l,40,B.w-40),sy=cl(c.y-c.dy*m.d+c.dx*m.l,B.v3?30:84,B.h-14);
+      const ex=sx-u.x,ey=sy-u.y,k=Math.min(1,d*(c.carga?6.5:4.5));
+      u.x+=ex*k;u.y+=ey*k;u.vx=ex*2.2;u.vy=ey*2.2;
+      u.a=Math.atan2(c.ty-u.y,c.tx-u.x);
+      if(!c.carga)u.blk=Math.max(u.blk||0,.2);
+      else if(!libre&&u.tg&&!u.tg.dead&&!u.tg.rout&&hyp(u.tg.x-u.x,u.tg.y-u.y)<(u.reach||70)+80)libre=true;
+    }
+    if(libre||c.t>22){
+      for(const m of c.mem){const u=m.u;if(!u.dead&&!u.rout){u.vx=(u.vx||0)+c.dx*80;u.vy=(u.vy||0)+c.dy*80}}
+      B.cuna21=null;
+    }
+  };
+});
