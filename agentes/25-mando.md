@@ -12,11 +12,14 @@
 - [x] Barra de aguante en cada botón de barrio: baja sola cuando lo atacan, pasa de verde a ámbar y a rojo, y con menos de 30 late en rojo para avisar de que está a punto de caer.
 - [x] Al mandar un escuadrón a un barrio, una línea de puntos dorada lo une con el barrio hasta que llega, y el botón de ese barrio se marca mientras va en camino.
 - [x] Al ordenar un barrio, cartel breve que dice adónde va el escuadrón («¡Al Horno, escuadrón!»), solo la primera vez que se elige ese destino.
-- [ ] Cuando un barrio cae, su botón se tacha como perdido y aparece un aviso («El Horno ha caído»).
+- [x] Cuando un barrio cae, su botón se tacha como perdido y aparece un aviso («El Horno ha caído»).
+- [x] Al llegar un escuadrón a su barrio, se planta un pendón de tu bando que ondea unos segundos sobre él en el terreno, y el botón de ese barrio luce un escudito dorado mientras haya gente de guardia allí.
+- [ ] Con Mayús y F1..F4 (o manteniendo pulsado un botón) marchan dos escuadrones al mismo barrio: sale una segunda línea de puntos dorada y el botón marca «×2».
 
 ## Notas
 - Cartel al ordenar barrio: '¡Al X, escuadrón!' (cartel, solo al elegir destino nuevo); botón tachado y aviso 'X ha caído' cuando el barrio se pierde.
 - Flecha de orden en el terreno (color del bando, aro que se abre y se borra sola) al mandar, trazar frente o atacar.
 - Voz al mandar en mandaE: respuesta según orden (¡A ellos!, ¡Avanzamos!, ¡Firme!, ¡Voy!, ¡Al ataque!) o «¡Nos rodean!» si hay más enemigos cerca que amigos.
 - Botones de barrio con barra de aguante (verde/ámbar/rojo) que late en rojo cuando el barrio baja de 30.
-- Línea de puntos dorada animada del escuadrón al barrio elegido hasta que llega; el botón del barrio queda marcado en oro mientras va en camino.
+- Botón tachado (clase .per) y aviso 'X ha caído' al caer barrio, ya en n25pinta.
+- Pendón del bando que ondea 2,6 s al llegar el escuadrón (n25ll, n25dibuja) y escudito dorado en el botón (.gu) mientras hay un escuadrón de guardia en el barrio.
