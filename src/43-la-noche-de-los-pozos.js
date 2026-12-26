@@ -95,7 +95,8 @@ function pinta31() {
     const v = z.perdido ? 'perdido' : Math.ceil(z.v);
     return `<span class="${cls}">${n} ${v}</span>`;
   };
-  let h = [`<span class="ac31">${NOM31[ns.id] || ns.id}</span>`, ...ns.bar.map(z => est(z.n, z)), est('Pozo', ns.pozo)].join(' · ');
+  const luna31 = ns.id == 'amanece' ? '<span class="sol31">☀</span>' : ({ antorchas: '☾', muro: '☽', barrios: '🌔', capitan: '🌕' }[ns.id] || '☾');
+  let h = [`<span class="ac31">${luna31} ${NOM31[ns.id] || ns.id}</span>`, ...ns.bar.map(z => est(z.n, z)), est('Pozo', ns.pozo)].join(' · ');
   if (ns.pozo.perdido) {
     const n = olas31(ns);
     h += ` <span class="ol31">${n ? 'quedan ' + n + (n == 1 ? ' oleada' : ' oleadas') : 'sin oleadas'} antes del alba</span>`;
@@ -866,7 +867,7 @@ function pasaActo() {
       if (w) {
         const nb = B.ns.bar.filter(z => !z.perdido).length;
         m.classList.remove('ca31'); m.classList.add('am31');
-        m.innerHTML = `<span class="am31t">Amaneció</span> · ${nb} ${nb == 1 ? 'barrio en pie' : 'barrios en pie'}`;
+        m.innerHTML = `<span class="sol31">☀</span> <span class="am31t">Amaneció</span> · ${nb} ${nb == 1 ? 'barrio en pie' : 'barrios en pie'}`;
       } else {
         m.classList.remove('am31'); m.classList.add('ca31');
         m.innerHTML = 'Cayó El Cruce';
@@ -918,6 +919,7 @@ X.noche = function () {
   s.textContent = `#cartel31{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);max-width:min(720px,92vw);padding:14px 26px 16px;text-align:center;background:rgba(28,12,22,.8);color:#fdf5ec;border:1px solid rgba(247,199,102,.55);border-radius:10px;box-shadow:0 8px 24px rgba(10,3,8,.45);pointer-events:none;z-index:45;opacity:0;transition:opacity .25s;display:none}#cartel31 b{display:block;font:700 clamp(26px,5vw,46px)/1.05 "Grenze Gotisch",serif;color:#f7c766;text-shadow:0 2px 8px rgba(0,0,0,.55)}#cartel31 i{display:block;margin-top:6px;font-style:normal;font-size:clamp(13px,2vw,17px);color:#f3e2d2}#ns31{font-size:12px;font-weight:600;line-height:1.35;color:#e6cfc4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ns31 .ac31{color:#f7c766}#ns31 .rb31{padding:0 4px;border-radius:3px;color:#fff;background:linear-gradient(180deg,rgba(255,120,60,.2),rgba(255,110,60,.7));animation:rb31 .7s steps(2,end) infinite}#ns31 .pz31{opacity:.5;text-decoration:line-through}#ns31 .ol31{margin-left:6px;font-size:10px;font-weight:500;color:#ffb58a;opacity:.9}@keyframes rb31{50%{background:rgba(255,200,110,.9);box-shadow:0 0 6px rgba(255,150,70,.9)}}#gotas31{position:fixed;inset:0;pointer-events:none;z-index:44;overflow:hidden}#gotas31 i{position:absolute;width:4px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(180deg,rgba(200,238,255,.95),rgba(90,170,220,.7));box-shadow:0 0 4px rgba(140,210,255,.8);animation:gota31 .9s ease-in forwards}@keyframes gota31{0%{transform:translate(0,0) scaleY(.6);opacity:.9}70%{opacity:.85}100%{transform:translate(var(--dx),var(--dy)) scaleY(1.25);opacity:0}}#jefe31{width:min(300px,72vw);margin:4px auto 0;padding:4px 8px 5px;box-sizing:border-box;display:none;pointer-events:none;text-align:center;color:#ffd7ae;font:700 11px/1.2 "Grenze Gotisch",serif;letter-spacing:.04em;text-shadow:0 1px 3px #000}#jefe31 b{display:block;margin-bottom:3px;font-weight:700;color:#ffcf8a}#jefe31 b span{color:#fff0d8;font-weight:600}#jefe31 .b31{height:8px;border:1px solid rgba(247,199,102,.75);border-radius:4px;background:rgba(28,12,22,.82);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.45)}#jefe31 .b31 i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8e1f1a,#e05a2b 55%,#ffc46a);transition:width .12s linear}#jefe31.fur31 .b31 i{background:linear-gradient(90deg,#ff3b23,#ffb347);animation:fur31 .35s ease-in-out infinite alternate}@keyframes fur31{to{filter:brightness(1.35)}}#jefe31.roto31 .b31 i{width:0!important;transition:width .35s ease-out}#jefe31.roto31 b{color:#b08a7c}@media(max-width:600px){#ns31{font-size:11px}#jefe31{width:min(260px,68vw);font-size:10px}}`;
   s.textContent += '#ceniza31{position:fixed;inset:0;pointer-events:none;z-index:46;display:none;overflow:hidden}#ceniza31 i{position:absolute;border-radius:50%;opacity:0;animation:ceniza31 linear forwards;box-shadow:0 0 6px rgba(255,120,40,.35)}@keyframes ceniza31{0%{transform:translate(0,0) scale(.7);opacity:0}12%{opacity:.95}100%{transform:translate(var(--cx),var(--cy)) scale(.2);opacity:0}}#ns31.am31{color:#ffe1a8}#ns31.am31 .am31t{color:#f7c766;font-weight:700}#ns31.ca31{color:#e2a294;background:rgba(120,30,24,.55);border-radius:4px;padding:1px 8px;box-shadow:0 0 0 1px rgba(170,60,48,.45)}';
   s.textContent += '#alba31{width:min(300px,72vw);height:5px;margin:3px auto 2px;background:rgba(20,8,16,.6);border:1px solid rgba(247,199,102,.35);border-radius:3px;overflow:hidden;pointer-events:none}#alba31 i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#5a2a18,#f7c766,#ffe1a8);transition:width .35s linear;border-radius:3px}#ns31.am31+#alba31 i{background:linear-gradient(90deg,#f7c766,#fff2c8)}';
+  s.textContent += '#ns31 .sol31{color:#f7c766;text-shadow:0 0 5px rgba(247,199,102,.7)}#ns31 .ac31{display:inline-flex;align-items:center;gap:4px}';
   document.head.append(s);
   const cen = document.createElement('div');
   cen.id = 'ceniza31';

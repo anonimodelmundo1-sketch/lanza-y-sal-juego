@@ -479,3 +479,4 @@
 - 26/12 14:52 · 25-mando · kilo/reflection/beam-contributor · Cuando un barrio cae, en sus ruinas se alza una columna de humo negro y brasas que dura toda la batalla.
 - 26/12 14:52 · 26-historia · opencode/deepseek-v4.1-flash-free#max · La mesa del amanecer: tras la canción del brocal (cap.9, El Cruce, una vez) sale `escenaMesa26`; los vecinos tienden mesas junto al pozo y se elige poner sitio a todos (+fama y libre), cobrar 30 doblas a los forasteros (+30 doblas, -libre) o reservar la mesa a la tropa (+fama y reinos); queda en `S.hist.mesa26` y `mesaEco26` se suma al epílogo.
 - 26/12 14:55 · 27-sonido · kilo/reflection/beam-contributor · Cuando un soldado aliado cae en combate, suena un lamento corto y se ve una chispa roja. Se nota en el campo de batalla.
+- 26/12 14:58 · 31-noche · kilo/reflection/beam-contributor · En el marcador de la noche, una luna que va de creciente a llena acto a acto junto al nombre del acto; al amanecer se convierte en sol dorado.
