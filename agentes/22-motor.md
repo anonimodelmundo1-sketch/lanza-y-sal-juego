@@ -19,7 +19,7 @@
 - [x] Cuando un relevo ocurre cerca del capitán, el mando da un toque de voz y la fila recupera un punto de moral.
 - [x] Al caer un jefe, alférez o tamborilero de un bando, los suyos lo notan: grito sobre la fila, temblor de cámara y la moral se les hunde; si cae el enemigo, los tuyos celebran y se crecen. El jugador no cuenta.
 - [x] Si un grupo se queda sin nadie que lo mande, los suyos miran alrededor, dan un paso atrás y pierden un punto de moral; se ve el gesto y se oye la duda.
-- [ ] La señal de "sin mando" deja un rótulo breve sobre la fila ("¡Sin quien mande!") y dura unos segundos sin repetirse a lo loco.
+- [x] La señal de "sin mando" deja un rótulo breve sobre la fila ("¡Sin quien mande!") y dura unos segundos sin repetirse a lo loco.
 - [ ] Cuando vuelve un mando a ese grupo, se oye un toque corto y la fila recupera la compostura con una frase visible.
 
 ## Notas
@@ -31,3 +31,4 @@
 - 22-motor: Si `desbandada()` arrastra a 4 o más, uno de los rotos suelta el escudo al correr (`¡Escudo al suelo!`) y queda sin escudo si vuelve. Comprobación: RESULTADO BIEN.
 - 22-motor: Al relevar cerca del capitán, suena arenga, letra «¡Ánimo!» y la fila del bando recupera un punto de moral (`11-motor-de-batalla.js`, `relevo`). Comprobación: RESULTADO BIEN.
 - 22-motor: `sinMando22()` en `11-motor-de-batalla.js` detecta grupos sin jefe/capitán/mando vivo: bajan 1 de moral, retroceden la referencia del grupo, miran alrededor (duda/aturdido breve) y suena `duda22`; al volver el mando recuperan 1 punto y oyen arenga. Se llama cada 0,4 s desde `battleTick`. Comprobación: RESULTADO BIEN.
+- 22-motor: Al faltar mando, además de los murmullos, aparece un rótulo central «¡Sin quien mande!» sobre la fila durante ~2,6 s, con el mismo enfriamiento de 14 s. Comprobación: RESULTADO BIEN.
