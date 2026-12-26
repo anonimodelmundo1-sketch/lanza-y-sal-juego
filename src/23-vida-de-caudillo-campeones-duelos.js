@@ -545,3 +545,62 @@ function apagaFoso08(){
   tickFoso08(dt);
  };
 }
+
+/* ---------- torneo: coraje al caer dejando al rival más fuerte casi vencido ---------- */
+let enTorneo08=0;
+{
+ const v08ronda=ronda;
+ ronda=function(n,gan){
+  const n0=typeof OPS!=='undefined'?OPS.length:0;
+  const r=v08ronda(n,gan);
+  if(typeof OPS!=='undefined'&&OPS.length>n0){
+   const act=OPS[OPS.length-1];
+   if(typeof act==='function'){
+    OPS[OPS.length-1]=function(){
+     enTorneo08++;
+     try{return act.apply(this,arguments)}finally{enTorneo08--}
+    };
+   }
+  }
+  return r;
+ };
+}
+{
+ const v08sb=startBattle;
+ startBattle=function(o){
+  if(!enTorneo08||!o||typeof o.end!=='function')return v08sb(o);
+  const fin=o.end;
+  o=Object.assign({},o,{end:function(w,b,fl){
+   let coraje=false;
+   if(!w&&typeof S!=='undefined'&&S){
+    const L=(b&&b.u?b.u:[]).filter(u=>u&&u.side&&!u.pl&&!u.m);
+    let jefe=null,mejor=-1;
+    for(const u of L){
+     const p=((typeof T!=='undefined'&&T[u.k]&&T[u.k].p)||0)*1000+(u.max||0);
+     if(p>mejor){mejor=p;jefe=u}
+    }
+    const hp=jefe?Math.max(0,jefe.dead?0:(jefe.hp||0)):0;
+    coraje=!!(jefe&&jefe.max>0&&hp<jefe.max*.25);
+   }
+   if(coraje)S.coin=(S.coin||0)+20;
+   const r=fin(w,b,fl);
+   if(coraje){
+    try{
+     const t='¡Abucheos al juez!',f='La grada abuchea al juez; el señor te devuelve 20 doblas por el coraje.';
+     typeof cartel==='function'?cartel(t,f):cartel08(t,f);
+     try{snd('moneda',.3)}catch(e){}
+     const in8=document.querySelector('#pn .in');
+     if(in8){
+      const p8=document.createElement('p');
+      p8.className='coraje08';
+      p8.innerHTML='<b>Coraje:</b> la grada abuchea al juez y el señor te devuelve <b>20 doblas</b> por no dar la ronda por perdida.';
+      const a8=in8.querySelector('.acts');
+      if(a8)a8.before(p8);else in8.append(p8);
+     }
+    }catch(e){}
+   }
+   return r;
+  }});
+  return v08sb(o);
+ };
+}
