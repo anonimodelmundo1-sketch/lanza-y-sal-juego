@@ -17,12 +17,15 @@
 - [x] El relevo deja al que baja con una pausa y al que sube entra en formación con su arma; se nota que la fila se repone.
 - [x] Si la huida del grupo arrastra a muchos, alguno tira el escudo al correr y queda desarmado si vuelve.
 - [x] Cuando un relevo ocurre cerca del capitán, el mando da un toque de voz y la fila recupera un punto de moral.
+- [x] Al caer un jefe, alférez o tamborilero de un bando, los suyos lo notan: grito sobre la fila, temblor de cámara y la moral se les hunde; si cae el enemigo, los tuyos celebran y se crecen. El jugador no cuenta.
+- [ ] Si un grupo se queda sin nadie que lo mande, los suyos miran alrededor, dan un paso atrás y pierden un punto de moral; se ve el gesto y se oye la duda.
 
 ## Notas
-- 22-motor: `quiebre()` y `relevo()` ya se llaman cada 0,4 s en `battleTick`; el pavor de carga usa `seRompe()` + `desbandada()`, con huida visible, sonido y contagio a los vecinos. Comprobación: RESULTADO BIEN.
+- 22-motor: `herramientas/comprobar.sh`: RESULTADO BIEN - menú, batalla, campaña nueva, paneles y guardado; `la noche de los pozos` con los cinco actos pasa. `quiebre()` y `relevo()` ya se llaman cada 0,4 s en `battleTick`; el pavor de carga usa `seRompe()` + `desbandada()`, con huida visible, sonido y contagio a los vecinos. Comprobación: RESULTADO BIEN.
 - 22-motor: En `B.ns`, al caer un barrio sus defensores cercanos repliegan al pozo y rehacen frente (`_rb22` en `ai`); al vencer (`B.over`+`B.win`) suena cuerno y, si no hay calma, hay 0,5 s de cámara lenta. Comprobación: RESULTADO BIEN.
 - 22-motor: Golpe por la espalda (`fr>2.2`) suma moral `espalda`, muestra letrero «¡Por la espalda!» y aviso, y hace dudar un momento al grupo atacado (aturdidos/parados y sin blanco). Comprobación: RESULTADO BIEN.
 - 22-motor: Al vencer (batalla normal y La noche de los pozos) suena cuerno y hay 0,5 s de cámara lenta si `OPT.lentaV!==false` y no hay `prefers-reduced-motion`; ajuste «Cámara lenta al vencer» en Ajustes. Comprobación: RESULTADO BIEN.
 - 22-motor: Al huir del campo, los huidos dejan nube de polvo y arma caída en el suelo, y los enemigos dejan de perseguirlos. Comprobación: RESULTADO BIEN.
 - 22-motor: Si `desbandada()` arrastra a 4 o más, uno de los rotos suelta el escudo al correr (`¡Escudo al suelo!`) y queda sin escudo si vuelve. Comprobación: RESULTADO BIEN.
 - 22-motor: Al relevar cerca del capitán, suena arenga, letra «¡Ánimo!» y la fila del bando recupera un punto de moral (`11-motor-de-batalla.js`, `relevo`). Comprobación: RESULTADO BIEN.
+- 22-motor: Envuelvo `die`: al caer un jefe o mando (alférez, tamborilero, etc.) su bando pierde moral, tiembla la cámara y los cercanos gritan; si es enemigo, los tuyos celebran y +2 moral. Comprobación: RESULTADO BIEN.

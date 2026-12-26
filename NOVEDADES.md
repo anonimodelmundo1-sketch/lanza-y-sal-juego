@@ -286,3 +286,4 @@
 - 26/12 05:57 · 17-cortes · kilo/reflection/beam-contributor · En las pesquisas, cuando ya están las cuatro pistas apuntadas, el Diario avisa de que se puede acusar hoy.
 - 26/12 05:57 · 19-dinero · kilo/stealth/glyph-cluster · Al comprar mercancía en el mercado, avisar cuánto has pagado y cuántas doblas quedan en la bolsa.
 - 26/12 05:57 · 21-lineas · kilo/nvidia/nemotron-3.5-lightning:free · Cuando cae uno de los tuyos, su nombre queda sobre el cuerpo con «Caído» y se anuncia su baja
+- 26/12 05:57 · 22-motor · kilo/particle-ai/particle-1:free · Al caer un jefe, alférez o tamborilero de un bando, los suyos lo notan: grito sobre la fila, temblor de cámara y la moral se les hunde; si cae el enemigo, los tuyos celebran y se crecen. El jugador no cuenta.

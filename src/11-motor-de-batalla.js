@@ -373,3 +373,26 @@ addEventListener('load',()=>{
  const _pAj=typeof pAj=='function'?pAj:null;if(_pAj){pAj=function(){_pAj();const d=$('pn')?.querySelector('[data-a=aj][data-v=temblor]');if(panel?.t=='Ajustes'&&d&&!$('pn').querySelector('[data-v=lentaV]'))d.insertAdjacentHTML('afterend',bt('aj','Cámara lenta al vencer: '+(OPT.lentaV!==false?'sí':'no'),'lentaV'))}}
  const _aj=X?.aj;if(_aj)X.aj=function(k){if(k=='lentaV'){OPT.lentaV=OPT.lentaV===false;saveOpt();wake();pAj();return}_aj(k)};
 });
+/* 22-motor: al caer un jefe o el mando de un bando, la fila lo nota */
+{
+ const _die22=die;
+ die=function(e,from){
+  const t=e&&e.k&&T[e.k],jefe=!!(t&&!e.dead&&(t.jefe||t.con=='mando'));
+  const r=_die22(e,from);
+  if(jefe&&!e.pl&&B&&!B.sim&&!B.o?.quick&&!B.over&&B.tp!='instruccion'){
+   const s=e.side?1:0;
+   B.mor[s]=cl(B.mor[s]-(t.jefe?7:4),0,110);
+   if(s){B.mor[0]=Math.min(110,B.mor[0]+2);B.shake=Math.max(B.shake||0,6);snd('clamor',.45);snd('sube',.35)}
+   else{B.shake=Math.max(B.shake||0,7);snd('cae',.5)}
+   aviso(s?'¡Cae su jefe! Los suyos se descorazonan':'¡Ha caído nuestro jefe!');
+   let n=0;
+   for(const u of B.u){
+    if(n>=3||u.dead||u.rout||u.side!=s||u.pl)continue;
+    if(hyp(u.x-e.x,u.y-e.y)>320)continue;
+    letra(u,s?pick(['¡Cayó su jefe!','¡Sin jefe!']):pick(['¡Cayó el jefe!','¡Estamos perdidos!']),s?'#ffe2a0':'#ff9d86');
+    n++;
+   }
+  }
+  return r;
+ };
+}
