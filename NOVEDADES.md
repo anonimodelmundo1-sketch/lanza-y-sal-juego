@@ -385,3 +385,4 @@
 - 26/12 10:46 · 07-asedios · kilo/stealth/glyph-cluster · En batalla, el anillo rojo del trabuquete late más rápido según queda menos para el impacto y justo antes brilla casi blanco.
 - 26/12 10:46 · 08-caudillo · kilo/particle-ai/particle-1:free · Al caer el Cabeza, su barra se vacía, sale un letrero rojo y los suyos dejan caer polvo al arrodillarse.
 - 26/12 10:46 · 09-dotes · kilo/particle-ai/particle-1:free · En la forja, cuando la hoja ya lleva un temple, la lista lo marca en verde («En la hoja») y los demás salen cerrados con «Ya templada», sin dejar volver a templarla.
+- 26/12 10:47 · 10-nemesis · kilo/particle-ai/particle-1:free · Cuando una némesis cae en batalla, su frase de rencor queda escrita en rojo sobre el suelo hasta el final.
