@@ -29,4 +29,5 @@
 - [x] Al acabar La noche de los pozos, el resultado muestra la medalla de la noche (oro, plata o bronce) con barrios en pie, pozo, bajas y tiempo, y el récord guardado si lo hay (startBattle envuelve o.end en src/32-la-guerra-de-las-seis.js).
 - [x] Al empezar La noche de los pozos de nuevo, sale una frase con el récord que hay que batir (medalla, barrios en pie, pozo, bajas, tiempo).
 - [x] La primera vez que juegas La noche de los pozos, sale una frase de bienvenida antes de empezar (rep16 en src/32-la-guerra-de-las-seis.js).
-- [ ] Al acabar La noche de los pozos y batir el récord previo, el resultado anuncia '¡Récord de la noche batido!' (src/32-la-guerra-de-las-seis.js).
+- [x] Al acabar La noche de los pozos y batir el récord previo, el resultado anuncia «¡Récord de la noche batido!» con la medalla y las cuentas del anterior (linea 99 de src/32-la-guerra-de-las-seis.js); si no se bate, sigue mostrando el récord antiguo.
+- [x] Al acabar La noche de los pozos y batir el récord previo, el resultado anuncia '¡Récord de la noche batido!' (src/32-la-guerra-de-las-seis.js).

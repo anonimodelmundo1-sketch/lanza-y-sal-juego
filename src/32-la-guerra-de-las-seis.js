@@ -96,7 +96,7 @@ const ve16=endBattle;
             const box=document.querySelector('#pn .res');
             if(box){
               const d=document.createElement('div');
-              d.innerHTML=`<b>${m?'medalla de '+nom16(m):'sin medalla'}</b>: ${bar} barrios en pie, ${pz?'pozo limpio':'pozo perdido'}, ${cas} bajas, ${Math.round(t)} s.${g?' Récord: '+nom16(g.m)+'.':''}`;
+              d.innerHTML=`<b>${m?'medalla de '+nom16(m):'sin medalla'}</b>: ${bar} barrios en pie, ${pz?'pozo limpio':'pozo perdido'}, ${cas} bajas, ${Math.round(t)} s.${m&&g&&val16(m)>val16(g.m)?` ¡Récord de la noche batido! Antes era ${g.m?nom16(g.m):'nada'}: ${g.bar} barrios en pie, ${g.pz?'pozo limpio':'pozo perdido'}, ${g.cas} bajas, ${Math.round(g.t)} s.`:g?' Récord: '+nom16(g.m)+'.':''}`;
               box.append(d);
             }
           }
