@@ -387,3 +387,4 @@
 - 26/12 10:46 · 09-dotes · kilo/particle-ai/particle-1:free · En la forja, cuando la hoja ya lleva un temple, la lista lo marca en verde («En la hoja») y los demás salen cerrados con «Ya templada», sin dejar volver a templarla.
 - 26/12 10:47 · 10-nemesis · kilo/particle-ai/particle-1:free · Cuando una némesis cae en batalla, su frase de rencor queda escrita en rojo sobre el suelo hasta el final.
 - 26/12 10:47 · 11-siglo · kilo/particle-ai/particle-1:free · Viento en pantalla: bajo el marcador de la noche de los pozos, una línea con la dirección del viento y a quién favorece durante el acto `barrios`; se invierte a mitad de acto. Implementado en `src/26-el-siglo-xiii-de-verdad.js:154-179`, muestra dirección y bando favorecido, e invierte en `ns.t>=34`.
+- 26/12 10:47 · 12-objetivos · kilo/particle-ai/particle-1:free · Al cumplirse el objetivo de una batalla, estalla una corona de destellos dorados alrededor del marcador de arriba.

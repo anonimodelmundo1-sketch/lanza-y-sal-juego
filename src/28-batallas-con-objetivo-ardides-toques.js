@@ -238,8 +238,33 @@ function guia12(){
   if(typeof rotulo==='function')rotulo(c,txt,dx,dy-22,13,'#ffe2a0','rgba(34,14,24,.88)');
   c.restore();
 }
+/* corona de destellos dorados cuando se cumple el objetivo */
+function coronaObj12(){
+  try{
+    if(!document.getElementById('corObj12css')){
+      const s=document.createElement('style');s.id='corObj12css';
+      s.textContent='#corObj12{position:fixed;left:50%;top:12%;pointer-events:none;z-index:61;width:0;height:0}#corObj12 i{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:radial-gradient(circle,#fff6cc,#ffd76a 55%,rgba(255,190,60,0) 72%);box-shadow:0 0 8px #ffd76a;animation:corObj12 .95s ease-out forwards}@keyframes corObj12{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--cx12),var(--cy12)) scale(.1);opacity:0}}';
+      document.head.append(s);
+    }
+    const q=document.getElementById('objMini');
+    let x=innerWidth/2,y=Math.min(150,innerHeight*.16);
+    if(q){const r=q.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2;}
+    const b=document.createElement('div');b.id='corObj12';
+    b.style.left=x+'px';b.style.top=y+'px';
+    for(let i=0;i<18;i++){
+      const d=document.createElement('i'),a=i*Math.PI*2/18+R(-.2,.2),rad=R(60,120);
+      d.style.setProperty('--cx12',(Math.cos(a)*rad).toFixed(1)+'px');
+      d.style.setProperty('--cy12',(Math.sin(a)*rad*.75).toFixed(1)+'px');
+      d.style.animationDelay=(i%3)*.04+'s';
+      b.append(d);
+    }
+    document.body.append(b);
+    setTimeout(()=>b.remove(),1200);
+  }catch(e){}
+}
 addEventListener('load', () => {
   try{const vh3=hud3;if(typeof vh3==='function')hud3=function(dt){vh3(dt);try{guia12()}catch(e){}}}catch(e){}
+  try{const vc=objCerca;objCerca=function(o){const antes=o&&o._cumA;vc(o);if(o&&o._cumA&&!antes)coronaObj12()}}catch(e){}
   alActo((id, ns) => { if (id === 'barrios') vecinos12(ns); });
   const vb = battleTick;
   battleTick = function (dt) { vb(dt); try { tickVec12(dt); } catch (e) {} };
