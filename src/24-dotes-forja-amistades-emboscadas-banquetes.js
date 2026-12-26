@@ -109,3 +109,11 @@ addEventListener('load',()=>alActo((id,ns)=>{
   if(u===P&&B.gc09>B.t){B.gc09=0;letra(P,'¡Cargado!','#f7c766');}
   return r;
 }}
+/* ---------- agente 09: la dote aprendida se anuncia ---------- */
+{const v09=X.dote;X.dote=function(k){
+  if(dotP()<1)return;
+  const d=Object.values(DOT).flatMap(([n,L])=>L).find(q=>q[0]==k);
+  const r=v09(k);
+  if(dot(k)&&d)aviso(`Dote aprendida: ${d[1]}. ${d[2]}`);
+  return r;
+}}
