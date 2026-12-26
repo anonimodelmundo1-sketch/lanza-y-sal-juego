@@ -107,4 +107,5 @@ const ve16=endBattle;
     return v(o);
   };
 }
-if(document.readyState==='complete')inicio16();else addEventListener('load',inicio16);
+const rep16=()=>{const v=X.noche;if(typeof v!='function')return;X.noche=function(){const r=lec16();if(r&&r.m&&nom16(r.m))aviso(`Récord de La noche de los pozos: medalla de ${nom16(r.m)}, ${r.bar} barrios en pie, ${r.pz?'pozo limpio':'pozo perdido'}, ${r.cas} bajas, ${Math.round(r.t)} s. Tómalo de nuevo.`);else aviso('Es tu primera noche en El Cruce: aguanta hasta el amanecer.');return v();}};
+if(document.readyState==='complete'){inicio16();rep16();}else addEventListener('load',()=>{inicio16();rep16();});

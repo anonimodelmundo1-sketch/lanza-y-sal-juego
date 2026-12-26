@@ -18,6 +18,8 @@
 - Bajo el botón del menú se muestra el récord guardado: medalla, barrios en pie, pozo, bajas y tiempo (bot16, src/32-la-guerra-de-las-seis.js:81).
 - Primera misión: tres frases sobre cómo se gana al empezar la guerra y jugada recomendada (src/32-la-guerra-de-las-seis.js:19-20).
 - Resultado de la noche: muestra medalla (oro/plata/bronce) con barrios en pie, pozo, bajas y tiempo, y guarda el récord si mejora el anterior (src/32-la-guerra-de-las-seis.js, startBattle envuelve o.end).
+- Al empezar la noche con récord previo, aviso con la medalla que hay que batir: medalla, barrios en pie, pozo, bajas y tiempo (rep16 en src/32-la-guerra-de-las-seis.js).
+- La primera noche sin récord previo, aviso de bienvenida: 'Es tu primera noche en El Cruce: aguanta hasta el amanecer.' (rep16 en src/32-la-guerra-de-las-seis.js).
 
 ## Nuevos encargos (qué se verá en pantalla)
 - [x] Tras el turno de los rivales, el panel añade al final una línea con cuántas plazas controlas tú y cuántas lleva el rival más fuerte (w7Res16 en src/32-la-guerra-de-las-seis.js:50).
@@ -25,4 +27,6 @@
 - [x] En el menú, bajo el botón "La noche de los pozos", se muestra el récord guardado (medalla, barrios en pie, pozo, bajas, tiempo) si lo hay.
 - [x] Al empezar la guerra, si hay récord de la noche, aparece una frase al inicio recordando la medalla conseguida (inicio16, src/32-la-guerra-de-las-seis.js:83).
 - [x] Al acabar La noche de los pozos, el resultado muestra la medalla de la noche (oro, plata o bronce) con barrios en pie, pozo, bajas y tiempo, y el récord guardado si lo hay (startBattle envuelve o.end en src/32-la-guerra-de-las-seis.js).
-- [ ] Al empezar La noche de los pozos de nuevo, sale una frase con el récord que hay que batir (medalla, barrios en pie, pozo, bajas, tiempo).
+- [x] Al empezar La noche de los pozos de nuevo, sale una frase con el récord que hay que batir (medalla, barrios en pie, pozo, bajas, tiempo).
+- [x] La primera vez que juegas La noche de los pozos, sale una frase de bienvenida antes de empezar (rep16 en src/32-la-guerra-de-las-seis.js).
+- [ ] Al acabar La noche de los pozos y batir el récord previo, el resultado anuncia '¡Récord de la noche batido!' (src/32-la-guerra-de-las-seis.js).
