@@ -16,9 +16,12 @@
 - [x] Al vender mercancía en el mercado, aviso con lo sacado y los días de soldada que cubre.
 - [x] Cuando no alcance la plata para la soldada, avisar cuánto falta y señalar una ciudad donde vender.
 
+- [x] Al entrar en una ciudad, avisar cuántas doblas llevas en la bolsa.
+- [ ] Al vender mercancía en el mercado, mostrar el saldo final de plata.
 ## Notas
 - Avisos de caja vacía (mercado, armero, despojos y corregidor) ahora señalan la ciudad no hostil más cercana donde vender, vía c9Hacia en 37.
 - Resumen al vender botín (alforjas y despojos): doblas sacadas y días de soldada que cubren, vía aviso en 38.
 - El portazgo al entrar en una ciudad con mercancía se anuncia con aviso para que se note el cobro (38).
 - Cuando el corregidor no puede pagar toda la venta, lo avisa y señala otra ciudad donde vender (38).
 - Al no alcanzar la plata para la soldada en daily(), aviso con doblas que faltan y ciudad donde vender vía c9Hacia (37). Comprobado BIEN.
+- Al entrar en una ciudad, aviso con las doblas de la bolsa (enterTown envuelto en 37). Comprobado BIEN.
