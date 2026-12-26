@@ -102,7 +102,7 @@ addEventListener('load',()=>alActo((id,ns)=>{
 }));
 {const v=battleTick;battleTick=function(dt){
   v(dt);
-  if(P&&!P.dead&&B.gc09>B.t)P.cd=Math.max(0,P.cd-dt*1.5);
+  if(B&&P&&!P.dead&&B.gc09>B.t)P.cd=Math.max(0,P.cd-dt*1.5);
 }}
 {const v=golpear;golpear=function(u,d,reach,arc,mx,q){
   const r=v(u,d,reach,arc,mx,q);

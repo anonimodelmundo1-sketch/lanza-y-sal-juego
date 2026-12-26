@@ -248,12 +248,12 @@ function cover(dt=.016){const t3=usar3D();document.body.classList.toggle('t3',t3
 
 /* ---------- bucle ---------- */
 function fit(){dpr=Math.min(devicePixelRatio||1,touch?1.75:2);W=$('g').clientWidth;HV=$('g').clientHeight;cv.width=W*dpr;cv.height=HV*dpr;tam3D()}const ro=new ResizeObserver(()=>{fit()});ro.observe($('g'));
-let last=0,listo=false,lento=0;function loop(t){const real=(t-last)/1000||0,dt=Math.min(.05,real);last=t;tm+=dt;if(listo){
+let last=0,listo=false,lento=0;function loop(t){requestAnimationFrame(loop);/* lo primero: así un error suelto no congela el juego */const real=(t-last)/1000||0,dt=Math.min(.05,real);last=t;tm+=dt;if(listo){
   if(mode=='titulo')cover(dt);else if(mode=='mapa'&&S){if(!panel)mapTick(dt);if(mode=='mapa'&&S){drawMap(dt);hud(dt);$('vin').style.opacity=.3;$('vin').classList.remove('rojo')}}
   else if(mode=='paseo')paseo3D(dt);
   else if(mode=='batalla'){if(!panel){const n=P.dead?(B.v3?(B.t-(B.tm??=B.t)>5?2:1):3):1;if(!B.dep&&!TC.pau)for(let i=0;i<(TC.on?1:n)&&B;i++)battleTick(dt*(TC.on?TC.v:1))}if(B)drawBattle(dt);if(B?.v3);else if(B&&!panel&&real>.034)lento++;if(lento>120&&dpr>1){lento=0;dpr=Math.max(1,dpr-.5);cv.width=W*dpr;cv.height=HV*dpr}}
   if(B?.sim)pasaSim(real);if(usar3D()||B?.v3)ritmo3(real);
-  music(dt,mode=='batalla'?'batalla':'mapa',B?cl(1-Math.min(B.n[0],B.n[1])/20,0,1):0)}requestAnimationFrame(loop)}
+  music(dt,mode=='batalla'?'batalla':'mapa',B?cl(1-Math.min(B.n[0],B.n[1])/20,0,1):0)}}
 async function boot(d){if(touch)document.body.classList.add('touch');fit();const av=p=>{$('carga').firstElementChild.style.width=Math.round(p*100)+'%'};try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))])}catch{}await buildMap(p=>av(p*.35));if(OPT.v3d!==false&&await arranca3D(p=>av(.35+p*.45))){try{await calienta3(p=>av(.8+p*.2))}catch(e){console.warn(e);V3.ok=false}}$('cargaw').hidden=true;$('menu').hidden=false;listo=true;inicio();if(d&&d.S){S=migra(d.S);if(S){ranura=d.r||1;goMap()}}}
 requestAnimationFrame(loop);window.claude?.hot?.snapshot?.(()=>({S:S&&(mode=='mapa'||mode=='paseo')?S:null,r:ranura}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot({});
