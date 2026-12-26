@@ -14,7 +14,9 @@
 - [x] Al salir del campo, los huidos dejan una nube de polvo y su arma caída; el enemigo deja de perseguirlos.
 
 - [x] Al escapar un grupo, sus fugados vuelven a la línea si el mando sigue en pie y el bando no está diezmado; se ve un grito, la vuelta y el sello de vuelta.
-- [ ] El relevo deja al que baja con una pausa y al que sube entra en formación con su arma; se nota que la fila se repone.
+- [x] El relevo deja al que baja con una pausa y al que sube entra en formación con su arma; se nota que la fila se repone.
+- [ ] Si la huida del grupo arrastra a muchos, alguno tira el escudo al correr y queda desarmado si vuelve.
+- [ ] Cuando un relevo ocurre cerca del capitán, el mando da un toque de voz y la fila recupera un punto de moral.
 
 ## Notas
 - 22-motor: `quiebre()` y `relevo()` ya se llaman cada 0,4 s en `battleTick`; el pavor de carga usa `seRompe()` + `desbandada()`, con huida visible, sonido y contagio a los vecinos. Comprobación: RESULTADO BIEN.
@@ -22,4 +24,4 @@
 - 22-motor: Golpe por la espalda (`fr>2.2`) suma moral `espalda`, muestra letrero «¡Por la espalda!» y aviso, y hace dudar un momento al grupo atacado (aturdidos/parados y sin blanco). Comprobación: RESULTADO BIEN.
 - 22-motor: Al vencer (batalla normal y La noche de los pozos) suena cuerno y hay 0,5 s de cámara lenta si `OPT.lentaV!==false` y no hay `prefers-reduced-motion`; ajuste «Cámara lenta al vencer» en Ajustes. Comprobación: RESULTADO BIEN.
 - 22-motor: Al huir del campo, los huidos dejan nube de polvo y arma caída en el suelo, y los enemigos dejan de perseguirlos. Comprobación: RESULTADO BIEN.
-- 22-motor: Los fugados vuelven a la línea tras unos segundos si el mando vive y el bando no está diezmado (`_rv22` en `seRompe`/`ai`); grito, letrero y +2 de moral. Comprobación: RESULTADO BIEN.
+- 22-motor: `relevo()` da pausa visible al que baja (`_baja22`, recula y no ataca) y entrada en formación al que sube (`_sube22`, acelera/encara al puesto, arma lista); al reagruparse un fugado vuelve con paso, voz y temblor leve. Comprobación: RESULTADO BIEN.
