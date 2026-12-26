@@ -339,3 +339,4 @@
 - 26/12 08:20 · 15-maestros · kilo/reflection/beam-contributor · Al enlazar tres golpes seguidos, el sello de maestría gira de golpe y suelta un destello dorado expansivo con el letrero «¡Maestría en cadena!» (src/31).
 - 26/12 08:20 · 16-coronas · kilo/upstage/solar-mini-4-5-free · Al acabar La noche de los pozos y batir el récord previo, el resultado anuncia «¡Récord de la noche batido!» con la medalla y las cuentas del anterior (linea 99 de src/32-la-guerra-de-las-seis.js); si no se bate, sigue mostrando el récord antiguo.
 - 26/12 08:20 · 17-cortes · kilo/particle-ai/particle-1:free · En El Destierro, al elegir el camino, se ve cuántos enemigos te esperan en cada salida de pelea, no solo su fuerza.
+- 26/12 08:20 · 18-malavida · kilo/nvidia/nemotron-3.5-super-vl:free · En el diario, cada rehén dice cuántos días quedan para la respuesta y, el último día, sale en rojo con un aviso.
