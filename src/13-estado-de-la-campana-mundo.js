@@ -320,3 +320,21 @@ addEventListener('load',()=>{
     return v();
   };
 });
+
+/* ---------- El juicio del agua: el pregón de El Cruce (tras el epílogo) ---------- */
+const pregonEco26=()=>({verdad:'El pregón de El Cruce cantó la verdad completa, con el barro y las doblas a la vista.',gloria:'El pregón de El Cruce canta una gesta sin sombras; los niños ya no preguntan por el barro.',pueblo:'El pregón de El Cruce nombra a Yago, a los vecinos y al vigía; la plaza corea sus nombres.'}[S?.hist?.pregon26]||'');
+function escenaPregon26(){
+  const h=S.hist,pr={n:'Un pregonero',r:()=>({s:70,h:0,piel:0,barba:'#6a4a2a',F:FF('libre')})};
+  const leido=[yagoEco26(),ecoNoche(),faroEco26()].filter(Boolean);
+  const cantar=(k,txt,fn)=>{h.pregon26=k;if(fn)fn();save();log('Pregón de El Cruce: '+txt);habla(pr,['Así se cantará en la plaza, y que quien tenga oídos lo repita.','Vecinos de El Cruce: mañana el mercado abrirá con el pregón nuevo.'],[['Seguir camino',closeP]])};
+  habla(pr,['¡Vecinos de El Cruce! ¡Gentes del mercado! Callen los cántaros, que hoy la plaza tiene memoria.',
+    ...(leido.length?leido:['Este año hubo noche, agua y decisiones. Unos las sufrieron y otros las cuentan.']),
+    'Me pagan por leer lo que pasó. Pero el papel admite tres voces y el concejo me deja escoger solo una. ¿Cuál quiere el pueblo?'],[
+      ['La verdad, con barro y todo',()=>cantar('verdad','La verdad, con barro y todo',()=>{S.fama+=3;S.rel.libre=Math.min(100,(S.rel.libre||0)+4)})],
+      ['Una gesta sin sombras',()=>cantar('gloria','Una gesta sin sombras',()=>{S.fama+=10})],
+      ['Que coreen quienes lo hicieron',()=>cantar('pueblo','Que coreen quienes lo hicieron',()=>{for(const f of [...NAC,'libre'])S.rel[f]=Math.min(100,(S.rel[f]||0)+3);S.fama+=4;S.rel.libre=Math.min(100,(S.rel.libre||0)+4)})]
+  ]);
+}
+addEventListener('load',()=>{
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&!h.pregon26){escenaPregon26();return true}return false};
+});
