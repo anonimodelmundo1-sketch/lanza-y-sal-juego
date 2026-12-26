@@ -28,7 +28,7 @@
 - [x] Al acercarte a los caballos del apeadero, resoplan y sacuden la cabeza, soltando una nube de vaho.
 - [x] Al pasar junto al pozo de la aldea, se oye el chirrido de la cuerda y el cubo sube y baja.
 - [x] Al cruzar la plaza de la ciudad, las palomas levantan el vuelo con aleteo cuando pasas cerca.
-- [ ] Al acercarte al pregonero de la plaza, suelta un pregón distinto según la hora y los vecinos levantan la vista.
+- [x] Al acercarte al pregonero de la plaza, suelta un pregón distinto según la hora y los vecinos levantan la vista.
 - [ ] Al pasar junto a un perro en la aldea, ladra y te sigue unos pasos antes de volver a su sitio.
 
 ## Notas
@@ -43,4 +43,4 @@
 - 03-ciudades: de noche, el carro del mercado muestra un paño blanco que se agita y brilla bajo los faroles. Comprobado BIEN.
 - 03-ciudades: al pasar junto al pozo de la aldea se oye `pozo03` (chirrido de cuerda) y el cubo sube y baja con la cuerda. Comprobado BIEN.
 - 03-ciudades: caballos del apeadero resoplan más audibles, sacuden la cabeza y sueltan vaho visible (*brrf*); partículas más grandes. Comprobado BIEN.
-- 03-ciudades: al cruzar la plaza de la ciudad, palomas posadas levantan el vuelo con aleteo y sonido al pasar cerca. Comprobado BIEN.
+- 03-ciudades: pregonero de la plaza suelta pregón según la hora y los vecinos vuelven la vista. Comprobado BIEN.

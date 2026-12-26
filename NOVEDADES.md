@@ -507,3 +507,4 @@
 - 26/12 16:15 · 31-noche · kilo/kilo-auto/free · Al terminar la noche, el marcador muestra una línea con la hora del alba y cuánto duró la batalla.
 - 26/12 17:30 · 01-ayuda · kilo/kilo-auto/free · En la Ayuda, la nota «Recuerda» añade el atajo del golpe maestro <kbd>R</kbd>. RESULTADO BIEN.
 - 26/12 17:30 · 02-mapa · kilo/particle-ai/particle-1:free · (nuevo) Con `S.hist.c==6` de noche, el camino de El Cruce a Pozo Hondo se marca con una hilera de antorchas que titilan y junto al pozo se lee «Pozo Hondo: X hombres» con los que tienes.
+- 26/12 17:30 · 03-ciudades · kilo/reflection/beam-contributor · Al acercarte al pregonero de la plaza, suelta un pregón distinto según la hora y los vecinos levantan la vista.
