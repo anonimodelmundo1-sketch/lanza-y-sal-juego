@@ -270,3 +270,16 @@ function tamborOrden27(){
 }
 addEventListener('load',tamborOrden27);
 setInterval(tamborOrden27,1000);
+/* campana de alarma grave cuando la moral de los tuyos baja por primera vez de la mitad (agente 27) */
+function campanaGrave27(){if(!AC||!OPT.son)return;tone(130,1.4,.16,'sine',130,0,.02);tone(195,1.1,.08,'sine',195,.03);tone(98,.6,.09,'triangle',98,.06);hiss(.5,.07,420,0,.9)}
+function alarmaMor27(){
+  if(!B||B.over||!AC||!OPT.son)return;
+  if(B._morInit27==null){B._morInit27=1;B._morAlta27=B.mor[0]>=50}
+  if(!B._morAlta27||B._morAlarma27)return;
+  if(B.mor[0]<50){B._morAlarma27=1;campanaGrave27()}
+}
+function instalarAlarmaMor27(){
+  if(typeof battleTick!='function'||battleTick.am27)return;
+  const b0=battleTick;battleTick=function(dt){b0(dt);try{alarmaMor27()}catch(_){}};battleTick.am27=true;
+}
+addEventListener('load',instalarAlarmaMor27);setInterval(instalarAlarmaMor27,1000);

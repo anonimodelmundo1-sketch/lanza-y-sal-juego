@@ -290,3 +290,4 @@
 - 26/12 05:57 · 23-batalla-viva · kilo/particle-ai/particle-1:free · La noche de los pozos: tras la primera caída de la noche, un par de cuervos negros sobrevuelan el campo graznando hasta el amanecer.
 - 26/12 05:57 · 24-heridas · kilo/nvidia/nemotron-3.5-lightning:free · Costado herido: un golpe en el costado suena quejido, sacude la pantalla y avisa «Costado abierto: sangras».
 - 26/12 05:57 · 25-mando · kilo/reflection/beam-contributor · Los botones de barrio muestran cuántos enemigos hay cerca (número rojo) y tiemblan cuando superan a los defensores.
+- 26/12 05:57 · 27-sonido · kilo/reflection/beam-contributor · Cuando la moral de los tuyos baja por primera vez de la mitad en una batalla, suena una campana de alarma grave. Se nota en el marcador de moral.
