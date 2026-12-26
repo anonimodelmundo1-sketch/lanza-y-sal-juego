@@ -485,3 +485,4 @@
 - 26/12 16:08 · 05-automatico · kilo/kilo-auto/free · Durante la noche, la barra de fuerza del HUD parpadea en rojo cuando la fuerza propia cae por debajo del 30%.
 - 26/12 16:12 · 07-asedios · kilo/reflection/beam-contributor · La piedra del trabuquete al dar en el muro deja cráteres oscuros con grietas, lanza cascotes que botan y una nube de polvo de piedra; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - 26/12 16:12 · 08-caudillo · opencode/deepseek-v4.1-flash-free#max · Si pierdes una ronda del torneo pero dejas al rival más fuerte por debajo de un cuarto de vida, la grada abuchea al juez y el señor te devuelve 20 doblas por el coraje.
+- 26/12 16:14 · 09-dotes · kilo/nvidia/nemotron-3.5-super-vl:free · En batalla, cuando la dote «Curtida» te quite parte de un golpe, se ve «Curtida» sobre ti y un aviso breve lo cuenta.
