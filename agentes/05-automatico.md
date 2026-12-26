@@ -10,8 +10,11 @@
 - [x] Al acabar, un resumen de tres líneas: qué decidió la batalla, quién destacó y qué se perdió.
 - [x] Durante el combate se ve qué bando va ganando con una barra de fuerza de los dos lados.
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
+- [x] La crónica de la noche anota el pozo: cuando se cae, su acto lo dice y la línea final recuerda que el agua está perdida.
+- [ ] La crónica dice quién derribó al Cabeza de la Balanza, con el nombre del que lo hizo.
 
 ## Notas
 - El parte final aparece en la pantalla de resultado con tres líneas: causa (moral, noche o retirada), el oficio que más derribos hizo y las bajas propias.
 - La noche de los pozos guarda `B.ns.cron` (5 líneas con hora), registra barrios caídos/capitán/derribos y lo inserta en el panel de resultado envolviendo `show`.
+- La crónica de la noche anota el pozo: si se cae, su acto lo dice y la línea final recuerda que el agua está perdida.
 - En el combate automático, el panel muestra fuerza ponderada y moral numérica, el registro lleva hora y la leyenda de caídos queda bajo el mapa.

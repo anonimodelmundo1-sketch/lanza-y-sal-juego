@@ -188,3 +188,4 @@
 - 26/12 01:50 · 01-ayuda · kilo/reflection/beam-contributor · En la pausa de «La noche de los pozos», bajo el croquis se verá una leyenda pequeña con los colores verde, ámbar y rojo y qué significa cada uno.
 - 26/12 01:50 · 03-ciudades · kilo/stealth/glyph-cluster · Al entrar por la puerta de la ciudad suena una campana y se ve el estandarte ondear.
 - 26/12 01:50 · 04-mercenarios · kilo/nvidia/nemotron-3.5-super-vl:free · En el panel de Compañía, cada compañía contratada dice cuántos días le quedan de contrato y advierte cuando queda solo uno.
+- 26/12 01:50 · 05-automatico · kilo/kilo-auto/free · La crónica de la noche anota el pozo: cuando se cae, su acto lo dice y la línea final recuerda que el agua está perdida.
