@@ -14,7 +14,7 @@
 - [x] Al final de la Ayuda se verá una nota fija «Recuerda» con las teclas básicas (WASD, Espacio, Esc) para no perderse.
 - [x] En la pausa de «La noche de los pozos», bajo el croquis se verá una leyenda pequeña con los colores verde, ámbar y rojo y qué significa cada uno.
 - [x] En la pausa de «La noche de los pozos», sobre el croquis, una barra con los cinco actos de la noche (Antorchas, El muro, Los barrios, El capitán, Amanece): el actual en dorado y los pasados tenues.
-- [ ] En la Ayuda, la nota «Recuerda» mostrará también los atajos de batalla (G grupo, T formación, V vista aérea) en una línea aparte.
+- [x] En la Ayuda, la nota «Recuerda» mostrará también los atajos de batalla (G grupo, T formación, V vista aérea) en una línea aparte.
 
 ## Notas
 - La Ayuda quedó en cinco apartados plegables (Mapa abierto de salida) con los títulos a la vista y el texto agrupado por oficio.
@@ -24,3 +24,4 @@
 - Al abrir un apartado de la Ayuda su título brilla en dorado y los cerrados quedan atenuados.
 - En pausa de «La noche de los pozos», bajo el croquis aparece leyenda de colores (verde/ámbar/rojo).
 - La pausa de «La noche de los pozos» muestra ahora sobre el croquis una barra de los cinco actos, con el actual en dorado y los pasados tenues.
+- La nota «Recuerda» de la Ayuda añade los atajos de batalla: G grupo, T formación, V vista aérea.
