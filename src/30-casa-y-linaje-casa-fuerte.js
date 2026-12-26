@@ -196,6 +196,11 @@ let ed14=null,edT14=0;
     if(!ns.pozo.perdido||ed14.v14)return;
     ed14.v14=1;
     aviso('Edelmira se va con los vecinos');
+    const faltan31=Math.max(0,3-vivas31.length);
+    aviso('Faltan '+(faltan31?faltan31+(faltan31==1?' oleada':' oleadas')+' antes del alba':'Nadie antes del alba'));
+    cartel('Edelmira se va con los vecinos',`Quedan en pie ${vivas31.length==3?'los tres barrios':vivas31.length==2?'dos barrios':vivas31.length?'un barrio':'ningún barrio'}. ${faltan31?faltan31+(faltan31==1?' oleada':' oleadas')+' hasta el amanecer.':'Ya no hay oleadas antes del alba.'}`);
+    aviso('Faltan '+(faltan31?faltan31+(faltan31==1?' oleada':' oleadas')+' antes del alba':'Nadie antes del alba'));
+    cartel('Edelmira se va con los vecinos',`Quedan en pie ${vivas31.length==3?'los tres barrios':vivas31.length==2?'dos barrios':vivas31.length?'un barrio':'ningún barrio'}. ${faltan31?faltan31+(faltan31==1?' oleada':' oleadas')+' hasta el amanecer.':'Ya no hay oleadas antes del alba.'}`);
     die(ed14,{x:ed14.x,y:ed14.y});
     ed14=null;
   }
