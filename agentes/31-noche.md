@@ -27,7 +27,7 @@
 - [x] El último cuerno: cuando cae el pozo suena un aviso y el marcador cuenta en pequeño cuántas oleadas quedan antes del alba.
 
 - [x] Barra del alba: bajo el marcador, una franja que se va llenando acto a acto hasta el amanecer; visible en el menú de la noche y durante la batalla.
-- [ ] Humo de las brechas: cuando los enemigos cruzan una brecha, sale una columna de humo oscuro en 2D y partículas en 3D.
+- [x] Humo de las brechas: cuando los enemigos cruzan una brecha, sale una columna de humo oscuro en 2D y partículas en 3D.
 
 1. [x] Botón «La noche de los pozos» en el menú, con `data-a="noche"`, delante de `#menu [data-a=rapida]`, y la acción `X.noche`. Copia cómo lanza su batalla `X.qgo` y añade `noche:1`, `sinD:1`, `tipo:'defensa'`, `brecha:'trabuquete'` y `hora:22.5`. Tarea completada: menú y configuración de batalla nocturna.
 2. [x] En la campaña, la batalla de `nochePozos()` también es esta: detéctala envolviendo `startBattle`.
@@ -58,3 +58,4 @@ Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, p
 - Gritos del Cabeza de la Balanza: al entrar en `capitan` suelta un pregón en pantalla con su nombre y blandiendo un estandarte rojo en 3D y en 2D; verificado con la prueba completa.
 - El último cuerno: al caer el pozo suena el cuerno con un aviso y el marcador muestra en pequeño las oleadas que quedan antes del alba; verificado con la prueba completa.
 - Barra del alba bajo el marcador: se llena acto a acto hasta el amanecer; verificado con la prueba completa.
+- Humo de las brechas: al cruzar un enemigo una brecha se alza una columna oscura que se disipa en 2D y suben partículas de humo en 3D; verificado con la prueba completa.

@@ -289,6 +289,61 @@ function rebate31(dt) {
   }
 }
 
+/* humo de las brechas: al cruzar un enemigo sale una columna oscura en 2D y humo en 3D */
+function humo31(dt) {
+  const b = B, ns = b?.ns, w = b?.wall;
+  if (!ns || !w || b.over) return;
+  const gaps = (w.gaps || []).slice(0, 3);
+  if (!ns.humo) {
+    ns.humo = gaps.map(() => 0);
+    ns.humo31d = gaps.map(g => {
+      const it = [w.x + 4, (g[0] + g[1]) / 2, 'humo31off', 0, 1.15];
+      b.dec.push(it);
+      return it;
+    });
+  }
+  for (const u of b.u || []) {
+    if (!u.side || u.dead || u.rout || u.m || u.cr31) continue;
+    if (u.x > w.x + 40 || u.x < w.x - 260) continue;
+    for (let i = 0; i < gaps.length; i++) {
+      const g = gaps[i];
+      if (u.y < g[0] - 30 || u.y > g[1] + 30) continue;
+      u.cr31 = 1;
+      if (i < ns.humo.length) {
+        ns.humo[i] = 6.5;
+        if (b.v3 && !b.sim) {
+          for (let j = 0; j < 4; j++) {
+            parti({
+              x: pX(w.x) + R(-.8, .8), y: pY(w.x, (g[0] + g[1]) / 2) + R(.2, .9), z: pZ((g[0] + g[1]) / 2) + R(-.8, .8),
+              vx: R(-.35, .35), vy: R(.9, 1.8), vz: R(-.35, .35),
+              t: 0, T: R(.7, 1.3), r: R(.5, .9), g: .07, fu: 1, c: [.15, .13, .13], al: -.42, ro: 0
+            });
+          }
+        }
+      }
+      break;
+    }
+  }
+  for (let i = 0; i < ns.humo.length; i++) {
+    const t = ns.humo[i], it = ns.humo31d && ns.humo31d[i];
+    if (t > 0) {
+      ns.humo[i] = Math.max(0, t - dt);
+      const st = t > 4.8 ? 0 : t > 3.2 ? 1 : t > 1.6 ? 2 : 3;
+      if (it) it[2] = 'humo31' + st;
+      if (b.v3 && !b.sim && rnd() < dt * 22) {
+        const g = gaps[i];
+        parti({
+          x: pX(w.x) + R(-1.2, 1.2), y: pY(w.x, (g[0] + g[1]) / 2) + R(.3, 1.1), z: pZ((g[0] + g[1]) / 2) + R(-1.2, 1.2),
+          vx: R(-.4, .4), vy: R(1.1, 2.2), vz: R(-.4, .4),
+          t: 0, T: R(.8, 1.6), r: R(.55, 1.05), g: .08, fu: 1, c: [.15, .13, .13], al: -.42, ro: 0
+        });
+      }
+    } else if (it && it[2] != 'humo31off') {
+      it[2] = 'humo31off';
+    }
+  }
+}
+
 /* la hoguera se enciende más en el mapa 2D cuando la atacan y desaparece si el barrio cae */
 {
   const v = fuego;
@@ -615,6 +670,7 @@ function pasaActo() {
     ns.dt += dt;
     if (ns.dt >= .6) { ns.dt = 0; dano31(); }
     rebate31(dt);
+    humo31(dt);
     agua31(dt);
     if (ns.id == 'capitan' && ns.cap && !ns.capDown && (ns.cap.dead || ns.cap.hp <= 0 || ns.cap.rout || !B.u.includes(ns.cap))) {
       ns.capDown = 1;
@@ -723,6 +779,35 @@ function pasaActo() {
         const fx = -30 + i * 15, fh = 22 + (i % 3) * 9;
         c.fillStyle = i % 2 ? 'rgba(255,150,50,.8)' : 'rgba(255,205,100,.9)';
         c.beginPath(); c.moveTo(fx - 8, -24); c.quadraticCurveTo(fx - 5, -24 - fh * .6, fx + 2, -26 - fh); c.quadraticCurveTo(fx + 6, -24 - fh * .5, fx + 8, -24); c.closePath(); c.fill();
+      }
+    }
+    const s = mkc(hw * 2, h), x = s.getContext('2d');
+    x.drawImage(c0, 0, 0, s.width, s.height);
+    x.globalCompositeOperation = 'source-in'; x.fillStyle = '#1c0f16'; x.fillRect(0, 0, s.width, s.height);
+    return PR[id] = { c: c0, s, hw, up, h, lz: [] };
+  };
+}
+
+/* columna de humo oscuro de las brechas en el mapa 2D, en cuatro fotogramas */
+{
+  const v = prop;
+  const HM31 = { humo310: 0, humo311: 1, humo312: 2, humo313: 3, humo31off: 4 };
+  prop = function (k, n, own) {
+    const fr = HM31[k];
+    if (fr === undefined) return v(k, n, own);
+    const id = 'p' + k;
+    if (PR[id]) return PR[id];
+    const hw = 32, up = 132, h = up + 12, q = 2;
+    const c0 = mkc(hw * 2 * q, h * q), c = c0.getContext('2d');
+    c.scale(q, q); c.translate(hw, up);
+    if (fr < 4) {
+      const a = [.52, .44, .34, .22][fr];
+      for (let i = 0; i < 8; i++) {
+        const yy = -6 - i * 16;
+        const xx = Math.sin(i * 1.7 + fr * 1.3) * (3 + i * 1.7);
+        const rr = 9 + i * 2.2;
+        c.fillStyle = 'rgba(24,19,22,' + (a * (1 - i * .085)).toFixed(3) + ')';
+        c.beginPath(); c.arc(xx, yy, rr, 0, TAU); c.fill();
       }
     }
     const s = mkc(hw * 2, h), x = s.getContext('2d');
