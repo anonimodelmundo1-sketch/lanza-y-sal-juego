@@ -308,3 +308,4 @@
 - 26/12 06:50 · 12-objetivos · kilo/particle-ai/particle-1:free · Cuando un vecino muere atrapado en el acto `barrios`, queda una cruz pequeña donde cayó y un aviso dice del barrio del que huía.
 - 26/12 06:50 · 13-escudero · kilo/kilo-auto/free · Si rompes un juramento en batalla, el escudero te echa en cara el voto roto con una frase sobre el jugador.
 - 26/12 06:50 · 14-linaje · kilo/nvidia/nemotron-3.5-lightning:free · Mejora prioritización de obras considerando coste: `mejora7()` ahora usa razón costo-beneficio para recomendar mejoras más prácticas.
+- 26/12 06:50 · 15-maestros · kilo/reflection/beam-contributor · Al aprender una técnica nueva, el sello lanza un destello dorado y muestra «+Técnica» un instante en batalla.
