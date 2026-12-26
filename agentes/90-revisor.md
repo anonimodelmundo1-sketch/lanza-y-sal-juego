@@ -47,23 +47,23 @@ Trabajas cuando los demás han terminado. No añades nada al juego: arreglas lo 
 - src/43-la-noche-de-los-pozos.js
 
 ## Encargos, por orden
-- [ ] Haz más rápida la batalla: una de las funciones que más tardan, sin que cambie nada de lo que se ve
+- [x] Haz más rápida la batalla: una de las funciones que más tardan, sin que cambie nada de lo que se ve
 
 ## Informe del repaso automático
 No hay fallos.
 
-Tiempo por imagen en batalla: 0.3 ms de cálculo y 0.8 ms de dibujo.
+Tiempo por imagen en batalla: 0.4 ms de cálculo y 1.3 ms de dibujo.
 Lo que más tarda:
-- 9.1 % poseH en src/09-posturas-y-movimiento-cada-figura.js, línea 42
-- 8.0 % poseH en src/09-posturas-y-movimiento-cada-figura.js, línea 212
-- 3.6 % battleTick en src/11-motor-de-batalla.js, línea 285
-- 3.3 % posa3 en src/12-la-batalla-en-pantalla-une.js, línea 85
-- 2.7 % posa3 en src/09-posturas-y-movimiento-cada-figura.js, línea 251
-- 2.6 % hu en src/09-posturas-y-movimiento-cada-figura.js, línea 12
-- 2.0 % cieloTick29 en src/10-terreno-vegetacion-rocas-y-construcciones.js, línea 149
-- 1.6 % battleTick en src/02-utilidades-sonido-y-datos-del.js, línea 256
-- 1.5 % pon en src/08-motor-de-dibujo-materiales-figuras.js, línea 87
-- 1.5 % hud3 en src/12-la-batalla-en-pantalla-une.js, línea 126
+- 9.2 % poseH en src/09-posturas-y-movimiento-cada-figura.js, línea 42
+- 7.2 % poseH en src/09-posturas-y-movimiento-cada-figura.js, línea 212
+- 4.4 % battleTick en src/11-motor-de-batalla.js, línea 285
+- 3.7 % posa3 en src/12-la-batalla-en-pantalla-une.js, línea 85
+- 2.6 % posa3 en src/09-posturas-y-movimiento-cada-figura.js, línea 251
+- 2.4 % ai en src/11-motor-de-batalla.js, línea 225
+- 1.9 % rYXZ en src/09-posturas-y-movimiento-cada-figura.js, línea 4
+- 1.9 % hu en src/09-posturas-y-movimiento-cada-figura.js, línea 12
+- 1.5 % partis3 en src/12-la-batalla-en-pantalla-une.js, línea 121
+- 1.2 % hud3 en src/12-la-batalla-en-pantalla-une.js, línea 126
 
 ## Cómo se hace
 - Cada fallo dice archivo, línea y columna. Lee solo ese trozo y busca la causa: no la escondas con un try/catch vacío.
@@ -73,4 +73,5 @@ Lo que más tarda:
 - Después de tu turno se repite el repaso: si hay más fallos que antes, tu cambio se tira.
 
 ## Notas
+- poseH: cached los 1-exp(-dt*x) por dt y x (k90t) para no repetir Math.exp en cada figura; rYXZ evita cos/sin cuando el ángulo es 0. Sin cambio visual.
 

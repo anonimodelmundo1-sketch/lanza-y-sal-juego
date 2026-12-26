@@ -1,7 +1,7 @@
 /* Lanza y Sal 3D: posturas y movimiento. Cada figura escribe sus huesos en una fila de la textura */
 const I9=[1,0,0,0,1,0,0,0,1];
 /* matrices de 9: columnas X, Y, Z seguidas */
-const rYXZ=(y,x,z)=>{const cy=Math.cos(y),sy=Math.sin(y),cx0=Math.cos(x),sx=Math.sin(x),cz=Math.cos(z),sz=Math.sin(z);return[cy*cz+sy*sx*sz,cx0*sz,-sy*cz+cy*sx*sz,-cy*sz+sy*sx*cz,cx0*cz,sy*sz+cy*sx*cz,sy*cx0,-sx,cy*cx0]};
+const rYXZ=(y,x,z)=>{const cy=y?Math.cos(y):1,sy=y?Math.sin(y):0,cx0=x?Math.cos(x):1,sx=x?Math.sin(x):0,cz=z?Math.cos(z):1,sz=z?Math.sin(z):0;return[cy*cz+sy*sx*sz,cx0*sz,-sy*cz+cy*sx*sz,-cy*sz+sy*sx*cz,cx0*cz,sy*sz+cy*sx*cz,sy*cx0,-sx,cy*cx0]};
 const ap9=(M,p)=>[M[0]*p[0]+M[3]*p[1]+M[6]*p[2],M[1]*p[0]+M[4]*p[1]+M[7]*p[2],M[2]*p[0]+M[5]*p[1]+M[8]*p[2]];
 const mu9=(A,B)=>{const o=new Array(9);for(let c=0;c<3;c++)for(let r=0;r<3;r++)o[c*3+r]=A[r]*B[c*3]+A[3+r]*B[c*3+1]+A[6+r]*B[c*3+2];return o};
 const marco=(d,f)=>{let x=d[1]*f[2]-d[2]*f[1],y=d[2]*f[0]-d[0]*f[2],z=d[0]*f[1]-d[1]*f[0],l=Math.hypot(x,y,z);if(l<1e-4){x=1;y=0;z=0;l=1}x/=l;y/=l;z/=l;return[x,y,z,d[0],d[1],d[2],y*d[2]-z*d[1],z*d[0]-x*d[2],x*d[1]-y*d[0]]};
@@ -39,7 +39,9 @@ function pie(p,st,T,h,ru){if(p<st){const q=p/st,ta=sst(.62,1,q);return[T*(.5-q),
 let escB28=null,escT28=-9,escL28=[],gritT28=-9;
 
 /* D: {vf avance m/s, vs hacia su izquierda, w arma, esc escudo, m montado (marco del caballo), st estado, k 0-1 carga, q 0-1 golpe, at tipo, bl bloqueo, comb en guardia, pit puntería vertical, tw giro del torso, stu aturdido, ten tensión, mue muerte, vac sin proyectil, muro, rel recarga} */
-function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.m,cm=r.cr+=((D.comb?1:0)-r.cr)*k(5);
+let k90dt=NaN,k90v=[],k90o=[];
+const k90t=(dt,x)=>{if(dt!==k90dt){k90dt=dt;k90o.length=0}if((x|0)===x&&x>=0&&x<64){let v=k90o[x];if(v===undefined){v=k90v[x]=1-Math.exp(-dt*x);k90o[x]=v}return v}return 1-Math.exp(-dt*x)};
+function poseH(r,D,dt){const k=x=>k90t(dt,x),s=Math.hypot(D.vf,D.vs),m=D.m,cm=r.cr+=((D.comb?1:0)-r.cr)*k(5);
  /* 28: tras una caída, el soldado se sacude el polvo y se toca el casco un instante */if(!!D.mue){r.wasMu28=true}else if(r.wasMu28&&!D.mue&&!m){r.lev28=1.35;r.wasMu28=false}if((r.lev28||0)>0){r.lev28=Math.max(0,r.lev28-dt);if(D.m||D.mue)r.lev28=0}const lev28=r.lev28||0;
  /* resorte de impactos */r.vx+=(-r.gx*110-r.vx*13)*dt;r.vz+=(-r.gz*110-r.vz*13)*dt;r.gx=cl(r.gx+r.vx*dt,-.7,.7);r.gz=cl(r.gz+r.vz*dt,-.7,.7);
   const mu=D.mue,av28=!!r.sv28&&!D.mue,W0=av28?'una':cla(D.w),t=V3.t+r.se*40;
