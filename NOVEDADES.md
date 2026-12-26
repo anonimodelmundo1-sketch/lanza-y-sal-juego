@@ -357,3 +357,4 @@
 - 26/12 09:36 · 06-guerra · kilo/nvidia/nemotron-3.5-super-vl:free · Al ganar el jugador una batalla, un aviso breve y con sabor en pantalla ("¡Victoria en...!") además del parte.
 - 26/12 09:36 · 07-asedios · kilo/particle-ai/particle-1:free · De noche, en el mapa, las hogueras de los campamentos de sitio escupen chispas naranjas que suben y se apagan en el aire, meciéndose con el halo.
 - 26/12 09:36 · 08-caudillo · kilo/reflection/beam-contributor · En el corro del capitán, el Cabeza se planta en el centro y los suyos gritan su aviso sobre la cabeza.
+- 26/12 09:36 · 09-dotes · kilo/nvidia/nemotron-3.5-lightning:free · En la forja, el botón de templar dice qué hace cada temple sobre la hoja (daño, golpes, escudos) y el de «Puño equilibrado» avisa de que sin templar la forja ofrece la otra opción.
