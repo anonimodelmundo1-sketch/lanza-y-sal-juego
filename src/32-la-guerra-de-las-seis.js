@@ -82,4 +82,29 @@ const bot16=()=>{const b=document.querySelector('button[data-a="noche"]');if(!b)
 uN16=null;const lec16=()=>{try{return JSON.parse(localStorage.getItem('lys-noche')||'null')}catch{return null}};
 const inicio16=()=>{const vs=show;show=function(t,s,h,x){if(s==='Guerra de las Seis Coronas'&&W7&&W7.t===0&&W7.me){const r=lec16();if(r&&nom16(r.m))h+=`<p class="lead">Al empezar la guerra: medalla de ${nom16(r.m)} de La noche de los pozos, con ${r.bar} barrios en pie y ${r.cas} bajas. De eso ha quedado memoria.</p>`}return vs(t,s,h,x)};bot16()};
 const ve16=endBattle;
+{
+  const v=startBattle;
+  startBattle=function(o){
+    if(o&&o.noche){
+      const e=o.end;
+      o.end=function(w,b,fl){
+        const r=e?e(w,b,fl):0;
+        try{
+          if(b&&b.ns){
+            const bar=b.ns.bar.filter(z=>!z.perdido).length,pz=b.ns.pozo.perdido?0:1,cas=Object.values(b.cas||{}).reduce((a,x)=>a+x,0),t=b.t||0,m=med16(bar,pz,cas,t),g=lec16();
+            if(m)guard16(m,{bar,pz,cas,t});
+            const box=document.querySelector('#pn .res');
+            if(box){
+              const d=document.createElement('div');
+              d.innerHTML=`<b>${m?'medalla de '+nom16(m):'sin medalla'}</b>: ${bar} barrios en pie, ${pz?'pozo limpio':'pozo perdido'}, ${cas} bajas, ${Math.round(t)} s.${g?' Récord: '+nom16(g.m)+'.':''}`;
+              box.append(d);
+            }
+          }
+        }catch{}
+        return r;
+      };
+    }
+    return v(o);
+  };
+}
 if(document.readyState==='complete')inicio16();else addEventListener('load',inicio16);
