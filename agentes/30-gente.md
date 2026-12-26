@@ -22,7 +22,7 @@
 - [x] Cuando cae un vecino, los de su barrio que quedan sueltan su mote sobre la cabeza medio segundo después del «¡Por...!», para ver que están enfurecidos. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
 - [x] En la noche de los pozos, si un vecino derriba a un jefe, suelta una frase de asombro sobre su cabeza y se avisa con su nombre.
 - [x] Si a un vecino le bajan de la mitad de la vida, grita «¡Socorro en su barrio!» y los suyos dejan lo que hacen para ir a por quien le hiere.
-- [ ] Al amanecer, si queda algún vecino en pie, suelta su mote sobre la cabeza y se avisa su nombre.
+- [x] Al amanecer, si queda algún vecino en pie, suelta su mote sobre la cabeza y se avisa su nombre.
 
 ## Notas
 - 04 y 34: los 8 oficios raros avisan la primera vez con su frase de INFO (cómo vencerlos) y tienen color propio; los 14 jefes con nombre gritan al empezar y al caer.
@@ -42,3 +42,4 @@
 - furia (04): al caer un vecino, cada vecino de su barrio que queda suelta su mote30 sobre la cabeza a los 380 ms del «¡Por...!» (cooldown moteD30 de 8 s).
 - jefeCaido (04): si un vecino derriba a un jefe en la noche de los pozos, suelta su asombro30 sobre su cabeza y avisa con su nombre (cooldown aso30 de 6 s por vecino).
 - socorro (04): si a un vecino le bajan de la mitad de la vida, grita «¡Socorro en <barrio>!» (letra, cooldown soc30 de 8 s), avisa con su nombre y los vecinos de su barrio a menos de 520 acuden a por quien le hiere (tg = atacante, soc30 8 s). Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
+- amanecer (04): al empezar el acto amanece, cada vecino de pie suelta su mote sobre la cabeza (letra con mote30, '#f7c766') y se avisa con su nombre (guardado en B.ns.am30 para no repetir).

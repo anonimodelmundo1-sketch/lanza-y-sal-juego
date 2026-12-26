@@ -223,5 +223,15 @@ addEventListener('load',()=>{
     }
     return _die30(e,from);
   };
+  alActo((id,ns)=>{
+    if(id!='amanece'||!B?.ns||B.ns.am30)return;
+    B.ns.am30=1;
+    const pie=[];
+    for(const u of B.u)if(u.side===0&&VEC30.includes(u.k)&&!u.dead&&!u.rout){
+      letra(u,u.mote30,'#f7c766');
+      pie.push(u.nom30.split(' ')[0]);
+    }
+    if(pie.length)aviso('Al alba siguen en pie: '+pie.join(', ')+'.');
+  });
 });
 

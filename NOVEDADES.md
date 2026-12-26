@@ -530,3 +530,4 @@
 - 26/12 17:30 · 27-sonido · kilo/stealth/glyph-cluster · Cuando el capitán de la campana baja de la mitad de vida en El Cruce, suena un tañido agrietado y se lee «El capitán vacila».
 - 26/12 17:30 · 28-figuras · kilo/particle-ai/particle-1:free · Los soldados que ven caer a un compañero muy cerca se llevan ambas manos al casco, echan el cuerpo atrás y retroceden un paso con espanto antes de volver a la guardia.
 - 26/12 17:30 · 29-paisaje · kilo/particle-ai/particle-1:free · En la noche de los pozos, al amanecer, el rocío brilla en la hierba alrededor del pozo como puntos dorados que se apagan con el sol.
+- 26/12 17:30 · 30-gente · kilo/nvidia/nemotron-3.5-super-vl:free · Al amanecer, si queda algún vecino en pie, suelta su mote sobre la cabeza y se avisa su nombre.
