@@ -27,7 +27,8 @@
 - [x] En el Diario, los días que faltan para que vuelva una némesis se ven como una barra roja que se llena.
 - [x] En el Diario, cuando una némesis ya debería haber vuelto, se ve «A la vista» con la barra roja llena.
 - [x] Al volver una némesis en batalla, el aviso de entrada recuerda cuántas veces te ha vencido.
-
+- [x] En batalla, sobre una némesis viva se lee su nombre y, si ya te ha vencido antes, sus muescas de victoria (I, II, III...).
+- [ ] Cuando una némesis con nombre te mata, el aviso de derrota muestra también su nombre en el rótulo de sangre.
 
 ## Notas
 - El primer jefe de cartel derrotado escapa malherido con una amenaza, no suelta botín y vuelve después como némesis con su nombre.
@@ -43,4 +44,5 @@
 - Cuando a una némesis le queda un cuarto de vida en batalla, se enfurece: halo rojo más grueso, letra y aviso "se crece", +35 % de daño y una línea en el registro.
 - En el Diario, la espera de una némesis muestra una barra roja que se va llenando según se acerca el día de su vuelta (y se guarda el total al crearla o al huir).
 - Al reaparecer una némesis en batalla, el aviso de entrada añade cuántas veces te ha vencido (si ya lo hizo).
+- En batalla, sobre una némesis viva se ve su nombre y, si ya te ha vencido antes, sus muescas (I, II...) sobre el rótulo de rencor.
 - En el Diario, cuando una némesis ya debería haber vuelto, muestra «A la vista» y la barra roja llena.
