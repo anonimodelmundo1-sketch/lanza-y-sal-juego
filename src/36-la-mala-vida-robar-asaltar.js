@@ -131,8 +131,10 @@ addEventListener('load',()=>alActo((id,ns)=>{
   plazaMas=function(i){
     const h=v(i);
     if(TW[i].k!='c'||S.tw[i].o=='jugador')return h;
-    const m=mal8(),tiene=!!m.ga;
-    return h+li('El cerrajero',tiene?'Ya llevas ganzúas y capa: los trabajos salen mejor':'Ganzúas y una capa buena: sube un 15 % el éxito en los bajos fondos. Si te meten en la celda, se queda allí',bt('m8x',tiene?'Compradas':'120 doblas',i,tiene||S.coin<120));
+    const m=mal8(),tiene=!!m.ga,p=pre8();
+    let x=li('El cerrajero',tiene?'Ya llevas ganzúas y capa: los trabajos salen mejor':'Ganzúas y una capa buena: sube un 15 % el éxito en los bajos fondos. Si te meten en la celda, se queda allí',bt('m8x',tiene?'Compradas':'120 doblas',i,tiene||S.coin<120));
+    if(p>0){const o=Object.keys(m.b).sort((a,b)=>m.b[b]-m.b[a])[0];x+=li('El pregonero lee tu condena',`Eres ${ran8()}. ${laF(o)} ofrece ${pl(Math.round(m.b[o]||0),'dobla','doblas')} por tu cabeza; ${pl(p,'dobla','doblas')} en total.`,'')}
+    return h+x;
   };
 }
 Object.assign(X,{m8x(i){const m=mal8();if(m.ga||S.coin<120)return;S.coin-=120;m.ga=1;log('Compras ganzúas y una capa que no hace preguntas');snd('moneda');save();pTown()}});

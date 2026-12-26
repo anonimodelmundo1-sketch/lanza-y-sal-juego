@@ -520,3 +520,4 @@
 - 26/12 17:30 · 15-maestros · kilo/reflection/beam-contributor · Al recibir un golpe en batalla, el sello se agrieta y parpadea en rojo un instante alrededor del jugador (src/31).
 - 26/12 17:30 · 16-coronas · kilo/upstage/solar-mini-4-5-free · Al abrir La noche de los pozos se ve una frase breve con el reparto del escenario: tres brechas, tres barrios y un pozo, y qué hay que cuidar hasta el amanecer (av16, al envolver X.noche en src/32-la-guerra-de-las-seis.js:113).
 - 26/12 17:30 · 17-cortes · kilo/stealth/glyph-cluster · En las pesquisas, al apuntar una pista, el aviso incluye el rasgo que se ha confirmado con ella.
+- 26/12 17:30 · 18-malavida · kilo/nvidia/nemotron-3.5-super-vl:free · En la plaza de una ciudad, si te buscan, el pregonero lee tu condena: un aviso con tu apodo y el reino que más paga por ti.
