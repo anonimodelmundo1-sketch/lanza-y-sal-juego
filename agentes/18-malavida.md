@@ -15,7 +15,7 @@
 - [x] En la taberna de los bajos fondos, si la ronda está sobre aviso, aparece «Sobornar al alguacil»: por 45 doblas se olvida y los porcentajes de éxito suben a la vista.
 - [x] En la noche de los pozos, cuando un saqueador coge un saco su barrio pierde brío a la vista, y si lo recuperas vuelve a subir con aviso.
 - [x] En la plaza de las ciudades, un cerrajero vende por 120 doblas ganzúas y capa: sube un 15 % el éxito de los trabajos de los bajos fondos, se ve en los porcentajes y se pierde si te meten en la cárcel.
-- [ ] En los bajos fondos, cuando el género robado pasa de 150 doblas, el perista avisa del riesgo y ofrece comprarlo todo de golpe por ocho de cada diez.
+- [x] En los bajos fondos, cuando el género robado pasa de 150 doblas, el perista avisa del riesgo y ofrece comprarlo todo de golpe por ocho de cada diez.
 
 ## Notas
 - Al acabar los tres sacos (recuperados o perdidos) aparece el cartel «La noche se lleva lo suyo» con el número de sacos recuperados y perdidos.
@@ -28,3 +28,4 @@
 - Al derribar a un saqueador con el saco se recuperan sus doblas con aviso del barrio; si huye del campo, el saco se pierde.
 - En la taberna, con la ronda sobre aviso sale «Sobornar al alguacil» (45 doblas): al pagar baja el celo y los porcentajes de éxito suben al momento.
 - En la plaza de las ciudades, el cerrajero vende ganzúas y capa (120 doblas): sube un 15 % el éxito de los bajos fondos, se ve en el porcentaje y se pierde al caer en la celda.
+- En la noche de los pozos, cuando un saqueador coge un saco su barrio pierde brío a la vista: en la barra del marcador el nombre pone «!» y pasa a rojo, y al derribarlo antes de que se vaya recupera el saco y vuelve a brío.

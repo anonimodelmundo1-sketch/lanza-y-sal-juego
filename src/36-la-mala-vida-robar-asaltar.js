@@ -66,13 +66,13 @@ function sacar18(ns){
       for(const r of saq18){
         if(r.done)continue;
         const u=r.u;
-        if(u.dead){r.done=1;if(r.grab){r.bar.v=100;r.bar.perdido=0;S.coin=Math.round(S.coin+r.loot);aviso(`Recuperas el saco de ${r.bar.n}: ${pl(r.loot,'dobla','doblas')}. El barrio vuelve a tener brío.`);}continue;}
-        if(r.grab){if(u.x<0||u.x>B.w||u.y<0||u.y>B.h){r.done=1;aviso(`El saco de ${r.bar.n} se pierde en la noche.`);}continue;}
-        if(!r.grab){
-          const d=hyp(u.x-r.bar.x,u.y-r.bar.y);
-          if(d<65){r.grab=1;u.spd=u.spd*.5;u.rout=1;u.tg=null;letra(u,'Saco','#f7c766');r.bar.perdido=1;r.bar.v=Math.max(0,r.bar.v-30);aviso(`Llevan el saco de ${r.bar.n}.`);}
-          else{u.x+=(r.bar.x-u.x)/d*u.spd*dt*.55;u.y+=(r.bar.y-u.y)/d*u.spd*dt*.55;}
-        }
+        if(u.dead){r.done=1;if(r.grab){r.bar.v=100;r.bar.perdido=0;r.bar.grido=0;S.coin=Math.round(S.coin+r.loot);aviso(`Recuperas el saco de ${r.bar.n}: ${pl(r.loot,'dobla','doblas')}. El barrio vuelve a tener brío.`);}continue;}
+        if(r.grab){r.bar.grido=0;
+          if(u.x<0||u.x>B.w||u.y<0||u.y>B.h){r.done=1;aviso(`El saco de ${r.bar.n} se pierde en la noche.`);}else continue;}
+        if(r.grab)continue;
+        const d=hyp(u.x-r.bar.x,u.y-r.bar.y);
+        if(d<65){r.grab=1;u.spd=u.spd*.5;u.rout=1;u.tg=null;letra(u,'Saco','#f7c766');r.bar.perdido=1;r.bar.grido=1;r.bar.v=Math.max(0,r.bar.v-30);aviso(`Llevan el saco de ${r.bar.n}; su brío baja.`);}
+        else{u.x+=(r.bar.x-u.x)/d*u.spd*dt*.55;u.y+=(r.bar.y-u.y)/d*u.spd*dt*.55;}
       }
     }
     vt(dt);
@@ -87,6 +87,8 @@ function terminar18(){
   const perdidos=saq18.filter(r=>r.done&&!r.grab).length;
   const hechos=saq18.filter(r=>r.done&&r.grab);
   cartel('La noche se lleva lo suyo',`Sacamos ${hechos.length} sacos y perdimos ${perdidos}; quedan ${quedan.length} barrios por debajo.`);
+  const bajos=saq18.filter(r=>r.done&&!r.grab).map(r=>r.bar.n);
+  if(bajos.length)aviso('Sacan las doblas de '+bajos.join(', ')+' y se van con ellas.');
   if(perdidos)aviso(`Han se llevado ${perdidos} saco${perdidos>1?'s':''}; el resto está donde lo dejaste.`);
 }
 addEventListener('load',()=>alActo((id,ns)=>{

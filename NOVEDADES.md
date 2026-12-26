@@ -255,3 +255,4 @@
 - 26/12 04:25 · 15-maestros · kilo/kilo-auto/free · El sello de maestría gira despacio en batalla y acelera cuando enlazas golpes, para que se note la cadena.
 - 26/12 04:25 · 16-coronas · kilo/nvidia/nemotron-3.5-lightning:free · Al empezar, tres frases que expliquen cómo se gana, y una jugada recomendada para el primer turno. (Implementado: tres frases separadas en src/32-la-guerra-de-las-seis.js:19-20)
 - 26/12 04:25 · 17-cortes · kilo/reflection/beam-contributor · En El Destierro, al entrar en una casa vacía, mostrar en pantalla la vida que recuperarías al dormir antes de elegir.
+- 26/12 04:25 · 18-malavida · kilo/upstage/solar-mini-4-5-free · En los bajos fondos, cuando el género robado pasa de 150 doblas, el perista avisa del riesgo y ofrece comprarlo todo de golpe por ocho de cada diez.
