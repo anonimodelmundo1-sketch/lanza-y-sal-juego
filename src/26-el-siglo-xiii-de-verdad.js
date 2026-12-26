@@ -149,11 +149,42 @@ const parpadeaIns11=(c,n=3)=>{
     if(++i>=n*2){clearInterval(f);b.style.background=o;}
   },180);
 };
-addEventListener('load',()=>{
-  const t=setInterval(()=>{
-    if(document.querySelector('button[data-a="diario"]')){clearInterval(t);pintarIns11();}
-  },80);
-});
+const eh11=new WeakMap();
+let ins11v11=null;
+const hud11=()=>{
+  if(typeof document=='undefined'||!S)return;
+  const ok=()=>document.querySelector('button[data-a="diario"]');
+  if(!ok())return;
+  if(eh11.get(document)!=ok)eh11.set(document,ok);
+  const b=ok();
+  if(!ins11||!ins11.isConnected){
+    ins11=document.createElement('span');
+    ins11.id='ins11';
+    ins11.style.cssText='display:inline-block;min-width:20px;height:18px;border-radius:9px;border:1px solid rgba(255,255,255,.7);margin-left:6px;vertical-align:middle;font:700 11px/1.2 "Alegreya Sans",sans-serif;text-align:center;color:#fff6ea;box-shadow:0 0 6px rgba(0,0,0,.7);pointer-events:none';
+    b.after(ins11);
+  }
+  const h=hon(),r=rango11(h);
+  if(ins11.textContent!=RAN11[r].slice(0,1)||ins11.style.background!=INS11[r]){
+    ins11.textContent=RAN11[r].slice(0,1);
+    ins11.style.background=INS11[r];
+    ins11.title=`Honra: ${RAN11[r]} (${h})`;
+  }
+};
+const vt11=battleTick;
+battleTick=function(dt){
+  vt11(dt);
+  try{hud11();}catch(e){}
+};
+try{
+  addEventListener('load',()=>{
+    if(!S)return;
+    const b=document.querySelector('button[data-a="diario"]');
+    if(!b)return;
+    hud11();
+    const c2=new MutationObserver(()=>{if(!b.isConnected||document.querySelector('button[data-a="diario"]')!=b)pintarIns11()});
+    c2.observe(document.body,{childList:true,subtree:true});
+  });
+}catch(e){}
 
 /* ---------- la noche de los pozos: el viento cambia en el acto barrios ---------- */
 addEventListener('load',()=>{

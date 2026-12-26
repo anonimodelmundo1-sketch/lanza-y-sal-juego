@@ -465,3 +465,4 @@
 - 26/12 14:46 · 08-caudillo · kilo/nvidia/nemotron-3.5-super-vl:free · Si ganas una ronda del torneo por los pelos (con un cuarto de vida o menos), sale un cartel de «¡Por los pelos!» y la grada te tira 10 doblas.
 - 26/12 14:46 · 09-dotes · kilo/particle-ai/particle-1:free · Cada dote dice con números o con un ejemplo qué cambia. Señalar cuáales encajan con tu arma actual. Nota: `doteArma` en `src/24-dotes-forja-amistades-emboscadas-banquetes.js:8` añade descriptores ` (daño alto)`, ` (rompeescudos)`, ` (a caballo)` o ` (sangre)` según el tipo y estadísticas del arma equipada.
 - 26/12 14:46 · 10-nemesis · kilo/reflection/beam-contributor · Cuando una némesis con nombre te mata, el aviso de derrota muestra también su nombre en el rótulo de sangre.
+- 26/12 14:46 · 11-siglo · kilo/upstage/solar-mini-4-5-free · En el mapa, junto al día y las doblas del HUD superior, una pequeña etiqueta de color muestra el rango de honra actual con su letra.
