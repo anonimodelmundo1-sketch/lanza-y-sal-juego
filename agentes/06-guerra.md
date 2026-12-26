@@ -52,3 +52,11 @@
 - 26/12: panel de guerra verificado: resumenGuerra() muestra el bando que gana, la causa de la guerra y la orden para hoy; primer encargo confirmado con comprobar.sh -> RESULTADO BIEN.
 - 26/12: avisoGuerra6() avisa al abrir el panel si vas por detrás en una guerra, con los puntos de desventaja y la plaza enemiga más cercana a tomar. herramientas/comprobar.sh -> RESULTADO BIEN.
 - 03/01: en "Guerras abiertas", resumenGuerra() muestra cuántos días faltan para que las facciones puedan pensar en la paz. herramientas/comprobar.sh -> RESULTADO BIEN.
+
+### Encargos pendientes
+
+- [x] En el panel de guerra, bajo cada guerra abierta, una línea de cansancio por facción con una frase de sabor (agotados, cansados o en pie) para ver de un vistazo si piensan en la paz.
+- [ ] Al pasar cada amanecer en campaña con una guerra abierta, un aviso breve en pantalla recuerda quién va ganando y cuántos días faltan para que las facciones piensen en la paz.
+
+### Notas
+- 26/12: en el panel de guerra, bajo cada guerra abierta, una línea de cansancio por facción con frase de sabor (agotados, cansados o en pie). herramientas/comprobar.sh -> RESULTADO BIEN.
