@@ -119,11 +119,12 @@ const finM=t=>{for(const b of document.querySelectorAll('#pn [data-a=entie],#pn 
 HZ.push(['pal','Palabra de capitán','Gana 40 de honra',()=>hon()>=40,10],['per','Pies de peregrino','Cumple un voto',()=>S.est.per>0,8],['jus','Buen señor','Dicta cinco sentencias',()=>(S.est.jus||0)>=5,12]);
 trasX('igF',()=>{S.est.per=(S.est.per||0)+1});trasX('juz',()=>{S.est.jus=(S.est.jus||0)+1});
 
-/* ---------- rango de honra: aviso al subir o bajar ---------- */
+/* ---------- rango de honra: rótulo grande al subir o bajar ---------- */
 const RAN11=['Infame','Mala fama','Como la de cualquiera','De fiar','Sin tacha'],rango11=h=>h<-60?0:h<-25?1:h<25?2:h<60?3:4;
+function rotulo11(t,f){if(!document.body)return;const e=document.createElement('div');e.style.cssText='position:fixed;left:50%;top:18%;transform:translate(-50%,-50%) scale(.9);z-index:9999;pointer-events:none;text-align:center;padding:12px 26px;background:linear-gradient(180deg,#3b1c12ee,#1a0d08ee);border:2px solid #e6b450;border-radius:6px;box-shadow:0 0 28px #000c;opacity:0;transition:opacity .35s,transform .35s;max-width:88vw';e.innerHTML=`<b style="display:block;font-family:Georgia,serif;font-size:clamp(20px,4.4vw,34px);color:#ffe2a0;letter-spacing:1px">${t}</b><i style="display:block;font-size:clamp(11px,2vw,15px);color:#f4e3c4;margin-top:5px;line-height:1.3">${f}</i>`;document.body.append(e);requestAnimationFrame(()=>{e.style.opacity='1';e.style.transform='translate(-50%,-50%) scale(1)'});setTimeout(()=>{e.style.opacity='0';setTimeout(()=>e.remove(),400)},3400)}
 {const v=honra;honra=function(n,t){const r0=rango11(hon());v(n,t);if(!S)return;const r1=rango11(hon());if(r1===r0)return;
- const que={0:'El obispo te mira de reojo y tus soldados te esquivan.',1:'Tus soldados desconfían y las plazas cierran la bolsa.',2:'Nadie se asusta de tu nombre, pero la tropa te obedece.',3:'Los tuyos pelean con más ganas y las plazas te abren las puertas.',4:'Tu palabra vale más que un sello. La tropa se parte la cara por ti.'}[r1];
- aviso(`Honra: ${r1>r0?'subes':'bajas'} a ${RAN11[r1]}. ${que}`);if(r1>r0)snd('sube')}}
+ const tropa={0:'La tropa te esquiva y entra floja al combate',1:'Los tuyos te miran de reojo y pelean con desgana',2:'La tropa te obedece sin entusiasmo',3:'Los tuyos pelean con más ganas',4:'La tropa se parte la cara por ti'}[r1],iglesia={0:'La Iglesia ya te tiene por condenado',1:'El obispo te mira de reojo y las plazas cierran la bolsa',2:'Ni te absuelven ni te condenan',3:'Las plazas te abren las puertas y la Iglesia te escucha',4:'Tu palabra vale más que un sello y la Iglesia te bendice'}[r1];
+ rotulo11(`Honra: ${RAN11[r1]}`,`${r1>r0?'Subes':'Bajas'} de rango. ${tropa}. ${iglesia}.`);if(r1>r0)snd('sube')}}
 
 /* ---------- la noche de los pozos: el viento cambia en el acto barrios ---------- */
 addEventListener('load',()=>{
