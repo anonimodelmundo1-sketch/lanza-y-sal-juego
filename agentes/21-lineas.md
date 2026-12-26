@@ -13,6 +13,8 @@
 - [x] Las tropas mantienen la fila de forma visible: el muro de escudos avanza junto, los de detrás empujan y se ve el hueco cuando se rompe. Atacar por un flanco abre la fila enemiga.
 - [x] El capitán enemigo cambia de plan a mitad de batalla según cómo vaya, y se nota: refuerza el ala que cede, retrocede ordenado o lanza la reserva, con un grito que lo anuncie.
 - [x] La IA intenta rodearte si tiene más gente, y se defiende si tú la rodeas.
+- [x] El muro de picas: cuando la infantería enemiga con pica forma en muro, la caballería que carga de frente se clava y rebota con «¡Picas!»; por el flanco, el muro se abre.
+- [ ] Los heridos de la fila: si un infante enemigo baja de un tercio de vida, su vecino se le pone delante con el escudo y le cubre hasta que respira.
 
 ## Notas
 Envuelve flanco y die en 27: un impacto de flanco o una baja en la infantería enemiga abre la fila (formación pasa a dispersa) con aviso.
@@ -21,3 +23,4 @@ Capitán cambia de plan según la batalla: refuerza el ala que cede, retirada or
 Rodeo: con ventaja numérica abre pinza y avisa; si le entran por los dos flancos cierra filas en muro y avisa.
 Fila rehecha: tras 4 s sin bajas ni flancos, los infantes enemigos vuelven a muro con aviso «¡Se rehace la fila enemiga!» y letra «¡Cerrad filas!»; cada nuevo golpe reinicia la espera.
 Relevo: tras una rotura reciente (<2.8 s), la mitad trasera de la infantería enemiga se adelanta por los huecos, el portaestandarte/jefe toma el frente y se anuncia «¡Relevo! La segunda fila pasa al frente» / «¡Al frente!» (enfriamiento 12 s).
+Muro de picas: con la infantería enemiga en muro y pica en ristre, la caballería que entra de frente rebota con «¡Picas!», daño leve, aturde y «¡Se clavan en el muro de picas!» (aviso cada 4 s); por el flanco se abre como antes.

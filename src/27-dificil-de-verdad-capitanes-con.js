@@ -146,3 +146,22 @@ function rodeo21(){if(!B?.grp?.[1]?.inf||['x','muralla','guarida'].includes(B.pl
  aviso('¡Relevo! La segunda fila pasa al frente');
  if(!B.sim){if(port&&!port.dead)letra(port,'¡Al frente!','#ffd07a');if(typeof snd=='function')snd('cuerno',.3)}
 }}
+/* Muro de picas: con la pica en ristre, la infantería en muro clava a la caballería que entra de frente */
+function picas21(){const g=B?.grp?.[1]?.inf;if(!g||g.f!='muro')return;const b=B,t=b.t;
+ for(const u of b.u){if(u.dead||u.rout||!u.side||u.pl||u.g!='inf'||u.m)continue;
+  const tp=T[u.k];if(!tp)continue;const w=tp.k?.w,rr=(tp.reach||90)+34;if(w!='pica'&&(tp.reach||0)<115)continue;
+  if((u.pk21||0)>t)continue;
+  const fx=Math.cos(u.a),fy=Math.sin(u.a);
+  for(const e of b.u){if(e.side||e.dead||e.rout||!(e.m||e.hor))continue;
+   if(hyp(e.vx,e.vy)<110)continue;
+   const dx=e.x-u.x,dy=e.y-u.y,d=hyp(dx,dy);if(d>rr)continue;
+   if(e.vx*fx+e.vy*fy>=0)continue;
+   u.pk21=t+1.1;e.pk21=t+.9;
+   e.vx=-e.vx*.55+dx/Math.max(1,d)*90;e.vy=-e.vy*.55+dy/Math.max(1,d)*90;
+   e.stun=Math.max(e.stun||0,.45);e.enc=1;if(e.hp!=null)e.hp=Math.max(1,e.hp-5);
+   if(!b.sim){letra(e,'¡Picas!','#ffd07a');if(t>(b.pk21a||0)){b.pk21a=t+4;aviso('¡Se clavan en el muro de picas!');if(typeof snd=='function')snd('rompe',.35)}}
+   break;
+  }
+ }
+}
+{const v=battleTick;battleTick=function(dt){const b=B;v(dt);if(!B||B!=b||B.over)return;picas21()}}

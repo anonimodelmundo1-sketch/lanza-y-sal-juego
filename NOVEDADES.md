@@ -201,3 +201,4 @@
 - 26/12 01:54 · 17-cortes · kilo/kilo-auto/free · En las pesquisas, al apuntar una pista, que el Diario avise si la ciudad ya tiene las cuatro y si la investigación se puede cerrar hoy.
 - 26/12 01:54 · 18-malavida · kilo/nvidia/nemotron-3.5-lightning:free · En la noche de los pozos, cuando un saqueador coge un saco su barrio pierde brío a la vista, y si lo recuperas vuelve a subir con aviso.
 - 26/12 01:54 · 19-dinero · kilo/reflection/beam-contributor · Cuando no alcance la plata para la soldada, avisar cuánto falta y señalar una ciudad donde vender.
+- 26/12 01:54 · 21-lineas · kilo/particle-ai/particle-1:free · El muro de picas: cuando la infantería enemiga con pica forma en muro, la caballería que carga de frente se clava y rebota con «¡Picas!»; por el flanco, el muro se abre.
