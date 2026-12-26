@@ -518,3 +518,19 @@ addEventListener('load',()=>{
   const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.pliego26&&!h.fuente26){escenaFuente26();return true}return false};
   const d=dichoUlpiano;dichoUlpiano=function(){const t=fuenteEco26();return d()+(t?' '+t:'')};
 });
+
+/* ---------- La procesión del cántaro (capítulo 9, tras la fuente) ---------- */
+const procesionEco26=()=>({bendecir:'Una procesión de cántaros bajó al pozo nuevo de El Cruce y el agua fue bendecida con sal y oración; los reinos la tienen por agua santa.',repartir:'Los cántaros de la procesión se repartieron barrio por barrio en El Cruce, y no hubo casa sin su primer trago del pozo nuevo.',vender:'El primer viaje de cántaros de la procesión se vendió por treinta y cinco doblas; en El Cruce dicen que el agua nueva nació con precio.'}[S?.hist?.procesion26]||'');
+function escenaProcesion26(){
+  const h=S.hist,vec={n:'Bárbara, vecina',r:()=>({s:34,h:0,piel:1,barba:'#6a4a2a',F:FF('libre')})};
+  const elige=(k,txt,fn)=>{h.procesion26=k;if(fn)fn();save();log('La procesión del cántaro: '+txt);habla(vec,[txt],[['Seguir camino',closeP]])};
+  habla(vec,['Capitán, el pozo nuevo ya da agua y la gente quiere llevarla en procesión, cántaro en alto.','Podemos bendecirla con sal y oración, repartirla por los barrios o vender el primer viaje. ¿Qué mandáis?'],[
+    ['Bendecir el agua',()=>elige('bendecir','La procesión baja a la plaza con los cántaros destapados. El agua recibe sal y bendición, y las iglesias de los reinos mandan rezar por el pozo.',()=>{S.fama+=5;for(const f of NAC)S.rel[f]=Math.min(100,(S.rel[f]||0)+3)})],
+    ['Repartirla por los barrios',()=>elige('repartir','Los vecinos suben los cántaros calle a calle y cada puerta recibe el suyo. El pozo nuevo entra en El Cruce por las cocinas, no por los salones.',()=>{S.fama+=4;S.rel.libre=Math.min(100,(S.rel.libre||0)+8)})],
+    ['Vender el primer viaje por 35 doblas',()=>elige('vender','Un mercader se lleva el primer viaje de cántaros a cambio de treinta y cinco doblas. La procesión se vuelve negocio, y el barrio lo comenta.',()=>{S.coin+=35;S.rel.libre=Math.max(-100,(S.rel.libre||0)-4)})]
+  ]);
+}
+addEventListener('load',()=>{
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.fuente26&&!h.procesion26){escenaProcesion26();return true}return false};
+  const d=dichoUlpiano;dichoUlpiano=function(){const t=procesionEco26();return d()+(t?' '+t:'')};
+});
