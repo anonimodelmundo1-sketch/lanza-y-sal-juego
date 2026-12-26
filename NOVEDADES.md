@@ -408,3 +408,4 @@
 - 26/12 11:49 · 01-ayuda · kilo/reflection/beam-contributor · En la pausa de «La noche de los pozos», bajo el texto del acto, una línea corta en cursiva con el objetivo de ese acto («Objetivo: que no crucen el muro»).
 - 26/12 11:49 · 02-mapa · kilo/upstage/solar-mini-4-5-free · (nuevo) Con `S.hist.c==6` de noche, sobre cada columna de antorchas se lee el número de enemigos que la forma, y ese número baja al acercarse el alba.
 - 26/12 11:49 · 03-ciudades · kilo/stealth/glyph-cluster · Al pasar junto al carro del mercado de noche, el mercero agita un paño blanco que brilla bajo los faroles.
+- 26/12 11:49 · 04-mercenarios · kilo/nvidia/nemotron-3.5-super-vl:free · En la ficha de una compañía libre, una línea dice a qué reino o señor serviría si se la lleva otro y cuánto pagaría: se ve de un vistazo a quién vas a dejar sin mercenarios.

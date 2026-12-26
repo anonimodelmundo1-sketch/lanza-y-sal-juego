@@ -21,7 +21,7 @@
 - [x] Cuando una compañía tuya termina contrato o se marcha por bajo ánimo, un aviso en pantalla (no solo en el log) dice su nombre, su capitán y por qué se va, para que el jugador lo vea al instante.
 - [x] El botón de contratar en la taberna muestra al capitán: «Diez días con Berta Solís y Los Cuervos Blancos», para saber quién se contrata antes de pagar.
 - [x] En el panel de Compañía, un botón «Arengar a las compañías (30 doblas)» sube +12 el ánimo de todas las contratadas, con su capitán y un aviso en pantalla; no se puede repetir hasta pasados cinco días y lo dice.
-- [ ] En la ficha de una compañía libre, una línea dice a qué reino o señor serviría si se la lleva otro y cuánto pagaría: se ve de un vistazo a quién vas a dejar sin mercenarios.
+- [x] En la ficha de una compañía libre, una línea dice a qué reino o señor serviría si se la lleva otro y cuánto pagaría: se ve de un vistazo a quién vas a dejar sin mercenarios.
 
 
 ## Notas
@@ -36,3 +36,4 @@
 - Aviso en pantalla cuando una compañía del jugador termina contrato o se marcha de noche (nombre, capitán y motivo). Comprobado con `RESULTADO BIEN - menú, batalla, campaña nueva, paneles y guardado funcionan`.
 - Taberna: el botón de contratar dice «Se contrata a» y, cuando el precio es el de la oferta de 5 doblas y queda menos de 10 días de contrato, añade «Antes de pagar, el capitán X dice: «Diez días con X y Y»». Comprobado con `RESULTADO BIEN - menú, batalla, campaña nueva, paneles y guardado funcionan`.
 - Panel de Compañía con botón «Arengar a las compañías (30)»: sube +12 el ánimo de todas las contratadas, aviso en pantalla con el capitán más descontento y cinco días de espera (`S.arenga4`). Comprobado con `RESULTADO BIEN - menú, batalla, campaña nueva, paneles y guardado funcionan`.
+- Ficha de compañía libre: línea con señor, reino y precio que pagaría otro (`sirveC`), para ver a quién se dejan los mercenarios. Comprobado con `RESULTADO BIEN`.
