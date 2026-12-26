@@ -12,8 +12,11 @@
 - [x] Capítulo 3: la caravana negra y su jefe, al que se puede vencer, seguir o comprar. Que se recuerde más tarde.
 - [x] La vuelta de Yago: al entrar en El Cruce tras la noche (cap.7 en adelante), el aguador comenta lo que pasó en el pozo según `S.hist.nocheDec`; se elige si es guardián del pozo, si cobra tasa a los forasteros o si se alista como infante, y se recuerda en el epílogo.
 - [x] Los pozos de la Cuenca: al pasar por un pozo del mapa después del epílogo, un vecino cuenta cómo le fue con la decisión de El Cruce y ofrece llenar odres gratis o vender agua a la tropa según `S.hist.yagoDec26`.
+- [x] El vigía de Faro Seco: al llegar por primera vez al faro (cap.7), un vigía desertor de la Balanza sale al encuentro; se elige sobornarle (trabuquete listo), amenazarle (ariete listo) o dejarle marchar (se alista de arquero). Queda en `S.hist.faroDec26` y se recuerda en el epílogo.
+- [ ] El juicio del agua: tras el epílogo, al volver a El Cruce, un pregón lee en voz alta las decisiones de la campaña (Yago, la noche, el faro) y el jugador elige qué versión se canta en la plaza; queda en `S.hist.pregon26`.
 
 ## Notas
+- Vigía de Faro Seco: al abrir el panel del faro por primera vez en el cap.7 sale `escenaFaro26`; soborno (40 doblas) deja el trabuquete listo, amenaza el ariete, hogaza alista un arquero; `S.hist.faroDec26` sale en el epílogo vía `dichoUlpiano`.
 - Pozos de la Cuenca: tras el epílogo (cap.9), al acercarse a cualquiera de los dos pozos del mapa (`POZOS02`) un vecino cuenta qué hizo Yago; si es `guarda` o `soldado` llena los odres gratis, si es `tasa` cobra 20 doblas. Cada pozo se visita una vez (`S.hist.pozos26`).
 - Vuelta de Yago: escena `escenaYago26` enganchada a `historiaLlegada` (solo El Cruce, cap.7+ y tras la noche); guarda `S.hist.yagoDec26` (guarda/tasa/soldado) y `dichoUlpiano` añade una línea al epílogo.
 - Cap.1: al entrar en El Cruce (cap.1, una vez) aparece Yago; tres opciones guardan `S.hist.aguador` (justo/generoso/astuto) y llevan a batalla contra salteadores; al ganar/huir da pista de Pozo Hondo y abre cap.2.

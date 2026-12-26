@@ -268,7 +268,7 @@ function eligeYago26(k,txt,fn){
 const yagoEco26=()=>({guarda:'En El Cruce el brocal tiene guardián: un aguador que reparte el agua por horas y no por bolsas.',tasa:'En El Cruce el agua de fuera paga tasa; el aguador que la cobra no se sonríe al darla.',soldado:'Tu aguador cambió el carro por la lanza; dicen que golpea como quien parte leña mojada.'}[S?.hist?.yagoDec26]||'');
 addEventListener('load',()=>{
   const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=7&&h.nocheDec&&!h.yagoDec26){escenaYago26();return true}return false};
-  const d=dichoUlpiano;dichoUlpiano=function(){const e=yagoEco26();return d()+(e?' '+e:'')};
+  const d=dichoUlpiano;dichoUlpiano=function(){const e=yagoEco26(),f=faroEco26();return d()+(e?' '+e:'')+(f?' '+f:'')};
 });
 
 /* ---------- los pozos de la Cuenca, después del epílogo ---------- */
@@ -298,5 +298,25 @@ addEventListener('load',()=>{
       for(let i=0;i<POZOS02.length;i++)if(!L[i]&&hyp(POZOS02[i][0]-S.x,POZOS02[i][1]-S.y)<64){waiting=false;dest=null;S.mv=0;return escenaPozos26(i)}
     }
     v(dt);
+  };
+});
+
+/* ---------- Faro Seco: el vigía que deserta (capítulo 7) ---------- */
+const faroEco26=()=>({soborno:'El vigía de Faro Seco vendió su linterna por cuarenta doblas; la puerta de atrás aún guarda la marca de tiza.',amenaza:'En Faro Seco entraste por la brecha que cantó un vigía amenazado.',hogaza:'El vigía que dejaste marchar con una hogaza dispara ahora en tus filas.'}[S?.hist?.faroDec26]||'');
+function escenaFaro26(){
+  const h=S.hist,vig={n:'Un vigía del faro',r:()=>({s:54,h:0,piel:1,barba:'#3d2b1f',F:FF('balanza')})};
+  const tras=(k,txt)=>{h.faroDec26=k;save();log('Faro Seco: '+txt);habla(vig,[txt],[['Al asalto del faro',()=>{closeP();pFaro()}]])};
+  habla(vig,['No montéis el ariete todavía. Soy quien enciende la linterna del faro, y estoy harto de contar doblas ajenas.',
+    'Sé por dónde entra el agua y por dónde no cierra la puerta. Pero el miedo se me pasa en cuanto me miráis con hambre.'],[
+    ['Pagarle 40 doblas por una brecha',()=>{S.coin-=40;S.sit={i:'f',br:'trabuquete'};tras('soborno','El vigía marca con tiza la puerta de atrás y un trabuquete ya apunta a la torre.')},()=>S.coin<40],
+    ['Amenazarle: que hable o va al foso',()=>{S.sit={i:'f',br:'ariete'};S.fama=Math.max(0,S.fama-1);tras('amenaza','El vigía confiesa entre dientes dónde flojea la muralla. El ariete ya tiene hueco.')}],
+    ['Dejarle marchar con una hogaza',()=>{suma(S.army,'arquero');tras('hogaza','El vigía cambia la linterna por un arco. Conoce el faro y ahora tira para los tuyos.')}]
+  ]);
+}
+addEventListener('load',()=>{
+  const v=pFaro;pFaro=function(){
+    const h=S?.hist;
+    if(h&&h.c==7&&!h.faroDec26)return escenaFaro26();
+    return v();
   };
 });
