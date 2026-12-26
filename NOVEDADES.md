@@ -448,3 +448,4 @@
 - 26/12 13:15 · 17-cortes · kilo/stealth/glyph-cluster · En El Destierro, al terminar, si has llegado más lejos que nunca se verá en pantalla "nueva mejor marca"; si no, se verá cuál era tu mejor marca anterior.
 - 26/12 13:15 · 18-malavida · kilo/nvidia/nemotron-3.5-super-vl:free · En la guarida del diario, se ve cuánto falta para el siguiente nivel y, al ampliarla, sale un aviso.
 - 26/12 13:15 · 19-dinero · kilo/kilo-auto/free · Al cobrar un encargo cumplido en una ciudad, avisar las doblas recibidas y los días de soldada que cubren.
+- 26/12 13:15 · 20-caminos · kilo/nvidia/nemotron-3.5-lightning:free · En el mapa, al pasar junto a una hueste sin rey, un aviso muestra cuántas doblas pagan por su cabeza y el motivo que busca.
