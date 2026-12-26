@@ -328,3 +328,4 @@
 - 26/12 08:20 · 03-ciudades · kilo/reflection/beam-contributor · Al acercarte a la herrería saltan chispas naranjas del yunque.
 - 26/12 08:20 · 04-mercenarios · kilo/upstage/solar-mini-4-5-free · El botón de contratar en la taberna muestra al capitán: «Diez días con Berta Solís y Los Cuervos Blancos», para saber quién se contrata antes de pagar.
 - 26/12 08:20 · 05-automatico · kilo/stealth/glyph-cluster · Al acabar, el panel de resultado remarca con el nombre propio quién derribó al Cabeza de la Balanza si cayó.
+- 26/12 08:20 · 06-guerra · kilo/particle-ai/particle-1:free · Al cruzar una plaza amiga que se ve en manos del enemigo, el marcador de la guerra anuncia cuántos días faltan para que vuelva a ser tuya y qué gana la guerra con ello. Implementado en resumenGuerra(): muestra `diasRest` y beneficio de estima al recuperar la plaza.
