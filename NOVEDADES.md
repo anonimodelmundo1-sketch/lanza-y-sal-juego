@@ -389,3 +389,4 @@
 - 26/12 10:47 · 11-siglo · kilo/particle-ai/particle-1:free · Viento en pantalla: bajo el marcador de la noche de los pozos, una línea con la dirección del viento y a quién favorece durante el acto `barrios`; se invierte a mitad de acto. Implementado en `src/26-el-siglo-xiii-de-verdad.js:154-179`, muestra dirección y bando favorecido, e invierte en `ns.t>=34`.
 - 26/12 10:47 · 12-objetivos · kilo/particle-ai/particle-1:free · Al cumplirse el objetivo de una batalla, estalla una corona de destellos dorados alrededor del marcador de arriba.
 - 26/12 10:47 · 13-escudero · kilo/reflection/beam-contributor · En batalla normal, el escudero grita una frase y suelta una chispa azul cuando el jugador esquiva con éxito.
+- 26/12 10:47 · 15-maestros · kilo/stealth/glyph-cluster · Parada maestra chispea: al lograr una parada en el último instante, tres chispas doradas giran y se abren alrededor del sello (src/31).
