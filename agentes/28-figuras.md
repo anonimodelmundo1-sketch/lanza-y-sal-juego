@@ -23,7 +23,7 @@
 - [x] El herido que bebe del agua del pozo se lleva la mano a la frente y echa la cabeza atrás, aliviado, antes de volver a la guardia.
 - [x] Cuando el arquero se queda sin flechas, cuelga el arco al pecho y empuña el alfanje hasta recibir más.
 - [x] Bajo la lluvia de la batalla, los soldados se encorvan, agachan la cabeza y se cubren con el escudo o la mano libre; al quedarse quietos se sacuden el agua.
-- [ ] Con la calima, los soldados se pasan el antebrazo por la frente y se abanican con el yelmo mientras esperan.
+- [x] Con la calima, los soldados se pasan el antebrazo por la frente y se abanican con el yelmo mientras esperan.
 
 ## Notas
 - Soldados quietos: respiro, cambio de peso y mirada alrededor, cada cual a su ritmo (r.se). Código implementado en src/09-posturas-y-movimiento-cada-figura.js:95 con condición `qt` que activa respiración (br), cambio de peso (pw) y mirada (cX, cZ) cuando s<.15 && !m && !mu && D.q<0 && D.k<=0 && !D.bl && !D.muro && !D.pat && !D.vit.
@@ -42,3 +42,4 @@
 - Beber del pozo: herido cuyo hp sube (r.hv28p) se lleva la mano a la frente y echa la cabeza atrás (be28=B.t, 1,6 s) antes de volver a la guardia.
 - Arquero sin flechas: al quedarse con am<=0 (r.sv28), pasa a postura de espada con un alfanje que lleva oculto en HB.arm, el arco se le cruza al pecho y la flecha desaparece; al recibir más vuelve al arco.
 - Lluvia: con B.o.clima=='lluvia' (r.ll28) todos los de a pie se encorvan, bajan la cabeza y se cubren con el escudo por encima o la mano libre en la nuca; quietos tiemblan y sacuden el agua.
+- Calima: con B.o.clima=='calima' (r.cal28) los que esperan quietos en guardia (qte) se inclinan un poco y, en un ciclo de ~10 s, se pasan el antebrazo por la frente y luego se abanican junto al rostro con la mano libre (o con la del arma si llevan escudo).
