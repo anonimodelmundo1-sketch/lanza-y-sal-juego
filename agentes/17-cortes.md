@@ -15,7 +15,7 @@
 - [x] En las pesquisas, al abrir el Diario añadir una línea que resuma qué rasgos del asesino quedan confirmados por las pistas apuntadas que no mienten (sin nombrar sospechosos).
 
 - [x] En El Destierro, al elegir el camino, muestra de antemano la fuerza de lo que te espera en cada salida, aunque no lleves el espejo.
-- [ ] En las pesquisas, al apuntar una pista, que el Diario avise si la ciudad ya tiene las cuatro y si la investigación se puede cerrar hoy.
+- [x] En las pesquisas, al apuntar una pista, que el Diario avise si la ciudad ya tiene las cuatro y si la investigación se puede cerrar hoy.
 
 ## Notas
 - Pesquisas: el Diario y la lista de sospechosos muestran un resumen con las pistas apuntadas, las que faltan y si alguna de las encontradas es mentira (sin nombrar al culpable).
@@ -23,4 +23,4 @@
 - El Destierro: al morir se muestran la jornada llegada (1 a 21), las completadas, batallas, derribos y el legado ganado, con las mejoras ya alcanzables; LEG.m es la jornada máxima alcanzada.
 - Acusación de pesquisas: cada sospechoso muestra ahora cuántos de sus rasgos cuadran con las pistas apuntadas, para no tener que recordarlo de memoria (una pista puede ser mentira, así que no revela al culpable).
 - Pesquisas: el Diario muestra los rasgos confirmados por las pistas veraces apuntadas.
-- El Destierro: al elegir el camino, cada salida ya muestra la fuerza de lo que te espera frente a tus figuras, aunque no lleves el espejo.
+- Pesquisas: al apuntar la cuarta pista se avisa de que la ciudad ya tiene las cuatro y la investigación se puede cerrar hoy.
