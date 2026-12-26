@@ -17,7 +17,9 @@
 - [x] Viento en pantalla: bajo el marcador de la noche de los pozos, una línea con la dirección del viento y a quién favorece durante el acto `barrios`; se invierte a mitad de acto. Implementado en `src/26-el-siglo-xiii-de-verdad.js:154-179`, muestra dirección y bando favorecido, e invierte en `ns.t>=34`.
 - [x] Rango de honra en pantalla: al subir o bajar de rango de honra, un rótulo grande anuncia el nuevo rango y lo que cambia para la tropa y la iglesia.
 - [x] Santo del día en el calendario: si hoy es día de fiesta (día 5), una línea anuncia el santo y su frase en el panel Diario. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
-- [ ] Junto al botón del calendario en el mapa, una insignia de color con el rango de honra actual que cambia sola al subir o bajar.
+- [x] Junto al botón del calendario en el mapa, una insignia de color con el rango de honra actual que cambia sola al subir o bajar.
+- [x] Al cambiar de rango de honra, el botón del Diario parpadea tres veces con el color del nuevo rango (se ve en el mapa mientras juegas).
+- [ ] En el mapa, junto al día y las doblas del HUD superior, una pequeña etiqueta de color muestra el rango de honra actual con su letra.
 
 ## Notas
 - Viento en pantalla bajo el marcador en el acto `barrios`, con dirección y bando favorecido; se invierte a mitad de acto. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
@@ -32,3 +34,5 @@
 - Franja de estaciones en `calH`: los cuatro rangos en fila, el actual destacado con un ◉ y los días que faltan para la siguiente. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Rango de honra en pantalla: al cruzar rango sale un rótulo grande (`rotulo11`) con el nuevo rango, si sube o baja, y lo que cambia para la tropa y la iglesia. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Santo del día en el calendario: si hoy es día de fiesta (día 5), el panel Diario muestra una línea «Hoy es <santo>.» con su frase. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- Insignia de honra junto al botón Diario del mapa: un círculo de color con la letra del rango actual (`I`,`M`,`C`,`D`,`S`) que cambia al subir o bajar de rango; su tooltip muestra el rango y el valor. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- Al cambiar de rango de honra, el botón del Diario parpadea tres veces con el color del nuevo rango (se ve en el mapa). Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).

@@ -124,7 +124,36 @@ const RAN11=['Infame','Mala fama','Como la de cualquiera','De fiar','Sin tacha']
 function rotulo11(t,f){if(!document.body)return;const e=document.createElement('div');e.style.cssText='position:fixed;left:50%;top:18%;transform:translate(-50%,-50%) scale(.9);z-index:9999;pointer-events:none;text-align:center;padding:12px 26px;background:linear-gradient(180deg,#3b1c12ee,#1a0d08ee);border:2px solid #e6b450;border-radius:6px;box-shadow:0 0 28px #000c;opacity:0;transition:opacity .35s,transform .35s;max-width:88vw';e.innerHTML=`<b style="display:block;font-family:Georgia,serif;font-size:clamp(20px,4.4vw,34px);color:#ffe2a0;letter-spacing:1px">${t}</b><i style="display:block;font-size:clamp(11px,2vw,15px);color:#f4e3c4;margin-top:5px;line-height:1.3">${f}</i>`;document.body.append(e);requestAnimationFrame(()=>{e.style.opacity='1';e.style.transform='translate(-50%,-50%) scale(1)'});setTimeout(()=>{e.style.opacity='0';setTimeout(()=>e.remove(),400)},3400)}
 {const v=honra;honra=function(n,t){const r0=rango11(hon());v(n,t);if(!S)return;const r1=rango11(hon());if(r1===r0)return;
  const tropa={0:'La tropa te esquiva y entra floja al combate',1:'Los tuyos te miran de reojo y pelean con desgana',2:'La tropa te obedece sin entusiasmo',3:'Los tuyos pelean con más ganas',4:'La tropa se parte la cara por ti'}[r1],iglesia={0:'La Iglesia ya te tiene por condenado',1:'El obispo te mira de reojo y las plazas cierran la bolsa',2:'Ni te absuelven ni te condenan',3:'Las plazas te abren las puertas y la Iglesia te escucha',4:'Tu palabra vale más que un sello y la Iglesia te bendice'}[r1];
- rotulo11(`Honra: ${RAN11[r1]}`,`${r1>r0?'Subes':'Bajas'} de rango. ${tropa}. ${iglesia}.`);if(r1>r0)snd('sube')}}
+  rotulo11(`Honra: ${RAN11[r1]}`,`${r1>r0?'Subes':'Bajas'} de rango. ${tropa}. ${iglesia}.`);if(r1>r0)snd('sube');pintarIns11();parpadeaIns11(INS11[r1])}}
+
+/* insignia de rango de honra junto al botón del calendario en el mapa */
+const INS11=['#722','#a44','#aa6','#6a6','#2a6'];
+let ins11=null;
+const pintarIns11=()=>{
+  if(!S)return;
+  const b=document.querySelector('button[data-a="diario"]');
+  if(!b)return;
+  if(!ins11){ins11=document.createElement('span');ins11.id='ins11';ins11.style.cssText='display:inline-block;min-width:20px;height:18px;border-radius:9px;border:1px solid rgba(255,255,255,.7);margin-left:6px;vertical-align:middle;font:700 11px/1.2 "Alegreya Sans",sans-serif;text-align:center;color:#fff6ea;box-shadow:0 0 6px rgba(0,0,0,.7);pointer-events:none';b.after(ins11);}
+  const h=hon(),r=rango11(h);
+  ins11.style.background=INS11[r];
+  ins11.textContent=RAN11[r].slice(0,1);
+  ins11.title=`Honra: ${RAN11[r]} (${h})`;
+};
+const parpadeaIns11=(c,n=3)=>{
+  const b=document.querySelector('button[data-a="diario"]');
+  if(!b)return;
+  const o=b.style.background;
+  let i=0;
+  const f=setInterval(()=>{
+    b.style.background=i%2?c:o;
+    if(++i>=n*2){clearInterval(f);b.style.background=o;}
+  },180);
+};
+addEventListener('load',()=>{
+  const t=setInterval(()=>{
+    if(document.querySelector('button[data-a="diario"]')){clearInterval(t);pintarIns11();}
+  },80);
+});
 
 /* ---------- la noche de los pozos: el viento cambia en el acto barrios ---------- */
 addEventListener('load',()=>{
