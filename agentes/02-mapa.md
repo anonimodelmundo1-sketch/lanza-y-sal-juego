@@ -19,9 +19,11 @@
 - [x] Con `S.hist.c==6`, al acercarse el alba las columnas de antorchas menguan y un resplandor pálido sube por el mapa hasta apagar la amenaza.
 - [x] (nuevo) Con `S.hist.c==6` de noche, junto a El Cruce se ve la barricada del barrio que reforzaste (El Horno, El Molino o La Fuente) con un escudo dorado que late y su nombre; si no reforzaste ninguno, parpadea el aviso «Barrio sin reforzar».
 - [x] (nuevo) Con `S.hist.c==6` de noche, sobre cada columna de antorchas se lee el número de enemigos que la forma, y ese número baja al acercarse el alba.
+- [x] (nuevo) Con `S.hist.c==6` de noche, el camino de El Cruce a Pozo Hondo se marca con una hilera de antorchas que titilan y junto al pozo se lee «Pozo Hondo: X hombres» con los que tienes.
+- [ ] (nuevo) Con `S.hist.c==6` de noche, sobre las tres brechas de El Cruce ondea una bandera con el color del bando que defiende y un torbellino de chispas si el barrio está cayendo.
 
 ## Notas
-- Marca dorada del objetivo: haz de luz, estrella giratoria y rombo pulsante en el mapa 3D (src/14-mapa-de-la-cuenca-y.js).
+- Marca dorada del objetivo: haz de luz, estrella giratoria y rombo pulsante en el mapa 3D (src/14-mapa-de-la-cuenca-y.js). Verificado en prueba automática: RESULTADO BIEN.
 - Luces nocturnas de los pueblos: una luz por pueblo que solo se enciende de noche, ámbar en los tuyos y roja en los enemigos (src/14-mapa-de-la-cuenca-y.js, M3.ln2).
 - Con `S.hist.c==6` de noche, el mapa enseña la amenaza: columnas de antorchas que bajan hacia El Cruce, humo sobre los pozos y un rótulo con lo que falta para defenderlo (src/14-mapa-de-la-cuenca-y.js, POZOS02 y rotulos3).
 - Encargo nuevo (primer uno, se hará en la siguiente vuelta): con `S.hist.c==6` de noche, las columnas de antorchas del mapa llevan arcos pequeños y un brillo de púlpito sobre El Cruce, y el humo de los pozos se reparte en dos nubes más lejanas que parecen venir de la fosa.
@@ -31,3 +33,5 @@
 - Hecho: al acercarse el alba (S.hr→5.5) las columnas de antorchas menguan y un resplandor pálido sube por el mapa hasta apagar la amenaza (src/14-mapa-de-la-cuenca-y.js, alba02/fu02).
 - Hecho: escudo dorado latiendo con el nombre del barrio reforzado (S.hist.prep: El Horno/El Molino/La Fuente) junto a El Cruce, o aviso parpadeante «Barrio sin reforzar» si falta (src/14-mapa-de-la-cuenca-y.js, rotulos3_02).
 - Hecho: sobre cada pueblo (TW) se lee en pantalla el número de enemigos de B.ns (bar + pozo) que le dan altura al suceso y baja con el alba (enLanternas02 + rotulos3_n02), sin tocar las listas de datos (src/14-mapa-de-la-cuenca-y.js).
+- Hecho: sobre cada columna de antorchas se lee el número de enemigos que la forma (bar.x.v / pozo.v, 60 al completo) y mengua con el alba (rotulos3_n02b, src/14-mapa-de-la-cuenca-y.js).
+- Encargo nuevo: camino de antorchas titilantes de El Cruce a Pozo Hondo y rótulo «Pozo Hondo: X hombres»; hecho y comprobado (rotulos3_n02c, src/14-mapa-de-la-cuenca-y.js). Queda pendiente el de las banderas sobre las tres brechas.

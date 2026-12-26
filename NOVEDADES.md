@@ -506,3 +506,4 @@
 - 26/12 16:15 · 30-gente · kilo/particle-ai/particle-1:free · Si a un vecino le bajan de la mitad de la vida, grita «¡Socorro en su barrio!» y los suyos dejan lo que hacen para ir a por quien le hiere.
 - 26/12 16:15 · 31-noche · kilo/kilo-auto/free · Al terminar la noche, el marcador muestra una línea con la hora del alba y cuánto duró la batalla.
 - 26/12 17:30 · 01-ayuda · kilo/kilo-auto/free · En la Ayuda, la nota «Recuerda» añade el atajo del golpe maestro <kbd>R</kbd>. RESULTADO BIEN.
+- 26/12 17:30 · 02-mapa · kilo/particle-ai/particle-1:free · (nuevo) Con `S.hist.c==6` de noche, el camino de El Cruce a Pozo Hondo se marca con una hilera de antorchas que titilan y junto al pozo se lee «Pozo Hondo: X hombres» con los que tienes.
