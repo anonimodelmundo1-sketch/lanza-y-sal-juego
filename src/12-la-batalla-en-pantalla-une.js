@@ -548,6 +548,7 @@ function cuervosTick23(dt){
     if(B.over||ns.id==='amanece')ns._cue23=0;
     return;
   }
+  if(ns._cueHu23)return;
   const box=cajaCuervos23();
   if(!cueVis23){box.style.display='block';cueVis23=1;cueT23=0;cueG23=.8;}
   const d=Math.min(.1,dt||0),low=cal23()==='baja';
@@ -559,6 +560,7 @@ function cuervosTick23(dt){
     const y=(i?.24:.16+(Math.sin(ph*.7)*.05))*innerHeight;
     const dir=Math.cos(ph)>=0?-1:1;
     const fl=Math.sin(P*(i?.53:.47)+i)*.12;
+    s[i]._x23=x-23;s[i]._y23=y-12;
     s[i].style.transform=`translate(${(x-23).toFixed(1)}px,${(y-12).toFixed(1)}px) rotate(${(fl*18).toFixed(1)}deg) scaleX(${dir})`;
   }
   cueG23-=d;
@@ -619,6 +621,52 @@ function amanecer23(id,ns){
   try{aviso('Rompe el alba sobre El Cruce')}catch(e){}
 }
 addEventListener('load',()=>{try{if(typeof alActo==='function')alActo((id,ns)=>amanecer23(id,ns))}catch(e){}});
+
+/* (agent 23 capitan) al caer el Cabeza de la Balanza, los cuervos huyen graznando, salta polvareda y los tuyos cercanos lo celebran */
+function huyeCuervos23(){
+  const box=document.getElementById('cuervos23');
+  if(!box)return;
+  if(B?.ns)B.ns._cueHu23=1;
+  const s=box.children;
+  for(let i=0;i<s.length;i++){
+    const el=s[i],x=parseFloat(el._x23||innerWidth*.5),y=parseFloat(el._y23||innerHeight*.2);
+    el.style.transition='transform 1.2s ease-in,opacity 1.2s ease-in';
+    el.style.transform=`translate(${(x+(i?.35:-35)).toFixed(0)}px,${(-120-i*40).toFixed(0)}px) rotate(-18deg) scale(.9)`;
+    el.style.opacity='0';
+  }
+  setTimeout(()=>{try{box.style.display='none';box.style.transition='';for(const el of box.children){el.style.transition='';el.style.opacity='1';}}catch(e){}},1300);
+  cueVis23=0;
+}
+function caeCapitan23(){
+  if(!B||!B.ns||B.sim)return;
+  const ns=B.ns;
+  if(ns._cap23c)return;
+  const cap=ns.cap;
+  if(!cap)return;
+  if(!(cap.dead||cap.hp<=0||cap.rout))return;
+  ns._cap23c=1;
+  const low=cal23()==='baja';
+  try{graznido23();setTimeout(()=>{try{graznido23()}catch(e){}},220)}catch(e){}
+  try{huyeCuervos23()}catch(e){}
+  const cx=cap.x,cy=cap.y;
+  const n=low?4:9;
+  for(let i=0;i<n;i++)try{polvo3(cx+R(-70,70),cy+R(-70,70),low?2:3,1.1,1)}catch(e){}
+  if(!low)try{polvo3(cx,cy,4,1.4,2)}catch(e){}
+  const vivos=[];
+  for(const u of B.u){
+    if(u.dead||u.rout||u.side)continue;
+    if(hyp(u.x-cx,u.y-cy)>520)continue;
+    vivos.push(u);
+  }
+  const cuantos=Math.min(vivos.length,low?2:4);
+  for(let i=0;i<cuantos;i++){
+    const u=vivos[Math.floor(i*vivos.length/cuantos)];
+    if(!u)continue;
+    u.aren=1.5;
+    try{letra(u,i%2?'¡Cayó el tirano!':'¡Huye la Balanza!','#ffe2a0')}catch(e){}
+  }
+}
+{const v=battleTick;battleTick=function(dt){v(dt);try{caeCapitan23()}catch(e){}};}
 
 /* (agent 23 heridos) los heridos que siguen en pie se apoyan en el arma y sueltan quejidos cortos */
 const QUEJ23=['¡Ay de mí!','¡No puedo más!','¡Me desangro!','¡Dios, apiádaos!','¡Ay, mi pierna!','¡No aguanto más!'];

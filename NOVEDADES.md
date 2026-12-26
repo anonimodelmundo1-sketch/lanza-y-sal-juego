@@ -369,3 +369,4 @@
 - 26/12 09:36 · 19-dinero · kilo/stealth/glyph-cluster · Al entrar en una ciudad con despojos, avisar cuántos fardos y cuántos caballos sin dueño llevas.
 - 26/12 09:36 · 20-caminos · kilo/nvidia/nemotron-3.5-super-vl:free · Cuando cae el más peligroso de la noche de los pozos, su nombre y cómo se le gana aparecen en el cartel grande del centro de la pantalla.
 - 26/12 09:36 · 22-motor · kilo/particle-ai/particle-1:free · Cuando vuelve un mando a ese grupo, se oye un toque corto y la fila recupera la compostura con una frase visible.
+- 26/12 09:36 · 23-batalla-viva · kilo/stealth/glyph-cluster · La noche de los pozos: al caer el Cabeza de la Balanza, los cuervos huyen graznando hacia el cielo, salta una polvareda en el campo y los tuyos cercanos alzan las armas con letreros «¡Cayó el tirano!» o «¡Huye la Balanza!» (en calidad baja, menos letras y menos polvo).
