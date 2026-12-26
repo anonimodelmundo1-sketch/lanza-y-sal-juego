@@ -16,6 +16,8 @@
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [x] La ficha de cada compañía enseña una barra de ánimo de color (verde, amarillo, naranja o rojo) junto a la frase del estado, para ver de un vistazo quién está a punto de marcharse.
 - [x] En el panel de Compañía, cada compañía contratada dice cuántos días le quedan de contrato y advierte cuando queda solo uno.
+- [x] En batalla, junto a tu vida, un cartel con el pendón de cada compañía contratada enseña su ánimo en barra de color y los días que le quedan; si mira para otro lado o se pasa al enemigo, lo dice ahí mismo.
+- [ ] En el panel de Compañía, la lista de «Quién las tiene» enseña el capitán y la barra de ánimo de cada compañía libre y marca las que lleva un señor enemigo.
 
 ## Notas
 - La ficha de cada compañía dice ahora: «Por X doblas los diez días suman Y de fuerza: el Z % de los W de tu tropa».
@@ -24,3 +26,4 @@
 - Ficha con barra de ánimo de color junto al estado (`barC4`): verde si contentos, amarillo, naranja y rojo a punto de irse. Comprobado con `RESULTADO BIEN`.
 - Misión de los pozos hecha [x] y comprobada: `RESULTADO BIEN - menú, batalla, campaña nueva, paneles y guardado funcionan` con cinco actos. En `barrios`, al llegar, seis de tu bando entran y un cartel y aviso se encargan de identificar cuándo (nombre: la del añadido, cuerno de señeros, camino hacia el barrio más castigado).
 - Panel de Compañía: cada compañía contratada dice cuántos días le quedan de contrato y avisa cuando solo queda uno.
+- En batalla sale junto a tu vida la enseña de cada compañía contratada (`#ciah4`): nombre, barra de ánimo de color, humor y días de contrato; si miran desde lejos o se pasan al enemigo queda escrito ahí. Comprobado con `RESULTADO BIEN`.
