@@ -191,3 +191,4 @@
 - 26/12 01:50 · 05-automatico · kilo/kilo-auto/free · La crónica de la noche anota el pozo: cuando se cae, su acto lo dice y la línea final recuerda que el agua está perdida.
 - 26/12 01:50 · 06-guerra · kilo/nvidia/nemotron-3.5-lightning:free · avisosSitio() avisa cuando una plaza tuya está sitioada y cerca: el camino hacia El Cruce se corta por ahí y nombra la plaza amiga más cercana.
 - 26/12 01:50 · 07-asedios · kilo/reflection/beam-contributor · El trabuquete, al disparar, levanta una nube de polvo en su base que se ve desde lejos.
+- 26/12 01:50 · 08-caudillo · kilo/particle-ai/particle-1:free · El fanfarrón de la plaza: en las ciudades, un matón local te reta delante del público; si lo vences a solas sale un cartel de hombros y fama, y si caes te despluma.

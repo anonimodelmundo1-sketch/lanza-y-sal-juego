@@ -301,5 +301,39 @@ const ESTTOR08={infante:'Lanza y escudo: aguanta su primera embestida y contesta
   const jefe=L[0][0],lista=L.map(([k,c])=>c>1?`${c} × ${T[k].n}`:T[k].n).join(', ');
   show(`Ronda ${n}: ${T[jefe].n}`,`Torneo de ${TW[cur].n}`,
    `<div class="dlg"><canvas width="220" height="260" data-ic="u|${jefe}|salteador"></canvas><div><p class="lead">Te esperan: <b>${lista}</b>.</p><p><b>Su estilo:</b> ${ESTTOR08[jefe]||estDuelo(jefe)[0]}.</p><p class="mute">Paga de la ronda: ${pl(TPR[n-1],'dobla','doblas')}. Si caes no hay muerte, pero vuelves a casa sin la palma.</p></div></div><div class="acts">${bt('op','Salir a la arena',opi(()=>v08(n,gan)),0,'go')}${bt('volver','Retirarse con lo ganado')}</div>`,false);
+  };
+}
+
+/* ---------- el fanfarrón de la plaza ---------- */
+T.fanfarron08=Object.assign({},T.infante,{n:'Fanfarrón de plaza',hp:124,dmg:25,dt:'c',arm:7,spd:106,reach:64,cd:.95,p:4,sal:5,cu:70,xp:45,es:130,bl:.45,con:'duelo',k:{t:'cuero',h:0,w:'espada',s:'redondo',capa:'#8a2b22'}});
+const FAN08=['Bruto de la Herradura','Tuerto Malasangre','El Rosco de la Taberna','Matasiete','Perro Viejo','Cara de Bronce','El Chulo del Mercado','Manos de Mantequilla'];
+function dueloFan08(i,n){
+ if(!TW[i]||TW[i].k!='c'||S.tw[i].o=='jugador'||(S.fan08||{})[i]==S.day)return;
+ const k=tDuelo('fanfarron08');
+ closeP();
+ startBattle({tipo:'arena',mine:[{a:{},f:'jugador'}],foe:[{a:{[k]:{n:1,h:0,xp:0}},f:TW[i].f}],kind:'arena',hora:cl(S.hr,7,19),clima:'claro',end(w,b){
+  const hero=b?.u?.find(u=>u.pl);
+  S.fan08=S.fan08||{};
+  S.fan08[i]=S.day;
+  if(w){
+   const lim=hero&&hero.hp>hero.max*.6;
+   S.fama+=lim?4:2;S.coin+=25;gainXp(30);snd('clamor');
+   cartel08(lim?'¡A hombros por la plaza!':'¡Venciste al fanfarrón!',lim?`${n} muerde el polvo sin tocarte: la plaza corea tu nombre. +4 de fama y 25 doblas.`:`${n} se arrastra hasta la taberna. +2 de fama y 25 doblas.`);
+  }else{
+   S.fama=Math.max(0,S.fama-1);S.hp=Math.max(14,S.hp*.5);
+   cartel08('Te desplumó el fanfarrón',`${n} se queda con tu bolsa y con la plaza. Vuelve otro día.`);
+  }
+  save();pTown();
+ }});
+}
+{
+ const v=plazaMas;
+ plazaMas=function(i){
+  let h=v(i);
+  if(TW[i].k=='c'&&S.tw[i].o!='jugador'){
+   const ya=(S.fan08||{})[i]==S.day,n=FAN08[i%FAN08.length];
+   h+=ya?li('El fanfarrón de la plaza',`${n} te mira de reojo y no dice ni una palabra`,''):li(`Se jacta ${n}`,'Dice que aquí no hay hombre que le aguante tres golpes. Público delante.',bt('op','Desafiarlo a duelo',opi(()=>dueloFan08(i,n)),0,'go'));
+  }
+  return h;
  };
 }
