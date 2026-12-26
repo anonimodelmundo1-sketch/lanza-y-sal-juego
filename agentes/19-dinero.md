@@ -14,11 +14,11 @@
 - [x] Cuando el corregidor no pueda pagarte toda la venta, decírselo y señalar otra ciudad donde vender.
 - [x] Al entrar en una ciudad llevando despojos, avisar que se pueden vender en la fragua.
 - [x] Al vender mercancía en el mercado, aviso con lo sacado y los días de soldada que cubre.
-- [ ] Cuando no alcance la plata para la soldada, avisar cuánto falta y señalar una ciudad donde vender.
+- [x] Cuando no alcance la plata para la soldada, avisar cuánto falta y señalar una ciudad donde vender.
 
 ## Notas
 - Avisos de caja vacía (mercado, armero, despojos y corregidor) ahora señalan la ciudad no hostil más cercana donde vender, vía c9Hacia en 37.
 - Resumen al vender botín (alforjas y despojos): doblas sacadas y días de soldada que cubren, vía aviso en 38.
 - El portazgo al entrar en una ciudad con mercancía se anuncia con aviso para que se note el cobro (38).
 - Cuando el corregidor no puede pagar toda la venta, lo avisa y señala otra ciudad donde vender (38).
-- Al entrar en ciudad con despojos/caballos, aviso recuerda venderlos en la fragua (38). El cambista ahora anuncia la comisión al dejar dinero (38). Al vender mercancía en el mercado, aviso con doblas sacadas y días de soldada (38).
+- Al no alcanzar la plata para la soldada en daily(), aviso con doblas que faltan y ciudad donde vender vía c9Hacia (37). Comprobado BIEN.
