@@ -39,7 +39,10 @@
 - En el diario, cada rehén dice cuántos días quedan para la respuesta y, el último día, sale en rojo con un aviso.
 - En los bajos fondos, al llegar a 25 de temor aparece el trabajo «El golpe de la campana», con 420 a 780 doblas, multa de 320 y 14 guardias a la puerta, explicado en palabras.
 - En la guarida del diario se lee cuántas doblas faltan para el siguiente nivel y, al ampliarla, sale un aviso de que crece.
+- En el diario, con temor 50 o más, sale «La copla que te cantan» según tu rango (ratero, salteador, bandolero, capitán o rey del camino) y avisa de que cada delito da 1 punto más de temor.
 
 ## Encargos nuevos
 - [x] En los bajos fondos, con temor 25 o más, sale «El golpe de la campana»: mucho botín y mucha multa, con porcentaje, riesgo y ganancia en palabras.
 - [x] En la guarida del diario, se ve cuánto falta para el siguiente nivel y, al ampliarla, sale un aviso.
+- [x] En el diario, con temor 50 o más, aparece «La copla que te cantan»: unos versos de tu rango; con la copla en boca de todos, cada delito suma un punto más de temor.
+- [ ] En la plaza de una ciudad, si te buscan, el pregonero lee tu condena: un aviso con tu apodo y el reino que más paga por ti.

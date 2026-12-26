@@ -145,3 +145,24 @@ const camp18=['campana','El golpe de la campana',()=>.24,()=>RI(420,780),9,190,4
     return v(i);
   };
 }
+/* La copla que te cantan (agente 18) */
+function copla18(){
+  const t=mal8().t;
+  if(t>=90)return '«Del monte al mar la sal es tuya, y los niños juegan a ser tú.»';
+  if(t>=70)return '«Manda más por el monte que el rey en su palacio, y no paga diezmo ni a Dios.»';
+  if(t>=45)return '«Ni el obispo ni el alcalde pasan de noche por donde el bandolero tiene el nido.»';
+  if(t>=25)return '«Por el camino real, quien pasa paga peaje; quien no lo paga, da la capa al salteador.»';
+  return '«Del mercado a la plaza, de la plaza al rincón: el ratero de dedos largos se lleva lo que ve.»';
+}
+{
+  const v=malD;
+  malD=function(){
+    const m=mal8(),h=v();
+    if(m.t<50)return h;
+    return h+li('La copla que te cantan',`${copla18()} <span class="mute">Con la copla en boca de todos, cada delito te da 1 punto más de temor.</span>`);
+  };
+}
+{
+  const v=del8;
+  del8=function(o,t,b,h){return v(o,t+(S.mal&&S.mal.t>=50?1:0),b,h);};
+}
