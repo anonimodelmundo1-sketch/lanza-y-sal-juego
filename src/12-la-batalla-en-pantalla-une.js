@@ -583,3 +583,37 @@ function cuervosTick23(dt){
     return v(w,fl);
   };
 }
+
+/* (agent 23 alba) al llegar el amanecer asoma un resplandor dorado, canta un gallo lejano y los tuyos se yerguen */
+let alba23Css=0;
+function albaCss23(){
+  if(alba23Css)return;
+  alba23Css=1;
+  const s=document.createElement('style');
+  s.id='alba23css';
+  s.textContent='#alba23{position:fixed;inset:0;pointer-events:none;z-index:25;opacity:0;background:radial-gradient(120% 62% at 50% 106%,rgba(255,224,150,.95),rgba(255,176,88,.55) 34%,rgba(255,160,90,0) 68%),linear-gradient(to top,rgba(255,210,140,.4),rgba(255,196,126,0) 56%);animation:alba23 7s ease-out forwards}#alba23.baja23{background:radial-gradient(120% 62% at 50% 106%,rgba(255,224,150,.6),rgba(255,176,88,.32) 34%,rgba(255,160,90,0) 68%),linear-gradient(to top,rgba(255,210,140,.25),rgba(255,196,126,0) 56%)}@keyframes alba23{0%{opacity:0}16%{opacity:.9}52%{opacity:.55}100%{opacity:0}}';
+  document.head.append(s);
+}
+function amanecer23(id,ns){
+  if(id!=='amanece'||!B||!ns||B.sim)return;
+  if(ns._alba23)return;
+  ns._alba23=1;
+  const low=cal23()==='baja';
+  albaCss23();
+  let d=document.getElementById('alba23');
+  if(!d){d=document.createElement('div');d.id='alba23';document.body.append(d);}
+  d.classList.toggle('baja23',low);
+  d.style.display='block';d.style.animation='none';void d.offsetWidth;d.style.animation='';
+  d.onanimationend=()=>{d.style.display='none';d.onanimationend=null;};
+  try{tone(610,.2,.045,'sawtooth',880);tone(880,.26,.045,'sawtooth',650,.2);tone(720,.42,.04,'sawtooth',360,.46)}catch(e){}
+  const vivos=[];
+  for(const u of B.u)if(!u.dead&&!u.side&&!u.rout)vivos.push(u);
+  const n=Math.min(vivos.length,low?2:5);
+  for(let i=0;i<n;i++){
+    const u=vivos[Math.floor(i*vivos.length/n)];
+    if(!u)continue;
+    try{letra(u,i%2?'¡Amanece!':'¡Gloria al pozo!','#ffe2a0')}catch(e){}
+  }
+  try{aviso('Rompe el alba sobre El Cruce')}catch(e){}
+}
+addEventListener('load',()=>{try{if(typeof alActo==='function')alActo((id,ns)=>amanecer23(id,ns))}catch(e){}});

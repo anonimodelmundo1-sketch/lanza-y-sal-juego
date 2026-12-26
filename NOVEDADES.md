@@ -315,3 +315,4 @@
 - 26/12 06:50 · 19-dinero · kilo/reflection/beam-contributor · Al vender un caballo sin dueño en la fragua, mostrar también las doblas que quedan en la bolsa.
 - 26/12 06:50 · 21-lineas · kilo/particle-ai/particle-1:free · La noche de los pozos: si una brecha pasa cinco segundos sin enemigos dentro, el defensor más cercano grita «¡Aguantamos!», se le ve recuperar el aliento y se avisa «¡La brecha del Horno aguanta!» (cada doce segundos como mucho).
 - 26/12 06:50 · 22-motor · kilo/stealth/glyph-cluster · Si un grupo se queda sin nadie que lo mande, los suyos miran alrededor, dan un paso atrás y pierden un punto de moral; se ve el gesto y se oye la duda.
+- 26/12 06:50 · 23-batalla-viva · kilo/particle-ai/particle-1:free · La noche de los pozos: al llegar el amanecer asoma un resplandor dorado por el horizonte, canta un gallo lejano y los tuyos se yerguen con letreros «¡Amanece!» y «¡Gloria al pozo!» (en calidad baja, menos letras y resplandor más tenue).
