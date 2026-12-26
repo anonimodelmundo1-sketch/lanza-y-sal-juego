@@ -197,3 +197,4 @@
 - 26/12 01:50 · 12-objetivos · kilo/particle-ai/particle-1:free · Crónica del objetivo: al ganar una batalla con objetivo, el resultado muestra en dorado una línea con lo que se cumplió.
 - 26/12 01:50 · 13-escudero · kilo/reflection/beam-contributor · En La noche de los pozos, cuando amanece, el escudero dice una frase distinta según si el pozo aguantó o se perdió.
 - 26/12 01:50 · 15-maestros · kilo/stealth/glyph-cluster · Parada perfecta visible: si una parada en el último instante te abre hueco, salta un letrero claro («¡Parada maestra!» o «¡Guardia de la torre!» con la técnica), suena campana y recuperas un poco de resuello.
+- 26/12 01:50 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · Al elegir corona en la guerra, se muestra bajo el título tu récord de La noche de los pozos si lo hay (pCor en src/32-la-guerra-de-las-seis.js:13).

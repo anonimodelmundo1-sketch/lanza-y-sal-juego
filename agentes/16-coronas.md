@@ -15,8 +15,10 @@
 - Resumen tras el turno rival: panel con tomas de tus plazas, ataques rechazados o perdidos, y coronas rivales con ejércitos en tus fronteras (w7Res16 en src/32-la-guerra-de-las-seis.js:50).
 - El resumen cierra con «Tú controlas N plazas. El más fuerte es X con M.» (src/32-la-guerra-de-las-seis.js:57).
 - Primer turno: panel con las tres reglas de victoria y jugada recomendada (calcula el mejor ataque vecino según la fuerza).
-- Récords de La noche de los pozos: medalla bronce/plata/oro según barrios en pie, pozo, bajas y tiempo, guardada en `lys-noche` (try/catch), visible en el resultado y en el botón del menú (final de src/32-la-guerra-de-las-seis.js).
+- Bajo el botón del menú se muestra el récord guardado: medalla, barrios en pie, pozo, bajas y tiempo (bot16, src/32-la-guerra-de-las-seis.js:81).
 
 ## Nuevos encargos (qué se verá en pantalla)
 - [x] Tras el turno de los rivales, el panel añade al final una línea con cuántas plazas controlas tú y cuántas lleva el rival más fuerte (w7Res16 en src/32-la-guerra-de-las-seis.js:50).
-- [ ] Al elegir corona en la guerra, se muestra bajo el título tu récord de La noche de los pozos si lo hay (pCor en src/32-la-guerra-de-las-seis.js:13).
+- [x] Al elegir corona en la guerra, se muestra bajo el título tu récord de La noche de los pozos si lo hay (pCor en src/32-la-guerra-de-las-seis.js:13).
+- [x] En el menú, bajo el botón "La noche de los pozos", se muestra el récord guardado (medalla, barrios en pie, pozo, bajas, tiempo) si lo hay.
+- [ ] Al empezar la guerra, si hay récord de la noche, aparece una frase al inicio recordando la medalla conseguida.
