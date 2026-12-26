@@ -15,7 +15,7 @@
 - [x] Guía dorada del objetivo: una marca dorada flota sobre el jefe enemigo, la viajera o la salida, con su nombre o los que faltan por salir.
 - [x] Crónica del objetivo: al ganar una batalla con objetivo, el resultado muestra en dorado una línea con lo que se cumplió.
 - [x] Cuando se cumple el objetivo, el marcador pequeño de arriba pone '¡CUMPLIDO!' en dorado, parpadea y suena un aviso corto.
-- [ ] Cuando cae un jefe enemigo con nombre, aparece una cruz dorada donde cayó y su nombre queda en la crónica del resultado.
+- [x] Cuando cae un jefe enemigo con nombre, aparece una cruz dorada donde cayó y su nombre queda en la crónica del resultado.
 
 ## Notas
 - 12: el objetivo sale en un cartel grande 5 s al empezar y queda bajo la barra de tropas con barra de progreso, valor y segundos/vida.
@@ -25,3 +25,4 @@
 - 12: guía dorada (guia12) sobre el jefe, la viajera o la salida en el marcador del mundo, con nombre o cuántos faltan.
 - 12: al ganar un encargo o una crónica con objetivo, el resultado añade en dorado «Crónica del objetivo: ...» (croObj12): lo que se cumplió, según el tipo.
 - 12: objetivo cumplido: el marcador pequeño de arriba pone '¡CUMPLIDO!' en dorado, parpadea y suena aviso corto (objCum12).
+- 12: al caer un jefe enemigo con nombre queda una cruz dorada en el suelo (3D/2D) y su nombre sale en dorado en la crónica del resultado (jefCro12).
