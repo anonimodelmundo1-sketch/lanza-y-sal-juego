@@ -225,3 +225,20 @@ function herPon24(){
     }
   };
 }
+/* Vendas a la vista: contador junto a las heridas y aviso al vendar */
+const ven24 = { last: null };
+{
+  const v = battleTick;
+  battleTick = function (dt) {
+    v(dt);
+    if (!B || !P || B.over || B.t < 1) { ven24.last = null; return; }
+    const n = (typeof S !== 'undefined' && S && S.ven != null) ? S.ven : 0;
+    herPon24();
+    if (her24c.el) {
+      const t = 'Heridas: ' + her24c.n + ' · Vendas: ' + n;
+      if (her24c.el.textContent !== t) her24c.el.textContent = t;
+    }
+    if (ven24.last != null && n < ven24.last && typeof aviso === 'function') aviso('Venda puesta. Te quedan ' + n);
+    ven24.last = n;
+  };
+}

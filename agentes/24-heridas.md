@@ -17,6 +17,8 @@
 - [x] Costado herido: un golpe en el costado suena quejido, sacude la pantalla y avisa «Costado abierto: sangras».
 - [x] Contador de heridas: cada vez que te hieren aparece un letrero rojo «Herido» sobre tu figura y un contador «Heridas: N» en la esquina de la batalla, visible también en móvil.
 - [x] Heridos en el suelo marcados: los tuyos que quedan heridos en «La noche de los pozos» llevan una cruz roja sobre la cabeza y un charco oscuro bajo ellos mientras esperan ser curados.
+- [x] Vendas a la vista: en la esquina de la batalla, junto a «Heridas: N», se lee «Vendas: N»; al terminar de vendar baja el número y un aviso dice «Venda puesta. Te quedan N».
+- [ ] Quejido del jugador: al recibir un golpe que abre herida, el borde de la pantalla se tiñe de rojo un instante y suena un quejido, también en móvil.
 
 ## Notas
 - [x] Heridos en el suelo marcados: her24 sigue el arrastre y suelta partículas de sangre oscura bajo el herido (3D) o charcos/cruz con «gota24» si se ve en 2D; RESULTADO BIEN en herramientas/comprobar.sh.
@@ -31,4 +33,5 @@
 - Comprobado RESULTADO BIEN (herramientas/comprobar.sh): heridos de noche — los que se arrastran en la noche de los pozos gimen (quejido) y echan gotas de sangre en el suelo (partículas en 3D cerca del jugador) cada poco; RESULTADO BIEN tras el cambio.
 - Agua que cura: en cuerpoU, si el jugador sangra y pisa agua (agua(x,y)), h.s=0, letra «El agua te lava la herida» y chapo27; encargo nuevo [x]. Comprobado RESULTADO BIEN.
 - Rastro de sangre: battleTick envuelto; si el jugador sangra y se mueve suelta una gota 3D oscura en el suelo cada ~0,26 s (rast24). Comprobado RESULTADO BIEN.
-Verificación realizada con `herramientas/comprobar.sh`: RESULTADO BIEN para agente 24 - heridas en combate, fin de batalla y noche de los pozos operativos correctamente. [x] Primer encargo: la herida se nota en el combate según dónde sea (cojera, brazo caído, visión borrosa).
+Verificación realizada con `herramientas/comprobar.sh`: RESULTADO BIEN para agente 24 - heridas en combate, fin de batalla y noche de los pozos operativos correctamente. [x] Primer encargo: la herida se nota en el combate según dónde sea (cojera, brazo caído, visión borrosa) — comprobado RESULTADO BIEN en herramientas/comprobar.sh.
+- Vendas a la vista: ven24 añade «· Vendas: N» al contador her24c en cada battleTick y avisa «Venda puesta. Te quedan N» cuando baja S.ven; RESULTADO BIEN en herramientas/comprobar.sh.
