@@ -174,6 +174,7 @@ function tickVec12(dt) {
     if (!u || u.dead || !B.u.includes(u)) {
       if (u && !u.mu12) {
         u.mu12 = 1;
+        ns.caidos12 = (ns.caidos12 || 0) + 1;
         cruzVec12(u.lastX12 ?? u.x, u.lastY12 ?? u.y);
         aviso(`Cae un vecino del barrio de ${u.bar12 || 'su barrio'}. No llegará al pozo`);
       }
@@ -291,7 +292,8 @@ addEventListener('load', () => {
           const box = document.querySelector('#pn .res');
           if (box && b?.ns) {
             const d = document.createElement('div');
-            d.innerHTML = `<b>${b.ns.salvados || 0}</b>vecinos salvados`;
+            d.style.cssText = 'color:var(--sun,#ffd76a);font-weight:700;grid-column:1/-1';
+            d.innerHTML = `Llegaron <b>${b.ns.salvados || 0}</b> vecinos al pozo; <b>${b.ns.caidos12 || 0}</b> cayeron por el camino.`;
             box.append(d);
           }
         }, 340);

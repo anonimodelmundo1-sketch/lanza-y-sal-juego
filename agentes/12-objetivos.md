@@ -20,7 +20,7 @@
 - [x] Cuando el objetivo está a punto de cumplirse, el marcador pequeño de arriba suena un toque corto de cuerno además de parpadear en dorado.
 - [x] Al salvar a un vecino en el acto `barrios`, el brocal del pozo destella dorado, suena un tintín y sale '+1'; al salvar a los ocho, suena clamor.
 - [x] Al cumplirse el objetivo de una batalla, estalla una corona de destellos dorados alrededor del marcador de arriba.
-- [ ] En el resultado de la noche de los pozos, una línea dorada dice cuántos vecinos llegaron al pozo y cuántos cayeron por el camino.
+- [x] En el resultado de la noche de los pozos, una línea dorada dice cuántos vecinos llegaron al pozo y cuántos cayeron por el camino.
 
 ## Notas
 - 12: el objetivo sale en un cartel grande 5 s al empezar y queda bajo la barra de tropas con barra de progreso, valor y segundos/vida.
@@ -35,3 +35,4 @@
 - 12: objetivo casi cumplido: además del parpadeo dorado, suena un toque corto de cuerno (objCerca).
 - 12: al salvar a un vecino destella el brocal en dorado con '+1' (flashPozo12) y suena un tintín (SFX.tintin12); al llegar los ocho suena el clamor.
 - 12: al marcar el objetivo como cumplido estalla una corona de 18 destellos dorados (coronaObj12) en el marcador de arriba.
+- 12: en el resultado de la noche, línea dorada con los vecinos que llegaron al pozo y los que cayeron por el camino (ns.caidos12).

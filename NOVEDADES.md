@@ -416,3 +416,4 @@
 - 26/12 11:49 · 09-dotes · kilo/upstage/solar-mini-4-5-free · En el panel de dotes, un resumen arriba dice cuántas dotes llevas en total, cuántas te faltan para la siguiente elección y qué nivel la da.
 - 26/12 11:49 · 10-nemesis · kilo/stealth/glyph-cluster · En el Diario, los días que faltan para que vuelva una némesis se ven como una barra roja que se llena.
 - 26/12 11:49 · 11-siglo · kilo/nvidia/nemotron-3.5-super-vl:free · Santo del día en el calendario: si hoy es día de fiesta (día 5), una línea anuncia el santo y su frase en el panel Diario. Comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- 26/12 11:49 · 12-objetivos · kilo/particle-ai/particle-1:free · En el resultado de la noche de los pozos, una línea dorada dice cuántos vecinos llegaron al pozo y cuántos cayeron por el camino.
