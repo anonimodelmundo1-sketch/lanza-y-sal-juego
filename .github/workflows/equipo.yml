@@ -4,7 +4,7 @@ on:
     - cron: '13,43 * * * *'
   workflow_dispatch:
     inputs:
-      agente: {description: 'Vacío para todos, o números: 7, o 3,5, o 21-30', default: ''}
+      agente: {description: 'Vacío para todos, o números: 7, o 3,5, o 21-30. El revisor es el 90', default: ''}
 permissions: {}
 concurrency: {group: "${{ !inputs.agente && 'equipo' || github.run_id }}", cancel-in-progress: false}
 jobs:
@@ -70,10 +70,60 @@ jobs:
           # si alguien ha subido algo mientras tanto, se coloca encima y se reintenta
           for i in 1 2 3; do git push "$U" "HEAD:${GITHUB_REF_NAME}" && exit 0; git fetch -q "$U" "${GITHUB_REF_NAME}" && git rebase -X theirs FETCH_HEAD || git rebase --abort; done; exit 1
 
+  # El revisor: con todo ya junto, repasa el juego entero, arregla fallos y lo hace más rápido.
+  revisor:
+    needs: [reparto, integrar]
+    if: ${{ !cancelled() && (inputs.agente == '90' || (needs.reparto.outputs.matriz != '' && !inputs.agente)) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    permissions: {contents: read}
+    outputs: {hay: '${{ steps.r.outputs.hay }}'}
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false, ref: '${{ github.ref_name }}'}
+      - run: npm install -g --no-fund --no-audit @kilocode/cli@7.11.3
+      - run: curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path | tail -1
+        continue-on-error: true
+      - id: r
+        env: {MODELO: 'opencode/deepseek-v4.1-flash-free#max'}
+        run: |
+          BASE=$(git rev-parse HEAD)
+          node herramientas/repaso.js | tee -a "$GITHUB_STEP_SUMMARY"
+          cp informe.json /tmp/informe.json
+          git add agentes/90-revisor.md; git -c user.name=r -c user.email=agentes@users.noreply.github.com commit -qm encargo
+          bash herramientas/turno.sh 90-revisor 40
+          [ -s cambio.patch ] || { echo 'El revisor no ha cambiado nada.' >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          # se repite el repaso: solo vale si no hay más fallos que antes ni va más lento
+          cp /tmp/informe.json informe.json; V=0; node herramientas/repaso.js compara > comparacion.txt || V=1
+          cat comparacion.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$V" = 0 ] || exit 0
+          git diff --binary "$BASE" -- src agentes > cambio.patch; echo hay=si >> "$GITHUB_OUTPUT"
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with: {name: 'zz-revisor', path: "cambio.patch\nmodelo.txt\nregistro.txt\ninforme.json", retention-days: 7, if-no-files-found: ignore}
+  arreglos:
+    needs: revisor
+    if: ${{ !cancelled() && needs.revisor.outputs.hay == 'si' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: {group: integrar, cancel-in-progress: false}
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false, ref: '${{ github.ref_name }}'}
+      - uses: actions/download-artifact@v6
+        with: {name: 'zz-revisor', path: /tmp/cambios/90-revisor}
+      - run: bash herramientas/integrar.sh /tmp/cambios
+      - env: {TOKEN: '${{ github.token }}'}
+        run: |
+          U="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          # si alguien ha subido algo mientras tanto, se coloca encima y se reintenta
+          for i in 1 2 3; do git push "$U" "HEAD:${GITHUB_REF_NAME}" && exit 0; git fetch -q "$U" "${GITHUB_REF_NAME}" && git rebase -X theirs FETCH_HEAD || git rebase --abort; done; exit 1
+
   # Cada ronda completa lanza la siguiente tras una pausa, porque GitHub se salta algunos avisos automáticos.
   # Para parar al equipo: cancela la ronda en marcha y pulsa "Disable workflow" en los tres puntos de esta página.
   siguiente:
-    needs: [reparto, integrar]
+    needs: [reparto, integrar, revisor, arreglos]
     if: ${{ !cancelled() && needs.reparto.outputs.matriz != '' && !inputs.agente }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
