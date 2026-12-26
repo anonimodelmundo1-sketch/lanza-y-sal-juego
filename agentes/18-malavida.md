@@ -18,10 +18,13 @@
 - [x] En los bajos fondos, cuando el género robado pasa de 150 doblas, el perista avisa del riesgo y ofrece comprarlo todo de golpe por ocho de cada diez.
 - [x] En el diario, cuando tu precio por tu cabeza pasa de 150 doblas, sale «Manchar el pregón»: por 60 doblas un copista te cambia la cara y el precio queda a la mitad, con aviso.
 - [x] En el diario, cada rehén dice cuántos días quedan para la respuesta y, el último día, sale en rojo con un aviso.
+- [x] Al ganar la noche de los pozos, el marcador reparte qué se ha recuperado y qué se ha perdido, y avisa si el mapa se deja a mitad de los tres sacos.
 
 ## Notas
 - Al acabar los tres sacos (recuperados o perdidos) aparece el cartel «La noche se lleva lo suyo» con el número de sacos recuperados y perdidos.
 - En el acto `barrios`, tres saqueadores entran con sacos a la espalda; si el jugador los alcanza antes de que se vayan, recupera el botín y se indica de qué barrio era cada saco.
+
+- [x] Al ganar la noche de los pozos, el marcador reparte qué se ha recuperado y qué se ha perdido, y avisa si el mapa se deja a mitad de los tres sacos.
 
 ## Notas
 - Los trabajos de los bajos fondos y los asaltos de camino ahora avisan en palabras de lo que se gana y del riesgo (multa, guardias y comparación de fuerzas).

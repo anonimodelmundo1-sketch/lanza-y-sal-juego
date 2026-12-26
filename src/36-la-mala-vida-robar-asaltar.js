@@ -74,9 +74,35 @@ function sacar18(ns){
         if(d<65){r.grab=1;u.spd=u.spd*.5;u.rout=1;u.tg=null;letra(u,'Saco','#f7c766');r.bar.perdido=1;r.bar.grido=1;r.bar.v=Math.max(0,r.bar.v-30);aviso(`Llevan el saco de ${r.bar.n}; su brío baja.`);}
         else{u.x+=(r.bar.x-u.x)/d*u.spd*dt*.55;u.y+=(r.bar.y-u.y)/d*u.spd*dt*.55;}
       }
+      terminar18();
     }
     vt(dt);
   };
+}
+/* Al ganar la noche, el marcador reparte los sacos y avisa si se deja el mapa a medias (agente 18) */
+{
+  const v18=endBattle;
+  endBattle=function(w,fl){
+    const ns18=B?.ns;
+    const r18=saq18.map(r=>({n:r.bar.n,ok:!!(r.done&&r.grab),perd:!!(r.done&&!r.grab),fin:!!r.done}));
+    const res18=v18(w,fl);
+    if(ns18&&r18.length){
+      const rec18=r18.filter(r=>r.ok),per18=r18.filter(r=>r.perd),pen18=r18.filter(r=>!r.fin);
+      const m18=document.getElementById('ns31');
+      const av18=pen18.length?' <span class="av18">¡El mapa se deja a mitad: '+pen18.length+' saco'+(pen18.length>1?'s':'')+' de los tres sin recoger!</span>':'';
+      if(m18&&w){
+        m18.innerHTML+=' · sacos: '+rec18.length+' recuperado'+(rec18.length==1?'':'s')+(rec18.length?' ('+rec18.map(r=>r.n).join(', ')+')':'')+' · '+per18.length+' perdido'+(per18.length==1?'':'s')+(per18.length?' ('+per18.map(r=>r.n).join(', ')+')':'')+av18;
+        m18.title='Recuperados: '+(rec18.map(r=>r.n).join(', ')||'ninguno')+'. Perdidos: '+(per18.map(r=>r.n).join(', ')||'ninguno')+'.';
+      } else if(m18&&pen18.length) m18.innerHTML+=av18;
+      if(w&&pen18.length) aviso('El mapa se deja a mitad: '+pen18.length+' de los tres sacos sin recoger.');
+    }
+    return res18;
+  };
+}
+{
+  const s18=document.createElement('style');
+  s18.textContent='#ns31.am31,#ns31.ca31{white-space:normal;overflow:visible;line-height:1.5}#ns31 .av18{color:#ffb58a;font-weight:700}';
+  document.head.append(s18);
 }
 add18=0;
 function terminar18(){

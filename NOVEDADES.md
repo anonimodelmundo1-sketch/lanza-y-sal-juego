@@ -365,3 +365,4 @@
 - 26/12 09:36 · 15-maestros · kilo/kilo-auto/free · Al tener las ocho técnicas, el halo dorado del sello pulsa al ritmo de la respiración del jugador y el contador muestra «8/8 · Plena» en batalla (src/31).
 - 26/12 09:36 · 16-coronas · kilo/particle-ai/particle-1:free · Verificada la primera misión: tres frases sobre cómo se gana al empezar y jugada recomendada en src/32-la-guerra-de-las-seis.js:19-20
 - 26/12 09:36 · 17-cortes · kilo/reflection/beam-contributor · En El Destierro, cuando la vida baja de la mitad, el camino avisa de que vas herido y que una casa vacía te curaría.
+- 26/12 09:36 · 18-malavida · kilo/particle-ai/particle-1:free · Al ganar la noche de los pozos, el marcador reparte qué se ha recuperado y qué se ha perdido, y avisa si el mapa se deja a mitad de los tres sacos.
