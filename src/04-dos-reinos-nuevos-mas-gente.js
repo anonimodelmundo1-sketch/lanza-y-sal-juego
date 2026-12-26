@@ -122,10 +122,12 @@ addEventListener('load',()=>{
     B.ns.v30=1;
     const bar=[0,0,0,1,1,1,2,2],armi=['vec_hoz','vec_horca','vec_maza'];
     const nom30=['Tomas el hornero','Mari la panadera','Gil el carretero','Sancha la hilandera','Blas el hortelano','Ursula la lechera','Roque el hojalatero','Alda la tejedora'];
+    const dicho30=['¡Pan y hoz, y a trabajar!','¡Que no falte el pan!','¡Rueda y acero!','¡Hilo y aguja!','¡A podar la mala hierba!','¡A por los ladrones!','¡Tapón y mazo!','¡Punto tras punto!'];
+    const mote30=['¡A la hornada!','¡Recién hecho!','¡A la cuneta!','¡Hecho un ovillo!','¡Mala hierba!','¡Se acabó la leche!','¡A golpe de estaño!','¡Trama rasa!'];
     for(let i=0;i<8;i++){
       const z=B.ns.bar[bar[i]];
       const u=alta([armi[bar[i]],'jugador',0],0,z.x+R(-45,45),cl(z.y+R(-40,40),100,B.h-100),1);
-      if(u){u.home30=[z.x,z.y];u.origen30=[z.x,z.y];u.bar30=bar[i];u.nom30=nom30[i];u.barNom30=z.n;letra(u,u.nom30,'#e6cfc4')}
+      if(u){u.home30=[z.x,z.y];u.origen30=[z.x,z.y];u.bar30=bar[i];u.nom30=nom30[i];u.barNom30=z.n;u.dicho30=dicho30[i];u.mote30=mote30[i];letra(u,u.nom30,'#e6cfc4')}
     }
     aviso('Los vecinos salen a sus calles: hoz, horca y maza, cada cual defiende su barrio.');
   });
@@ -152,7 +154,9 @@ addEventListener('load',()=>{
         if(rnd()<.35)letra(o,'¡Ánimo!','#f0e6d2');
       }
     }
-    return _ai30(u,dt);
+    const r30=_ai30(u,dt);
+    if(B?.ns&&u.side===0&&VEC30.includes(u.k)&&!u.dead&&u.dicho30&&!u.di30&&u.tg){u.di30=1;letra(u,u.dicho30,'#ffe9b8')}
+    return r30;
   };
   const _d30=dmgTo;
   dmgTo=function(e,raw,from,q){
@@ -178,6 +182,11 @@ addEventListener('load',()=>{
           if(!(o.grito30>B.t)){o.grito30=B.t+3;letra(o,'¡Al pozo!','#ffd0a0')}
         }
       }
+    }
+    if(from&&from.side===0&&VEC30.includes(from.k)&&from.mote30&&B?.ns&&!(from.bur30>B.t)){
+      from.bur30=B.t+4;
+      letra(from,from.mote30,'#ffd0a0');
+      if(from.nom30&&!(B.ns.bur30>B.t)){B.ns.bur30=B.t+5;aviso(from.nom30.split(' ')[0]+' derriba a un enemigo: «'+from.mote30+'»')}
     }
     return _die30(e,from);
   };

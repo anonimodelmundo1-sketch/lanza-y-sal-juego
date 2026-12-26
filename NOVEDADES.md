@@ -322,3 +322,4 @@
 - 26/12 06:50 · 27-sonido · kilo/kilo-auto/free · Cuando uno de los tres barrios de El Cruce cae (v a 0), un golpe de martillo y un trueno corto; se ve el edificio hundirse y se oye el crujido.
 - 26/12 06:50 · 28-figuras · kilo/particle-ai/particle-1:free · Los soldados que pasan junto a un compañero caído bajan el arma y se persignan un instante antes de seguir.
 - 26/12 06:50 · 29-paisaje · kilo/nvidia/nemotron-3.5-super-vl:free · Cuando hay tormenta, la lluvia llega torcida por rachas de viento y el cielo se cierra con nubarrones oscuros que pasan por encima de la batalla.
+- 26/12 06:50 · 30-gente · kilo/particle-ai/particle-1:free · PRIMERA ENCARGO: oficios raros reconocidos por figura/color, primera salida avisa con frase de INFO cómo vencerlos. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN. Oficios: partescudos, boleador, huidor, juramentado, diestro, tornero, gritador, carnicero.

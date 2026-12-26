@@ -12,9 +12,11 @@
 - [x] Los enemigos con nombre dicen una frase propia al empezar y al caer.
 - [x] En la noche de los pozos, si cae un vecino, los de su barrio quedan enfurecidos ocho segundos: pegan más, salen a buscar al enemigo y gritan «¡Por Tomas!».
 - [x] Si el pozo baja de la mitad, los vecinos que queden dejan su calle y corren a defenderlo gritando «¡Al pozo!».
-- [x] PRIMERA ENCARGO: oficios raros reconocidos por figura/color, primera salida avisa con frase de INFO cómo vencerlos. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
+- [x] PRIMERA ENCARGO: oficios raros reconocidos por figura/color, primera salida avisa con frase de INFO cómo vencerlos. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN. Oficios: partescudos, boleador, huidor, juramentado, diestro, tornero, gritador, carnicero.
 - [x] Cada vecino muestra su nombre sobre su cabeza al salir a su calle, para saber quién defiende cada barrio. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
 - [x] Cuando un vecino cae, se anuncia su nombre y su barrio en un aviso.
+- [x] Los vecinos de la noche de los pozos tienen carácter: al trabarse con el enemigo sueltan su dicho sobre su cabeza y, al derribar a uno, gritan su mote propio con un aviso corto de su nombre. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
+- [ ] Los jefes con nombre se burlan al vencer: cuando un jefe derriba a uno de los tuyos, suelta una frase suya sobre su cabeza y un aviso con su nombre; se ve en cualquier batalla con jefes.
 
 ## Notas
 - 04 y 34: los 8 oficios raros avisan la primera vez con su frase de INFO (cómo vencerlos) y tienen color propio; los 14 jefes con nombre gritan al empezar y al caer.
@@ -25,3 +27,4 @@
 - PRIMERA ENCARGO COMPLETADO: oficios raros (partescudos, boleador, huidor, juramentado, diestro, tornero, gritador, carnicero) reconocidos al aparecer por primera vez con aviso INFO cómo vencerlos. Prueba: bash herramientas/comprobar.sh -> RESULTADO BIEN.
 - 04: cada vecino lleva su nombre sobre su cabeza al salir a su calle (letra con su nom30, color '#e6cfc4').
 - caída (04): al caer un vecino, además de la venganza, aviso con su nombre y su barrio: «Tomas el hornero (Horno) cae en su calle.»
+- carácter (04): cada vecino tiene dicho30 y mote30; al trabarse con el enemigo suelta su dicho (letra), y al derribar a uno grita su mote con aviso corto (cooldown por vecino y global).
