@@ -221,6 +221,27 @@ function sinMando22(){if(!B||B.over||B.tp=='arena'||B.tp=='instruccion')return;B
   let n=0;for(const u of L){if(u.pl)continue;u.stun=Math.max(u.stun||0,.35);u.hold=Math.max(u.hold||0,.35);u.a=a+(n%2?-.55:.55);u.tg=null;u.st='idle';u._duda22=B.t+1.1;n++;if(n<=2&&!B.sim)letra(u,pick(['¿Y ahora?','¡Sin mando!','¿A quién seguimos?']),'#d7d0c4')}
   if(!B.sim&&B._sm22n[k]>=2){const u=L.find(o=>!o.pl&&!o.dead);if(u){letra(u,pick(['¡Aquí, mi capitán!','¡Que alguien mande!','¡Dadnos guía!']),'#ffe8b0');snd('grito',.28);B.shake=Math.max(B.shake||0,3)}}
  }}
+/* 22-motor: diezma: tres bajas seguidas de un bando hunden el ánimo de la fila */
+function diezma22(){if(!B||B.over||B.tp=='arena'||B.tp=='instruccion')return;
+ if(!B._dz22)B._dz22={prev:null,lost:[0,0],until:[0,0],cd:[0,0]};
+ const d=B._dz22,now=B.t||0,cur=[0,0];
+ for(const u of B.u)if(u.k&&T[u.k]&&!u.dead&&!u.rout&&!u.pl&&!u.mur)cur[u.side]++;
+ if(!d.prev){d.prev=cur;return}
+ for(const s of[0,1]){
+  const dl=Math.max(0,(d.prev[s]||0)-cur[s]);
+  if(d.until[s]<now){d.lost[s]=0;d.until[s]=now+5}
+  d.lost[s]+=dl;
+  if(d.lost[s]<3||d.cd[s]>now)continue;
+  const L=B.u.filter(u=>u.side==s&&!u.dead&&!u.rout&&!u.pl&&u.k&&T[u.k]&&!T[u.k].hero&&!T[u.k].jefe&&!u.n);
+  if(!L.length)continue;
+  d.cd[s]=now+14;d.lost[s]=0;
+  B.mor[s]=cl(B.mor[s]-1,0,110);
+  const c=L[Math.floor(L.length/2)]||L[0];
+  for(let i=0;i<Math.min(4,L.length);i++){const u=L[i];u.stun=Math.max(u.stun||0,.3);u.hold=Math.max(u.hold||0,.3);u._duda22=now+1.1;if(!B.sim&&i<2)letra(u,pick(['¡Caen como moscas!','¡No quedan muchos!','¡Esto es la muerte!']),'#ffb9a0')}
+  if(!B.sim){B.fx.push({x:c.x,y0:c.y,z0:0,y:c.y-78,vx:0,vy:-16,t:2.2,s:'¡Los diezman!',c:'#ffb9a0'});snd('duda22',.4);B.shake=Math.max(B.shake||0,3)}
+ }
+ d.prev=cur;
+}
 
 function ai(u,dt){const t=T[u.k];u.re-=dt;u.cd-=dt;u.blk=Math.max(0,u.blk-dt);if(u.stun>0){u.stun-=dt;return[0,0]}
   if(u.rout){u.mur=0;const _ld=B.u.find(o=>o!=u&&o.side==u.side&&!o.dead&&!o.rout&&(o.jefe||o.n||o.pl||o.k&&T[o.k]&&(T[o.k].jefe||T[o.k].con=='mando'))&&hyp(o.x-u.x,o.y-u.y)<(B.v3?160:110));if(_ld&&!(u._grito22>B.t)){u._grito22=B.t+6;u.rout=0;u.st='idle';u.tg=null;u.sl=null;u.rel=0;u.mie=0;u.cd=0;u.blk=.45;u.hold=.35;u.a=Math.atan2(_ld.y-u.y,_ld.x-u.x);if(!B.sim){snd('grito',.32);letra(_ld,pick(['¡Vuelve, cobarde!','¡A la fila!','¡No huyas!']),'#ffe2a0');letra(u,pick(['¡Vuelve la línea!','¡De nuevo!']),'#ffe2a0')}B.mor[u.side]=Math.min(110,B.mor[u.side]+1);u._rv22=B.t+18;u._sube22=B.t+1.1;B.shake=Math.max(B.shake||0,2);const q=B.grp[u.side]&&B.grp[u.side][u.g];if(q){u.a=Math.atan2(q.y-u.y,q.x-u.x)}return[Math.cos(u.a)*u.spd*1.25,Math.sin(u.a)*u.spd*1.25]}const w=B.wall;if(w&&(u.side?1:-1)*(w.x-u.x)>0&&B.v3){const[X,Y]=ruta3(u,u.side?w.x+900:w.x-900,u.y);u.a=Math.atan2(Y-u.y,X-u.x);return[Math.cos(u.a)*u.spd*1.05,Math.sin(u.a)*u.spd*1.05]}const q=B.grp[u.side]&&B.grp[u.side][u.g],c=B.u.find(o=>o.side==u.side&&!o.dead&&!o.rout&&(o.jefe||o.n||o.pl||o.k&&T[o.k]&&(T[o.k].jefe||T[o.k].con=='mando')));if((u._rv22||0)<B.t&&q&&c&&(B.n[u.side]||0)>2){u.rout=0;u.st='idle';u.tg=null;u.sl=null;u.rel=0;u.mie=0;u.cd=0;u.a=Math.atan2(q.y-u.y,q.x-u.x);if(!B.sim){snd('arenga',.3);snd('paso',.12);snd('cuerno',.12);if(rnd()<.5)snd('grito',.18);letra(u,pick(['¡Vuelve la línea!','¡De nuevo!']),'#ffe2a0');letra(c,'¡Firmes!','#ffe2a0');polvo(u.x,u.y,B.v3?5:4,'#d8b490',.9)}B.mor[u.side]=Math.min(110,B.mor[u.side]+2);u._rv22=B.t+18;u._sube22=B.t+1.1;u.blk=.35;B.shake=Math.max(B.shake||0,2.5);return[Math.cos(u.a)*u.spd*1.18,Math.sin(u.a)*u.spd*1.18]}u.a=u.side?0:PI;return[(u.side?1:-1)*u.spd*1.06,Math.sin(u.id+B.t)*14]}
@@ -286,7 +307,7 @@ function battleTick(dt0){let dt=dt0;if(B.stop>0){B.stop-=dt0;dt*=.12}if(B.over&&
  if(B.esq)tickEsq(dt);
   if((B.ti=(B.ti||0)-dt)<0){B.ti=.4;clasifica();if(B.plan!='x'){jefe();jefe2()}const c0=centro(0),c1=centro(1);for(const s of[0,1])for(const k in B.grp[s]){const q=B.grp[s][k],e=s?c0:c1;if(q.o=='avanzar'&&e){const d=hyp(e[0]-q.x,e[1]-q.y),st=(k=='arc'?380:210)*B.E.fd,pa=B.v3?46:30;if(d>st){q.x+=(e[0]-q.x)/d*pa;q.y+=(e[1]-q.y)/d*pa}else if(k!='arc'&&!s)q.o='cargar',pintaOrd()}}
   cerco();if(B.v3&&B.wall)bajan3();if(B.plan!='x'){if(RH()){miedos();recoge()}alfereces()}
-  quiebre();relevo();sinMando22();}
+  quiebre();relevo();sinMando22();diezma22();}
  for(const u of B.u){if(u.dead)continue;u.reach0??=u.reach;const[gx,gy]=u.pl?B.v3?(TC.on?guiaT(u,dt):player3(u,dt)):player(u,dt):ai(u,dt),m=u.m||u.hor;if(u.dead)continue;if(u.pend&&(u.pend.t-=dt)<=0){const a=u.pend.a;u.pend=null;if(!(u.stun>0&&!u.pl))golpear(...a)}const wt=agua(u.x,u.y)?.58:1,k=1-Math.exp(-dt*(m?2.5:u.stun>0?4:B.v3?7:9));if(m&&B.v3)galope3(u,gx,gy,wt,dt);else{const lf=u.pl||m?1:cojo(u)*(u.fat==null?1:.8+.2*Math.min(1,u.fat/42));u.vx+=(gx*wt*lf-u.vx)*k;u.vy+=(gy*wt*lf-u.vy)*k}const ox=u.x;u.x+=u.vx*dt;u.y+=u.vy*dt;const s=hyp(u.vx,u.vy),ap=u.ph;u.ph+=dt*(m?3+s*.034:1.2+s*.068);u.mv=cl(s/(m?120:52),0,1);if(u.enc>0)u.enc-=dt*1.3;cuerpoU(u,dt,s);if(u.dead)continue;
    if(u.rout&&(u.x<14-B.mg*.96||u.x>B.w-14+B.mg*.96)){u.dead=1;u.huy=1;if(!B.sim){polvo(u.x,u.y,B.v3?9:7,'#d8b490',1.35);if(!B.v3){const cc=B.gnd.getContext('2d'),w=(u.k&&T[u.k]&&T[u.k].k&&T[u.k].k.w)||'espada',A=arma(ALW[w]||w);cc.save();cc.translate(u.x,u.y);cc.rotate((u.id%2?1:-1)*R(.5,1.2));cc.globalAlpha=.82;cc.drawImage(A.c,A.x,A.y,A.w,A.h);cc.restore()}}if(u.r3){sueltaFig(u.r3);u.r3=null}if(u.side)B.rout[u.k]=(B.rout[u.k]||0)+1;refuerzo(u.side);for(const o of B.u)if(o.side!=u.side&&o.tg===u){o.tg=null;o.st='idle'}continue}
   u.x=cl(u.x,18-B.mg,B.w-18+B.mg);u.y=cl(u.y,B.v3?18-B.mg:78,B.h-(B.v3?18-B.mg:8));const w=B.wall,gr=B.v3?46:30;if(w&&Math.abs(u.x-w.x)<gr&&!w.gaps.some(q=>u.y>q[0]&&u.y<q[1])){if(Math.abs(ox-w.x)<gr){const q=w.gaps.reduce((a,b)=>Math.min(Math.abs(b[0]-u.y),Math.abs(b[1]-u.y))<Math.min(Math.abs(a[0]-u.y),Math.abs(a[1]-u.y))?b:a);if(Math.min(Math.abs(q[0]-u.y),Math.abs(q[1]-u.y))<16)u.y=cl(u.y,q[0]+2,q[1]-2);else u.x=w.x+(ox<w.x?-gr:gr)}else u.x=w.x+(ox<w.x?-gr:gr);u.vx=0}if(B.v3)suelo3(u,dt);
