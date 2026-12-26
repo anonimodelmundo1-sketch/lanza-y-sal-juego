@@ -23,9 +23,12 @@
 - [x] En el corro del capitán, el Cabeza se planta en el centro y los suyos gritan su aviso sobre la cabeza.
 - [x] Al caer el Cabeza, su barra se vacía, sale un letrero rojo y los suyos dejan caer polvo al arrodillarse.
 - [x] En la riña del foso, una barra de «Clamor del público» sube con cada tumbo y se enfría si te lo piensas; al pasar de sesenta la grada ruge, te tira doblas a la arena y al llegar a noventa corea tu nombre.
-- [ ] En el torneo, si ganas una ronda con más de la mitad de la vida, la plaza te despide con un cartel de «¡Sin un rasguño!» y el señor dobla la paga de esa ronda.
+- [x] En el torneo, si ganas una ronda con más de la mitad de la vida, la plaza te despide con un cartel de «¡Sin un rasguño!» y el señor dobla la paga de esa ronda.
 
-## Notas
+
+- [ ] Si ganas una ronda del torneo por los pelos (con un cuarto de vida o menos), sale un cartel de «¡Por los pelos!» y la grada te tira 10 doblas.
+- [ ] Si pierdes una ronda del torneo pero dejas al rival más fuerte por debajo de un cuarto de vida, la grada abuchea al juez y el señor te devuelve 20 doblas por el coraje.
+
 - El reto a duelo abre una ficha del rival con su retrato, su estilo de pelea y un consejo concreto antes de desenvainar.
 - Antes de apuntarse al torneo se ve cada ronda con sus rivales (por tropa y número), sus doblas y que la quinta da además la pieza de la armería.
 - El Cabeza de la Balanza reta en su acto: sus hombres forman un corro quieto, él avisa con letrero de «¡La Balanza cae!», «¡Quita de en medio!» y «¡Que nadie se acerque!», y a media vida acelera y barre en torbellino; si cae, los suyos se rinden.
@@ -42,3 +45,4 @@
 - En el corro del capitán, el Cabeza se planta en el centro y lanza «¡A solas!» mientras sus hombres gritan su aviso sobre la cabeza (`src/23-vida-de-caudillo-campeones-duelos.js`).
 - Al caer el Cabeza, su barra se vacía en rojo y se desvanece, sale el letrero rojo «¡El Cabeza ha caído!» y cada uno de los suyos levanta polvo al hincar la rodilla (`comprobar.sh` en BIEN).
 - En la riña del foso, una barra de «Clamor del público» sube con cada tumbo (más si enlazas) y se enfría si te lo piensas; desde sesenta la grada ruge, te arroja doblas con monedas y chispas en pantalla, y a noventa corea tu nombre (`comprobar.sh` en BIEN).
+- En el torneo, ganar una ronda con más de la mitad de la vida dispara el cartel «¡Sin un rasguño!», dobla la paga de esa ronda y lo refleja en el resumen y la entrega del señor (`src/23-vida-de-caudillo-campeones-duelos.js`, `comprobar.sh` en BIEN).

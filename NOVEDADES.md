@@ -438,3 +438,4 @@
 - 26/12 13:12 · 05-automatico · kilo/kilo-auto/free · Al acabar la noche, el parte final incluye la hora del amanecer y los derribos de cada bando, junto a los barrios y el pozo.
 - 26/12 13:12 · 06-guerra · kilo/nvidia/nemotron-3.5-lightning:free · En "Guerras abiertas", una línea de consejo de guerra dice cuántos días de cansancio faltan para que las dos facciones puedan pensar en la paz, y avisa cuando la paz está cerca.
 - 26/12 13:12 · 07-asedios · kilo/reflection/beam-contributor · En batalla, la piedra del trabuquete deja una estela de polvo que sigue su vuelo.
+- 26/12 13:14 · 08-caudillo · kilo/stealth/glyph-cluster · En el torneo, si ganas una ronda con más de la mitad de la vida, la plaza te despide con un cartel de «¡Sin un rasguño!» y el señor dobla la paga de esa ronda.
