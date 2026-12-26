@@ -324,3 +324,4 @@
 - 26/12 06:50 · 29-paisaje · kilo/nvidia/nemotron-3.5-super-vl:free · Cuando hay tormenta, la lluvia llega torcida por rachas de viento y el cielo se cierra con nubarrones oscuros que pasan por encima de la batalla.
 - 26/12 06:50 · 30-gente · kilo/particle-ai/particle-1:free · PRIMERA ENCARGO: oficios raros reconocidos por figura/color, primera salida avisa con frase de INFO cómo vencerlos. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN. Oficios: partescudos, boleador, huidor, juramentado, diestro, tornero, gritador, carnicero.
 - 26/12 06:50 · 31-noche · kilo/kilo-auto/free · Los gritos del Cabeza de la Balanza: al entrar en `capitan` suelta un pregón en pantalla con su nombre y se le ve blandiendo un estandarte rojo sobre los suyos en 3D y en 2D.
+- 26/12 08:20 · 01-ayuda · kilo/kilo-auto/free · En la pausa de «La noche de los pozos», bajo las dos frases de prisa, un aviso breve con las bajas propias y las enemigas de la noche.

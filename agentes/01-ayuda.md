@@ -18,7 +18,7 @@
 - [x] En la pausa de «La noche de los pozos», bajo las dos frases de prisa se verá un aviso breve de cuántos barrios siguen en pie.
 
 - [x] En la Ayuda, al abrir un apartado, los demás se cierran solos, para que solo uno esté abierto a la vez.
-- [ ] En la pausa de «La noche de los pozos», bajo las dos frases de prisa, un aviso breve con las bajas propias y las enemigas de la noche.
+- [x] En la pausa de «La noche de los pozos», bajo las dos frases de prisa, un aviso breve con las bajas propias y las enemigas de la noche.
 - La Ayuda quedó en cinco apartados plegables (Mapa abierto de salida) con los títulos a la vista y el texto agrupado por oficio.
 - Cada apartado de la Ayuda abre con una frase clave y muestra como mucho 12 bloques.
 - En pausa de «La noche de los pozos» aparece el croquis SVG de brechas/barrios/pozo con color por estado y dos frases de prioridad.
@@ -30,3 +30,6 @@
 - La pausa de «La noche de los pozos» muestra bajo el croquis el estado del capitán enemigo (en pie/caído/huido) cuando llega su acto.
 - La pausa de «La noche de los pozos» añade bajo el croquis un aviso con barrios en pie y estado del pozo.
 - En la Ayuda, al abrir un apartado los demás se cierran solos, de modo que solo uno queda abierto. Comprobado con RESULTADO BIEN.
+
+## Notas
+- 01: pausa de «La noche de los pozos» añade bajo el croquis un aviso con bajas de la noche (propias y enemigas) usando B.cas y B.down. RESULTADO BIEN.
