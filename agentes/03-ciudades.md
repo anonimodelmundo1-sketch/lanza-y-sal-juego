@@ -17,7 +17,11 @@
 - [x] Al acercarte a la fuente se oye un chapoteo de agua y saltan gotitas azules sobre ella.
 - [x] Al pasar junto a un mercader del mercado, levanta la mano y pregona su mercancía en un bocadillo.
 
+- [x] Al anochecer, luciérnagas parpadean sobre el césped de la ciudad y la aldea.
+- [ ] Al pasar junto a la fuente, el agua muestra ondas concéntricas y refleja el cielo.
+
 ## Notas
+- 03-ciudades: luciérnagas nocturnas sobre el césped (InstancedMesh) en ciudades y aldeas. Comprobado BIEN.
 - 03-ciudades: `chisme()` ahora elige entre 6 frases de día, 6 de noche y 5 de guerra cercana (por dueño en guerra); 17 frases nuevas. Comprobado BIEN.
 - 03-ciudades: faroles junto a cada puesto del mercado y a la puerta de la ciudad, visibles desde lejos. Comprobado BIEN.
 - 03-ciudades: vecino que saluda se detiene un instante (v=0). Comprobado BIEN.
