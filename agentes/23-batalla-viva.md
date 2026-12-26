@@ -19,7 +19,7 @@
 - [x] La noche de los pozos: cuando el pozo baja de la mitad, suena la campana de alarma, se encienden teas alrededor del brocal y los defensores cercanos alzan las armas con letreros «¡Por el pozo!» y «¡Al brocal!» (en calidad baja, menos letras y menos teas).
 - [x] La noche de los pozos: tras la primera caída de la noche, un par de cuervos negros sobrevuelan el campo graznando hasta el amanecer.
 - [x] La noche de los pozos: al llegar el amanecer asoma un resplandor dorado por el horizonte, canta un gallo lejano y los tuyos se yerguen con letreros «¡Amanece!» y «¡Gloria al pozo!» (en calidad baja, menos letras y resplandor más tenue).
-- [ ] Los heridos que siguen en pie se apoyan en el arma y sueltan quejidos cortos con letreros («¡Ay de mí!», «¡No puedo más!»), menos en calidad baja.
+- [x] Los heridos que siguen en pie se apoyan en el arma y sueltan quejidos cortos con letreros («¡Ay de mí!», «¡No puedo más!»), menos en calidad baja.
 
 ## Notas
 - [x] Las flechas quedan clavadas en el suelo y en escudos y cuerpos con límites por lote (sin bajar el rendimiento), sueltan un poco de polvo al clavarse y el jugador puede recoger las del suelo; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
@@ -34,3 +34,4 @@
 - [x] Cuando el pozo de «La noche de los pozos» baja de la mitad, suena una campana de alarma, se encienden teas en todo el brocal (llamas y humo continuos) y hasta cuatro defensores cercanos (dos en calidad baja) alzan las armas con letreros «¡Por el pozo!» o «¡Al brocal!»; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - [x] En «La noche de los pozos», tras la primera caída y hasta el amanecer, un par de cuervos negros (siluetas SVG con alas que baten) sobrevuelan el campo en la parte alta de la pantalla graznando cada pocos segundos (menos en calidad baja); aviso «Grajos negros sobre el campo: mal presagio»; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - [x] Al llegar el acto del amanecer de «La noche de los pozos» sube un resplandor dorado por el horizonte (más tenue en calidad baja), un gallo lejano canta con tres notas, suena el aviso «Rompe el alba sobre El Cruce» y hasta cinco de los tuyos (dos en calidad baja) sueltan letreros «¡Amanece!» o «¡Gloria al pozo!»; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- [x] Los soldados heridos que siguen en pie y quietos inclinan el cuerpo y apoyan el arma clavada en el suelo (lanza o pica en vertical, espada o hacha con la punta abajo) y de vez en cuando sueltan letreros de queja («¡Ay de mí!», «¡No puedo más!», «¡Me desangro!»); en calidad baja salen con menos frecuencia; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).

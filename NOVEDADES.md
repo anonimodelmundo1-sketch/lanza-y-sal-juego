@@ -343,3 +343,4 @@
 - 26/12 08:20 · 19-dinero · kilo/kilo-auto/free · Al vender despojos en la fragua, avisar las doblas sacadas, los días de soldada que cubren y las doblas que quedan en la bolsa.
 - 26/12 08:20 · 21-lineas · opencode/deepseek-v4.1-flash-free#max · En la noche de los pozos, si cae el portaestandarte de una oleada, los atacantes titubean y otro recoge el pendón con «¡La Balanza no se rinde!»
 - 26/12 08:20 · 22-motor · kilo/reflection/beam-contributor · La señal de "sin mando" deja un rótulo breve sobre la fila ("¡Sin quien mande!") y dura unos segundos sin repetirse a lo loco.
+- 26/12 08:20 · 23-batalla-viva · kilo/particle-ai/particle-1:free · Los heridos que siguen en pie se apoyan en el arma y sueltan quejidos cortos con letreros («¡Ay de mí!», «¡No puedo más!»), menos en calidad baja.

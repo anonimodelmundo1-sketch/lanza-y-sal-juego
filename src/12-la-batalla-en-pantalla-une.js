@@ -100,7 +100,9 @@ let par3=0;function posa3(u,dt){const q=u.r3||(u.r3=crea3(u));if(q.fi<0){q.fi=to
  const d3=V3.tr.d;if(mt){if(!q.rq||q.fq<0){montaQ(q,u.hor||t.k,u);if(q.fq<0)return}const hd=PI/2-(u.hd??u.a),sp=hyp(q.vX,q.vZ),og=q.gh==null?hd:q.gh;q.gh=an3(og+an3(hd-og)*k(12));const om=dt>0?an3(q.gh-og)/dt:0;const e=26,ch=Math.sin(q.gh),cw=Math.cos(q.gh),al=(a)=>B.T3.alt(u.x+ch*a,u.y+cw*a),pt=Math.atan2(al(-e)-al(e),2*e);q.pt=(q.pt||0)+(cl(pt,-.45,.45)-(q.pt||0))*k(8);const Mh=rYXZ(q.gh,q.pt,0);gM=Mh;gP=[X,q.y,Z];fD=d3;fO=q.fq*TW0*4;q.rq.wx=u.x;q.rq.wy=u.y;q.rq.vo=r.vo;poseQ(q.rq,{s:sp,gi:om,enc:Math.max(0,u.enc||0)},dt);V3.tr.pon(q.mq,lej||det,q.fq);
   const rq=q.rq;r.ya=q.gh;D.m=1;D.vm=sp;D.tw=cl(an3(ob-q.gh),-1.75,1.75);D.vf=D.vs=0;gM=mu9(Mh,rYXZ(0,rq.sc*.45-q.pt*.6,-(rq.inc||0)*.6));gP=v3.a([X,q.y,Z],ap9(Mh,[0,rq.sP[1]-1.15,rq.sP[2]]))}
  else{gM=rYXZ(r.ya,0,0);if(t?.tam)gM=gM.map(v=>v*t.tam);gP=[X,q.y,Z]}
- D.pat=(D.pat||0)+((u.at=='patada'&&u.st=='hit'?1:0)-(D.pat||0))*k(u.at=='patada'&&u.st=='hit'?26:12);if(u.at=='patada'&&u.st=='hit'){D.q=-1;D.k=0;q.qt=null}fD=d3;fO=q.fi*TW0*4;poseH(r,D,Math.max(dt,1e-4));V3.tr.pon(q.mk,lej||det,q.fi)}
+ D.pat=(D.pat||0)+((u.at=='patada'&&u.st=='hit'?1:0)-(D.pat||0))*k(u.at=='patada'&&u.st=='hit'?26:12);if(u.at=='patada'&&u.st=='hit'){D.q=-1;D.k=0;q.qt=null}
+ if(!u.pl&&!mt&&!u.dead&&!u.rout&&u.hp>0&&u.hp<u.max*.35&&W0!='arco'&&W0!='ballesta'&&Math.hypot(vf0,vs0)<12&&!q.qt&&(u.st=='idle'||!u.st)){D.apoy23=1;D.pit=.42;D.stu=Math.max(D.stu||0,.16);D.k=0;D.q=-1;D.bl=0}
+ fD=d3;fO=q.fi*TW0*4;poseH(r,D,Math.max(dt,1e-4));V3.tr.pon(q.mk,lej||det,q.fi)}
 function posaCaidos(dt){for(let i=V3.cad.length-1;i>=0;i--){const c=V3.cad[i],X=pX(c.x),Z=pZ(c.y),dc=hyp(X-V3.C[0],Z-V3.C[2]),de=(X-V3.C[0])*V3.F[0]+(Z-V3.C[2])*V3.F[2];const vis=de>-3||dc<5,det=V3.q.post&&dc<9,m=c.mue||c.mueQ;if(m.t<1.7||!c.hecho){if(m.t<.7){c.x=cl(c.x+c.vx*dt,20,B.w-20);c.y=cl(c.y+c.vy*dt,20,B.h-20);const f=Math.exp(-dt*3.4);c.vx*=f;c.vy*=f}if(c.mz>0&&!c.fijo)c.mz=Math.max(0,c.mz-dt*420);const a0=m.t;m.t+=dt;if(a0<.6&&m.t>=.6){polvo3(c.x,c.y,c.mueQ?8:3,c.mueQ?1.8:.9);if(c.mue)for(let j=0;j<4;j++)mancha3(c.x+R(-18,18),c.y+R(-18,18),R(3,9))}
    const e=16,s1=Math.atan2(B.T3.alt(c.x+e,c.y)-B.T3.alt(c.x-e,c.y),2*e),s2=Math.atan2(B.T3.alt(c.x,c.y+e)-B.T3.alt(c.x,c.y-e),2*e),ya=c.mue?c.r.ya:PI/2-c.hd,ki=cl(m.t*1.6,0,1),In=mu9(rYXZ(0,-s2*ki,0),rYXZ(0,0,s1*ki));gM=mu9(In,rYXZ(ya,0,0));gP=[X,pY(c.x,c.y,c.mz),Z];fD=V3.tr.d;if(c.mue){fO=c.fi*TW0*4;c.D.mue=c.mue;c.D.m=null;c.D.vf=c.D.vs=0;c.D.k=0;c.D.q=-1;c.D.bl=0;c.D.ten=0;c.D.vit=0;poseH(c.r,c.D,Math.max(dt,1e-4))}else{fO=c.fq*TW0*4;poseQ(c.rq,{s:0,gi:0,mue:c.mueQ},Math.max(dt,1e-4))}if(m.t>=1.7)c.hecho=1}
   if(vis)V3.tr.pon(c.mue?c.mk:c.mq,det,c.mue?c.fi:c.fq)}}
@@ -617,3 +619,48 @@ function amanecer23(id,ns){
   try{aviso('Rompe el alba sobre El Cruce')}catch(e){}
 }
 addEventListener('load',()=>{try{if(typeof alActo==='function')alActo((id,ns)=>amanecer23(id,ns))}catch(e){}});
+
+/* (agent 23 heridos) los heridos que siguen en pie se apoyan en el arma y sueltan quejidos cortos */
+const QUEJ23=['¡Ay de mí!','¡No puedo más!','¡Me desangro!','¡Dios, apiádaos!','¡Ay, mi pierna!','¡No aguanto más!'];
+let queT23=0;
+function heridosTick23(dt){
+  if(!B||B.sim||B.over||!(dt>0))return;
+  queT23-=dt;
+  if(queT23>0)return;
+  const low=cal23()==='baja';
+  queT23=low?4.5+rnd()*2.5:2.2+rnd()*2;
+  if(low&&rnd()<.5)return;
+  const L=[];
+  for(const u of B.u){
+    if(u.dead||u.rout||u.pl||u.m||u.hor)continue;
+    if(!(u.hp>0&&u.hp<u.max*.35))continue;
+    L.push(u);
+  }
+  if(!L.length)return;
+  const u=L[(rnd()*L.length)|0];
+  try{letra(u,QUEJ23[(rnd()*QUEJ23.length)|0],'#ffc4b0')}catch(e){}
+}
+{const v=battleTick;battleTick=function(dt){v(dt);try{heridosTick23(dt)}catch(e){}};}
+{
+  const v=poseH;
+  poseH=function(r,D,dt){
+    v(r,D,dt);
+    try{
+      const quiero=D&&D.apoy23?1:0;
+      r.apoyW23=(r.apoyW23||0)+(quiero-(r.apoyW23||0))*(1-Math.exp(-Math.max(0,dt||0)*7));
+      const w=r.apoyW23;
+      if(w>.02&&fD){
+        const o=fO+HB.arm*12;
+        const r00=fD[o],r01=fD[o+1],r02=fD[o+2],r10=fD[o+4],r11=fD[o+5],r12=fD[o+6],r20=fD[o+8],r21=fD[o+9],r22=fD[o+10];
+        let ox=fD[o+3]-gP[0],oz=fD[o+11]-gP[2],ol=Math.hypot(ox,oz);
+        if(ol<.01){ox=0;oz=1;ol=1}
+        ox/=ol;oz/=ol;
+        const cls=cla(D.w),up=(cls=='lan'||cls=='pic')?1:-1;
+        const c0x=up*oz,c0z=-up*ox;
+        fD[o]    =r00+(c0x-r00)*w; fD[o+1]=r01+(0-r01)*w;  fD[o+2]=r02+(ox-r02)*w;
+        fD[o+4]  =r10+(0-r10)*w;   fD[o+5]=r11+(up-r11)*w; fD[o+6]=r12+(0-r12)*w;
+        fD[o+8]  =r20+(c0z-r20)*w; fD[o+9]=r21+(0-r21)*w;  fD[o+10]=r22+(oz-r22)*w;
+      }
+    }catch(e){}
+  };
+}
