@@ -483,3 +483,4 @@
 - 26/12 16:08 · 01-ayuda · kilo/reflection/beam-contributor · En la Ayuda, cada apartado muestra en su título cuántas entradas contiene.
 - 26/12 16:08 · 03-ciudades · kilo/stealth/glyph-cluster · Al cruzar la plaza de la ciudad, las palomas levantan el vuelo con aleteo cuando pasas cerca.
 - 26/12 16:08 · 05-automatico · kilo/kilo-auto/free · Durante la noche, la barra de fuerza del HUD parpadea en rojo cuando la fuerza propia cae por debajo del 30%.
+- 26/12 16:12 · 07-asedios · kilo/reflection/beam-contributor · La piedra del trabuquete al dar en el muro deja cráteres oscuros con grietas, lanza cascotes que botan y una nube de polvo de piedra; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).

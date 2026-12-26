@@ -18,7 +18,7 @@
 - [x] Los campamentos de sitio, de día, dejan el suelo marcado y pisoteado alrededor de las tiendas.
 - [x] Los campamentos de sitio, de día, dejan el suelo marcado y pisoteado alrededor de las tiendas; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - [x] Al aparecer la marca roja del trabuquete saltan chispas del suelo y el anillo pulsa; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
-- La piedra del trabuquete al dar en el muro deja cráteres oscuros con grietas, lanza cascotes que botan y una nube de polvo de piedra; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- [x] La piedra del trabuquete al dar en el muro deja cráteres oscuros con grietas, lanza cascotes que botan y una nube de polvo de piedra; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - El trabuquete avisa en el suelo con un anillo rojo unos segundos antes del disparo y, al romperlo, suena cartel y sube la moral; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Los campamentos de sitio encienden hogueras con llamas y humo oscuro al anochecer, y cada día de cerco suman una hoguera y una tienda más; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - Al caer una piedra cercana sale aviso "¡Piedra al aire! ¡Apartaos!"; al iniciar batalla con trabuquetes se avisa de buscar la marca y derribarlos, y al romperlo los aliados cercanos vitorean; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
@@ -41,4 +41,4 @@
 - 26/12: de noche las hogueras de los campamentos de sitio del mapa lanzan chispas naranjas que ascienden y se apagan; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - 26/12: en batalla la piedra del trabuquete deja ahora una estela de polvo continua que sigue su vuelo; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
 - 26/12: los campamentos de sitio de día dejan el suelo marcado y pisoteado alrededor de las tiendas; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
-- 26/12: al aparecer la marca roja del trabuquete saltan más chispas del suelo y un anillo naranja se ensancha con un pulso visible antes de apagarse; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
+- 26/12: al aparecer la marca roja del trabuquete saltan ahora más chispas del suelo y una llamarada central; comprobado con `bash herramientas/comprobar.sh` (RESULTADO BIEN).
