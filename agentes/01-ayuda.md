@@ -12,7 +12,7 @@
 - [x] Los apartados de la Ayuda usan flecha ▸/▾ en vez de +/−, más visible.
 - [x] Al abrir un apartado, su título se resalta en dorado y los cerrados se atenúan.
 - [x] Al final de la Ayuda se verá una nota fija «Recuerda» con las teclas básicas (WASD, Espacio, Esc) para no perderse.
-- [ ] En la pausa de «La noche de los pozos», bajo el croquis se verá una leyenda pequeña con los colores verde, ámbar y rojo y qué significa cada uno.
+- [x] En la pausa de «La noche de los pozos», bajo el croquis se verá una leyenda pequeña con los colores verde, ámbar y rojo y qué significa cada uno.
 
 ## Notas
 - La Ayuda quedó en cinco apartados plegables (Mapa abierto de salida) con los títulos a la vista y el texto agrupado por oficio.
@@ -20,4 +20,4 @@
 - En pausa de «La noche de los pozos» aparece el croquis SVG de brechas/barrios/pozo con color por estado y dos frases de prioridad.
 - Los apartados de la Ayuda muestran ahora flecha ▸/▾ en lugar de +/−.
 - Al abrir un apartado de la Ayuda su título brilla en dorado y los cerrados quedan atenuados.
-- La Ayuda muestra al pie una nota «Recuerda» con las teclas WASD, Espacio y Esc.
+- En pausa de «La noche de los pozos», bajo el croquis aparece leyenda de colores (verde/ámbar/rojo).

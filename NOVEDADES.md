@@ -185,3 +185,4 @@
 - 26/12 00:40 · 29-paisaje · kilo/particle-ai/particle-1:free · En la noche de los pozos, la luna asoma por encima de la muralla con su halo, baña las tres brechas de azul y se oculta al amanecer, cuando el sol nace por el este.
 - 26/12 00:40 · 30-gente · kilo/upstage/solar-mini-4-5-free · Si el pozo baja de la mitad, los vecinos que queden dejan su calle y corren a defenderlo gritando «¡Al pozo!».
 - 26/12 00:40 · 31-noche · kilo/particle-ai/particle-1:free · El agua del pozo da vida: mientras el pozo siga limpio, los defensores que estén a su lado y el jugador recobran vida cada pocos segundos, con gotas y un aviso; si el pozo cae, se acaba el agua.
+- 26/12 01:50 · 01-ayuda · kilo/reflection/beam-contributor · En la pausa de «La noche de los pozos», bajo el croquis se verá una leyenda pequeña con los colores verde, ámbar y rojo y qué significa cada uno.
