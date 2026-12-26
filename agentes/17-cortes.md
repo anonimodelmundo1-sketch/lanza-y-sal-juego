@@ -23,6 +23,8 @@
 - [x] En El Destierro, al caer, mostrar el legado total acumulado además del ganado en esa partida.
 - [x] En El Destierro, al elegir el camino, se ve cuántos enemigos te esperan en cada salida de pelea, no solo su fuerza.
 - [x] En El Destierro, cuando la vida baja de la mitad, el camino avisa de que vas herido y que una casa vacía te curaría.
+- [x] En El Destierro, al caer, decir en qué etapa y jornada se perdió y cuántas jornadas quedan para las 21, para que se vea la distancia que falta.
+- [ ] En las pesquisas, el Diario mostrará el orden en que se han apuntado las pistas, de la primera a la última, para que se vea la investigación avanzar.
 
 ## Notas
 - Pesquisas: el Diario y la lista de sospechosos muestran un resumen con las pistas apuntadas, las que faltan y si alguna de las encontradas es mentira (sin nombrar al culpable).
@@ -35,3 +37,4 @@
 - Pesquisas: cuando hay cuatro pistas apuntadas, el resumen del Diario avisa de que se puede acusar hoy.
 - El Destierro: al caer se muestra el legado ganado en esta partida y el legado total acumulado, guardado para siempre.
 - El Destierro: en el camino, si la vida baja de la mitad, se avisa de que vas herido y de que una casa vacía te curaría.
+- El Destierro: al caer se dice la etapa, la jornada y las jornadas que faltan para las 21 (deFin, con ACT8 y DE.n).
