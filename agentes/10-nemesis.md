@@ -24,7 +24,9 @@
 - [x] En el Diario, una némesis que ya está de camino o te busca muestra su nombre en rojo parpadeante.
 - [x] Cuando una némesis cae en batalla, su frase de rencor queda escrita en rojo sobre el suelo hasta el final.
 - [x] En batalla, cuando a una némesis le queda un cuarto de vida, se crece: el halo arde más rojo, avisa de que se enfurece y pega más fuerte hasta caer.
-- [ ] En el Diario, los días que faltan para que vuelva una némesis se ven como una barra roja que se llena.
+- [x] En el Diario, los días que faltan para que vuelva una némesis se ven como una barra roja que se llena.
+- [x] En el Diario, cuando una némesis ya debería haber vuelto, se ve «A la vista» con la barra roja llena.
+- [x] Al volver una némesis en batalla, el aviso de entrada recuerda cuántas veces te ha vencido.
 
 
 ## Notas
@@ -39,3 +41,6 @@
 - Si una némesis de los pozos te derrota en batalla, el panel de derrota muestra su frase "La noche de los pozos quedó saldada" además del aviso y el registro.
 - Al caer una némesis, su nmMot (frase de rencor) se dibuja en rojo tachado sobre el suelo en 2D y 3D hasta el final de la batalla.
 - Cuando a una némesis le queda un cuarto de vida en batalla, se enfurece: halo rojo más grueso, letra y aviso "se crece", +35 % de daño y una línea en el registro.
+- En el Diario, la espera de una némesis muestra una barra roja que se va llenando según se acerca el día de su vuelta (y se guarda el total al crearla o al huir).
+- Al reaparecer una némesis en batalla, el aviso de entrada añade cuántas veces te ha vencido (si ya lo hizo).
+- En el Diario, cuando una némesis ya debería haber vuelto, muestra «A la vista» y la barra roja llena.
