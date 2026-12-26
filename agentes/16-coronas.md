@@ -22,6 +22,8 @@
 - Al empezar la noche con récord previo, aviso con la medalla que hay que batir: medalla, barrios en pie, pozo, bajas y tiempo (rep16 en src/32-la-guerra-de-las-seis.js).
 - La primera noche sin récord previo, aviso de bienvenida: 'Es tu primera noche en El Cruce: aguanta hasta el amanecer.' (rep16 en src/32-la-guerra-de-las-seis.js).
 - Saldo de la estación: el resumen tras los rivales abre con rentas cobradas, soldada pagada y doblas en el arca (w7b16 en w7Tur y w7Res16).
+- Crónica de treguas: al firmar una tregua queda anotada la corona y la estación hasta la que dura (w7t en src/32-la-guerra-de-las-seis.js:75).
+- Aviso de rival cerca de ganar: si una corona rival llega a 11 plazas, el panel lo avisa en grande (pW7 en src/32-la-guerra-de-las-seis.js).
 
 ## Nuevos encargos (qué se verá en pantalla)
 - [x] Tras el turno de los rivales, el panel añade al final una línea con cuántas plazas controlas tú y cuántas lleva el rival más fuerte (w7Res16 en src/32-la-guerra-de-las-seis.js:50).
@@ -34,5 +36,7 @@
 - [x] Al acabar La noche de los pozos y batir el récord previo, el resultado anuncia «¡Récord de la noche batido!» con la medalla y las cuentas del anterior (linea 99 de src/32-la-guerra-de-las-seis.js); si no se bate, sigue mostrando el récord antiguo.
 - [x] Al acabar La noche de los pozos y batir el récord previo, el resultado anuncia '¡Récord de la noche batido!' (src/32-la-guerra-de-las-seis.js).
 - [x] Al terminar la estación, el resumen abre con el saldo: lo cobrado de rentas, lo que se lleva la soldada y lo que queda en el arca.
-- Crónica de treguas: al firmar una tregua queda anotada la corona y la estación hasta la que dura (w7t en src/32-la-guerra-de-las-seis.js:75).
+- - [x] Crónica de treguas: al firmar una tregua queda anotada la corona y la estación hasta la que dura (w7t en src/32-la-guerra-de-las-seis.js:75).
 - [x] En la Crónica, cada tregua firmada apunta con qué corona y hasta qué estación dura.
+- [x] En el panel de la guerra, si una corona rival junta 11 plazas o más, sale un aviso: cuántas lleva y que con catorce gana (pW7 en src/32-la-guerra-de-las-seis.js).
+- [ ] Al seleccionar una plaza tuya en el mapa, se dibujan líneas de colores hacia sus vecinos según lo fácil o difícil que sería el ataque (verde fácil, amarillo parejo, rojo locura).
