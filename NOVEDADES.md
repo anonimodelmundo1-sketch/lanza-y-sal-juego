@@ -403,3 +403,4 @@
 - 26/12 10:47 · 27-sonido · kilo/reflection/beam-contributor · Cuando un barrio baja de la mitad de su vida por primera vez, suena un crujido de vigas y se lee «[nombre] cede».
 - 26/12 10:47 · 28-figuras · kilo/particle-ai/particle-1:free · Bajo la lluvia de la batalla, los soldados se encorvan, agachan la cabeza y se cubren con el escudo o la mano libre; al quedarse quietos se sacuden el agua.
 - 26/12 10:47 · 29-paisaje · opencode/deepseek-v4.1-flash-free#max · En la noche de los pozos, las hogueras barren chispas rojas que saltan y se apagan en el aire.
+- 26/12 10:47 · 30-gente · kilo/upstage/solar-mini-4-5-free · Cuando el pozo reparte agua, los vecinos que están en su calle muestran «¡El agua!» sobre su cabeza brevemente. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.

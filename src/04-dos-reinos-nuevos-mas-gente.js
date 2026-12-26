@@ -127,7 +127,7 @@ addEventListener('load',()=>{
     for(let i=0;i<8;i++){
       const z=B.ns.bar[bar[i]];
       const u=alta([armi[bar[i]],'jugador',0],0,z.x+R(-45,45),cl(z.y+R(-40,40),100,B.h-100),1);
-      if(u){u.home30=[z.x,z.y];u.origen30=[z.x,z.y];u.bar30=bar[i];u.nom30=nom30[i];u.barNom30=z.n;u.dicho30=dicho30[i];u.mote30=mote30[i];letra(u,u.nom30,'#e6cfc4');setTimeout(()=>{if(u&&!u.dead&&!u.rout)letra(u,u.mote30,'#f7c766')},600+i*90)}
+      if(u){u.home30=[z.x,z.y];u.origen30=[z.x,z.y];u.bar30=bar[i];u.nom30=nom30[i];u.barNom30=z.n;u.dicho30=dicho30[i];u.mote30=mote30[i];u.agua30=0;letra(u,u.nom30,'#e6cfc4');setTimeout(()=>{if(u&&!u.dead&&!u.rout)letra(u,u.mote30,'#f7c766')},600+i*90)}
     }
     aviso('Los vecinos salen a sus calles: hoz, horca y maza, cada cual defiende su barrio.');
   });
@@ -152,6 +152,12 @@ addEventListener('load',()=>{
       for(const o of B.u)if(o!=u&&o.side==u.side&&!o.dead&&!o.rout&&!o.pl&&hyp(o.x-u.x,o.y-u.y)<150&&!(o.an30>B.t)){
         o.an30=B.t+2;
         if(rnd()<.35)letra(o,'¡Ánimo!','#f0e6d2');
+      }
+      if(B?.ns&&u.side===0&&VEC30.includes(u.k)&&!u.dead&&u.agua30==0){
+        const p=B.ns.pozo;
+        if(p&&!p.perdido&&hyp(u.x-p.x,u.y-p.y)<60&&u.bar30==null){
+          u.agua30=B.t+1.6;letra(u,'¡El agua!','#a9e2ff')
+        }
       }
     }
     const r30=_ai30(u,dt);
