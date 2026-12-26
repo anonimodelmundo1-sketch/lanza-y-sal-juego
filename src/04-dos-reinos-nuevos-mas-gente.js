@@ -177,6 +177,7 @@ addEventListener('load',()=>{
       for(const o of B.u)if(o!=e&&!o.dead&&!o.rout&&o.k&&VEC30.includes(o.k)&&o.bar30===e.bar30){
         o.fur30=B.t+8;hay=1;
         if(!(o.grito30>B.t)){o.grito30=B.t+3;letra(o,'¡Por '+e.nom30.split(' ')[0]+'!','#ffd0a0')}
+        if(o.mote30&&!(o.moteD30>B.t)){o.moteD30=B.t+8;setTimeout(()=>{if(o&&!o.dead&&!o.rout)letra(o,o.mote30,'#ffd0a0')},380)}
       }
       if(hay&&!(B.ns.ven30>B.t)){B.ns.ven30=B.t+6;aviso('Los vecinos de '+e.barNom30+' juran vengarle.')}
       aviso(e.nom30+' ('+e.barNom30+') cae en su calle.')
