@@ -76,22 +76,22 @@ const h24={cuenta:0,w:[]},HER24='her24';
               parti({x:u.x+R(-10,10),y:1.05,z:u.y+R(-10,10),vx:R(-.1,.1),vy:R(.4,.95),vz:R(-.1,.1),t:0,T:R(.4,.85),r:R(.15,.3),g:-.95,fu:1,c:[.58,.16,.13],al:-.6,ro:0});
             }
           }
-        }
-      }else if(h.fase==='pozo'){
-        const po=ns.pozo;
-        if(po.perdido){u.dead=1;h24.w.splice(i,1);continue;}
-        const dx=po.x-u.x,dy=po.y-u.y,d=hyp(dx,dy)||1;
-        if(d<50){
-          h.curado=1;
-          h24.cuenta++;
-          ns.curado24=(ns.curado24||0)+1;
-          delete u[HER24];
-          u.hp=u.max;u.stun=0;u.kd=0;u.rout=0;
-          h24.w.splice(i,1);
-          letra(u,'¡Curado! Vuelvo a la fila','#bfe6c4');
-          aviso('Un herido llega al pozo y vuelve a la fila');
-        }else{
-u.x+=dx/d*36*dt;u.y+=dy/d*36*dt;u.vx=0;u.vy=0;
+        } else if (h.fase === 'pozo') {
+          const po = ns.pozo;
+          if (po.perdido) { u.dead=1; h24.w.splice(i,1); continue; }
+          const dx = po.x-u.x, dy = po.y-u.y, d = hyp(dx,dy)||1;
+          if (d<50){
+            h.curado=1;
+            h24.cuenta++;
+            ns.curado24=(ns.curado24||0)+1;
+            delete u[HER24];
+            u.hp=u.max;u.stun=0;u.kd=0;u.rout=0;
+            h24.w.splice(i,1);
+            letra(u,'¡Curado! Vuelvo a la fila','#bfe6c4');
+            aviso('Un herido llega al pozo y vuelve a la fila');
+          } else {
+            u.x+=dx/d*36*dt; u.y+=dy/d*36*dt; u.vx=0; u.vy=0;
+          }
         }
       }
     }
@@ -179,6 +179,7 @@ function herPon24(){
   s.textShadow='0 1px 4px #000';s.pointerEvents='none';s.zIndex=40;
   s.padding='6px 10px';s.background='rgba(20,10,10,.7)';s.borderRadius='6px';
   s.border='1px solid rgba(255,179,122,.35)';
+  s.transition='color .35s,text-shadow .35s';
   $('bh').append(her24c.el);/* solo se ve en batalla */
   her24c.el.textContent='Heridas: 0';
 }
