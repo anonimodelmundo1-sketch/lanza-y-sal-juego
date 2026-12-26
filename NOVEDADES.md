@@ -384,3 +384,4 @@
 - 26/12 10:46 · 05-automatico · kilo/reflection/beam-contributor · Al acabar la noche, la crónica del resultado muestra una última línea con el nombre del que más derribos llevó (y cuántos), como héroe o azote de la noche.
 - 26/12 10:46 · 07-asedios · kilo/stealth/glyph-cluster · En batalla, el anillo rojo del trabuquete late más rápido según queda menos para el impacto y justo antes brilla casi blanco.
 - 26/12 10:46 · 08-caudillo · kilo/particle-ai/particle-1:free · Al caer el Cabeza, su barra se vacía, sale un letrero rojo y los suyos dejan caer polvo al arrodillarse.
+- 26/12 10:46 · 09-dotes · kilo/particle-ai/particle-1:free · En la forja, cuando la hoja ya lleva un temple, la lista lo marca en verde («En la hoja») y los demás salen cerrados con «Ya templada», sin dejar volver a templarla.
