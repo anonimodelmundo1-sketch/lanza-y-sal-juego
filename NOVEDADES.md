@@ -424,3 +424,4 @@
 - 26/12 11:49 · 17-cortes · kilo/kilo-auto/free · En las pesquisas, el Diario mostrará el orden en que se han apuntado las pistas, de la primera a la última, para que se vea la investigación avanzar.
 - 26/12 11:49 · 19-dinero · kilo/reflection/beam-contributor · Al cobrar rentas, talleres o asignación, avisar cuántos días de soldada cubre lo cobrado.
 - 26/12 11:49 · 21-lineas · kilo/particle-ai/particle-1:free · En la noche de los pozos, al empezar el acto del capitán, los defensores de la brecha más débil gritan «¡Aquí viene!» y se aprietan hacia ese lado (se ve el movimiento y un aviso).
+- 26/12 11:49 · 22-motor · kilo/stealth/glyph-cluster · En La noche de los pozos, cuando los defensores que se repliegan llegan al pozo y rehacen la fila, se ve «¡Al pozo!» sobre los primeros y quedan firmes un momento, de cara al enemigo.
