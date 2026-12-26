@@ -302,3 +302,4 @@
 - 26/12 06:50 · 06-guerra · kilo/nvidia/nemotron-3.5-lightning:free · Al cruzar una plaza amiga que se ve en manos del enemigo, el marcador de la guerra anuncia cuántos días faltan para que vuelva a ser tuya y qué gana la guerra con eso.
 - 26/12 06:50 · 07-asedios · kilo/reflection/beam-contributor · Al romperse un trabuquete, la carcasa se viene abajo con una gran nube de polvo y astillas que saltan al suelo, visible en la batalla.
 - 26/12 06:50 · 08-caudillo · opencode/deepseek-v4.1-flash-free#max · El fanfarrón de la plaza: al desafiarlo se abre su ficha delante del corro con retrato, mote, bravata, estilo, consejo y la bolsa de 25 doblas; solo entonces se salta al ruedo.
+- 26/12 06:50 · 09-dotes · kilo/upstage/solar-mini-4-5-free · En la forja, el botón de templar dice qué hace cada temple sobre la hoja (daño, golpes, escudos) y el de «Puño equilibrado» avisa de que sin templar la forja ofrece la otra opción.
