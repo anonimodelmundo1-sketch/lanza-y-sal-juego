@@ -252,3 +252,4 @@
 - 26/12 04:25 · 12-objetivos · kilo/particle-ai/particle-1:free · Cuando cae un jefe enemigo con nombre, aparece una cruz dorada donde cayó y su nombre queda en la crónica del resultado.
 - 26/12 04:25 · 13-escudero · kilo/stealth/glyph-cluster · En batalla normal, el escudero grita una frase cuando el jugador sube de nivel (letra sobre él).
 - 26/12 04:25 · 14-linaje · kilo/nvidia/nemotron-3.5-super-vl:free · Cuando los tuyos rechazan un ataque estando tú fuera, sale una pantalla con lo que pasó.
+- 26/12 04:25 · 15-maestros · kilo/kilo-auto/free · El sello de maestría gira despacio en batalla y acelera cuando enlazas golpes, para que se note la cadena.
