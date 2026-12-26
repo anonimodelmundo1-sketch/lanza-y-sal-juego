@@ -13,6 +13,8 @@
 - [x] En el panel de guerra, bajo "Tu bandera", se ven los nobles que llevas prisioneros y cuánto pagará cada facción por rescatarlo.
 - [x] Cuando una plaza amiga cae en segundo plano, el aviso dice si el camino hacia El Cruce se corta y cuál es la plaza amiga más cercana.
 - [x] avisosSitio() avisa cuando una plaza tuya está sitioada y cerca: el camino hacia El Cruce se corta por ahí y nombra la plaza amiga más cercana.
+- [x] En el panel de guerra, una tabla de fuerza de todos los bandos (soldados y plazas), ordenada de más a menos, con tu bandera marcada, para ver de un vistazo quién manda en la Cuenca.
+- [ ] En el panel de guerra, un cronista breve que cuente la última batalla o plaza caída de la guerra, para que el jugador sepa qué ha pasado antes de llegar.
 
 ### Notas
 - 25/12: resumenGuerra() encabeza el panel con el bando que gana, la causa de cada guerra y una orden concreta para hoy (hueste, campaña, cerco o defensa). Comprobado BIEN.
@@ -22,3 +24,5 @@
 - 25/12: el panel de guerra, bajo "Tu bandera", muestra los nobles que llevas prisioneros y cuánto pagará cada facción por rescatarlo; se cobra en cualquier ciudad. Comprobado BIEN.
 - 25/12: avisosSitio() avisa cuando una plaza tuya está sitiada y cerca: el camino hacia El Cruce se corta por ahí y nombra la plaza amiga más cercana. Comprobado BIEN.
 - 01/01: resumenGuerra() mejorado para mostrar consejo diario específico sobre la facción líder: puede atacar al que va ganando, proponer campaña o defender plazas. Implementado para agente 06.
+- 26/12: panel de guerra verificado: resumenGuerra() encabeza con el bando que gana, la causa de cada guerra y una orden concreta para hoy; herramientas/comprobar.sh -> RESULTADO BIEN.
+- 26/12: resumenGuerra() añade la tabla "Fuerza de los bandos" (soldados y plazas de cada facción, ordenada y con tu bandera marcada). Comprobado BIEN.

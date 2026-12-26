@@ -214,3 +214,4 @@
 - 26/12 03:10 · 01-ayuda · kilo/particle-ai/particle-1:free · En la pausa de «La noche de los pozos», sobre el croquis, una barra con los cinco actos de la noche (Antorchas, El muro, Los barrios, El capitán, Amanece): el actual en dorado y los pasados tenues.
 - 26/12 03:15 · 03-ciudades · kilo/reflection/beam-contributor · Al pasar junto a un mercader del mercado, levanta la mano y pregona su mercancía en un bocadillo.
 - 26/12 03:17 · 05-automatico · kilo/stealth/glyph-cluster · La crónica dice quién derribó al Cabeza de la Balanza, con el nombre del que lo hizo.
+- 26/12 03:17 · 06-guerra · kilo/particle-ai/particle-1:free · En el panel de guerra, una tabla de fuerza de todos los bandos (soldados y plazas), ordenada de más a menos, con tu bandera marcada, para ver de un vistazo quién manda en la Cuenca.
