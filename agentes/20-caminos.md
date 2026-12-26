@@ -18,12 +18,12 @@
 - [x] Cuando cae el más peligroso de la noche de los pozos, su nombre y cómo se le gana aparecen en el cartel grande del centro de la pantalla.
 - [x] En el mapa, al pasar junto a una hueste sin rey, un aviso muestra cuántas doblas pagan por su cabeza y el motivo que busca.
 - [x] Al pasar junto a una hueste sin rey en el mapa, un aviso sobre ella muestra su nombre, el motivo que busca y cuántas doblas pagan por su cabeza.
-- [ ] Cuando cae el más peligroso de la noche de los pozos, el cartel grande del centro dice su nombre y cómo se le gana, y una cruz roja marca el lugar donde cayó.
+- [x] Cuando cae el más peligroso de la noche de los pozos, el cartel grande del centro dice su nombre y cómo se le gana, y una cruz roja marca el lugar donde cayó.
 
 ## Notas
 - Las partidas h14 y h15 llevan su motivo en el nombre del mapa («· busca …») y el diálogo previo lo enseña en negrita con «Busca: …». `comprobar.sh` en BIEN. Aldea quemada: al pasar junto, los vecinos informan quién fue y el motivo para perseguirlo.
 - Noche de los pozos: entran 2-3 oficios raros distintos cada noche en antorchas, muro y barrios (renegado, gigante, sangrehermana, freire, martillador, hachero, caballero ladrón, guardia del conde), y el más peligroso se presenta con cartel (nombre y cómo se le gana). `comprobar.sh` en BIEN.
-- Mejora nota: el más peligroso lleva etiqueta roja «¡Peligro!» sobre su figura en combate y, al caer, cartel grande en el centro con su nombre y cómo se le gana. `comprobar.sh` en BIEN.
+- Mejora nota: el más peligroso lleva etiqueta roja «¡Peligro!» sobre su figura en combate y, al caer, cartel grande en el centro con su nombre y cómo se le gana, y una cruz roja marca el lugar donde cayó. `comprobar.sh` en BIEN.
 - Cuervos: cada amanecer, si una hueste sin rey anda a menos de 420 pasos, sale un aviso con su nombre, lo que busca, la distancia («tiro de ballesta», «media jornada») y cuántas doblas pagan por su cabeza. una vez al día por hueste. `comprobar.sh` en BIEN.
 - Pregón del mercado: al entrar en una ciudad amiga, el pregonero avisa cuál es la hueste sin rey más cerca, a qué distancia anda («tiro de ballesta», «menos de una legua», «media jornada») y cuántas doblas pagan por acabar con ella. `comprobar.sh` en BIEN.
 - Caída del más peligroso de la noche: cartel grande en el centro de la pantalla con su nombre y cómo se le gana. `comprobar.sh` en BIEN.
