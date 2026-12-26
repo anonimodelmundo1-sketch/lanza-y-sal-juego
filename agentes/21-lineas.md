@@ -16,7 +16,7 @@
 - [x] El muro de picas: cuando la infantería enemiga con pica forma en muro, la caballería que carga de frente se clava y rebota con «¡Picas!»; por el flanco, el muro se abre.
 - [x] Los heridos de la fila: si un infante enemigo baja de un tercio de vida, su vecino se le pone delante con el escudo y le cubre hasta que respira.
 - [x] Cuando cae un jefe enemigo, sobre su cuerpo aparece «¡Sin jefe!» y los de alrededor se quedan titubeando un instante; se anuncia «¡El jefe ha caído!»
-- [ ] Cuando cae uno de los tuyos, su nombre queda sobre el cuerpo con «Caído» y se anuncia su baja
+- [x] Cuando cae uno de los tuyos, su nombre queda sobre el cuerpo con «Caído» y se anuncia su baja
 
 ## Notas
 Envuelve flanco y die en 27: un impacto de flanco o una baja en la infantería enemiga abre la fila (formación pasa a dispersa) con aviso.
@@ -28,3 +28,4 @@ Relevo: tras una rotura reciente (<2.8 s), la mitad trasera de la infantería en
 Muro de picas: con la infantería enemiga en muro y pica en ristre, la caballería que entra de frente rebota con «¡Picas!», daño leve, aturde y «¡Se clavan en el muro de picas!» (aviso cada 4 s); por el flanco se abre como antes.
 Heridos: si un infante enemigo baja de un tercio de vida, su vecino con escudo se le pone delante, lo cubre con el escudo (redirige el golpe a él) durante 6 s con aviso «¡Un vecino cubre al herido con el escudo!», «¡Te cubro!», «¡Cubierto!» y «¡Respiro!» al terminar.
 Jefe caído: al morir un jefe enemigo, sobre su cuerpo aparece «¡Sin jefe!», los de alrededor titubean un instante y se anuncia «¡El jefe ha caído!»
+Caído propio: al morir un soldado de bando 0, se muestra «Caído» sobre el cuerpo y se avisa con `aviso`.

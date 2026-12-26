@@ -285,3 +285,4 @@
 - 26/12 05:57 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · Al acabar La noche de los pozos, el resultado muestra la medalla de la noche (oro, plata o bronce) con barrios en pie, pozo, bajas y tiempo, y el récord guardado si lo hay (startBattle envuelve o.end en src/32-la-guerra-de-las-seis.js).
 - 26/12 05:57 · 17-cortes · kilo/reflection/beam-contributor · En las pesquisas, cuando ya están las cuatro pistas apuntadas, el Diario avisa de que se puede acusar hoy.
 - 26/12 05:57 · 19-dinero · kilo/stealth/glyph-cluster · Al comprar mercancía en el mercado, avisar cuánto has pagado y cuántas doblas quedan en la bolsa.
+- 26/12 05:57 · 21-lineas · kilo/nvidia/nemotron-3.5-lightning:free · Cuando cae uno de los tuyos, su nombre queda sobre el cuerpo con «Caído» y se anuncia su baja

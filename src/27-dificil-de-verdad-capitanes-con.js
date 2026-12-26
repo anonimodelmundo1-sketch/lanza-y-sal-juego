@@ -104,7 +104,7 @@ function consejo(b){if(!b?.o||!b.tot)return'';const L=[],n0=size(b.o.mine.reduce
 
 /* Líneas de batalla: la fila se abre cuando la golpean de flanco o cae un hombre */
 {const v=flanco;flanco=function(e){v(e);if(e&&e.side==1&&!e.dead&&!e.rout&&B&&B.grp&&B.grp[1]&&B.grp[1].inf){B.lt21=B.t;if(B.grp[1].inf.f!='disp'){B.grp[1].inf.f='disp';if(!B.sim)aviso('¡Se abre la fila enemiga!')}}}}
-{const v=die;die=function(e,from){const era=e&&e.side==1&&!e.pl&&e.g=='inf';v(e,from);if(era&&B){B.lt21=B.t;if(!B.sim&&B.grp?.[1]?.inf&&B.grp[1].inf.f!='disp'){B.grp[1].inf.f='disp';aviso('¡Hueco en la fila!')}}}}
+{const v=die;die=function(e,from){const era=e&&e.side==1&&!e.pl&&e.g=='inf';v(e,from);if(era&&B){B.lt21=B.t;if(!B.sim&&B.grp?.[1]?.inf&&B.grp[1].inf.f!='disp'){B.grp[1].inf.f='disp';aviso('¡Hueco en la fila!')}}if(e.side==0){letra(e,'Caído','#ffd07a');aviso('Ha caído un soldado nuestro')}}}
 /* Rodeo: con ventaja numérica abre los brazos; si lo cercan, cierra filas en muro */
 function rodeo21(){if(!B?.grp?.[1]?.inf||['x','muralla','guarida'].includes(B.plan))return;if(!['campo','defensa','caravana'].includes(B.tp)||tacD()<.5)return;if(B.t<(B.rd21||0))return;B.rd21=B.t+1.6;
  const g1=B.grp[1],E=B.u.filter(u=>u.side&&!u.dead&&!u.rout),M=B.u.filter(u=>!u.side&&!u.dead&&!u.rout),a=centro(1),b=centro(0);if(!E.length||!M.length||!a||!b)return;
