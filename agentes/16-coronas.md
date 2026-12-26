@@ -41,3 +41,4 @@
 - [x] En el panel de la guerra, si una corona rival junta 11 plazas o más, sale un aviso: cuántas lleva y que con catorce gana (pW7 en src/32-la-guerra-de-las-seis.js).
 - Líneas de colores en el mapa de guerra hacia los vecinos de una plaza tuya según facilidad del ataque (verde fácil, amarillo parejo, rojo locura) (al16 en src/32-la-guerra-de-las-seis.js:14, dibujadas en w7Map).
 - [x] Al seleccionar una plaza tuya en el mapa, se dibujan líneas de colores hacia sus vecinos según lo fácil o difícil que sería el ataque (verde fácil, amarillo parejo, rojo locura).
+- [x] Al abrir La noche de los pozos se ve una frase breve con el reparto del escenario: tres brechas, tres barrios y un pozo, y qué hay que cuidar hasta el amanecer (av16, al envolver X.noche en src/32-la-guerra-de-las-seis.js:113).
