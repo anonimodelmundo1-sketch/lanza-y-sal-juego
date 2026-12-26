@@ -16,7 +16,7 @@
 - [x] Al ganar una batalla suenan campanas y un cuerno largo; al perder, un tambor lento y grave. Se oye al acabar cada batalla.
 - [x] Cuando la moral de los tuyos baja por primera vez de la mitad en una batalla, suena una campana de alarma grave. Se nota en el marcador de moral.
 - [x] Cuando uno de los tres barrios de El Cruce cae (v a 0), un golpe de martillo y un trueno corto; se ve el edificio hundirse y se oye el crujido.
-- [ ] Cuando el pozo de El Cruce se abre, un corno de agua y un eco profundo; se ve la superficie agitarse y se oye el gargajo.
+- [x] Cuando el pozo de El Cruce se abre, un corno de agua y un eco profundo; se ve la superficie agitarse y se oye el gargajo.
 
 ## Notas
 - Misión hecha: campana, tambores, tensión por acto y pájaros al amanecer en src/02.
@@ -25,3 +25,4 @@
 - Trueno: suena trueno27 al cambiar de acto (muro, barrios, capitan) en src/02.
 - Alarma moral: campanaGrave27 al cruzar por primera vez los 50 de moral en src/02. RESULTADO BIEN.
 - Barrio: al pasar un barrio a 0 suena el golpe de martillo y trueno de `barro27` envolviendo `battleTick` en src/02. RESULTADO BIEN.
+- Pozo: al bajar la vida del pozo por primera vez (<100) suena corno de agua con eco (`aguaPozo27`), salen ondas en pantalla (`agitaPozo27`) y aviso de gargajo; envuelto en `battleTick` (pozo27) en src/02. RESULTADO BIEN.

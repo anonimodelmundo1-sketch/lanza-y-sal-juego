@@ -315,3 +315,36 @@ function instalarBar27(){
 }
 addEventListener('load',instalarBar27);
 setInterval(instalarBar27,1000);
+/* el pozo de El Cruce se abre: corno de agua, eco profundo y gargajo (agente 27) */
+function aguaPozo27(){if(!AC||!OPT.son)return;tone(120,1.3,.17,'sine',75,0,.05);tone(180,.9,.09,'triangle',140,.08,.06);tone(62,1.6,.2,'sine',48,.12,.1);hiss(.8,.18,650,.04,1.2);hiss(.5,.12,240,.25,.7);tone(95,.7,.06,'sine',70,.35,.08)}
+function agitaPozo27(){
+  const b=B,ns=b?.ns,p=ns?.pozo;if(!b||!p)return;
+  if(b.v3){for(let i=0;i<12;i++)parti({x:pX(p.x)+R(-1,1),y:pY(p.x,p.y)+R(.7,1.5),z:pZ(p.y)+R(-1,1),vx:R(-.8,.8),vy:R(.2,1),vz:R(-.8,.8),t:0,T:R(.7,1.2),r:R(.14,.28),g:1.2,fu:1,c:[.45,.8,1],al:-.5,ro:0});}
+  let box=document.getElementById('garg27');if(!box){box=document.createElement('div');box.id='garg27';box.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden';document.body.append(box);}
+  let sx=innerWidth*.5,sy=innerHeight*.48;try{if(b.v3&&typeof proy=='function'){const q=proy(pX(p.x),pY(p.x,p.y)+1.2,pZ(p.y));if(q&&isFinite(q[0])&&isFinite(q[1])){sx=q[0];sy=q[1];}}}catch(_){}
+  for(let i=0;i<6;i++){const r=document.createElement('i');r.style.cssText='position:absolute;border:2px solid rgba(120,200,255,.75);border-radius:50%;width:10px;height:10px;transform:translate(-50%,-50%) scale(.2);opacity:.9;animation:garg27 1.1s ease-out forwards';r.style.left=sx.toFixed(1)+'px';r.style.top=sy.toFixed(1)+'px';r.style.animationDelay=(i*.14).toFixed(2)+'s';box.append(r);setTimeout(()=>r.remove(),1500)}
+}
+let pozoAb27=null;
+function abrePozo27(){
+  if(!B||B.over||B.sim||!B.ns||!B.ns.pozo)return;
+  const p=B.ns.pozo;
+  if(!pozoAb27||pozoAb27._B!==B){pozoAb27={_B:B,v:p.v||0,hecho:(p.v<100)||!!p.perdido};return;}
+  const prev=pozoAb27.v,v=Math.max(0,p.v||0);
+  if(!pozoAb27.hecho&&prev>=100&&v<100&&!p.perdido){
+    pozoAb27.hecho=1;
+    if(AC&&OPT.son){const P0=B.u?.find(u=>u.pl&&!u.dead);PAN=P0?cl((p.x-P0.x)/(B.w/2||1),-1,1):0;aguaPozo27();}
+    try{agitaPozo27()}catch(_){}
+    try{if(typeof aviso=='function')aviso('El pozo se abre: el agua gargajea en la piedra.')}catch(_){}
+  }
+  pozoAb27.v=v;
+}
+function instalarPozo27(){
+  if(typeof battleTick!='function'||battleTick.pozo27)return;
+  const b0=battleTick;battleTick=function(dt){b0(dt);try{abrePozo27()}catch(_){}};
+  battleTick.pozo27=true;
+}
+addEventListener('load',()=>{
+  instalarPozo27();
+  if(!document.getElementById('garg27css')){const st=document.createElement('style');st.id='garg27css';st.textContent='@keyframes garg27{0%{transform:translate(-50%,-50%) scale(.2);opacity:.9}100%{transform:translate(-50%,-50%) scale(4.5);opacity:0}}';document.head.append(st);}
+});
+setInterval(instalarPozo27,1000);
