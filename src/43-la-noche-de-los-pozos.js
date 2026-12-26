@@ -170,6 +170,14 @@ function rebate31(dt) {
       const c = b.ns31cas[i];
       for (const l of b.dec || []) if (l[2] == 'casa31' && l[0] == c[0] && l[1] == c[1]) l[2] = 'casa31b';
     });
+    /* el brocal del pozo pasa a barro seco y, si sigue limpio, mueve su agua */
+    for (const l of b.dec || []) if (String(l[2]).startsWith('pozo31')) {
+      if (ns.pozo.perdido) l[2] = 'pozo31b';
+      else {
+        const ph = ((ns.t || 0) * 5 | 0) % 4;
+        l[2] = ph ? 'pozo31w' + ph : 'pozo31';
+      }
+    }
   }
   if (b.ns31lu) {
     f.pozo.forEach((p, i) => { if (b.ns31lu[i]) b.ns31lu[i][3] = ns.pozo.perdido ? 0 : 3; });
@@ -201,6 +209,16 @@ function rebate31(dt) {
             x: pX(p[0]) + R(-.55, .55), y: pY(p[0], p[1]) + .55, z: pZ(p[1]) + R(-.55, .55),
             vx: R(-.25, .25), vy: R(1.1, 2.3), vz: R(-.25, .25),
             t: 0, T: R(.35, .7), r: R(.28, .5), g: -.2, fu: 1, c: [1, 1, 1], al: -.8, ro: 0
+          });
+        }
+      }
+      if (ns.pozo.perdido) {
+        const px = ns.pozo.x, py = ns.pozo.y;
+        if (rnd() < dt * 5.5) {
+          parti({
+            x: pX(px) + R(-.14, .14), y: pY(px, py) + R(1.18, 1.5), z: pZ(py) + R(-.14, .14),
+            vx: R(-.07, .07), vy: R(.28, .58), vz: R(-.07, .07),
+            t: 0, T: R(1.2, 2.1), r: R(.22, .36), g: .03, fu: 1, c: [.28, .26, .24], al: -.58, ro: 0
           });
         }
       }
@@ -291,6 +309,15 @@ function pozo3D31(G0, T0, b) {
   O.loft([{ p: [-1.8, 3.1, 0], a: .12, w: pw0 }, { p: [1.8, 3.1, 0], a: .11, w: pw0 }], { nr: 1, lin: 1, ns: 8, la: MU.corteza, c: [.85, .72, .58], tr: T, tapa: [1, 1] });
   O.loft([{ p: [0, 3.12, 0], a: .025, w: pw0 }, { p: [0, 1.9, 0], a: .025, w: pw0 }], { nr: 1, lin: 1, ns: 5, la: MU.corteza, c: [.75, .66, .5], tr: T });
   O.loft([[1.86, .16], [1.9, .26], [2.14, .26], [2.18, .16]].map(k => ({ p: [0, k[0], 0], a: k[1], w: pw0 })), { nr: 6, ns: 10, la: MU.tabla, c: [.85, .65, .4], tr: T, tapa: [1, 1] });
+  const pz = b.ns && b.ns.pozo, dry = pz && pz.perdido, ph = (pz ? pz.t || 0 : 0) * 3.4;
+  if (dry) {
+    O.loft([{ p: [0, .72, 0], a: 1.05, w: pw0 }, { p: [0, .76, 0], a: 1.05, w: pw0 }], { nr: 1, lin: 1, ns: 20, la: MU.tierra, c: [.08, .065, .055], tr: T, tapa: [1, 1] });
+  } else {
+    const wl = .75 + Math.sin(ph) * .017;
+    O.loft([{ p: [0, wl, 0], a: 1.07, w: pw0 }, { p: [0, wl + .03, 0], a: 1.07, w: pw0 }], { nr: 1, lin: 1, ns: 22, la: MU.roca, c: [.16, .46, .68], tr: T, tapa: [1, 1] });
+    const gx = Math.sin(ph * .8) * .36, gz = Math.cos(ph * .7) * .36;
+    O.loft([{ p: [gx, wl + .046, gz], a: .21, w: pw0 }, { p: [gx, wl + .052, gz], a: .16, w: pw0 }], { nr: 1, lin: 1, ns: 12, la: MU.roca, c: [.78, .94, 1], tr: T, tapa: [1, 1] });
+  }
   cinta(G0, [mallaObra(O)]);
 }
 
@@ -537,9 +564,12 @@ function pasaActo() {
 
 {
   const v = prop;
+  const PH31 = { pozo31: 0, pozo31w1: 1, pozo31w2: 2, pozo31w3: 3 };
   prop = function (k, n, own) {
-    if (k != 'pozo31') return v(k, n, own);
-    if (PR.pozo31) return PR.pozo31;
+    const dry = k == 'pozo31b', ph = PH31[k];
+    if (!dry && ph === undefined) return v(k, n, own);
+    const id = 'p31' + k;
+    if (PR[id]) return PR[id];
     const hw = 46, up = 66, h = up + 26, q = 2.2;
     const c0 = mkc(hw * 2 * q, h * q), c = c0.getContext('2d');
     c.scale(q, q); c.translate(hw, up);
@@ -550,8 +580,18 @@ function pasaActo() {
     for (let i = -2; i < 3; i++) { c.beginPath(); c.ellipse(i * 11, 6 + (i & 1) * 5, 6, 4, 0, 0, TAU); c.stroke(); }
     c.fillStyle = lg(c, 0, -24, 0, -2, '#ecdbc0', '#c3ac8c', '#8a745f');
     c.beginPath(); c.ellipse(0, -14, 38, 13, 0, 0, TAU); c.fill();
-    c.fillStyle = '#161a22'; c.beginPath(); c.ellipse(0, -14, 27, 8, 0, 0, TAU); c.fill();
-    c.fillStyle = 'rgba(120,180,190,.5)'; c.beginPath(); c.ellipse(-4, -13, 17, 3.6, 0, 0, TAU); c.fill();
+    if (dry) {
+      c.fillStyle = '#17110d'; c.beginPath(); c.ellipse(0, -14, 27, 8, 0, 0, TAU); c.fill();
+      c.fillStyle = 'rgba(48,32,22,.75)'; c.beginPath(); c.ellipse(1, -13, 18, 4.2, 0, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(95,64,38,.55)'; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(-18, -12); c.quadraticCurveTo(-9, -16, -1, -15); c.moveTo(7, -10); c.quadraticCurveTo(14, -13, 20, -12); c.stroke();
+    } else {
+      const dx = [0, 5, 0, -5][ph] || 0, dy = [0, -1.1, 0, 1.1][ph] || 0;
+      c.fillStyle = '#0f3348'; c.beginPath(); c.ellipse(0, -14, 27, 8, 0, 0, TAU); c.fill();
+      c.fillStyle = '#1d5876'; c.beginPath(); c.ellipse(1, -13.6, 22, 5.6, 0, 0, TAU); c.fill();
+      c.fillStyle = 'rgba(150,220,245,.62)'; c.beginPath(); c.ellipse(-4 + dx, -13 + dy, 16, 3.3, 0, 0, TAU); c.fill();
+      c.fillStyle = 'rgba(225,246,255,.8)'; c.beginPath(); c.ellipse(-9 + dx * .8, -13.4 + dy, 5, 1.3, 0, 0, TAU); c.fill();
+    }
     c.strokeStyle = '#5b3a25'; c.lineWidth = 4; c.lineCap = 'round';
     c.beginPath(); c.moveTo(-31, -16); c.lineTo(-29, -58); c.moveTo(31, -16); c.lineTo(29, -58); c.stroke();
     c.lineWidth = 3.4; c.beginPath(); c.moveTo(-36, -60); c.lineTo(36, -60); c.stroke();
@@ -561,7 +601,7 @@ function pasaActo() {
     const s = mkc(hw * 2, h), x = s.getContext('2d');
     x.drawImage(c0, 0, 0, s.width, s.height);
     x.globalCompositeOperation = 'source-in'; x.fillStyle = '#1c0f16'; x.fillRect(0, 0, s.width, s.height);
-    return PR.pozo31 = { c: c0, s, hw, up, h, lz: [] };
+    return PR[id] = { c: c0, s, hw, up, h, lz: [] };
   };
 }
 

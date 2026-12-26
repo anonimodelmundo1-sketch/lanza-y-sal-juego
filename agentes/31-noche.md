@@ -20,7 +20,7 @@
 - [x] Las casas de los barrios: cada barrio tiene su casa de piedra y teja junto a la hoguera (en 3D y en 2D); si el barrio cae, la casa arde con llamas y humo hasta el alba.
 - [x] El agua del pozo da vida: mientras el pozo siga limpio, los defensores que estén a su lado y el jugador recobran vida cada pocos segundos, con gotas y un aviso; si el pozo cae, se acaba el agua.
 - [x] El Cabeza de la Balanza se hace notar: al entrar en `capitan` aparece bajo el marcador su barra de vida con su nombre, baja con los golpes y arde en rojo cuando está herido; a su lado saltan chispas rojas en 3D y, al caer, la barra se parte y se apaga.
-- [ ] El pozo perdido se seca a la vista: el agua del brocal se vuelve barro negro en 2D y deja de brillar en 3D, con un hilillo de humo; mientras siga limpio, el agua del brocal tiene un vaivén azulado.
+- [x] El pozo perdido se seca a la vista: el agua del brocal se vuelve barro negro en 2D y deja de brillar en 3D, con un hilillo de humo; mientras siga limpio, el agua del brocal tiene un vaivén azulado.
 
 ## Qué tiene que hacer
 1. Botón «La noche de los pozos» en el menú, con `data-a="noche"`, delante de `#menu [data-a=rapida]`, y la acción `X.noche`. Copia cómo lanza su batalla `X.qgo` y añade `noche:1`, `sinD:1`, `tipo:'defensa'`, `brecha:'trabuquete'` y `hora:22.5`.
@@ -46,3 +46,4 @@ Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, p
 - Casas de los barrios: una casa de piedra, teja y chimenea junto a la hoguera de cada barrio (prop 2D y `OBR.casa` en 3D); al perderse el barrio la casa se vuelve negra y arde con llamas en 2D y con llama y humo en 3D.
 - El agua del pozo da vida: cada pocos segundos, mientras el pozo siga limpio, los defensores a su lado y el jugador recobran salud con gotas azules (partículas en 3D y rocío en pantalla), un letrero «+agua» y un aviso; si el pozo cae, deja de curar.
 - Barra del Cabeza de la Balanza: aparece bajo el marcador en su acto con nombre y salud, se enciende en rojo al quedar herido, echa chispas rojas en 3D y, al caer, queda rota y vacía hasta que se oculta con el resultado; verificado con la prueba completa.
+- Sequía del pozo: en 2D el agua azulada del brocal va y viene y, al perderse, pasa a barro negro; en 3D el agua deja de oscilar y se vuelve oscura, con un hilillo de humo que sube del brocal; verificado con la prueba completa.
