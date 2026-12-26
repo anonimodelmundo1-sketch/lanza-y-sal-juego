@@ -390,3 +390,4 @@
 - 26/12 10:47 · 12-objetivos · kilo/particle-ai/particle-1:free · Al cumplirse el objetivo de una batalla, estalla una corona de destellos dorados alrededor del marcador de arriba.
 - 26/12 10:47 · 13-escudero · kilo/reflection/beam-contributor · En batalla normal, el escudero grita una frase y suelta una chispa azul cuando el jugador esquiva con éxito.
 - 26/12 10:47 · 15-maestros · kilo/stealth/glyph-cluster · Parada maestra chispea: al lograr una parada en el último instante, tres chispas doradas giran y se abren alrededor del sello (src/31).
+- 26/12 10:47 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · En la Crónica, cada tregua firmada apunta con qué corona y hasta qué estación dura.

@@ -34,4 +34,5 @@
 - [x] Al acabar La noche de los pozos y batir el récord previo, el resultado anuncia «¡Récord de la noche batido!» con la medalla y las cuentas del anterior (linea 99 de src/32-la-guerra-de-las-seis.js); si no se bate, sigue mostrando el récord antiguo.
 - [x] Al acabar La noche de los pozos y batir el récord previo, el resultado anuncia '¡Récord de la noche batido!' (src/32-la-guerra-de-las-seis.js).
 - [x] Al terminar la estación, el resumen abre con el saldo: lo cobrado de rentas, lo que se lleva la soldada y lo que queda en el arca.
-- [ ] En la Crónica, cada tregua firmada apunta con qué corona y hasta qué estación dura.
+- Crónica de treguas: al firmar una tregua queda anotada la corona y la estación hasta la que dura (w7t en src/32-la-guerra-de-las-seis.js:75).
+- [x] En la Crónica, cada tregua firmada apunta con qué corona y hasta qué estación dura.
