@@ -222,4 +222,8 @@ addEventListener('load',()=>{if(typeof alActo!='function')return;alActo((id,ns)=
     letra(ed14,FRASE14[id],'#e6cfc4');
     if(p.luz14){letra(ed14,'●','#bfe6c4')}
   }
+  if(id==='amanece'){
+    const n14=(B.u||[]).filter(u=>!u.side&&!u.dead&&!u.rout&&u.e14).length;
+    aviso(n14==1?'Uno de los tuyos aguantó junto a Edelmira hasta el alba':n14?`${n14} de los tuyos aguantaron junto a Edelmira hasta el alba`:`Ninguno de los tuyos aguantó junto al pozo`);
+  }
 })});

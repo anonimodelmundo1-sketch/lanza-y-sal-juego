@@ -468,3 +468,4 @@
 - 26/12 14:46 · 11-siglo · kilo/upstage/solar-mini-4-5-free · En el mapa, junto al día y las doblas del HUD superior, una pequeña etiqueta de color muestra el rango de honra actual con su letra.
 - 26/12 14:46 · 12-objetivos · kilo/kilo-auto/free · Sobre el brocal del pozo del mapa 3D flota una marca dorada que parpadea y muestra cuántos vecinos faltan por salvar, y '¡a salvo!' cuando llegan los ocho.
 - 26/12 14:46 · 13-escudero · kilo/stealth/glyph-cluster · En La noche de los pozos, cuando el escudero vuelve al pozo tras ayudarte, suelta una frase de regreso y el brocal se enciende un instante, para ver que ya está en su ruta.
+- 26/12 14:46 · 14-linaje · kilo/nvidia/nemotron-3.5-super-vl:free · Al amanecer en la noche de los pozos, un aviso cuenta cuántos de los tuyos aguantaron junto a Edelmira.
