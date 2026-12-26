@@ -15,8 +15,11 @@
 - [x] Heridos de noche: los que se arrastran en «La noche de los pozos» sueltan gotas de sangre en el suelo y gimen cada poco, para verlos en la oscuridad.
 - [x] Rastro de sangre: si sangras y te mueves, vas dejando gotas oscuras en el suelo mientras dura la batalla.
 - [x] Costado herido: un golpe en el costado suena quejido, sacude la pantalla y avisa «Costado abierto: sangras».
+- [x] Contador de heridas: cada vez que te hieren aparece un letrero rojo «Herido» sobre tu figura y un contador «Heridas: N» en la esquina de la batalla, visible también en móvil.
+- [ ] Heridos en el suelo marcados: los tuyos que quedan heridos en «La noche de los pozos» llevan una cruz roja sobre la cabeza y un charco oscuro bajo ellos mientras esperan ser curados.
 
 ## Notas
+- Contador de heridas: her24c suma cada herida del jugador en hiere, muestra «Heridas: N» en esquina inferior y letrero «Herido» sobre la figura; RESULTADO BIEN en herramientas/comprobar.sh.
 - Acumulo herida de cabeza (her.c) y mantengo visión borrosa en bordes; HUD mH lista cojeas/brazo caído/visión borrosa.
 - Noche de los pozos: her24 herido en suelo (40 % de caídas amigas no mortales), letra al caer, 2 s junto al jugador para levantarse y llevarlo al pozo; aviso y cuenta en el resultado final.
 - Resultado de la noche de los pozos: her24fin muestra 'Te quedan: cojeas (N días) y brazo herido (N días)' tras la batalla.

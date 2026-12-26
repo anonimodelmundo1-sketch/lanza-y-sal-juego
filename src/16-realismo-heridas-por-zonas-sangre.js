@@ -153,3 +153,31 @@ const rast24={t:0};
     }
   };
 }
+/* Nuevo encargo: heridas en pantalla - contador y letrero al ser herido */
+const her24c={n:0,el:0};
+function herPon24(){
+  if(her24c.el)return;
+  her24c.el=document.createElement('div');
+  her24c.el.id='her24c';
+  const s=her24c.el.style;
+  s.position='fixed';s.left='10px';s.bottom='10px';
+  s.font='700 14px/1.2 "Grenze Gotisch",serif';s.color='#ffb37a';
+  s.textShadow='0 1px 4px #000';s.pointerEvents='none';s.zIndex=40;
+  s.padding='6px 10px';s.background='rgba(20,10,10,.7)';s.borderRadius='6px';
+  s.border='1px solid rgba(255,179,122,.35)';
+  document.body.append(her24c.el);
+  her24c.el.textContent='Heridas: 0';
+}
+{
+  const v=hiere;
+  hiere=function(e,d,z,dt,from){
+    const antes=e&&e.her?e.her.s:0;
+    v(e,d,z,dt,from);
+    if(e&&e.pl&&e.her&&e.her.s>antes){
+      her24c.n++;
+      herPon24();
+      her24c.el.textContent='Heridas: '+her24c.n;
+      letra(e,'Herido','#ff9d86');
+    }
+  };
+}
