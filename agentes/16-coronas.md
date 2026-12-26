@@ -39,4 +39,5 @@
 - - [x] Crónica de treguas: al firmar una tregua queda anotada la corona y la estación hasta la que dura (w7t en src/32-la-guerra-de-las-seis.js:75).
 - [x] En la Crónica, cada tregua firmada apunta con qué corona y hasta qué estación dura.
 - [x] En el panel de la guerra, si una corona rival junta 11 plazas o más, sale un aviso: cuántas lleva y que con catorce gana (pW7 en src/32-la-guerra-de-las-seis.js).
-- [ ] Al seleccionar una plaza tuya en el mapa, se dibujan líneas de colores hacia sus vecinos según lo fácil o difícil que sería el ataque (verde fácil, amarillo parejo, rojo locura).
+- Líneas de colores en el mapa de guerra hacia los vecinos de una plaza tuya según facilidad del ataque (verde fácil, amarillo parejo, rojo locura) (al16 en src/32-la-guerra-de-las-seis.js:14, dibujadas en w7Map).
+- [x] Al seleccionar una plaza tuya en el mapa, se dibujan líneas de colores hacia sus vecinos según lo fácil o difícil que sería el ataque (verde fácil, amarillo parejo, rojo locura).

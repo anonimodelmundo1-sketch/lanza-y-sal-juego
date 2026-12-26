@@ -491,3 +491,4 @@
 - 26/12 16:14 · 12-objetivos · kilo/particle-ai/particle-1:free · Ocho chispas doradas en fila bajo la marca del pozo: se encienden una a una con cada vecino salvado y, al llegar los ocho, todas destellan a la vez.
 - 26/12 16:14 · 13-escudero · kilo/reflection/beam-contributor · En La noche de los pozos, cuando el escudero sale del pozo hacia ti, suelta una frase de salida y una chispa azul sobre el pozo.
 - 26/12 16:14 · 15-maestros · kilo/stealth/glyph-cluster · Al detenerse dentro de una brecha con el golpe ya listo, el anillo del sello palpita en rojo dorado para avisar de que puede soltarse (src/31).
+- 26/12 16:14 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · Al seleccionar una plaza tuya en el mapa, se dibujan líneas de colores hacia sus vecinos según lo fácil o difícil que sería el ataque (verde fácil, amarillo parejo, rojo locura).
