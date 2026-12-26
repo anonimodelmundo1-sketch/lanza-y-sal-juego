@@ -298,6 +298,13 @@ function marcaPozo12(){
     cx.beginPath();cx.moveTo(dx,dy-15);cx.lineTo(dx+9,dy-6);cx.lineTo(dx,dy+5);cx.lineTo(dx-9,dy-6);cx.closePath();cx.fill();cx.stroke();
     cx.shadowBlur=0;
     cx.fillStyle=col;cx.beginPath();cx.arc(dx,dy-5,2.4,0,TAU);cx.fill();
+    const sv=Math.min(8,ns.salvados||0);
+    for(let i=0;i<8;i++){
+      const xx=dx+(i-3.5)*8.5, yy=dy+15, onc=i<sv, lat=sv>=8?(.45+.55*Math.abs(Math.sin(n*.009))):1;
+      cx.beginPath();cx.arc(xx,yy,onc?3:2.4,0,TAU);
+      if(onc){cx.globalAlpha=a*lat;cx.fillStyle='#ffd76a';cx.shadowColor='#fff2b0';cx.shadowBlur=sv>=8?10:5;cx.fill();cx.shadowBlur=0;cx.globalAlpha=a}
+      else{cx.fillStyle='rgba(34,14,24,.85)';cx.fill();cx.strokeStyle='rgba(255,215,106,.55)';cx.lineWidth=1;cx.stroke()}
+    }
     if(typeof rotulo==='function')rotulo(cx,txt,dx,dy-30,13,'#ffe2a0','rgba(34,14,24,.88)');
     cx.restore();
   }catch(e){}

@@ -488,3 +488,4 @@
 - 26/12 16:14 · 09-dotes · kilo/nvidia/nemotron-3.5-super-vl:free · En batalla, cuando la dote «Curtida» te quite parte de un golpe, se ve «Curtida» sobre ti y un aviso breve lo cuenta.
 - 26/12 16:14 · 10-nemesis · kilo/kilo-auto/free · Cuando una némesis entra en batalla, su nombre brilla en rojo sobre el centro de la pantalla con su motivo de rencor debajo, como un aviso de presentación.
 - 26/12 16:14 · 11-siglo · kilo/nvidia/nemotron-3.5-lightning:free · **Primer encargo completado:** al cambiar de estación, aviso corto con cambios de caminos, comida y precios (cambio de `log` a `aviso` en daily). Comprobado con `bash herramientas/comprobar.sh`.
+- 26/12 16:14 · 12-objetivos · kilo/particle-ai/particle-1:free · Ocho chispas doradas en fila bajo la marca del pozo: se encienden una a una con cada vecino salvado y, al llegar los ocho, todas destellan a la vez.

@@ -23,6 +23,8 @@
 - [x] En el resultado de la noche de los pozos, una línea dorada dice cuántos vecinos llegaron al pozo y cuántos cayeron por el camino.
 - [x] Cuando queda un solo vecino por salvar, el marcador de arriba pone '¡Último vecino!' en dorado, parpadea y suena un toque corto de cuerno.
 - [x] Sobre el brocal del pozo del mapa 3D flota una marca dorada que parpadea y muestra cuántos vecinos faltan por salvar, y '¡a salvo!' cuando llegan los ocho.
+- [x] Ocho chispas doradas en fila bajo la marca del pozo: se encienden una a una con cada vecino salvado y, al llegar los ocho, todas destellan a la vez.
+- [ ] Cada vecino que corre al pozo lleva sobre la cabeza una marca dorada pequeña para distinguirlo entre la pelea.
 
 ## Notas
 - 12: el objetivo sale en un cartel grande 5 s al empezar y queda bajo la barra de tropas con barra de progreso, valor y segundos/vida.
@@ -40,3 +42,4 @@
 - 12: en el resultado de la noche, línea dorada con los vecinos que llegaron al pozo y los que cayeron por el camino (ns.caidos12).
 - 12: último vecino: al quedar uno por salvar, el marcador de arriba pone '¡Último vecino!' en dorado, parpadea y suena un toque corto de cuerno (ult12).
 - 12: sobre el brocal del pozo flota una marca dorada que parpadea y anuncia 'Faltan N vecinos' o '¡a salvo!' (marcaPozo12, sobre el mapa 3D).
+- 12: bajo la marca del pozo hay ocho chispas doradas que se encienden con cada vecino salvado y, al llegar los ocho, destellan todas a la vez (marcaPozo12).
