@@ -56,7 +56,8 @@
 ### Encargos pendientes
 
 - [x] En el panel de guerra, bajo cada guerra abierta, una línea de cansancio por facción con una frase de sabor (agotados, cansados o en pie) para ver de un vistazo si piensan en la paz.
-- [ ] Al pasar cada amanecer en campaña con una guerra abierta, un aviso breve en pantalla recuerda quién va ganando y cuántos días faltan para que las facciones piensen en la paz.
+- [x] Al pasar cada amanecer en campaña con una guerra abierta, un aviso breve en pantalla recuerda quién va ganando y cuántos días faltan para que las facciones piensen en la paz.
 
 ### Notas
 - 26/12: en el panel de guerra, bajo cada guerra abierta, una línea de cansancio por facción con frase de sabor (agotados, cansados o en pie). herramientas/comprobar.sh -> RESULTADO BIEN.
+- 26/12: al amanecer en campaña, si hay guerra abierta, avisa quién lleva la delantera y cuántos días faltan para que las facciones piensen en la paz. herramientas/comprobar.sh -> RESULTADO BIEN.

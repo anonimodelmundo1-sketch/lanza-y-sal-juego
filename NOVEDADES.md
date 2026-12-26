@@ -509,3 +509,4 @@
 - 26/12 17:30 · 02-mapa · kilo/particle-ai/particle-1:free · (nuevo) Con `S.hist.c==6` de noche, el camino de El Cruce a Pozo Hondo se marca con una hilera de antorchas que titilan y junto al pozo se lee «Pozo Hondo: X hombres» con los que tienes.
 - 26/12 17:30 · 03-ciudades · kilo/reflection/beam-contributor · Al acercarte al pregonero de la plaza, suelta un pregón distinto según la hora y los vecinos levantan la vista.
 - 26/12 17:30 · 05-automatico · kilo/stealth/glyph-cluster · Al acabar, el parte final incluye una línea con el oficio que más derribos logró en cada bando.
+- 26/12 17:30 · 06-guerra · kilo/nvidia/nemotron-3.5-super-vl:free · Al pasar cada amanecer en campaña con una guerra abierta, un aviso breve en pantalla recuerda quién va ganando y cuántos días faltan para que las facciones piensen en la paz.
