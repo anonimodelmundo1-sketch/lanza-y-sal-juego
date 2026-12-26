@@ -406,3 +406,139 @@ function dueloFan08(i,n){
   return h;
  };
 }
+
+/* ---------- el clamor del público en la riña del foso ---------- */
+let barraFoso08=null;
+function creaBarraFoso08(){
+ if(!document.getElementById('cssFoso08')){
+  const s=document.createElement('style');
+  s.id='cssFoso08';
+  s.textContent='#foso08{position:fixed;left:12px;top:58px;z-index:9996;pointer-events:none;width:min(176px,42vw);padding:5px 8px 6px;border-radius:7px;background:rgba(28,12,22,.78);border:1px solid rgba(247,199,102,.5);box-shadow:0 2px 10px rgba(0,0,0,.35);color:#fdf5ec;font:700 11px/1.1 Georgia,serif;letter-spacing:.03em;display:none}#foso08 b{display:block;margin-bottom:3px;color:#ffe2a0;font-size:11px;text-shadow:0 1px 2px #000}#foso08 .b08{height:8px;border-radius:4px;background:#3a1c2a;overflow:hidden;border:1px solid rgba(247,199,102,.4)}#foso08 .b08 i{display:block;height:100%;width:30%;border-radius:3px;background:linear-gradient(90deg,#8a5a2a,#f7c766);transition:width .2s linear}#foso08.hi .b08 i{background:linear-gradient(90deg,#f7c766,#ff9d3a)}#foso08.top .b08 i{background:linear-gradient(90deg,#ff9d3a,#fff2b0);box-shadow:0 0 8px #ffd76a}#foso08.top{animation:foso08p .55s ease-in-out infinite alternate}#foso08 span{display:block;text-align:right;margin-top:2px;color:#ffd6a0;font-size:10px}@keyframes foso08p{to{transform:scale(1.03)}}#doblas08{position:fixed;inset:0;pointer-events:none;z-index:9995;overflow:hidden}#doblas08 i{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4b8,#f7c766 48%,#b4842c);box-shadow:0 0 7px rgba(255,214,106,.85);opacity:0;animation:dobla08 1.05s ease-out forwards}@keyframes dobla08{0%{opacity:0;transform:translate(0,0) scale(.5) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,-110px)) scale(1.15) rotate(260deg)}}';
+  (document.head||document.documentElement).appendChild(s);
+ }
+ if(!barraFoso08){
+  barraFoso08=document.createElement('div');
+  barraFoso08.id='foso08';
+  barraFoso08.innerHTML='<b>Clamor del público</b><div class="b08"><i></i></div><span>30</span>';
+  document.body.appendChild(barraFoso08);
+ }
+ barraFoso08.style.display='block';
+}
+function estadoFoso08(){
+ if(typeof B=='undefined'||!B||!B.o||!B.o.foso)return null;
+ let st=B.foso08;
+ if(!st){
+  st=B.foso08={clamor:30,ultimo:B.t||0,racha:0,ruge:0,delirio:0,pagos:0,vista:''};
+  try{creaBarraFoso08();pintaBarraFoso08(st,1);}catch(e){}
+ }
+ return st;
+}
+function pintaBarraFoso08(st,fuerza){
+ if(!barraFoso08||!st)return;
+ const v=Math.round(st.clamor),hi=v>=60,top=v>=90,key=v+'|'+(hi?1:0)+'|'+(top?1:0);
+ if(!fuerza&&st.vista===key)return;
+ st.vista=key;
+ const i=barraFoso08.querySelector('.b08 i'),n=barraFoso08.querySelector('span');
+ if(i)i.style.width=v+'%';
+ if(n)n.textContent=v+(hi?' · ruge':'');
+ barraFoso08.classList.toggle('hi',hi);
+ barraFoso08.classList.toggle('top',top);
+}
+function lluviaDoblas08(n){
+ try{
+  let box=document.getElementById('doblas08');
+  if(!box){box=document.createElement('div');box.id='doblas08';document.body.appendChild(box);}
+  const w=innerWidth||480,h=innerHeight||270;
+  let sx=w*.5,sy=h*.6;
+  if(B&&B.v3&&P&&typeof proy=='function'&&typeof pX=='function'){
+   const q=proy(pX(P.x),pY(P.x,P.y)+1.3,pZ(P.y));
+   if(q&&isFinite(q[0])&&isFinite(q[1])){sx=cl(q[0],40,w-40);sy=cl(q[1],40,h-50);}
+  }
+  const num=Math.min(8,Math.max(3,n));
+  for(let i=0;i<num;i++){
+   const d=document.createElement('i');
+   d.style.left=(sx+R(-26,26)).toFixed(0)+'px';
+   d.style.top=(sy+R(-8,12)).toFixed(0)+'px';
+   d.style.setProperty('--dx',R(-70,70).toFixed(0)+'px');
+   d.style.setProperty('--dy',R(-150,-80).toFixed(0)+'px');
+   d.style.animationDelay=R(0,.16).toFixed(2)+'s';
+   box.appendChild(d);
+   setTimeout(()=>d.remove(),1500);
+  }
+ }catch(e){}
+}
+function fosoMata08(e,from){
+ if(typeof B=='undefined'||!B||B.over)return;
+ const st=estadoFoso08();
+ if(!st||!from||!from.pl||!e||e.side!=1)return;
+ const t=B.t||0;
+ st.racha=t-(st.ultimo||0)<4.5?Math.min(5,(st.racha||0)+1):0;
+ st.ultimo=t;
+ st.clamor=Math.min(100,st.clamor+8+st.racha*2+(st.racha>=3?2:0));
+ const v=Math.round(st.clamor);
+ if(v>=60&&!st.ruge){
+  st.ruge=1;
+  if(typeof letra=='function'&&P&&!P.dead)letra(P,'¡Ruge la grada!','#ffe2a0');
+  aviso('La grada se enciende: el público ruge y empieza a tirar doblas al foso');
+  snd('clamor',.45);
+ }
+ if(v>=90&&!st.delirio){
+  st.delirio=1;
+  if(typeof letra=='function'&&P&&!P.dead)letra(P,'¡Corean tu nombre!','#ffe2a0');
+  snd('clamor',.6);
+ }
+ if(v>=60&&typeof S!=='undefined'&&S){
+  const d=3+Math.floor(v/16);
+  S.coin+=d;
+  st.pagos=(st.pagos||0)+1;
+  if(typeof letra=='function'&&P&&!P.dead)letra(P,`+${d} doblas`,'#ffd27a');
+  lluviaDoblas08(d);
+  if(st.pagos==1||(B.kills||0)%3==0)try{snd('moneda',.22)}catch(err){}
+  if(B.v3&&!B.sim&&typeof parti=='function'&&P&&typeof pX=='function'){
+   try{
+    for(let i=0;i<3;i++)parti({x:pX(P.x)+R(-.7,.7),y:pY(P.x,P.y)+R(.85,1.8),z:pZ(P.y)+R(-.7,.7),vx:R(-.5,.5),vy:R(1.1,2.1),vz:R(-.5,.5),t:0,T:R(.5,.9),r:R(.07,.14),g:.25,fu:1,c:[1,.82,.35],al:-.4,ro:0});
+   }catch(err){}
+  }
+ }
+ pintaBarraFoso08(st);
+}
+function tickFoso08(dt){
+ if(typeof B=='undefined'||!B||!B.o||!B.o.foso){
+  if(barraFoso08&&barraFoso08.style.display!='none')barraFoso08.style.display='none';
+  return;
+ }
+ const st=estadoFoso08();
+ if(!st)return;
+ if(B.over||typeof P=='undefined'||!P||P.dead)return;
+ if(dt>0){
+  const t=B.t||0;
+  if(t-st.ultimo>3.5)st.clamor=Math.max(15,st.clamor-dt*2.4);
+  pintaBarraFoso08(st);
+ }
+}
+function apagaFoso08(){
+ if(barraFoso08){barraFoso08.style.display='none';barraFoso08.classList.remove('hi','top');}
+ const box=document.getElementById('doblas08');
+ if(box)box.textContent='';
+}
+{
+ const v=die;
+ die=function(e,from){
+  v(e,from);
+  try{fosoMata08(e,from)}catch(err){}
+ };
+}
+{
+ const v=endBattle;
+ endBattle=function(w,fl){
+  try{apagaFoso08()}catch(e){}
+  return v(w,fl);
+ };
+}
+{
+ const v=battleTick;
+ battleTick=function(dt){
+  v(dt);
+  tickFoso08(dt);
+ };
+}
