@@ -257,3 +257,4 @@
 - 26/12 04:25 · 17-cortes · kilo/reflection/beam-contributor · En El Destierro, al entrar en una casa vacía, mostrar en pantalla la vida que recuperarías al dormir antes de elegir.
 - 26/12 04:25 · 18-malavida · kilo/upstage/solar-mini-4-5-free · En los bajos fondos, cuando el género robado pasa de 150 doblas, el perista avisa del riesgo y ofrece comprarlo todo de golpe por ocho de cada diez.
 - 26/12 04:25 · 19-dinero · kilo/stealth/glyph-cluster · Al vender mercancía en el mercado, mostrar el saldo final de plata.
+- 26/12 04:25 · 20-caminos · kilo/nvidia/nemotron-3.5-super-vl:free · Pregón del mercado: al entrar en una ciudad amiga, el pregonero canta qué hueste sin rey anda más cerca y cuántas doblas dan por acabar con ella.

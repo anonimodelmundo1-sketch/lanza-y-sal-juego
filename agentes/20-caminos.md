@@ -14,10 +14,11 @@
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 
 - [x] Cuervos de la Cuenca: al amanecer, si una hueste sin rey ronda a menos de 420 pasos, un cuervo deja su aviso en pantalla con el nombre de la hueste, lo que busca y a qué distancia está. Una vez por día y por hueste.
-- [ ] Pregón del mercado: al entrar en una ciudad amiga, el pregonero canta qué hueste sin rey anda más cerca y cuántas doblas dan por acabar con ella.
+- [x] Pregón del mercado: al entrar en una ciudad amiga, el pregonero canta qué hueste sin rey anda más cerca y cuántas doblas dan por acabar con ella.
 
 ## Notas
 - Las partidas h14 y h15 llevan su motivo en el nombre del mapa («· busca …») y el diálogo previo lo enseña en negrita con «Busca: …». `comprobar.sh` en BIEN. Aldea quemada: al pasar junto, los vecinos informan quién fue y el motivo para perseguirlo.
 - Noche de los pozos: entran 2-3 oficios raros distintos cada noche en antorchas, muro y barrios (renegado, gigante, sangrehermana, freire, martillador, hachero, caballero ladrón, guardia del conde), y el más peligroso se presenta con cartel (nombre y cómo se le gana). `comprobar.sh` en BIEN.
 - Mejora nota: el más peligroso lleva etiqueta roja «¡Peligro!» sobre su figura en combate y, al caer, aviso con su nombre y cómo se le gana. `comprobar.sh` en BIEN.
 - Cuervos: cada amanecer, si una hueste sin rey anda a menos de 420 pasos, sale un aviso con su nombre, lo que busca y la distancia («tiro de ballesta», «media jornada»), una vez al día por hueste. `comprobar.sh` en BIEN.
+- Pregón del mercado: al entrar en una ciudad amiga, el pregonero avisa cuál es la hueste sin rey más cerca, a qué distancia anda («tiro de ballesta», «menos de una legua», «media jornada») y cuántas doblas pagan por acabar con ella. `comprobar.sh` en BIEN.
