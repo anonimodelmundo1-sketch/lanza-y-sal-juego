@@ -28,7 +28,9 @@
 
 ## Encargos nuevos 3
 - [x] Al alba y al ocaso, haces de luz dorados salen del sol bajo y se abren en abanico por el cielo, temblando y apagándose cuando el sol sube o se pone del todo.
-- [ ] Cuando hay tormenta, la lluvia llega torcida por rachas de viento y el cielo se cierra con nubarrones oscuros que pasan por encima de la batalla.
+- [x] Cuando hay tormenta, la lluvia llega torcida por rachas de viento y el cielo se cierra con nubarrones oscuros que pasan por encima de la batalla.
+- [x] Las hogueras de la noche de los pozos dejan un resplandor cálido en el suelo a su alrededor que late y se desvanece al amanecer.
+- [ ] Cuando amanece en la noche de los pozos, el brocal del pozo desprende un ligero vapor dorado que sube y se disipa.
 
 ## Notas
 - Banda dorada y rosa en el horizonte este: `creaBanda29` y `bandaTick29` (sexavo envoltorio de `pinta3D`) con un sprite 512x128 que se enciende entre las horas 5.72 y 6.05 y se apaga al cerrarse el alba, con temblor lento.
@@ -46,3 +48,5 @@
 - Comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN (menú, noche de los pozos cinco actos, campaña, paneles, guardado).
 - Banda dorada y rosa: añadida su posición al este de la cámara y leve respiración de tamaño en `bandaTick29`; comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.
 - Haces de luz al alba y al ocaso: `creaRayos29` y `rayosTick29` (envoltorio de `pinta3D`) despliegan nueve haces aditivos dorados en abanico hacia la dirección del sol bajo, con temblor y parpadeo, visibles solo cuando `uNoc` está entre el ocaso y el alba; comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.
+- Tormenta: `creaLluvia29`/`lluviaTick29` (gotas que caen torcidas por rachas de viento, en anillo alrededor de la cámara) y `creaNubes29`/`nubesTick29` (nubarrones oscuros que cruzan el cielo sobre la batalla), ambos solo cuando `B.o.clima==='lluvia'`, con dos nuevos envoltorios de `pinta3D` (`p29ll`, `p29nu`); comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.
+- Resplandor de las hogueras en el suelo de la noche de los pozos: `creaRes29`/`resTick29` (quinto envoltorio de `pinta3D`, `p29re`) coloca un resplandor cálido y pulsante en el suelo sobre cada hoguera de `fue29`, visible de noche y desvanecido al alba con `hora31`; comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.
