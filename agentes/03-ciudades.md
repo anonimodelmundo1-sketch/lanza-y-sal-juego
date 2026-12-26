@@ -20,7 +20,7 @@
 - [x] Al anochecer, luciérnagas parpadean sobre el césped de la ciudad y la aldea.
 - [x] Al pasar junto a la fuente, el agua muestra ondas concéntricas y refleja el cielo.
 - [x] Al acercarte a la herrería saltan chispas naranjas del yunque.
-- [ ] Al pasar junto a la taberna se oye un murmullo de voces y risas.
+- [x] Al pasar junto a la taberna se oye un murmullo de voces y risas.
 
 ## Notas
 - 03-ciudades: luciérnagas nocturnas sobre el césped (InstancedMesh) en ciudades y aldeas. Comprobado BIEN.
@@ -29,4 +29,4 @@
 - 03-ciudades: vecino que saluda se detiene un instante (v=0). Comprobado BIEN.
 - 03-ciudades: al entrar a ciudad suena `campana27()` y los estandartes de la puerta se despliegan (animación de escala). Comprobado BIEN.
 - 03-ciudades: al pasar junto a un mercader del mercado levanta la mano y pregona su mercancía en bocadillo. Comprobado BIEN.
-- 03-ciudades: al acercarte a la herrería saltan chispas naranjas del yunque (partículas con gravedad). Comprobado BIEN.
+- 03-ciudades: al pasar junto a la taberna suena `taberna03()` (murmullo de voces y risas), con cooldown por distancia. Comprobado BIEN.
