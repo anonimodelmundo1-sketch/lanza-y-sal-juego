@@ -29,7 +29,7 @@
 - [x] Barra del alba: bajo el marcador, una franja que se va llenando acto a acto hasta el amanecer; visible en el menú de la noche y durante la batalla.
 - [x] Humo de las brechas: cuando los enemigos cruzan una brecha, sale una columna de humo oscuro en 2D y partículas en 3D.
 - [x] En el marcador de la noche, una luna que va de creciente a llena acto a acto junto al nombre del acto; al amanecer se convierte en sol dorado.
-- [ ] Al terminar la noche, el marcador muestra una línea con la hora del alba y cuánto duró la batalla.
+- [x] Al terminar la noche, el marcador muestra una línea con la hora del alba y cuánto duró la batalla.
 
 1. [x] Botón «La noche de los pozos» en el menú, con `data-a="noche"`, delante de `#menu [data-a=rapida]`, y la acción `X.noche`. Copia cómo lanza su batalla `X.qgo` y añade `noche:1`, `sinD:1`, `tipo:'defensa'`, `brecha:'trabuquete'` y `hora:22.5`. Tarea completada: menú y configuración de batalla nocturna.
 2. [x] En la campaña, la batalla de `nochePozos()` también es esta: detéctala envolviendo `startBattle`.
@@ -61,4 +61,4 @@ Comprueba con grep que tus nombres globales no existen ya: `cerco` y `oleada`, p
 - El último cuerno: al caer el pozo suena el cuerno con un aviso y el marcador muestra en pequeño las oleadas que quedan antes del alba; verificado con la prueba completa.
 - Barra del alba bajo el marcador: se llena acto a acto hasta el amanecer; verificado con la prueba completa.
 - Luna en el marcador de la noche: creciente a llena acto a acto y sol dorado al amanecer, verificado con RESULTADO BIEN.
-- `B.ns` nace en el primer `battleTick` con tres barrios tras las brechas de `B.wall.gaps` y el pozo detrás de los defensores; verificado con la prueba completa.
+- Marcador final de la noche: línea con hora del alba (6:00) y duración de la batalla en mm:ss.

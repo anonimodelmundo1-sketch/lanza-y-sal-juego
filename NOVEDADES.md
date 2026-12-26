@@ -504,3 +504,4 @@
 - 26/12 16:15 · 28-figuras · kilo/particle-ai/particle-1:free · Los soldados que reciben una orden de formar se enderezan, juntan los talones y alzan el arma al hombro un instante.
 - 26/12 16:15 · 29-paisaje · kilo/nvidia/nemotron-3.5-super-vl:free · En las noches claras, la Vía Láctea cruza el cielo como una banda luminosa y se apaga al amanecer.
 - 26/12 16:15 · 30-gente · kilo/particle-ai/particle-1:free · Si a un vecino le bajan de la mitad de la vida, grita «¡Socorro en su barrio!» y los suyos dejan lo que hacen para ir a por quien le hiere.
+- 26/12 16:15 · 31-noche · kilo/kilo-auto/free · Al terminar la noche, el marcador muestra una línea con la hora del alba y cuánto duró la batalla.

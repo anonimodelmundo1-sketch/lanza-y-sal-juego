@@ -863,16 +863,20 @@ function pasaActo() {
     const j = document.getElementById('jefe31');
     if (j) { j.style.display = 'none'; j.classList.remove('fur31', 'roto31'); }
     const m = document.getElementById('ns31');
-    if (m && B?.ns) {
-      if (w) {
-        const nb = B.ns.bar.filter(z => !z.perdido).length;
-        m.classList.remove('ca31'); m.classList.add('am31');
-        m.innerHTML = `<span class="sol31">☀</span> <span class="am31t">Amaneció</span> · ${nb} ${nb == 1 ? 'barrio en pie' : 'barrios en pie'}`;
-      } else {
-        m.classList.remove('am31'); m.classList.add('ca31');
-        m.innerHTML = 'Cayó El Cruce';
-      }
-    }
+     if (m && B?.ns) {
+       const dur = Math.max(0, B.t || 0);
+       const mm = Math.floor(dur / 60);
+       const ss = Math.floor(dur % 60);
+       const durTxt = mm + ':' + (ss < 10 ? '0' + ss : ss);
+       if (w) {
+         const nb = B.ns.bar.filter(z => !z.perdido).length;
+         m.classList.remove('ca31'); m.classList.add('am31');
+         m.innerHTML = `<span class="sol31">☀</span> <span class="am31t">Amaneció</span> · ${nb} ${nb == 1 ? 'barrio en pie' : 'barrios en pie'}<br><small style="opacity:.75;font-size:10px">Alba 6:00 · duró ${durTxt}</small>`;
+       } else {
+         m.classList.remove('am31'); m.classList.add('ca31');
+         m.innerHTML = 'Cayó El Cruce<br><small style="opacity:.75;font-size:10px">Alba 6:00 · duró ' + durTxt + '</small>';
+       }
+     }
     const a = document.getElementById('alba31');
     if (a) { const f = a.querySelector('i'); if (f) f.style.width = '100%'; }
     return v(w, fl);
