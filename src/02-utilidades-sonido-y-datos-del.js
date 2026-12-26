@@ -440,3 +440,23 @@ function instalarLamento27(){
 }
 addEventListener('load',instalarLamento27);
 setInterval(instalarLamento27,1000);
+/* capitán de la campana tambalea: tañido agrietado al bajar de la mitad (agente 27) */
+function capTambalea27(){if(!AC||!OPT.son)return;tone(96,1.0,.16,'sawtooth',68,0,.04);tone(128,.7,.09,'triangle',86,.05,.05);tone(74,1.2,.12,'sine',52,.12,.08);hiss(.4,.08,1400,.02,1.2)}
+let capMitad27=null;
+function miraCapMitad27(){
+  if(!B||B.over||B.sim||!B.ns||!B.ns.cap)return;
+  const c=B.ns.cap,hp=Math.max(0,c.hp||0),mx=Math.max(1,c.maxHp||c.hp||1);
+  if(!capMitad27||capMitad27._B!==B){capMitad27={_B:B,hecho:hp<=mx/2||!!(c.dead||c.rout)};return;}
+  if(!capMitad27.hecho&&!c.dead&&!c.rout&&hp>0&&hp<=mx/2){
+    capMitad27.hecho=1;
+    if(AC&&OPT.son){const P0=B.u?.find(u=>u.pl&&!u.dead);PAN=P0?cl((c.x-P0.x)/(B.w/2||1),-1,1):0;capTambalea27();}
+    try{if(typeof aviso=='function')aviso('El capitán vacila.')}catch(_){}
+  }
+}
+function instalarCapMitad27(){
+  if(typeof battleTick!='function'||battleTick.capm27)return;
+  const b0=battleTick;battleTick=function(dt){b0(dt);try{miraCapMitad27()}catch(_){}};
+  battleTick.capm27=true;
+}
+addEventListener('load',instalarCapMitad27);
+setInterval(instalarCapMitad27,1000);

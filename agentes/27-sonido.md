@@ -24,7 +24,10 @@
 - [x] Cuando se dispara una flecha aliada, se oye un silbido ascendente corto; se ve la flecha salir del arco.
 - [x] Cuando un soldado aliado cae en combate, suena un lamento corto y se ve una chispa roja. Se nota en el campo de batalla.
 - [x] Cuando una tropa enemiga huye del campo, suena un grito perdido y se ve polvo al alejarse. Se nota en el marcador de moral.
+- [x] Cuando el capitán de la campana baja de la mitad de vida en El Cruce, suena un tañido agrietado y se lee «El capitán vacila».
+- [ ] Cuando se gana El Cruce al amanecer, suena un repique de campana alegre y coro suave; se oye sobre el silencio del alba.
 ...
+- Capitán tambalea: tañido agrietado y aviso al bajar de la mitad en El Cruce, envolviendo `battleTick` (capm27) en src/02. RESULTADO BIEN.
 - Huida enemiga: grito perdido y polvo al huir envolviendo `huye` en src/02. RESULTADO BIEN.
 - Misión hecha: campana, tambores, tensión por acto y pájaros al amanecer en src/02.
 - Música: sube al chocar las líneas y baja al ganar o perder, sin cortes, envolviendo `music` y modulando la energía con el estado de la batalla en src/02.
@@ -37,3 +40,4 @@
 - Golpe recibido: campana rota (tone) al recibir daño, envolviendo `dmgTo` en src/02. RESULTADO BIEN.
 - Flecha aliada: silbido ascendente `flechaAliada27` y chispas al salir, envolviendo `tirar` en src/02. RESULTADO BIEN.
 - Caida aliada: lamento corto y chispa roja al morir un soldado aliado, envolviendo `die` en src/02. RESULTADO BIEN.
+- Capitán tambalea: tañido agrietado y aviso «El capitán vacila» al bajar de la mitad en El Cruce, hook `battleTick.capm27` en src/02. RESULTADO BIEN.
