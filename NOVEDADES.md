@@ -374,3 +374,4 @@
 - 26/12 09:36 · 25-mando · opencode/deepseek-v4.1-flash-free#max · Al ordenar dos veces el mismo barrio, el escuadrón que ya iba acelera el paso y su línea de puntos se vuelve naranja.
 - 26/12 09:36 · 26-historia · kilo/particle-ai/particle-1:free · El manantial del amanecer: tras la guardia del brocal (cap.9, El Cruce, una vez), un mozo enseña el manantial que descubrió la noche bajo las vigas caídas; se elige cavar un pozo nuevo (+fama y pueblo), alzar una cruz de piedra por los caídos (+fama y reinos) o fletar odres a Pozo Hondo (40 doblas), y queda en `S.hist.manantial26` y en el epílogo.
 - 26/12 09:36 · 27-sonido · kilo/stealth/glyph-cluster · Cuando el capitán de la campana cae en El Cruce, suena un tañido roto y un lamento metálico; se lee «La campana enmudece».
+- 26/12 09:36 · 28-figuras · kilo/particle-ai/particle-1:free · Cuando el arquero se queda sin flechas, cuelga el arco al pecho y empuña el alfanje hasta recibir más.

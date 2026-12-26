@@ -41,7 +41,7 @@ let escB28=null,escT28=-9,escL28=[],gritT28=-9;
 /* D: {vf avance m/s, vs hacia su izquierda, w arma, esc escudo, m montado (marco del caballo), st estado, k 0-1 carga, q 0-1 golpe, at tipo, bl bloqueo, comb en guardia, pit puntería vertical, tw giro del torso, stu aturdido, ten tensión, mue muerte, vac sin proyectil, muro, rel recarga} */
 function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.m,cm=r.cr+=((D.comb?1:0)-r.cr)*k(5);
  /* resorte de impactos */r.vx+=(-r.gx*110-r.vx*13)*dt;r.vz+=(-r.gz*110-r.vz*13)*dt;r.gx=cl(r.gx+r.vx*dt,-.7,.7);r.gz=cl(r.gz+r.vz*dt,-.7,.7);
-  const mu=D.mue,W0=cla(D.w),t=V3.t+r.se*40;
+  const mu=D.mue,av28=!!r.sv28&&!D.mue,W0=av28?'una':cla(D.w),t=V3.t+r.se*40;
   const qte=s<.15&&!m&&!mu&&D.q<0&&D.k<=0&&!D.bl&&!D.muro&&!D.pat&&!D.vit;
   /* 28: estiramiento tras largo reposo */r.idle28=(r.idle28||0)+(qte?dt:-dt*2.5);if(r.idle28<0)r.idle28=0;if(r.idle28>12)r.idle28=12;const strT28=qte&&r.idle28>4?cl((r.idle28-4)/3,0,1)*cl((9-r.idle28)/2,0,1):0;r.str28=(r.str28||0)+(strT28-(r.str28||0))*k(strT28>r.str28?5:2);const str28=r.str28;
  /* sin fuerza: se dobla, apoya las manos en las rodillas y jadea antes de volver a moverse */
@@ -181,7 +181,7 @@ function poseH(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=Math.hypot(D.vf,D.vs),m=D.
  const aD=brazo(hoD,Hd,-1,'D',HB.brD,HB.anD,HB.maD,civ?null:Wd),zI=mI||(W0=='bal'||W0=='pic'||W0=='dos'?Wd:D.esc?v3.n(v3.x([0,1,.1],En)):null),aI=brazo(hoI,Hi,1,'I',HB.brI,HB.anI,HB.maI,zI);
  /* arma, escudo, arco y flecha */{let z=v3.s(W0=='bal'?ap9(Rb,[0,1,0]):aD[2],v3.m(Wd,v3.d(W0=='bal'?ap9(Rb,[0,1,0]):aD[2],Wd)));if(v3.l(z)<.1)z=v3.s([0,.3,1],v3.m(Wd,v3.d([0,.3,1],Wd)));z=v3.n(z);if(gol&&(at=='d'||at=='i')){const c0=v3.n(v3.x([0,1,0],Wd)),q=v3.m(c0,at=='d'?1:-1);z=v3.n(v3.i(z,q,.75));z=v3.n(v3.s(z,v3.m(Wd,v3.d(z,Wd))))}const M=[...v3.x(Wd,z),...Wd,...z];r.pA=Hd;r.mA=M;if(D.alt){hu(HB.arm,I9,Z0,I9,Z0,0);r.altM=M;r.altP=Hd;r.altV=oA}else{r.altM=null;hu(HB.arm,M,Hd,I9,Z0,D.bajo?0:oA)}}
  if(D.esc){const U=v3.n(v3.s([-.08,1,0],v3.m(En,v3.d([-.08,1,0],En)))),M=[...v3.x(U,En),...U,...En];hu(HB.esc,M,v3.a(Hi,v3.m(En,.05)),I9,Z0,D.esc===2?0:1)}else hu(HB.esc,I9,Z0,I9,Z0,0);
- if(r.altM){hu(HB.arc,r.altM,r.altP,I9,Z0,r.altV);hu(HB.noc,I9,Z0,I9,Z0,0)}else if(arcM){hu(HB.arc,arcM,arcP,I9,Z0,mu?1:1);hu(HB.noc,nM,nP,I9,Z0,1);if(!oN){/* esconde la flecha: la cuerda se queda */hu(HB.noc,nM,nP,I9,Z0,.0001)}}else if(D.espalda){const M=mu9(Rc,rYXZ(PI,0,2.5));hu(HB.arc,M,v3.a(Pc,ap9(Rc,[.02,.02,-.2])),I9,Z0,1);hu(HB.noc,M,v3.a(v3.a(Pc,ap9(Rc,[.02,.02,-.2])),ap9(M,[0,0,-.165])),I9,Z0,.0001)}else{hu(HB.arc,I9,Z0,I9,Z0,0);hu(HB.noc,I9,Z0,I9,Z0,0)}
+ if(av28){const M=mu9(Rc,rYXZ(0,0,.78)),P=v3.a(Pc,ap9(Rc,[0,-.03,.175]));hu(HB.arc,M,P,I9,Z0,1);hu(HB.noc,I9,Z0,I9,Z0,0)}else if(r.altM){hu(HB.arc,r.altM,r.altP,I9,Z0,r.altV);hu(HB.noc,I9,Z0,I9,Z0,0)}else if(arcM){hu(HB.arc,arcM,arcP,I9,Z0,mu?1:1);hu(HB.noc,nM,nP,I9,Z0,1);if(!oN){/* esconde la flecha: la cuerda se queda */hu(HB.noc,nM,nP,I9,Z0,.0001)}}else if(D.espalda){const M=mu9(Rc,rYXZ(PI,0,2.5));hu(HB.arc,M,v3.a(Pc,ap9(Rc,[.02,.02,-.2])),I9,Z0,1);hu(HB.noc,M,v3.a(v3.a(Pc,ap9(Rc,[.02,.02,-.2])),ap9(M,[0,0,-.165])),I9,Z0,.0001)}else{hu(HB.arc,I9,Z0,I9,Z0,0);hu(HB.noc,I9,Z0,I9,Z0,0)}
  r.cabeza=Ph}
 
 /* ---------- capa 28: parejas de abrazo, capitán más alto y posturas de victoria ---------- */
@@ -228,3 +228,5 @@ function poseQ(r,D,dt){const k=x=>1-Math.exp(-dt*x),s=D.s,t=V3.t+r.se*40,pas=s<2
  r.sM=Rt;r.sP=v3.a(Pt,ap9(Rt,[0,0,.02]));r.sy=y-1.15;r.sc=cab;if(G1){gM=S0[0];gP=S0[1]}}
 /* tintes y datos de una fila */
 function tinteFila(d,o,c){const p=(i,a,x)=>{const k=o+(88+i)*4;d[k]=a[0];d[k+1]=a[1];d[k+2]=a[2];d[k+3]=x};p(0,c.p,c.se||0);p(1,c.s,c.fi||0);p(2,c.pi||[1,1,1],c.ca||1);p(3,c.pe||[.05,.03,.02],c.po??.4);p(4,c.co||[.3,.2,.1],c.sa||0);p(5,c.cr||[.02,.015,.01],1)}
+/* 28: arquero sin flechas, arco al pecho y alfanje en mano */
+addEventListener('load',()=>{const v=posa3;posa3=function(u,dt){const q=u.r3||(u.r3=crea3(u));const t=u.k&&T[u.k];q.r.sv28=!u.pl&&!!(t&&t.pr=='flecha'&&t.k&&t.k.w=='arco'&&u.am<=0);return v(u,dt)}});

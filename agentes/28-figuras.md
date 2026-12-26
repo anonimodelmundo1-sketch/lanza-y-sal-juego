@@ -21,7 +21,7 @@
 - [x] Los soldados en fuga corren encorvados con los antebrazos delante del rostro y miran de reojo hacia atrás mientras escapan.
 - [x] Los soldados que pasan junto a un compañero caído bajan el arma y se persignan un instante antes de seguir.
 - [x] El herido que bebe del agua del pozo se lleva la mano a la frente y echa la cabeza atrás, aliviado, antes de volver a la guardia.
-- [ ] Cuando el arquero se queda sin flechas, cuelga el arco al pecho y empuña el alfanje hasta recibir más.
+- [x] Cuando el arquero se queda sin flechas, cuelga el arco al pecho y empuña el alfanje hasta recibir más.
 
 ## Notas
 - Soldados quietos: respiro, cambio de peso y mirada alrededor, cada uno a su ritmo (r.se).
@@ -38,3 +38,4 @@
 - Huida propia: al perder la moral y huir (r.u28.rout), el soldado se encorva (r.hu28), protege el rostro con ambos antebrazos y gira la cabeza de reojo hacia atrás.
 - Paso junto a un caído: al acercarse a un compañero muerto (r.cd28x), el soldado baja el arma (Wd hacia el suelo) y se santigua con la mano derecha frente, pecho y hombros durante 1,55 s (r.cd28, cp28) antes de seguir.
 - Beber del pozo: herido cuyo hp sube (r.hv28p) se lleva la mano a la frente y echa la cabeza atrás (be28=B.t, 1,6 s) antes de volver a la guardia.
+- Arquero sin flechas: al quedarse con am<=0 (r.sv28), pasa a postura de espada con un alfanje que lleva oculto en HB.arm, el arco se le cruza al pecho y la flecha desaparece; al recibir más vuelve al arco.
