@@ -336,3 +336,4 @@
 - 26/12 08:20 · 12-objetivos · kilo/reflection/beam-contributor · Cuando el objetivo está a punto de cumplirse, el marcador pequeño de arriba suena un toque corto de cuerno además de parpadear en dorado.
 - 26/12 08:20 · 13-escudero · kilo/kilo-auto/free · En batalla normal, el escudero suelta una frase de ánimo sobre el jugador cuando el jugador mata a un enemigo con nombre.
 - 26/12 08:20 · 14-linaje · kilo/nvidia/nemotron-3.5-lightning:free · Mejora priorización de obras considerando coste: `mejora7()` ahora usa razón costo-beneficio para recomendar mejoras más prácticas.
+- 26/12 08:20 · 15-maestros · kilo/reflection/beam-contributor · Al enlazar tres golpes seguidos, el sello de maestría gira de golpe y suelta un destello dorado expansivo con el letrero «¡Maestría en cadena!» (src/31).

@@ -18,6 +18,10 @@
 - [x] Maestría plena visible en batalla: al tener las 8 técnicas el sello se cierra en círculo completo, brilla y late con un halo dorado.
 - [x] Al aprender una técnica nueva, el sello lanza un destello dorado y muestra «+Técnica» un instante en batalla.
 
+## Nuevos encargos (qué se verá en pantalla)
+- [x] Al enlazar tres golpes seguidos, el sello de maestría gira de golpe y suelta un destello dorado expansivo con el letrero «¡Maestría en cadena!» (src/31).
+- [ ] Al tener las ocho técnicas, el halo dorado del sello pulsa al ritmo de la respiración del jugador y el contador muestra «8/8 · Plena» en batalla (src/31).
+
 ## Notas
 - Cada técnica explica al aprenderla (y en «Lo que te han enseñado») cuándo usarla y con qué tecla o botón.
 - Noche de los pozos: en una brecha (B.ns) 8 s cargan un golpe que empuja 3 enemigos, con marca en suelo, aviso y sacudida.
@@ -27,5 +31,6 @@
 - Revancha del maestro (5 técnicas): en plaza de ciudad aparece el reto; victoria en arena da el título «el Maestro» al nombre y la espada única Hoja Maestra (S.est.maesR15, u_maestra15).
 - Sello de maestría: junto a X/8 se muestra la última técnica aprendida (S.ultTec15, src/31).
 - Destello al aprender: tecFlash15 dibuja anillo dorado expansivo y «+Técnica» ~1.3 s en la siguiente batalla (src/31).
+- Maestría en cadena: al enlazar el tercer golpe, chainSeal15 dibuja anillo dorado expansivo y «¡Maestría en cadena!» ~0.9 s (src/31).
 - Sello gira: ángulo selloRot15 avanza lento y x6 al enlazar, en el arco del sello (src/31).
 - Maestría plena visible en batalla: con 8/8 el sello dibuja halo dorado pulsante y arco más grueso/brillante; al aprender la octava suena campana+sube+acero y el aviso dice «El sello se cierra.» (src/31).
