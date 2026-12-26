@@ -228,3 +228,4 @@
 - 26/12 03:22 · 17-cortes · kilo/stealth/glyph-cluster · En las pesquisas, mostrar en el Diario y en la ciudad cuántos días quedan antes de que se acabe el plazo, para que el jugador note si le corre prisa.
 - 26/12 03:22 · 18-malavida · kilo/particle-ai/particle-1:free · En la plaza de las ciudades, un cerrajero vende por 120 doblas ganzúas y capa: sube un 15 % el éxito de los trabajos de los bajos fondos, se ve en los porcentajes y se pierde si te meten en la cárcel.
 - 26/12 03:22 · 19-dinero · kilo/kilo-auto/free · Al entrar en una ciudad, avisar cuántas doblas llevas en la bolsa.
+- 26/12 03:22 · 20-caminos · kilo/particle-ai/particle-1:free · Cuervos de la Cuenca: al amanecer, si una hueste sin rey ronda a menos de 420 pasos, un cuervo deja su aviso en pantalla con el nombre de la hueste, lo que busca y a qué distancia está. Una vez por día y por hueste.
