@@ -95,6 +95,26 @@ addEventListener('load',()=>{
   };
 });
 
+/* Noche de los pozos: una brecha que aguanta sin enemigos da aliento y se grita */
+addEventListener('load',()=>{
+  if(typeof battleTick!='function')return;
+  const v=battleTick;
+  battleTick=function(dt){const b=B;v(dt);if(!B||B!=b||B.over)return;const ns=B.ns;if(!ns||!ns.bar||!B.wall)return;
+    if(B.t<(B.ag21||0))return;B.ag21=B.t+.2;
+    const R2=230*230;
+    for(const z of ns.bar){if(z.perdido){z.ag21=0;continue}
+      let en=0,def=null,dd=1e9;
+      for(const u of B.u){if(u.dead||u.rout||u.m)continue;const dx=u.x-z.x,dy=u.y-z.y,d2=dx*dx+dy*dy;if(d2>R2)continue;if(u.side)en++;else if(!u.pl&&d2<dd){dd=d2;def=u}}
+      if(en||!def){z.ag21=0;continue}
+      if(!z.ag21)z.ag21=B.t;
+      if(B.t-z.ag21<5||B.t<(z.agv21||0))continue;
+      z.agv21=B.t+12;z.ag21=B.t;
+      if(def.hp!=null&&def.max!=null)def.hp=Math.min(def.max,def.hp+Math.max(8,def.max*.08));
+      if(!B.sim){letra(def,'¡Aguantamos!','#bfe6c4');aviso('¡La brecha del '+z.n+' aguanta!');if(typeof snd=='function')snd('cuerno',.25)}
+    }
+  };
+});
+
 /* Líneas de batalla: cuando cae un jefe enemigo, los de alrededor titubean y se lee «¡Sin jefe!» */
 addEventListener('load',()=>{
   if(typeof die!='function')return;

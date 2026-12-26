@@ -17,6 +17,8 @@
 - [x] Los heridos de la fila: si un infante enemigo baja de un tercio de vida, su vecino se le pone delante con el escudo y le cubre hasta que respira.
 - [x] Cuando cae un jefe enemigo, sobre su cuerpo aparece «¡Sin jefe!» y los de alrededor se quedan titubeando un instante; se anuncia «¡El jefe ha caído!»
 - [x] Cuando cae uno de los tuyos, su nombre queda sobre el cuerpo con «Caído» y se anuncia su baja
+- [x] La noche de los pozos: si una brecha pasa cinco segundos sin enemigos dentro, el defensor más cercano grita «¡Aguantamos!», se le ve recuperar el aliento y se avisa «¡La brecha del Horno aguanta!» (cada doce segundos como mucho).
+- [ ] En la noche de los pozos, si cae el portaestandarte de una oleada, los atacantes titubean y otro recoge el pendón con «¡La Balanza no se rinde!»
 
 ## Notas
 Envuelve flanco y die en 27: un impacto de flanco o una baja en la infantería enemiga abre la fila (formación pasa a dispersa) con aviso.
@@ -29,3 +31,4 @@ Muro de picas: con la infantería enemiga en muro y pica en ristre, la caballer�
 Heridos: si un infante enemigo baja de un tercio de vida, su vecino con escudo se le pone delante, lo cubre con el escudo (redirige el golpe a él) durante 6 s con aviso «¡Un vecino cubre al herido con el escudo!», «¡Te cubro!», «¡Cubierto!» y «¡Respiro!» al terminar.
 Jefe caído: al morir un jefe enemigo, sobre su cuerpo aparece «¡Sin jefe!», los de alrededor titubean un instante y se anuncia «¡El jefe ha caído!»
 Caído propio: al morir un soldado de bando 0, se muestra «Caído» sobre el cuerpo y se avisa con `aviso`.
+Brecha que aguanta: si una brecha de la noche pasa 5 s sin enemigos dentro (230 px) y con defensores, el más cercano grita «¡Aguantamos!», recupera un poco de vida y se avisa «¡La brecha del Horno aguanta!» (enfriamiento 12 s por brecha).
