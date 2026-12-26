@@ -396,3 +396,23 @@ function instalarCede27(){
 addEventListener('load',instalarCede27);
 setInterval(instalarCede27,1000);
 addEventListener('load',()=>{if(typeof dmgTo!=='function'||dmgTo.golpe27)return;const _dmgTo=dmgTo;dmgTo=function(e,raw,from,q){const r=_dmgTo(e,raw,from,q);try{if(e&&e.pl&&raw>0){tone(180,.22,.12,'square',90);tone(95,.35,.08,'sine',40,.05)}}catch(_){}return r};dmgTo.golpe27=true});
+SFX.flechaAliada27=v=>{hiss(.09,.09*v,R(2100,2600),0,3.8);tone(820,.11,.04*v,'sine',1900,0,.008);tone(1300,.08,.03*v,'triangle',2600,.015,.008)};
+function instalaFlecha27(){
+  if(typeof tirar!='function'||tirar.f27)return;
+  const t0=tirar;
+  tirar=function(u,tx,ty,d,q){
+    const r=t0(u,tx,ty,d,q);
+    try{
+      if(B&&!B.over&&u&&u.side===0){
+        if(OPT.son){const vv=typeof vol=='function'?vol(u):.5;PAN=cl(((u.x||0)-(typeof cam!='undefined'?cam.x:0))/(B.w/2||1),-1,1);snd('flechaAliada27',Math.max(.05,vv*.42));}
+        const a=Math.atan2((ty||0)-(u.y||0),(tx||0)-(u.x||0));
+        const bx=(u.x||0)+Math.cos(a)*18,by=(u.y||0)+Math.sin(a)*8;
+        if(B.fx)for(let i=0;i<4;i++)B.fx.push({x:bx,y:by,vx:Math.cos(a)*R(35,85)+R(-18,18),vy:Math.sin(a)*R(15,40)-R(8,26),t:R(.07,.14),c:i%2?'#f5ecd0':'#fff8da',r:R(.8,2),g:260});
+        if(B.v3&&typeof chispa3=='function'){const hz3=(u.mz||0)+((u.m||u.hor)?78:48);chispa3((u.x||0)+Math.cos(a)*14,(u.y||0)+Math.sin(a)*14,hz3,3)}
+      }
+    }catch(_){ }
+    return r;
+  };
+  tirar.f27=true;
+}
+addEventListener('load',instalaFlecha27);setInterval(instalaFlecha27,1000);
