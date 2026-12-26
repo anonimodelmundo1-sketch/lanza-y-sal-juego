@@ -94,3 +94,10 @@ addEventListener('load',()=>{
     return r;
   };
 });
+
+/* Líneas de batalla: cuando cae un jefe enemigo, los de alrededor titubean y se lee «¡Sin jefe!» */
+addEventListener('load',()=>{
+  if(typeof die!='function')return;
+  const d=die;
+  die=function(e,from){const jefe=e.side==1&&!e.dead&&e.k&&T[e.k]&&(T[e.k].con=='mando'||T[e.k].jefe);d(e,from);if(jefe&&!B.sim&&!B.over){for(const o of B.u)if(o.side==1&&!o.dead&&!o.rout&&!o.pl&&o!=e&&hyp(o.x-e.x,o.y-e.y)<320){o.stun=Math.max(o.stun||0,.6);o.st='idle';o.tg=null}letra(e,'¡Sin jefe!','#ffb37a');aviso('¡El jefe enemigo ha caído!');}};
+});
