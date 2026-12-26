@@ -7,7 +7,7 @@
 - src/32-la-guerra-de-las-seis.js
 
 ## Encargos, por orden
-- [x] Al empezar, tres frases que expliquen cómo se gana, y una jugada recomendada para el primer turno.
+- [x] Al empezar, tres frases que expliquen cómo se gana, y una jugada recomendada para el primer turno. (Implementado: tres frases separadas en src/32-la-guerra-de-las-seis.js:19-20)
 - [x] Tras el turno de los rivales, un resumen corto de lo que han hecho y a quién amenazan.
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note: improved threat messages in `w7Res16` to include troop counts (`src/32-la-guerra-de-las-seis.js:54`).
 
@@ -16,6 +16,7 @@
 - El resumen cierra con «Tú controlas N plazas. El más fuerte es X con M.» (src/32-la-guerra-de-las-seis.js:57).
 - Primer turno: panel con las tres reglas de victoria y jugada recomendada (calcula el mejor ataque vecino según la fuerza).
 - Bajo el botón del menú se muestra el récord guardado: medalla, barrios en pie, pozo, bajas y tiempo (bot16, src/32-la-guerra-de-las-seis.js:81).
+- Primera misión: tres frases sobre cómo se gana al empezar la guerra y jugada recomendada (src/32-la-guerra-de-las-seis.js:19-20).
 
 ## Nuevos encargos (qué se verá en pantalla)
 - [x] Tras el turno de los rivales, el panel añade al final una línea con cuántas plazas controlas tú y cuántas lleva el rival más fuerte (w7Res16 en src/32-la-guerra-de-las-seis.js:50).

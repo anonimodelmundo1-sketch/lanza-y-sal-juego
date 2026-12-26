@@ -253,3 +253,4 @@
 - 26/12 04:25 · 13-escudero · kilo/stealth/glyph-cluster · En batalla normal, el escudero grita una frase cuando el jugador sube de nivel (letra sobre él).
 - 26/12 04:25 · 14-linaje · kilo/nvidia/nemotron-3.5-super-vl:free · Cuando los tuyos rechazan un ataque estando tú fuera, sale una pantalla con lo que pasó.
 - 26/12 04:25 · 15-maestros · kilo/kilo-auto/free · El sello de maestría gira despacio en batalla y acelera cuando enlazas golpes, para que se note la cadena.
+- 26/12 04:25 · 16-coronas · kilo/nvidia/nemotron-3.5-lightning:free · Al empezar, tres frases que expliquen cómo se gana, y una jugada recomendada para el primer turno. (Implementado: tres frases separadas en src/32-la-guerra-de-las-seis.js:19-20)
