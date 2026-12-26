@@ -28,6 +28,9 @@
 - [x] Diezma: si un bando pierde tres o más hombres en menos de cinco segundos, sobre la fila se ve «¡Los diezman!», los de delante dan un paso atrás y su moral baja un punto. No se repite a lo loco.
 - [x] Tambor de reagrupe: al volver a la fila los fugados de un bando, suena un redoble corto y la fila se ve cerrarse de nuevo con «¡Cerrad filas!».
 
+- [x] Cuando el enemigo se desbanda, los tuyos cercanos gritan y se crecen: +1 de moral y «¡Huyen!» sobre la fila.
+- [ ] Cuando un aliado cae cerca de los suyos, la fila se arremolina un instante y se ve «¡Por él!».
+
 ## Notas
 - 22-motor: `herramientas/comprobar.sh`: RESULTADO BIEN - menú, batalla, campaña nueva, paneles y guardado; `la noche de los pozos` con los cinco actos pasa. `quiebre()` y `relevo()` ya se llaman cada 0,4 s en `battleTick`; el pavor de carga usa `seRompe()` + `desbandada()`, con huida visible, sonido y contagio a los vecinos. Comprobación: RESULTADO BIEN.
 - 22-motor: En `B.ns`, al caer un barrio sus defensores cercanos repliegan al pozo y rehacen frente (`_rb22` en `ai`); al vencer (`B.over`+`B.win`) suena cuerno y, si no hay calma, hay 0,5 s de cámara lenta. Comprobación: RESULTADO BIEN.
@@ -43,3 +46,4 @@
 - 22-motor: En La noche de los pozos, si un defensor en huida pasa cerca del pozo, un mando cercano lo corta, lo devuelve a la defensa con grito y recupera 1 de moral (`src/11-motor-de-batalla.js`, bloque `_pcT22`). Comprobación: RESULTADO BIEN.
 - 22-motor: `diezma22()` en `11-motor-de-batalla.js` (llamada cada 0,4 s desde `battleTick`): si un bando pierde 3+ hombres en 5 s, se ve «¡Los diezman!», suenan quejidos y duda breve en los de delante, y su moral baja 1 (espera de 14 s). Comprobación: RESULTADO BIEN.
 - 22-motor: `reagrupe22()` en `src/11-motor-de-batalla.js`: al volver fugados a la fila (por mando cercano o por reagrupación propia) suena redoble corto (`tambor22`), sale «¡Cerrad filas!» y los cercanos se aprietan hacia la formación (enfriamiento 8 s por bando). Comprobación: RESULTADO BIEN.
+- 22-motor: Al desbandarse el enemigo, los tuyos cercanos gritan «¡Huyen!», ganan +1 de moral y tiembla la cámara (envoltura de `desbandada`, enfriamiento 5 s). Comprobación: RESULTADO BIEN.

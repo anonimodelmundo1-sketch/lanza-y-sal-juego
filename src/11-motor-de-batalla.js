@@ -493,5 +493,22 @@ addEventListener('load',()=>{
   if(u.side&&rnd()<.025)letra(u,pick(['¡En tropel!','¡Sálvese quien pueda!','¡Se acabó!']),'#fff3df');
   return r;
  };
- if(typeof SFX!='undefined'&&!SFX.estampida22)SFX.estampida22=v=>{for(let i=0;i<5;i++)hiss(.14,.05*v,140+i*34,.02,3);for(let i=0;i<3;i++)tone(R(90,130),.13,.032*v,'triangle',70,i*.07,.03)};
+  if(typeof SFX!='undefined'&&!SFX.estampida22)SFX.estampida22=v=>{for(let i=0;i<5;i++)hiss(.14,.05*v,140+i*34,.02,3);for(let i=0;i<3;i++)tone(R(90,130),.13,.032*v,'triangle',70,i*.07,.03)};
+}
+/* 22-motor: al desbandarse el enemigo, los tuyos gritan y se crecen */
+{
+ const _des22=desbandada;
+ desbandada=function(u){
+  const r=_des22(u);
+  if(B&&!B.sim&&u&&u.side===1&&!(B._gj22>B.t)){
+   if(!(B._gj22>B.t)){
+    B._gj22=B.t+5;
+    B.mor[0]=Math.min(110,B.mor[0]+1);
+    const c=B.u.filter(o=>!o.side&&!o.dead&&!o.rout).sort((a,b)=>hyp(a.x-u.x,a.y-u.y)-hyp(b.x-u.x,b.y-u.y))[0];
+    if(c){letra(c,'¡Huyen!','#ffe2a0');snd('clamor',.35)}
+    B.shake=Math.max(B.shake||0,3);
+   }
+  }
+  return r;
+ };
 }
