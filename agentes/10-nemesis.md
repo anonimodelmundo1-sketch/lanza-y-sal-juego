@@ -29,8 +29,11 @@
 - [x] Al volver una némesis en batalla, el aviso de entrada recuerda cuántas veces te ha vencido.
 - [x] En batalla, sobre una némesis viva se lee su nombre y, si ya te ha vencido antes, sus muescas de victoria (I, II, III...).
 - [x] Cuando una némesis con nombre te mata, el aviso de derrota muestra también su nombre en el rótulo de sangre.
+- [x] Cuando una némesis entra en batalla, su nombre brilla en rojo sobre el centro de la pantalla con su motivo de rencor debajo, como un aviso de presentación.
+- [ ] Cuando una némesis te da un golpe que te deja tirado, su nombre parpadea en rojo arriba a un lado hasta que te levantas o acaba la batalla.
 
 ## Notas
+- Nemesis de entrada: aviso en pantalla con nombre, muescas de victoria y motivo de rencor al aparecer en batalla (src/25-nemesis-guardia-propia-golpes-maestros.js, battleTick).
 - El primer jefe de cartel derrotado escapa malherido con una amenaza, no suelta botín y vuelve después como némesis con su nombre.
 - En "La noche de los pozos", si hay némesis viva manda la Balanza con su nombre y frase; si no la hay y el Cabeza huye o cae, nace como némesis "noche10" que recuerda El Cruce.
 - Al escapar una némesis lanza un aviso con su frase de rencor y el Diario muestra su marca y los días que faltan para que vuelva.

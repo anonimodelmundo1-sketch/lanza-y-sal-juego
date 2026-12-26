@@ -202,7 +202,9 @@ addEventListener('load',()=>{
    vT10(dt);
    if(!B||B.over||B.sim||!S)return;
    for(const u of B.u){
-    if(u.dead||u.nmRage||!u.nmMot||!u.side)continue;
+    if(u.dead||!u.nmMot||!u.side)continue;
+    if(!u.nmEntra10){u.nmEntra10=1;const nom=u.nmNom||u.n||'La némesis';const veces=u.nmVic?` (te ha vencido ${pl(u.nmVic,'vez','veces')})`:'';aviso(nom+' entra en la batalla'+veces);log(nom+' entra en la batalla'+veces);}
+    if(u.nmRage)continue;
     if(u.max>0&&u.hp<=u.max*.25){
      u.nmRage=1;u.dmg*=1.35;
      const nom=u.nmNom||u.n||'La némesis';
