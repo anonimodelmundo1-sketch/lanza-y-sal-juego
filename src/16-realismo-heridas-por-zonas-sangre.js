@@ -181,3 +181,47 @@ function herPon24(){
     }
   };
 }
+/* Heridos en el suelo marcados: cruz roja y charco bajo los que esperan curarse */
+{
+  let r24v = 0, box24 = null, cx24 = 0, ly24 = 0;
+  function charco24(x, y, t) {
+    if (t < r24v) return;
+    r24v = t;
+    if (typeof lx != 'function') return;
+    if (!box24) {
+      box24 = document.createElement('div');
+      box24.id = 'her24sh';
+      box24.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:42;overflow:hidden';
+      document.body.append(box24);
+    }
+    const d = document.createElement('i');
+    d.textContent = '\u2716';
+    d.style.cssText = `position:absolute;left:${(cx24 + R(-14, 14)).toFixed(1)}px;top:${(ly24 + R(-14, 14)).toFixed(1)}px;font-size:${R(18, 26).toFixed(0)}px;line-height:1;color:#d84a3c;opacity:.85;text-shadow:0 0 6px #000;animation:gota24 .6s linear forwards`;
+    box24.append(d);
+    setTimeout(() => d.remove(), 700);
+    const l = document.createElement('i');
+    l.style.cssText = `position:absolute;left:${(cx24 + R(-22, 22)).toFixed(1)}px;top:${(ly24 + R(-10, 10)).toFixed(1)}px;width:${R(8, 16).toFixed(0)}px;height:${R(6, 12).toFixed(0)}px;background:rgba(90,14,10,.4);border-radius:50%`;
+    box24.append(l);
+    setTimeout(() => l.remove(), 900);
+  }
+  const v24 = battleTick;
+  battleTick = function (dt) {
+    v24(dt);
+    if (!B || B.over) return;
+    const p = P;
+    if (!p || p.dead) return;
+    const list = h24.w.filter(u => !u.dead);
+    if (list.length && B.v3) {
+      const q = proy(pX(p.x), pY(p.x, p.y) + 6, pZ(p.y));
+      if (q && isFinite(q[0]) && isFinite(q[1])) { cx24 = q[0]; ly24 = q[1]; }
+    } else {
+      const p0 = p;
+      cx24 = p0.x; ly24 = p0.y - 26;
+    }
+    for (const u of list) {
+      if (typeof parti == 'function' && rnd() < dt * .7) {
+        parti({ x: pX(u.x) + R(-1, 1), y: pY(u.x, u.y) + .4, z: pZ(u.y) + R(-1, 1), vx: 0, vy: 0, vz: 0, t: 0, T: .5, r: R(.05, .12), g: 0, fu: 1, c: [.2, .05, .04], al: -.8, ro: 0 });
+      }
+    }
+  };
+}
