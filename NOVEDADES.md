@@ -421,3 +421,4 @@
 - 26/12 11:49 · 14-linaje · kilo/upstage/solar-mini-4-5-free · Cuando el pozo cae y Edelmira se va con los vecinos, un cartel cuenta qué barrios siguen en pie y cuántas oleadas faltan para el alba.
 - 26/12 11:49 · 15-maestros · kilo/stealth/glyph-cluster · Al soltar el golpe de brecha, una onda dorada sale del sello y aparece el letrero «¡Rompebrecha!» junto al jugador (src/31).
 - 26/12 11:49 · 16-coronas · kilo/particle-ai/particle-1:free · En el panel de la guerra, si una corona rival junta 11 plazas o más, sale un aviso: cuántas lleva y que con catorce gana (pW7 en src/32-la-guerra-de-las-seis.js).
+- 26/12 11:49 · 17-cortes · kilo/kilo-auto/free · En las pesquisas, el Diario mostrará el orden en que se han apuntado las pistas, de la primera a la última, para que se vea la investigación avanzar.
