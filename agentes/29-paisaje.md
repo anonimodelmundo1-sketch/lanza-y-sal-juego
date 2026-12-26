@@ -34,7 +34,7 @@
 
 ## Encargos nuevos 4
 - [x] Al amanecer en la noche de los pozos, una niebla baja y dorada se arrastra entre el pozo y los barrios, y se disipa con el sol.
-- [ ] En la noche de los pozos, las hogueras barren chispas rojas que saltan y se apagan en el aire.
+- [x] En la noche de los pozos, las hogueras barren chispas rojas que saltan y se apagan en el aire.
 
 ## Notas
 - Banda dorada y rosa en el horizonte este: `creaBanda29` y `bandaTick29` (sexavo envoltorio de `pinta3D`) con un sprite 512x128 que se enciende entre las horas 5.72 y 6.05 y se apaga al cerrarse el alba, con temblor lento.
@@ -56,3 +56,4 @@
 - Resplandor de las hogueras en el suelo de la noche de los pozos: `creaRes29`/`resTick29` (quinto envoltorio de `pinta3D`, `p29re`) coloca un resplandor cálido y pulsante en el suelo sobre cada hoguera de `fue29`, visible de noche y desvanecido al alba con `hora31`; comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.
 - Vapor dorado del brocal del pozo al amanecer: `creaVapor29`/`vaporTick29` (sexto envoltorio de `pinta3D`, `p29v`) con 14 sprites dorados que suben desde el brocal de `ns.pozo` y se desvanecen en anillo, solo durante el acto `amanece` (o `hora31` entre 6.0 y 6.4); comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.
 - Niebla baja del alba en la noche de los pozos: `creaNiebla29`/`nieblaTick29` (séptimo envoltorio de `pinta3D`, `p29n`) con 22 jirones dorados que se arrastran despacio alrededor de la cámara y se disipan en cuanto sube el sol; comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.
+- Chispas rojas de las hogueras en la noche de los pozos: `creaChispas29`/`chispasTick29` (octavo envoltorio de `pinta3D`, `p29ch`) con 95 puntos aditivos en un solo `THREE.Points` que saltan en arco desde las cinco hogueras de `fue29`, parpadean y se apagan en el aire antes de caer, y desaparecen con el alba; comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN.

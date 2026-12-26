@@ -661,3 +661,71 @@ if(typeof pinta3D==='function'&&!pinta3D.p29n){
   const w=function(){nieblaTick29();return vp.apply(this,arguments)};
   w.p29n=1;pinta3D=w;
 }
+/* chispas rojas que saltan de las hogueras en la noche de los pozos (agente 29) */
+let chispas29=null;
+function creaChispas29(){
+  if(chispas29&&V3&&V3.esc&&V3.esc.children.indexOf(chispas29.gr)<0)chispas29=null;
+  if(chispas29||!V3||!V3.esc)return chispas29;
+  try{
+    const q=seeded(2987),N=95;
+    const cv=mkc(32,32),x=cv.getContext('2d');
+    const g=x.createRadialGradient(16,16,1,16,16,15);
+    g.addColorStop(0,'rgba(255,244,206,1)');
+    g.addColorStop(.35,'rgba(255,164,72,.9)');
+    g.addColorStop(.7,'rgba(255,74,30,.3)');
+    g.addColorStop(1,'rgba(255,44,12,0)');
+    x.fillStyle=g;x.fillRect(0,0,32,32);
+    const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+    const pos=new Float32Array(N*3),col=new Float32Array(N*3),ps=[];
+    for(let i=0;i<N;i++){
+      const vy=1.55+q()*2.5,T=(2*vy/4.6)*(.55+q()*.4);
+      ps.push({fi:i%5,ph:q(),T,vx:(q()-.5)*2.1,vy,vz:(q()-.5)*2.1,rx:q()*.45,rz:q()*.45,gr:.26+q()*.3,bl:.04+q()*.08,fl:q()*TAU});
+    }
+    const ge=new THREE.BufferGeometry();
+    ge.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    ge.setAttribute('color',new THREE.BufferAttribute(col,3));
+    const mat=new THREE.PointsMaterial({map:tx,size:.58,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,sizeAttenuation:true});
+    const pts=new THREE.Points(ge,mat);pts.frustumCulled=false;
+    const gr=new THREE.Group();gr.frustumCulled=false;gr.add(pts);
+    V3.esc.add(gr);
+    chispas29={gr,pts,ge,pos,col,mat,ps,ult:0,t:0};
+  }catch(e){chispas29=null}
+  return chispas29;
+}
+function chispasTick29(){
+  const b=creaChispas29();
+  if(!b||!V3||!V3.cam)return;
+  const ah=performance.now(),dt=Math.min(.05,Math.max(0,(ah-(b.ult||ah))/1000));
+  b.ult=ah;b.t+=dt;
+  const ns=B&&B.ns&&B.o&&B.o.noche&&!B.over?B.ns:null;
+  const no=V3.u&&V3.u.uNoc?V3.u.uNoc.value:0;
+  const fue=ns&&fueB===B?fue29:[];
+  let h=6;
+  if(ns&&typeof hora31==='function')h=hora31(ns);
+  const fade=cl((6.12-h)/.3,0,1);
+  const vis=!!(fue&&fue.length&&no>.3&&fade>.01);
+  b.gr.visible=vis;
+  if(!vis){b.mat.opacity=0;return}
+  b.mat.opacity=.95*Math.min(1,(no-.25)/.4)*fade;
+  const t=b.t;
+  for(let i=0;i<b.ps.length;i++){
+    const p=b.ps[i],f=fue[p.fi%fue.length];
+    p.ph+=dt/p.T;
+    if(p.ph>=1)p.ph-=Math.floor(p.ph);
+    const k=p.ph,tt=k*p.T,j=i*3;
+    b.pos[j]=f.X+p.rx+p.vx*tt+.35*tt*tt;
+    b.pos[j+1]=f.y+.55+p.vy*tt-4.6*tt*tt;
+    b.pos[j+2]=f.Z+p.rz+p.vz*tt;
+    const br=Math.pow(1-k,1.35)*(.72+.28*Math.sin(t*13+p.fl));
+    b.col[j]=br;
+    b.col[j+1]=br*p.gr;
+    b.col[j+2]=br*p.bl;
+  }
+  b.ge.attributes.position.needsUpdate=true;
+  b.ge.attributes.color.needsUpdate=true;
+}
+if(typeof pinta3D==='function'&&!pinta3D.p29ch){
+  const vp=pinta3D;
+  const w=function(){chispasTick29();return vp.apply(this,arguments)};
+  w.p29ch=1;pinta3D=w;
+}
