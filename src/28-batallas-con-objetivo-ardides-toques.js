@@ -309,8 +309,61 @@ function marcaPozo12(){
     cx.restore();
   }catch(e){}
 }
+function vecMark12_2d(){
+  if(!B||B.v3||!B.ns||B.over) return;
+  const alive=vec12.filter(u=>u&&!u.dead);
+  if(!alive.length) return;
+  const t=performance.now();
+  for(const u of alive){
+    const hz=u.m?118:80, x=u.x, y=u.y-hz-10;
+    const pul=.5+.5*Math.sin(t*.008+(u.id||0));
+    cx.save();
+    cx.fillStyle=`rgba(255,215,106,${.7+.3*pul})`;
+    cx.strokeStyle='#fff6d0';
+    cx.lineWidth=1.8;
+    cx.shadowColor='#ffd76a';
+    cx.shadowBlur=8;
+    cx.beginPath();
+    cx.moveTo(x,y-7); cx.lineTo(x+6,y); cx.lineTo(x,y+7); cx.lineTo(x-6,y);
+    cx.closePath();
+    cx.fill(); cx.stroke();
+    cx.shadowBlur=0;
+    cx.restore();
+  }
+}
+function vecMark12_3d(){
+  if(!B||!B.v3||!B.ns||B.over) return;
+  const alive=vec12.filter(u=>u&&!u.dead);
+  if(!alive.length) return;
+  const c=cx;
+  c.save();
+  c.setTransform(dpr,0,0,dpr,0,0);
+  const t=performance.now();
+  for(const u of alive){
+    const X=pX(u.x), Z=pZ(u.y);
+    const Y=(u.r3&&u.r3.y!=null?u.r3.y:pY(u.x,u.y,u.mz||0))+(u.m?2.75:2.02);
+    const p=proy(X,Y,Z);
+    if(!p||p[0]<-40||p[0]>W+40||p[1]<-40||p[1]>HV+40) continue;
+    const pul=.5+.5*Math.sin(t*.008+(u.id||0));
+    const r=5;
+    c.save();
+    c.fillStyle=`rgba(255,215,106,${.75+.25*pul})`;
+    c.strokeStyle='#fff6d0';
+    c.lineWidth=1.6;
+    c.shadowColor='#ffd76a';
+    c.shadowBlur=6;
+    c.beginPath();
+    c.moveTo(p[0],p[1]-r-4); c.lineTo(p[0]+r,p[1]-4); c.lineTo(p[0],p[1]+r-4); c.lineTo(p[0]-r,p[1]-4);
+    c.closePath();
+    c.fill(); c.stroke();
+    c.shadowBlur=0;
+    c.restore();
+  }
+  c.restore();
+}
 addEventListener('load', () => {
-  try{const vh3=hud3;if(typeof vh3==='function')hud3=function(dt){vh3(dt);try{guia12()}catch(e){}try{marcaPozo12()}catch(e){}}}catch(e){}
+  try{const vh3=hud3;if(typeof vh3==='function')hud3=function(dt){vh3(dt);try{guia12()}catch(e){}try{marcaPozo12()}catch(e){}try{vecMark12_3d()}catch(e){}}}catch(e){}
+  try{const vdb=drawBattle;if(typeof vdb==='function')drawBattle=function(dt){vdb(dt);try{vecMark12_2d()}catch(e){}}}catch(e){}
   try{const vc=objCerca;objCerca=function(o){const antes=o&&o._cumA;vc(o);if(o&&o._cumA&&!antes)coronaObj12()}}catch(e){}
   alActo((id, ns) => { if (id === 'barrios') vecinos12(ns); });
   const vb = battleTick;
