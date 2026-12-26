@@ -811,3 +811,46 @@ function brechaMuro23(){
 }
 addEventListener('load',()=>{try{if(typeof alActo==='function')alActo((id,ns)=>{if(id==='barrios')brechaMuro23()})}catch(e){}});
 
+/* (agent 23 hoguera del pozo) noche de los pozos: cuando el pozo baja de un tercio, redoble, hoguera de señal en el brocal y letreros */
+let hogT23=0;
+const HOG23=['¡Que no se seque!','¡Aguantad el pozo!'];
+function hogueraPozo23(dt){
+  if(!B||!B.ns||B.sim||B.over||!V3.bat)return;
+  const pz=B.ns.pozo;
+  if(!pz||pz.perdido){B._hog23=0;return}
+  if(pz.v>=34){B._hog23=0;return}
+  const low=cal23()==='baja';
+  if(!B._hog23){
+    B._hog23=1;
+    try{tone(60,.18,.22,'sine',42);tone(60,.18,.2,'sine',42,.2);tone(50,.26,.26,'sine',32,.42)}catch(e){}
+    try{aviso('¡El pozo se agota! ¡A la hoguera!')}catch(e){}
+    try{polvo3(pz.x,pz.y,low?2:5,1.2,1)}catch(e){}
+    const cerca=[];
+    for(const u of B.u){
+      if(u.dead||u.rout||u.side)continue;
+      if(hyp(u.x-pz.x,u.y-pz.y)>600)continue;
+      cerca.push(u);
+    }
+    const cuantos=Math.min(cerca.length,low?2:4);
+    for(let i=0;i<cuantos;i++){
+      const u=cerca[Math.floor(i*cerca.length/cuantos)];
+      if(!u)continue;
+      u.aren=1.6;
+      try{letra(u,HOG23[i%2],'#ffd28a')}catch(e){}
+    }
+    hogT23=0;
+  }
+  if(!(dt>0))return;
+  const d=Math.min(.12,dt);
+  hogT23+=d*(low?7:16);
+  let guard=0;
+  while(hogT23>=1&&guard<4){
+    hogT23-=1;guard++;
+    const X=pX(pz.x)+R(-.14,.14),Z=pZ(pz.y)+R(-.14,.14),Y=pY(pz.x,pz.y,.1)+R(.1,.35);
+    parti({x:X,y:Y,z:Z,vx:R(-.12,.12),vy:R(.7,1.4),vz:R(-.12,.12),t:0,T:R(.35,.7),r:R(.16,.3),g:-.22,fu:1,c:[1,1,1],al:-.8,ro:0});
+    if(rnd()<.35)parti({x:X,y:Y+.3,z:Z,vx:R(-.2,.2),vy:R(1.2,2.4),vz:R(-.2,.2),t:0,T:R(.3,.6),r:R(.015,.03),g:1.2,c:[14,8,3],al:.9,ro:0});
+    if(rnd()<.22)parti({x:X,y:Y+.8,z:Z,vx:R(-.12,.12),vy:R(.5,.9),vz:R(-.12,.12),t:0,T:R(1.6,2.6),r:.2,g:.35,c:[.1,.09,.08],al:.18,ro:rnd()});
+  }
+}
+{const v=battleTick;battleTick=function(dt){v(dt);try{hogueraPozo23(dt)}catch(e){}};}
+
