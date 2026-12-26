@@ -42,7 +42,7 @@ BANDAS.push(['Los que ya murieron',4,{fingidor:.45}],['Desjarretadores',13,{garf
 function alzaF(){for(const c of[...B.fng]){if(c.t>B.t)continue;B.fng=B.fng.filter(z=>z!=c);if(!B.u.some(u=>u.side==c.s&&!u.dead&&!u.rout))continue;if(!B.sim&&B.v3){const i=V3.cad.findIndex(z=>Math.abs(z.x-c.x)<60&&Math.abs(z.y-c.y)<60&&z.mue);if(i>=0){sueltaFig(V3.cad[i]);V3.cad.splice(i,1)}}const u=alta([c.k,c.f,c.me],c.s,c.x,c.y,1);u.x=c.x;u.y=c.y;u.hp*=.6;u.fng=1;u.cd=.2;const D=c.s?B.down:c.me?B.cas:B.casAl;if(D[c.k]>0&&--D[c.k]<=0)delete D[c.k];if(!B.sim&&!P.dead&&hyp(u.x-P.x,u.y-P.y)<420){letra(u,'¡No estaba muerto!','#ff9d86');snd('arenga',.4)}}}
 function manas(){for(const u of B.u){if(u.dead||!u.k||u.rout)continue;const c=T[u.k].con;if(c=='manada'){u.d0??=u.dmg;let n=0;for(const o of B.u)if(o!=u&&o.k==u.k&&o.side==u.side&&!o.dead&&hyp(o.x-u.x,o.y-u.y)<190)n++;u.dmg=u.d0*(1+Math.min(5,n)*.08)}
   else if(c=='predica'){for(const o of B.u)if(o.side==u.side&&o.rout&&!o.dead&&hyp(o.x-u.x,o.y-u.y)<340*B.E.fd)o.rout=0;if(!((u.pre||0)>B.t)&&!(u.stun>0)){let b=null,m=420*B.E.fd;for(const o of B.u)if(o.side!=u.side&&!o.dead&&!o.pl&&!o.n&&!o.rout){const d=hyp(o.x-u.x,o.y-u.y);if(d<m){m=d;b=o}}if(b){u.pre=B.t+8;b.stun=Math.max(b.stun,1.3);b.st='idle';B.mor[1-u.side]-=2.4;letra(u,pick(['¡Todo se debe!','¡Os van a cobrar!','¡Suelta el hierro!']),'#d8cdb8')}}}}}
-{const v=battleTick;battleTick=function(dt){const b=B;v(dt);if(!B||B!=b||B.over)return;if(!B.escPres13&&!B.ns&&!B.sim&&!B.o?.quick&&S?.esc){B.escPres13=1;const u=B.u.find(z=>z.k=='h_escud'&&!z.dead&&!z.rout);if(u&&!u.escPres13){u.escPres13=1;letra(u,pick([`${u.n}: «A vuestro lado, mi señor»`,`${u.n}: «Voy con vos»`,`${u.n}: «Aquí estoy, señor»`]),'#ffe2a0');snd('cuerno',.25)}}if(B.fng?.length)alzaF();if((B.t6=(B.t6||0)-dt)<0){B.t6=1;manas();escuT();escAviso()}}}
+{const v=battleTick;battleTick=function(dt){const b=B;v(dt);if(!B||B!=b||B.over)return;if(!B.escPres13&&!B.ns&&!B.sim&&!B.o?.quick&&S?.esc){B.escPres13=1;const u=B.u.find(z=>z.k=='h_escud'&&!z.dead&&!z.rout);if(u&&!u.escPres13){u.escPres13=1;letra(u,pick([`${u.n}: «A vuestro lado, mi señor»`,`${u.n}: «Voy con vos»`,`${u.n}: «Aquí estoy, señor»`]),'#ffe2a0');snd('cuerno',.25)}}if(B.ns?.escLuz13>0)B.ns.escLuz13-=dt;if(B.fng?.length)alzaF();if((B.t6=(B.t6||0)-dt)<0){B.t6=1;manas();escuT();escAviso()}}}
 
 /* ---------- el escudero: un crío que crece contigo ---------- */
 const ESCN=[['Martinico','m'],['Nuño','m'],['Jimena','f'],['Beltrán','m'],['Aldara','f'],['Tello','m'],['Sancha','f']],ESCV={lanza:['A caballo, con lanza','Carga contigo y no se separa'],escudo:['Espada y escudo','Pelea a pie, a tu lado'],arco:['Arco','Cubre tu espalda desde lejos']},ESCB=[0,3,8,15,24],ESCT=['Mozo','Escudero','Escudero viejo','Caballero en ciernes','Caballero sin espuelas'];
@@ -210,7 +210,7 @@ addEventListener('load',()=>alActo((id,ns)=>{
   else if(u.escState==='volviendo'){tx=pz.x;ty=pz.y}
   else {tx=u.x;ty=u.y}
   const dx=tx-u.x,dy=ty-u.y,d=hyp(dx,dy)||1;
-  if(u.escState==='volviendo' && hyp(u.x-pz.x,u.y-pz.y)<60){u.escState='en_pozo';u.escCD=9;letra(u,`${u.n}: «Ya estoy aquí»`,'#a9e0dd');return [0,0]}
+  if(u.escState==='volviendo' && hyp(u.x-pz.x,u.y-pz.y)<60){u.escState='en_pozo';u.escCD=9;ns.escLuz13=1.4;letra(u,`${u.n}: «Vuelvo al pozo, mi señor»`,'#a9e0dd');try{chispa(pz.x,pz.y-20,'#9fd8ff',8)}catch(e){}return [0,0]}
   if(u.escState==='en_pozo') return [0,0];
   u.a=Math.atan2(dy,dx);
   const speed=u.spd*(B.v3?1:1);
@@ -238,3 +238,6 @@ addEventListener('load',()=>{try{alActo((id,ns)=>{
 {const v=die;die=function(e,from){v(e,from);if(!B||B.ns||B.sim||B.o?.quick||!e?.dead||!from?.pl||P?.dead)return;const u=B.u.find(z=>z.k=='h_escud'&&!z.dead&&!z.rout);if(!u||(u.escJal13||0)>B.t)return;u.escJal13=B.t+6;letra(u,pick([`${u.n}: «¡Bien dado!»`,`${u.n}: «¡Otro al suelo!»`,`${u.n}: «¡Así, mi señor!»`]),'#ffe2a0');if(e?.k?.startsWith('j_')){letra(u,`${u.n}: «¡Cayó un grande! ¡Bien por vos!»`,'#ffd9b0');snd('clamor',.3)}}
 /* ---------- escudero: frase al esquivar en batalla normal ---------- */
 {const v=esquiva;esquiva=function(){const t0=P?.esT||0;const r=v();if(B&&!B.ns&&!B.sim&&!B.o?.quick&&P&&!P.dead&&P.esT>t0+.1){const u=B.u.find(z=>z.k=='h_escud'&&!z.dead&&!z.rout);if(u){letra(u,pick([`${u.n}: «¡Bien esquivado!»`,`${u.n}: «¡Así se hace!»`,`${u.n}: «¡Eso, mi señor!»`]),'#a9e0dd');snd('sube',.25);try{chispa(P.x,P.y-36,'#a9e0dd',5)}catch(e){}}}return r};ACC.esquiva=esquiva}}
+/* ---------- escudero: el brocal se enciende al volver al pozo en La noche de los pozos ---------- */
+addEventListener('load',()=>{try{if(typeof rebate31!=='function')return;const v=rebate31;rebate31=function(dt){v(dt);const b=B,ns=b?.ns; if(!b||!ns||!(ns.escLuz13>0)||ns.pozo?.perdido)return;const lu=b.ns31lu&&b.ns31lu[0];if(lu)lu[3]=3+3*Math.min(1,ns.escLuz13);}}catch(e){}});
+

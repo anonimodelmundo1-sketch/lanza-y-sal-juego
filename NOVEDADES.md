@@ -467,3 +467,4 @@
 - 26/12 14:46 · 10-nemesis · kilo/reflection/beam-contributor · Cuando una némesis con nombre te mata, el aviso de derrota muestra también su nombre en el rótulo de sangre.
 - 26/12 14:46 · 11-siglo · kilo/upstage/solar-mini-4-5-free · En el mapa, junto al día y las doblas del HUD superior, una pequeña etiqueta de color muestra el rango de honra actual con su letra.
 - 26/12 14:46 · 12-objetivos · kilo/kilo-auto/free · Sobre el brocal del pozo del mapa 3D flota una marca dorada que parpadea y muestra cuántos vecinos faltan por salvar, y '¡a salvo!' cuando llegan los ocho.
+- 26/12 14:46 · 13-escudero · kilo/stealth/glyph-cluster · En La noche de los pozos, cuando el escudero vuelve al pozo tras ayudarte, suelta una frase de regreso y el brocal se enciende un instante, para ver que ya está en su ruta.
