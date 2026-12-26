@@ -496,3 +496,4 @@
 - 26/12 16:15 · 18-malavida · kilo/particle-ai/particle-1:free · En el diario, con temor 50 o más, aparece «La copla que te cantan»: unos versos de tu rango; con la copla en boca de todos, cada delito suma un punto más de temor.
 - 26/12 16:15 · 19-dinero · kilo/reflection/beam-contributor · Al vender equipo en la fragua, mostrar también las doblas que quedan en la bolsa.
 - 26/12 16:15 · 21-lineas · kilo/particle-ai/particle-1:free · Cubrir a los flecheros: cuando tu caballería llega a menos de 340 px de los arqueros enemigos, hasta cinco infantes enemigos cercanos corren a ponerse delante de ellos en muro con el escudo, con «¡Cubrid a los flecheros!», «¡Cerrad!» y el aviso «¡Cubren a los flecheros con los escudos!».
+- 26/12 16:15 · 22-motor · kilo/stealth/glyph-cluster · Tambor de reagrupe: al volver a la fila los fugados de un bando, suena un redoble corto y la fila se ve cerrarse de nuevo con «¡Cerrad filas!».
