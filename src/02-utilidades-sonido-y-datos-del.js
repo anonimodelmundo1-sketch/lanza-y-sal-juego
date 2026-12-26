@@ -283,3 +283,35 @@ function instalarAlarmaMor27(){
   const b0=battleTick;battleTick=function(dt){b0(dt);try{alarmaMor27()}catch(_){}};battleTick.am27=true;
 }
 addEventListener('load',instalarAlarmaMor27);setInterval(instalarAlarmaMor27,1000);
+/* caída de un barrio de El Cruce: golpe de martillo y trueno (agente 27) */
+SFX.barro27=v=>{tone(56,1.2,.45*v,'sine',30,0,.03);tone(116,.55,.2*v,'triangle',58,0,.05);hiss(.55,.18*v,240,0,.8);tone(360,.2,.1*v,'sine',130,0,.07);tone(360,.2,.1*v,'sine',130,.3,.07)};
+let bar27=null;
+function caeBarrio27(){
+  if(!B||B.over||B.sim||!B.ns||!B.ns.bar||!B.ns.bar.length)return;
+  if(!bar27||bar27._B!==B||bar27.v.length!==B.ns.bar.length){
+    bar27={_B:B,v:B.ns.bar.map(b=>b?v:0),hecho:B.ns.bar.map(b=>!b||!b.v||!!b.perdido)};
+    return;
+  }
+  const st=bar27;
+  for(let i=0;i<st.v.length;i++){
+    const b=B.ns.bar[i];if(!b)continue;
+    const prev=st.v[i]||0,v=Math.max(0,b.v||0);
+    if(!st.hecho[i]&&prev>0&&(v<=0||b.perdido)){
+      st.hecho[i]=1;
+      if(AC&&OPT.son){
+        const P0=B.u?.find(u=>u.pl&&!u.dead);
+        PAN=P0?cl((b.x-P0.x)/(B.w/2||1),-1,1):0;
+        snd('barro27',.55);
+      }
+    }
+    st.v[i]=v;
+  }
+}
+function instalarBar27(){
+  if(typeof battleTick!='function'||battleTick.bar27)return;
+  const b0=battleTick;
+  battleTick=function(dt){b0(dt);try{caeBarrio27()}catch(_){}};
+  battleTick.bar27=true;
+}
+addEventListener('load',instalarBar27);
+setInterval(instalarBar27,1000);
