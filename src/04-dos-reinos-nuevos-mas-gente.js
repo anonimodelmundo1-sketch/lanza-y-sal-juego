@@ -169,6 +169,7 @@ addEventListener('load',()=>{
         if(!(o.grito30>B.t)){o.grito30=B.t+3;letra(o,'¡Por '+e.nom30.split(' ')[0]+'!','#ffd0a0')}
       }
       if(hay&&!(B.ns.ven30>B.t)){B.ns.ven30=B.t+6;aviso('Los vecinos de '+e.barNom30+' juran vengarle.')}
+      aviso(e.nom30+' ('+e.barNom30+') cae en su calle.')
       /* el pozo ya cae: los que quedan dejan su calle y corren a él gritando */
       if(B.ns.pozo&&B.ns.pozo.perdido&&!(B.ns.pozoz30>B.t)){
         B.ns.pozoz30=B.t+6;

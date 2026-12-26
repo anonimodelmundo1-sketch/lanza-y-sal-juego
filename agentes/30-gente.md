@@ -14,7 +14,7 @@
 - [x] Si el pozo baja de la mitad, los vecinos que queden dejan su calle y corren a defenderlo gritando «¡Al pozo!».
 - [x] PRIMERA ENCARGO: oficios raros reconocidos por figura/color, primera salida avisa con frase de INFO cómo vencerlos. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
 - [x] Cada vecino muestra su nombre sobre su cabeza al salir a su calle, para saber quién defiende cada barrio. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
-- [ ] Cuando un vecino cae, se anuncia su nombre y su barrio en un aviso.
+- [x] Cuando un vecino cae, se anuncia su nombre y su barrio en un aviso.
 
 ## Notas
 - 04 y 34: los 8 oficios raros avisan la primera vez con su frase de INFO (cómo vencerlos) y tienen color propio; los 14 jefes con nombre gritan al empezar y al caer.
@@ -24,3 +24,4 @@
 - pozo (04): si el pozo cae (v a 0, pozo.perdido), los vecinos que no hayan muerto y estén de pie dejan su calle, vuelven a su casa y corren a él marcando «¡Al pozo!»; al pasar de ese estado vuelven a su calle.
 - PRIMERA ENCARGO COMPLETADO: oficios raros (partescudos, boleador, huidor, juramentado, diestro, tornero, gritador, carnicero) reconocidos al aparecer por primera vez con aviso INFO cómo vencerlos. Prueba: bash herramientas/comprobar.sh -> RESULTADO BIEN.
 - 04: cada vecino lleva su nombre sobre su cabeza al salir a su calle (letra con su nom30, color '#e6cfc4').
+- caída (04): al caer un vecino, además de la venganza, aviso con su nombre y su barrio: «Tomas el hornero (Horno) cae en su calle.»

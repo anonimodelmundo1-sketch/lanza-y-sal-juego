@@ -267,3 +267,4 @@
 - 26/12 04:25 · 27-sonido · kilo/reflection/beam-contributor · Al ganar una batalla suenan campanas y un cuerno largo; al perder, un tambor lento y grave. Se oye al acabar cada batalla.
 - 26/12 04:25 · 28-figuras · kilo/particle-ai/particle-1:free · Los soldados, al recibir un golpe cercano, se llevan el antebrazo al rostro y dan un paso atrás.
 - 26/12 04:25 · 29-paisaje · kilo/particle-ai/particle-1:free · Al amanecer, una banda dorada y rosa se enciende en el horizonte este.
+- 26/12 04:25 · 30-gente · kilo/upstage/solar-mini-4-5-free · Cuando un vecino cae, se anuncia su nombre y su barrio en un aviso.
