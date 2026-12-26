@@ -139,10 +139,27 @@ function vecinos12(ns) {
     const z = ns.bar[i % Math.max(1, ns.bar.length)];
     const u = alta(['campesino', 'libre', 0], 0, z.x + R(-60, 60), cl(z.y + R(-80, 80), 40, B.h - 40), 1);
     if (!u) continue;
-    Object.assign(u, { quieta: 1, g: 'inf', camp: 0, vec12: 1, hp: 130, max: 130, arm: 4, destX: px + ((i % 3) - 1) * 28, destY: py + ((i % 5) - 2) * 22 });
+    Object.assign(u, { quieta: 1, g: 'inf', camp: 0, vec12: 1, hp: 130, max: 130, arm: 4, bar12: z.n || ('Barrio ' + ((i % Math.max(1, ns.bar.length)) + 1)), lastX12: u.x, lastY12: u.y, destX: px + ((i % 3) - 1) * 28, destY: py + ((i % 5) - 2) * 22 });
     vec12.push(u);
   }
   aviso('¡Ocho vecinos corren al pozo! No dejes que los alcancen');
+}
+function cruzVec12(x, y) {
+  try {
+    if (B.v3 && B.v3.g && typeof THREE !== 'undefined') {
+      const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: 0x2b1d14 });
+      const a = new THREE.Mesh(new THREE.BoxGeometry(.07, .62, .07), m); a.position.y = .31;
+      const b = new THREE.Mesh(new THREE.BoxGeometry(.38, .07, .07), m); b.position.y = .44;
+      g.add(a, b);
+      g.position.set((x - B.w / 2) / 38, (B.T3 ? B.T3.alt(x, y) : 0) / 38 + .02, (y - B.h / 2) / 38);
+      B.v3.g.add(g);
+    } else if (B.gnd) {
+      const c = B.gnd.getContext('2d');
+      c.save(); c.strokeStyle = '#2b1d14'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(x, y - 8); c.lineTo(x, y + 3); c.moveTo(x - 5, y - 4); c.lineTo(x + 5, y - 4); c.stroke();
+      c.restore();
+    }
+  } catch (e) {}
 }
 function tickVec12(dt) {
   const ns = B?.ns;
@@ -152,7 +169,15 @@ function tickVec12(dt) {
   const w = B.wall, px = ns.pozo.x, py = ns.pozo.y;
   for (let i = vec12.length - 1; i >= 0; i--) {
     const u = vec12[i];
-    if (!u || u.dead || !B.u.includes(u)) { vec12.splice(i, 1); continue; }
+    if (!u || u.dead || !B.u.includes(u)) {
+      if (u && !u.mu12) {
+        u.mu12 = 1;
+        cruzVec12(u.lastX12 ?? u.x, u.lastY12 ?? u.y);
+        aviso(`Cae un vecino del barrio de ${u.bar12 || 'su barrio'}. No llegará al pozo`);
+      }
+      vec12.splice(i, 1); continue;
+    }
+    u.lastX12 = u.x; u.lastY12 = u.y;
     if (hyp(px - u.x, py - u.y) < 58) {
       ns.salvados = (ns.salvados || 0) + 1;
       B.mor[0] = Math.min(100, B.mor[0] + 4);
@@ -169,7 +194,7 @@ function tickVec12(dt) {
         const gy = (q[0] + q[1]) / 2, dist = Math.abs(gy - u.y) + (u.x - w.x) * .1;
         if (dist < best) { best = dist; g = q; }
       }
-      if (g) { tx = w.x + 24; ty = (g[0] + q[1]) / 2; }
+      if (g) { tx = w.x + 24; ty = (g[0] + g[1]) / 2; }
     }
     const dx = tx - u.x, dy = ty - u.y, d = hyp(dx, dy);
     if (d > 2) {

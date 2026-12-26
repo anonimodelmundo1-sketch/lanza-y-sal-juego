@@ -17,7 +17,7 @@
 - [x] Cuando se cumple el objetivo, el marcador pequeño de arriba pone '¡CUMPLIDO!' en dorado, parpadea y suena un aviso corto.
 - [x] Cuando cae un jefe enemigo con nombre, aparece una cruz dorada donde cayó y su nombre queda en la crónica del resultado.
 - [x] Cuando un vecino llega al pozo en el acto `barrios`, el brocal del pozo destella dorado un instante y sale un '+1' dorado sobre él; al salvar los ocho, el marcador de arriba pone '¡Pozo a salvo!' en dorado.
-- [ ] Cuando un vecino muere atrapado en el acto `barrios`, queda una cruz pequeña donde cayó y un aviso dice del barrio del que huía.
+- [x] Cuando un vecino muere atrapado en el acto `barrios`, queda una cruz pequeña donde cayó y un aviso dice del barrio del que huía.
 
 ## Notas
 - 12: el objetivo sale en un cartel grande 5 s al empezar y queda bajo la barra de tropas con barra de progreso, valor y segundos/vida.
@@ -29,3 +29,4 @@
 - 12: objetivo cumplido: el marcador pequeño de arriba pone '¡CUMPLIDO!' en dorado, parpadea y suena aviso corto (objCum12).
 - 12: al caer un jefe enemigo con nombre queda una cruz dorada en el suelo (3D/2D) y su nombre sale en dorado en la crónica del resultado (jefCro12).
 - 12: destello dorado '+1' sobre el brocal del pozo al salvar a un vecino y '¡Pozo a salvo!' en dorado en el marcador cuando llegan los ocho (fl12).
+- 12: si un vecino cae en `barrios`, queda una cruz pequeña donde cayó (cruzVec12) y un aviso nombra el barrio del que huía (bar12).
