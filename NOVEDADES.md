@@ -364,3 +364,4 @@
 - 26/12 09:36 · 14-linaje · kilo/nvidia/nemotron-3.5-super-vl:free · Al empezar la noche de los pozos, un cartel grande presenta a Edelmira junto al brocal con la frase de ese acto.
 - 26/12 09:36 · 15-maestros · kilo/kilo-auto/free · Al tener las ocho técnicas, el halo dorado del sello pulsa al ritmo de la respiración del jugador y el contador muestra «8/8 · Plena» en batalla (src/31).
 - 26/12 09:36 · 16-coronas · kilo/particle-ai/particle-1:free · Verificada la primera misión: tres frases sobre cómo se gana al empezar y jugada recomendada en src/32-la-guerra-de-las-seis.js:19-20
+- 26/12 09:36 · 17-cortes · kilo/reflection/beam-contributor · En El Destierro, cuando la vida baja de la mitad, el camino avisa de que vas herido y que una casa vacía te curaría.
