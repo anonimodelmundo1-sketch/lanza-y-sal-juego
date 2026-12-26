@@ -21,7 +21,11 @@
 - [x] Durante la noche, cada barrio que cae y el pozo anuncian su hora en la crónica y en la línea en vivo del HUD, para ver cuándo se rompe cada punto.
 - [x] Al acabar la noche, el parte final incluye la hora del amanecer y los derribos de cada bando, junto a los barrios y el pozo.
 - [x] Durante la noche, la barra de fuerza del HUD parpadea en rojo cuando la fuerza propia cae por debajo del 30%.
-- [ ] Al acabar, el parte final incluye una línea con el oficio que más derribos logró en cada bando.
+- [x] Al acabar, el parte final incluye una línea con el oficio que más derribos logró en cada bando.
+- [x] Durante la noche, el HUD muestra el oficio propio que más derribos lleva en ese momento (tu mejor tajo), bajo la barra de fuerza.
+- [x] Al acabar la noche, el parte final indica también qué barrios cayeron (no solo los que aguantaron) en la misma línea del parte.
+- [ ] Al acabar la noche, si el Cabeza de la Balanza murió, el parte final añade su hora de caída junto al nombre de quien lo derribó.
+- [ ] Durante la noche, cuando la fuerza propia vuelve a subir del 30%, el parpadeo rojo de la barra se apaga y vuelve al azul sin molestar.
 ## Notas
 - HUD en vivo: añade 'Destaca: nombre (oficio · n derribos)' bajo la fuerza durante la noche.
 - El parte final aparece en la pantalla de resultado con tres líneas: causa (moral, noche o retirada), el oficio que más derribos hizo y las bajas propias.
@@ -34,3 +38,4 @@
 - El panel de resultado remarca con nombre propio quién derribó al Cabeza de la Balanza (`mat05`, insertado en `cron05Cierra`/`parteFinal05`). `bash herramientas/comprobar.sh`: RESULTADO BIEN.
 - La crónica cierra con una sexta línea: 'Héroe/Azote de la noche: nombre (n derribos)', eligiendo el lado con más derribos (jugador vs enemigo, rastreados en ns.k05/ns.k05e). `bash herramientas/comprobar.sh`: RESULTADO BIEN.
 - La barra de fuerza parpadea en rojo cuando la fuerza propia cae bajo el 30% en la noche. `bash herramientas/comprobar.sh`: RESULTADO BIEN.
+- Parte final de la noche: añade "Oficio de más tajo" por bando y lista barrios caídos además de los que aguantan; en vivo, el HUD muestra "Tu mejor oficio" (top de ns.k05). `bash herramientas/comprobar.sh`: RESULTADO BIEN.
