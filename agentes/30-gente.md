@@ -17,6 +17,8 @@
 - [x] Cuando un vecino cae, se anuncia su nombre y su barrio en un aviso.
 - [x] Los vecinos de la noche de los pozos tienen carácter: al trabarse con el enemigo sueltan su dicho sobre su cabeza y, al derribar a uno, gritan su mote propio con un aviso corto de su nombre. Comprobado con bash herramientas/comprobar.sh -> RESULTADO BIEN.
 - [x] Los jefes con nombre se burlan al vencer: cuando un jefe derriba a uno de los tuyos, suelta una frase suya sobre su cabeza y un aviso con su nombre; se ve en cualquier batalla con jefes.
+- [x] Al empezar el acto barrios, cada vecino brand su herramienta y grita su mote sobre su cabeza una vez, para que se sepa de qué barrio es cada cual.
+- [ ] Cuando el pozo reparte agua, los vecinos que están en su calle muestran «¡El agua!» sobre su cabeza brevemente.
 
 ## Notas
 - 04 y 34: los 8 oficios raros avisan la primera vez con su frase de INFO (cómo vencerlos) y tienen color propio; los 14 jefes con nombre gritan al empezar y al caer.
@@ -29,3 +31,4 @@
 - caída (04): al caer un vecino, además de la venganza, aviso con su nombre y su barrio: «Tomas el hornero (Horno) cae en su calle.»
 - carácter (04): cada vecino tiene dicho30 y mote30; al trabarse con el enemigo suelta su dicho (letra), y al derribar a uno grita su mote con aviso corto (cooldown por vecino y global).
 - burla (34): cuando un jefe nombrado derriba a uno de los tuyos, suelta su frase.v sobre su cabeza y avisa con su nombre (cooldown 7 s por jefe); se ve en cualquier batalla con jefes.
+- vecinos (04): al salir a su calle cada vecino grita su mote sobre su cabeza tras su nombre, para reconocer su barrio y su oficio.

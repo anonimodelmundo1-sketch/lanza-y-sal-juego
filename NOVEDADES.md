@@ -376,3 +376,4 @@
 - 26/12 09:36 · 27-sonido · kilo/stealth/glyph-cluster · Cuando el capitán de la campana cae en El Cruce, suena un tañido roto y un lamento metálico; se lee «La campana enmudece».
 - 26/12 09:36 · 28-figuras · kilo/particle-ai/particle-1:free · Cuando el arquero se queda sin flechas, cuelga el arco al pecho y empuña el alfanje hasta recibir más.
 - 26/12 09:36 · 29-paisaje · kilo/particle-ai/particle-1:free · Al amanecer en la noche de los pozos, una niebla baja y dorada se arrastra entre el pozo y los barrios, y se disipa con el sol.
+- 26/12 09:36 · 30-gente · kilo/nvidia/nemotron-3.5-super-vl:free · Al empezar el acto barrios, cada vecino brand su herramienta y grita su mote sobre su cabeza una vez, para que se sepa de qué barrio es cada cual.
