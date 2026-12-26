@@ -396,3 +396,4 @@
 - 26/12 10:47 · 19-dinero · kilo/reflection/beam-contributor · Al entrar en una ciudad, avisar cuántos días de soldada cubren las doblas de la bolsa.
 - 26/12 10:47 · 21-lineas · kilo/stealth/glyph-cluster · En la noche de los pozos, cuando cae un barrio, los defensores cercanos se repliegan a la brecha más sana con «¡Al [nombre]!», se ve el retroceso y se anuncia el repliegue.
 - 26/12 10:47 · 22-motor · kilo/kilo-auto/free · Al pasar un fugado junto a un capitán o jefe suyo que siga en pie, éste le grita, el fugado frena, se gira y vuelve a la fila con el arma en alto.
+- 26/12 10:47 · 23-batalla-viva · kilo/nvidia/nemotron-3.5-super-vl:free · La noche de los pozos: cuando se pierde un barrio, suena un tañido grave y suben chispas anaranjadas sobre sus casas mientras los defensores cercanos sueltan «¡Arde el barrio!» o «¡Aguantad!» (en calidad baja, menos chispas y menos letras).

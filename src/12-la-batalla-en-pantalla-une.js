@@ -712,3 +712,37 @@ function heridosTick23(dt){
     }catch(e){}
   };
 }
+
+/* (agent 23 barrio arde) noche de los pozos: al perderse un barrio, tañido grave, chispas anaranjadas sobre sus casas y defensores cercanos */
+const ARDE23=['¡Arde el barrio!','¡Aguantad!'];
+let ardeH23=new Set();
+function barrioArde23(){
+  if(!B||!B.ns||B.sim||B.over)return;
+  const ns=B.ns,low=cal23()==='baja',v3=!!V3.bat;
+  for(const z of ns.bar){
+    if(!z.perdido||ardeH23.has(z))continue;
+    ardeH23.add(z);
+    try{tone(70,1.1,.18,'sine',35);tone(55,1.3,.12,'sine',28)}catch(e){}
+    try{aviso('Arde '+z.n)}catch(e){}
+    if(!v3)continue;
+    const n=low?6:14;
+    for(let i=0;i<n;i++){
+      const a=rnd()*Math.PI*2,rr=R(.5,1.8);
+      parti({x:pX(z.x)+Math.cos(a)*rr,y:pY(z.x,z.y,.4)+R(.1,.7),z:pZ(z.y)+Math.sin(a)*rr,vx:R(-.09,.09),vy:R(.35,1.25),vz:R(-.09,.09),t:0,T:R(.7,1.5),r:R(.09,.2),g:.18,c:[1,.45,.03],al:-.62,ro:rnd()});
+    }
+    const cerca=[];
+    for(const u of B.u){
+      if(u.dead||u.rout||u.side)continue;
+      if(hyp(u.x-z.x,u.y-z.y)>560)continue;
+      cerca.push(u);
+    }
+    const cuantos=Math.min(cerca.length,low?1:2);
+    for(let i=0;i<cuantos;i++){
+      const u=cerca[Math.floor(i*cerca.length/cuantos)];
+      if(!u)continue;
+      try{letra(u,ARDE23[(rnd()*ARDE23.length)|0],'#ffc4b0')}catch(e){}
+    }
+  }
+}
+{const v=battleTick;battleTick=function(dt){v(dt);try{barrioArde23()}catch(e){}};}
+
