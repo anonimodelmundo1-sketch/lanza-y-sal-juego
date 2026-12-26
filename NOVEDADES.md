@@ -470,3 +470,4 @@
 - 26/12 14:46 · 13-escudero · kilo/stealth/glyph-cluster · En La noche de los pozos, cuando el escudero vuelve al pozo tras ayudarte, suelta una frase de regreso y el brocal se enciende un instante, para ver que ya está en su ruta.
 - 26/12 14:46 · 14-linaje · kilo/nvidia/nemotron-3.5-super-vl:free · Al amanecer en la noche de los pozos, un aviso cuenta cuántos de los tuyos aguantaron junto a Edelmira.
 - 26/12 14:49 · 17-cortes · kilo/reflection/beam-contributor · En las pesquisas, en el Diario cada pista que falta avisará también si está en la ciudad donde te encuentras ahora.
+- 26/12 14:49 · 19-dinero · kilo/stealth/glyph-cluster · Al reparar tu equipo o el de la tropa en la fragua, mostrar en pantalla las doblas gastadas y lo que queda en la bolsa.
