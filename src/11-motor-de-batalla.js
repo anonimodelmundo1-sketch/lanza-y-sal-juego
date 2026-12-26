@@ -190,11 +190,12 @@ function mQuiebre(u){const t=u.k&&T[u.k]||{};return B.mor[u.side]+(t.p||3)*2.4+(
 /* un soldado se rompe: suelta el puesto y corre hacia su borde; los de al lado lo ven y pueden seguirle */
 function seRompe(u){u.rout=1;u.st='idle';u.kd=0;u.rel=0;u.mur=0;u.tg=null;u.sl=null;u._baja22=0;u._sube22=0;u.mie=Math.max(u.mie||0,8);u._rv22=(B.t||0)+4}
 function huye(u){if(!u||u.dead||u.pl||u.rout)return false;const t=u.k&&T[u.k];if(!t||t.hero||t.jefe||u.n||LOCO(t.con))return false;seRompe(u);if(B.tp!='arena'&&B.tp!='instruccion')desbandada(u);return true}
-function desbandada(u){const r=B.v3?340:215;let n=0;
+function desbandada(u){const r=B.v3?340:215;let n=0;const rotos=[u];
  if(!B.sim&&!(B.hT>B.t)){B.hT=B.t+.65;snd('huida',Math.max(vol(u),.22));B.shake=Math.max(B.shake||0,7)}
  if(!B.sim&&!B['avd'+u.side]){B['avd'+u.side]=1;aviso(u.side?'El enemigo se desbanda':'¡Se desbandan los tuyos!')}
  for(const o of B.u){if(o==u||o.dead||o.side!=u.side||o.rout||o.pl)continue;const t=o.k&&T[o.k];if(t&&(t.hero||t.jefe||LOCO(t.con))||o.n)continue;const dx=o.x-u.x,dy=o.y-u.y;if(Math.abs(dx)>r*1.3||Math.abs(dy)>r*1.3)continue;const d=hyp(dx,dy),mismo=(o.sq&&o.sq===u.sq)||(o.g==u.g&&o.side==u.side);if(d>(mismo?r*1.3:r))continue;
-     o.fl=Math.min(24,(o.fl||0)+(mismo?8:4));const m=mQuiebre(o)-9;if(m<54&&rnd()<cl((54-m)/54,0,.78)*(mismo?.42:.16)){seRompe(o);n++;if(!B.sim&&n<=2&&rnd()<.55)letra(o,pick(['¡Huyo!','¡Sálvate tú!','¡No aguanto más!']),'#fff3df')}else if(!B.sim){o.stun=Math.max(o.stun||0,.22)}}
+     o.fl=Math.min(24,(o.fl||0)+(mismo?8:4));const m=mQuiebre(o)-9;if(m<54&&rnd()<cl((54-m)/54,0,.78)*(mismo?.42:.16)){seRompe(o);n++;rotos.push(o);if(!B.sim&&n<=2&&rnd()<.55)letra(o,pick(['¡Huyo!','¡Sálvate tú!','¡No aguanto más!']),'#fff3df')}else if(!B.sim){o.stun=Math.max(o.stun||0,.22)}}
+ if(!B.sim&&rotos.length>=4){const cand=rotos.filter(o=>!o.dead&&o.rout&&(o.es&&(typeof o.es=='object'?o.es.hp>0:o.es>0)));if(cand.length){const v=pick(cand);if(v.es&&typeof v.es=='object'){v.es.hp=0;v.es=null}else v.es=0;if(v.A)v.A=Object.assign({},v.A,{s:null});if(v.A0)v.A0=Object.assign({},v.A0,{s:null});letra(v,'¡Escudo al suelo!','#ff9d86');v._desarmado22=1}}
  if(!B.sim&&rnd()<.65)letra(u,pick(['¡Huyo!','¡Se rompen!','¡Atrás!']),'#fff3df')}
 /* cada 0,4 s: la presión del flanco, los que ya no pueden más y los grupos que se deshacen a la vez */
 function quiebre(){if(!B||B.over||B.tp=='arena'||B.tp=='instruccion')return;

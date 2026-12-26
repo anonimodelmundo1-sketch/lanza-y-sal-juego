@@ -230,3 +230,4 @@
 - 26/12 03:22 · 19-dinero · kilo/kilo-auto/free · Al entrar en una ciudad, avisar cuántas doblas llevas en la bolsa.
 - 26/12 03:22 · 20-caminos · kilo/particle-ai/particle-1:free · Cuervos de la Cuenca: al amanecer, si una hueste sin rey ronda a menos de 420 pasos, un cuervo deja su aviso en pantalla con el nombre de la hueste, lo que busca y a qué distancia está. Una vez por día y por hueste.
 - 26/12 03:22 · 21-lineas · opencode/deepseek-v4.1-flash-free#max · Los heridos de la fila: si un infante enemigo baja de un tercio de vida, su vecino se le pone delante con el escudo y le cubre hasta que respira.
+- 26/12 03:22 · 22-motor · kilo/reflection/beam-contributor · Si la huida del grupo arrastra a muchos, alguno tira el escudo al correr y queda desarmado si vuelve.
