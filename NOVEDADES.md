@@ -199,3 +199,4 @@
 - 26/12 01:50 · 15-maestros · kilo/stealth/glyph-cluster · Parada perfecta visible: si una parada en el último instante te abre hueco, salta un letrero claro («¡Parada maestra!» o «¡Guardia de la torre!» con la técnica), suena campana y recuperas un poco de resuello.
 - 26/12 01:50 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · Al elegir corona en la guerra, se muestra bajo el título tu récord de La noche de los pozos si lo hay (pCor en src/32-la-guerra-de-las-seis.js:13).
 - 26/12 01:54 · 17-cortes · kilo/kilo-auto/free · En las pesquisas, al apuntar una pista, que el Diario avise si la ciudad ya tiene las cuatro y si la investigación se puede cerrar hoy.
+- 26/12 01:54 · 18-malavida · kilo/nvidia/nemotron-3.5-lightning:free · En la noche de los pozos, cuando un saqueador coge un saco su barrio pierde brío a la vista, y si lo recuperas vuelve a subir con aviso.

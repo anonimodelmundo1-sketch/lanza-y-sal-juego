@@ -13,14 +13,14 @@
 - [x] Al matar a un saqueador con el saco, recuperas las doblas y se anuncia el barrio del saco (y se avisa si se pierde en la noche).
 - [x] Cuando los tres sacos terminan recuperados o perdidos, un cartel lo resume: «La noche se lleva lo suyo».
 - [x] En la taberna de los bajos fondos, si la ronda está sobre aviso, aparece «Sobornar al alguacil»: por 45 doblas se olvida y los porcentajes de éxito suben a la vista.
-- [ ] En la noche de los pozos, cuando un saqueador coge un saco su barrio pierde brío a la vista, y si lo recuperas vuelve a subir con aviso.
+- [x] En la noche de los pozos, cuando un saqueador coge un saco su barrio pierde brío a la vista, y si lo recuperas vuelve a subir con aviso.
 
 ## Notas
 - Al acabar los tres sacos (recuperados o perdidos) aparece el cartel «La noche se lleva lo suyo» con el número de sacos recuperados y perdidos.
 
 ## Notas
 - Los trabajos de los bajos fondos y los asaltos de camino ahora avisan en palabras de lo que se gana y del riesgo (multa, guardias y comparación de fuerzas).
-- En la noche de los pozos entran tres saqueadores por las brechas hacia los barrios; cojen el saco y huyen lentos, y si los derribas antes de que salgan, recuperas el botín y se dice de qué barrio es.
+- En la noche de los pozos entran tres saqueadores por las brechas hacia los barrios; cojen el saco y huyen lentos, y si los derribas antes de que salgan, recuperas el botín y se dice de qué barrio es. Cuando un saqueador coge un saco, el barrio pierde brío visualmente; si lo recuperas, el brío vuelve a subir con aviso.
 - Al alcanzar el rango de Bandolero (temor >= 45) se muestra un aviso y se concede una bonificación de 50 doblas.
 - En el acto `barrios`, el riesgo de los trabajos ahora incluye indicador de noche: "De noche el riesgo baja para cortar bolsas, sube para otros trabajos".
 - Al derribar a un saqueador con el saco se recuperan sus doblas con aviso del barrio; si huye del campo, el saco se pierde.
