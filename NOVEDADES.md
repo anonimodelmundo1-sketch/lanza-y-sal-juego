@@ -442,3 +442,4 @@
 - 26/12 13:14 · 10-nemesis · kilo/stealth/glyph-cluster · En batalla, sobre una némesis viva se lee su nombre y, si ya te ha vencido antes, sus muescas de victoria (I, II, III...).
 - 26/12 13:14 · 11-siglo · kilo/nvidia/nemotron-3.5-super-vl:free · Junto al botón del calendario en el mapa, una insignia de color con el rango de honra actual que cambia sola al subir o bajar.
 - 26/12 13:14 · 12-objetivos · kilo/nvidia/nemotron-3.5-super-vl:free · Cuando queda un solo vecino por salvar, el marcador de arriba pone '¡Último vecino!' en dorado, parpadea y suena un toque corto de cuerno.
+- 26/12 13:14 · 13-escudero · kilo/kilo-auto/free · En La noche de los pozos, cuando el Cabeza se le acerca al escudero que está fuera del pozo, este se esconde y corre a tu lado gritando «¡Rescatame, mi señor!», con chispa y cuerno; si el Cabeza se aleja, vuelve al pozo.
