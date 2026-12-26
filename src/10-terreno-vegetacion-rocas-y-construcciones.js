@@ -601,3 +601,63 @@ if(typeof pinta3D==='function'&&!pinta3D.p29v){
   const w=function(){vaporTick29();return vp.apply(this,arguments)};
   w.p29v=1;pinta3D=w;
 }
+/* niebla baja del alba en la noche de los pozos (agente 29) */
+let niebla29=null;
+function creaNiebla29(){
+  if(niebla29||!V3||!V3.esc)return niebla29;
+  try{
+    const q=seeded(2977),cv=mkc(128,128),x=cv.getContext('2d');
+    const g=x.createRadialGradient(64,64,8,64,64,62);
+    g.addColorStop(0,'rgba(255,236,202,.5)');
+    g.addColorStop(.5,'rgba(255,216,164,.2)');
+    g.addColorStop(1,'rgba(255,200,140,0)');
+    x.fillStyle=g;x.fillRect(0,0,128,128);
+    const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+    const N=22,ps=[];
+    for(let i=0;i<N;i++){
+      const mat=new THREE.SpriteMaterial({map:tx,transparent:true,opacity:0,depthWrite:false,color:0xffe4b0});
+      const s=new THREE.Sprite(mat);
+      ps.push({s,ox:(q()-.5)*48,oz:(q()-.5)*48,vx:.35+q()*.55,vz:(q()-.5)*.3,ph:q()*TAU,sz:7+q()*8,sy:2.4+q()*1.9});
+    }
+    const gr=new THREE.Group();gr.frustumCulled=false;V3.esc.add(gr);
+    for(const p of ps)gr.add(p.s);
+    niebla29={gr,ps,ult:0,t:0};
+  }catch(e){niebla29=null}
+  return niebla29;
+}
+function nieblaTick29(){
+  const b=creaNiebla29();if(!b||!V3||!V3.cam)return;
+  const ah=performance.now(),dt=Math.min(.05,Math.max(0,(ah-(b.ult||ah))/1000));
+  b.ult=ah;b.t+=dt;
+  const ns=B&&B.ns&&B.o&&B.o.noche&&!B.over?B.ns:null;
+  let h=null;
+  if(ns&&typeof hora31==='function')h=hora31(ns);
+  let fuerza=0;
+  if(ns&&h!=null)fuerza=cl((h-5.76)/.2,0,1)*cl((6.34-h)/.24,0,1);
+  const t=b.t;
+  if(!ns||fuerza<=0.001){b.gr.visible=false;return}
+  const T=V3.bat&&V3.bat.T,cam=V3.cam,ca=Math.cos(.35),sa=Math.sin(.35);
+  if(!T||!T.ay){b.gr.visible=false;return}
+  b.gr.visible=true;
+  for(let i=0;i<b.ps.length;i++){
+    const p=b.ps[i];
+    p.ox+=p.vx*dt;
+    p.oz+=p.vz*dt;
+    if(p.ox>26)p.ox-=52;else if(p.ox<-26)p.ox+=52;
+    if(p.oz>26)p.oz-=52;else if(p.oz<-26)p.oz+=52;
+    const dx=p.ox*ca-p.oz*sa,dz=p.ox*sa+p.oz*ca;
+    const X=cam.x+dx,Z=cam.z+dz;
+    const gy=T.ay(X,Z);
+    if(!isFinite(gy)){p.s.visible=false;continue}
+    p.s.position.set(X,gy+.65+.3*Math.sin(t*.5+p.ph),Z);
+    const k=.85+.15*Math.sin(t*.7+p.ph*1.7);
+    p.s.scale.set(p.sz*k*2,p.sy,1);
+    p.s.material.opacity=fuerza*(.2+.1*Math.sin(t*.9+i))*(.7+.3*cl(h-5.8,0,1));
+    p.s.visible=true;
+  }
+}
+if(typeof pinta3D==='function'&&!pinta3D.p29n){
+  const vp=pinta3D;
+  const w=function(){nieblaTick29();return vp.apply(this,arguments)};
+  w.p29n=1;pinta3D=w;
+}
