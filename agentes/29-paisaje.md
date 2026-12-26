@@ -20,6 +20,10 @@
 - [x] En la noche de los pozos, las cinco hogueras (las dos del pozo y una de cada barrio) sueltan columnas de humo que suben, se deslizan con el viento y se desvanecen al alba.
 - [x] En la noche de los pozos, la luna asoma por encima de la muralla con su halo, baña las tres brechas de azul y se oculta al amanecer, cuando el sol nace por el este.
 
+## Encargos nuevos 2
+- [x] En las noches claras, un cielo estrellado fijo brilla sobre la batalla y se apaga al amanecer.
+- [ ] Al amanecer, una banda dorada y rosa se enciende en el horizonte este.
+
 ## Notas
 - Ajustada la paleta de `luz()` y la sombra solar (más dorada al alba/ocaso, sombras más largas con sol bajo y noches azuladas pero visibles).
 - Añadidos tres grupos de casas con ventanas encendidas detrás de cada brecha en `decorado` y transición de cielo a alba en `amanece` por `amanece29`.
@@ -30,3 +34,5 @@
 - Humo de las cinco hogueras de la noche de los pozos: 35 sprites con textura de humo, atados a las hogueras de `B.dec` al construir cada batalla (`fue29Desde` y un envoltorio de `decorado`) y recomputados por partida; suben y se deslizan con el viento, se apagan de día y se desvanecen cuando `uNoc` baja en `amanece`, con un tercer envoltorio de `pinta3D` (`humoTick29`).
 - Comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN (menú, noche de los pozos cinco actos, campaña, paneles, guardado).
 - Luna de la noche de los pozos: `creaLuna29` y `lunaTick29` (cuarto envoltorio de `pinta3D`) ponen un sprite de luna con halo que sube por encima de la muralla y se oculta al alba, tres luces azules y tres brillos en las brechas que se encienden con la luna y se apagan al amanecer.
+- `estrellasTick29` y quinto envoltorio de `pinta3D` en `10-terreno-...js`: 220 estrellas fijas en el hemisferio superior que siguen a la cámara, titilan y se apagan al amanecer.
+- Comprobado con `herramientas/comprobar.sh`: RESULTADO BIEN (menú, noche de los pozos cinco actos, campaña, paneles, guardado).

@@ -296,3 +296,9 @@ if(typeof pinta3D==='function'&&!pinta3D.p29l){
   const w=function(){lunaTick29();return vp.apply(this,arguments)};
   w.p29l=1;pinta3D=w;
 }
+
+/* cielo estrellado fijo al anochecer (agente 29) */
+let estrellas29=null;
+function creaEstrellas29(){if(estrellas29&&V3&&V3.esc&&V3.esc.children.indexOf(estrellas29.gr)<0)estrellas29=null;if(estrellas29||!V3||!V3.esc)return estrellas29;try{const q=seeded(2931),N=220,dirs=[],pos=new Float32Array(N*3);for(let i=0;i<N;i++){const y=q(),r=Math.sqrt(Math.max(0,1-y*y)),a=q()*TAU;dirs.push([r*Math.cos(a),y,r*Math.sin(a)]);pos[i*3]=dirs[i][0]*260;pos[i*3+1]=dirs[i][1]*260;pos[i*3+2]=dirs[i][2]*260}const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(pos,3));const mat=new THREE.PointsMaterial({color:0xfff6e0,size:.85,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:false});const pts=new THREE.Points(ge,mat);pts.frustumCulled=false;const gr=new THREE.Group();gr.frustumCulled=false;gr.add(pts);V3.esc.add(gr);estrellas29={gr,pts,ge,pos,dirs,mat,ult:0};return estrellas29}catch(e){estrellas29=null;return null}}
+function estrellasTick29(){const b=creaEstrellas29();if(!b||!V3||!V3.cam)return;const no=V3.u&&V3.u.uNoc?V3.u.uNoc.value:0;const vis=no>.5?cl((no-.5)/.22,0,1):0;b.gr.visible=vis>.01;if(!b.gr.visible){b.mat.opacity=0;return}const cam=V3.cam.position,R=260;for(let i=0;i<b.dirs.length;i++){const d=b.dirs[i];b.pos[i*3]=cam.x+d[0]*R;b.pos[i*3+1]=cam.y+d[1]*R;b.pos[i*3+2]=cam.z+d[2]*R}b.ge.attributes.position.needsUpdate=true;b.mat.opacity=Math.min(.85,vis*.85)*(.82+.18*Math.abs(Math.sin(performance.now()*.0013)))}
+if(typeof pinta3D==='function'&&!pinta3D.p29s){const vp=pinta3D;const w=function(){estrellasTick29();return vp.apply(this,arguments)};w.p29s=1;pinta3D=w}
