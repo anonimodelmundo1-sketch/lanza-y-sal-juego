@@ -12,6 +12,8 @@
 - [x] Busca en tus archivos algo que el jugador no entienda o que se quede soso, y mejóralo de forma que se note.
 - [x] La crónica de la noche anota el pozo: cuando se cae, su acto lo dice y la línea final recuerda que el agua está perdida.
 - [x] La crónica dice quién derribó al Cabeza de la Balanza, con el nombre del que lo hizo.
+- [x] La crónica de la noche se ve en vivo durante la batalla en el HUD (último suceso y estado de barrios/pozo), sin tapar el centro.
+- [ ] Al acabar la noche, el parte final muestra qué barrios aguantaron y si el pozo se salvó, en una línea visible bajo la crónica.
 
 ## Notas
 - El parte final aparece en la pantalla de resultado con tres líneas: causa (moral, noche o retirada), el oficio que más derribos hizo y las bajas propias.
@@ -19,3 +21,4 @@
 - La crónica de la noche anota el pozo: si se cae, su acto lo dice y la línea final recuerda que el agua está perdida.
 - En el combate automático, el panel muestra fuerza ponderada y moral numérica, el registro lleva hora y la leyenda de caídos queda bajo el mapa.
 - La crónica nombra al que derriba al Cabeza de la Balanza (capturado en `die`) y lo refleja en la línea del capitán y en el cierre. `bash herramientas/comprobar.sh`: RESULTADO BIEN.
+- Durante la noche, el HUD muestra en vivo barrios/pozo y el último suceso de la crónica (línea pequeña bajo la barra de fuerza, solo en `B.ns`). `bash herramientas/comprobar.sh`: RESULTADO BIEN.

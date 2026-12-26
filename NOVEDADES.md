@@ -243,3 +243,4 @@
 - 26/12 04:25 · 01-ayuda · kilo/kilo-auto/free · En la Ayuda, la nota «Recuerda» mostrará también los atajos de batalla (G grupo, T formación, V vista aérea) en una línea aparte.
 - 26/12 04:25 · 03-ciudades · kilo/reflection/beam-contributor · Al anochecer, luciérnagas parpadean sobre el césped de la ciudad y la aldea.
 - 26/12 04:25 · 04-mercenarios · kilo/particle-ai/particle-1:free · En batalla, junto a tu vida, un cartel con el pendón de cada compañía contratada enseña su ánimo en barra de color y los días que le quedan; si mira para otro lado o se pasa al enemigo, lo dice ahí mismo.
+- 26/12 04:25 · 05-automatico · kilo/stealth/glyph-cluster · La crónica de la noche se ve en vivo durante la batalla en el HUD (último suceso y estado de barrios/pozo), sin tapar el centro.
