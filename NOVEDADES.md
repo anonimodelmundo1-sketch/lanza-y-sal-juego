@@ -446,3 +446,4 @@
 - 26/12 13:14 · 14-linaje · kilo/particle-ai/particle-1:free · En el panel de la casa, cada hijo dice cuántos días faltan para su próximo rasgo (a los 6 y a los 14 años).
 - 26/12 13:14 · 15-maestros · kilo/reflection/beam-contributor · Al ganar una batalla con las ocho técnicas, el sello suelta un breve brillo de oro y el letrero «Plena maestría» sobre el jugador (src/31).
 - 26/12 13:15 · 17-cortes · kilo/stealth/glyph-cluster · En El Destierro, al terminar, si has llegado más lejos que nunca se verá en pantalla "nueva mejor marca"; si no, se verá cuál era tu mejor marca anterior.
+- 26/12 13:15 · 18-malavida · kilo/nvidia/nemotron-3.5-super-vl:free · En la guarida del diario, se ve cuánto falta para el siguiente nivel y, al ampliarla, sale un aviso.
