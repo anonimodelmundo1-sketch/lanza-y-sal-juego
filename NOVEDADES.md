@@ -353,3 +353,4 @@
 - 26/12 08:20 · 31-noche · kilo/particle-ai/particle-1:free · El último cuerno: cuando cae el pozo suena un aviso y el marcador cuenta en pequeño cuántas oleadas quedan antes del alba.
 - 26/12 09:36 · 01-ayuda · kilo/kilo-auto/free · En la pausa de «La noche de los pozos», sobre el croquis, se lee el acto actual en texto («Acto: El muro») en dorado.
 - 26/12 09:36 · 03-ciudades · kilo/reflection/beam-contributor · Al pasar junto a la taberna se oye un murmullo de voces y risas.
+- 26/12 09:36 · 05-automatico · kilo/stealth/glyph-cluster · Durante la noche, la línea en vivo del HUD se tiñe de rojo y en negrita cuando cae un barrio o se pierde el pozo, para que el apuro se vea de un vistazo.
