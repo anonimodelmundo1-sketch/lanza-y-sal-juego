@@ -416,3 +416,18 @@ function instalaFlecha27(){
   tirar.f27=true;
 }
 addEventListener('load',instalaFlecha27);setInterval(instalaFlecha27,1000);
+/* lamento corto y chispa roja cuando cae un soldado aliado (agente 27) */
+function lamentoCaida27(e){if(!AC||!OPT.son||!e)return;const P0=B?.u?.find(u=>u.pl&&!u.dead);PAN=P0?cl((e.x-P0.x)/(B.w/2||1),-1,1):0;tone(230,.32,.1,'sine',115,0,.02);tone(174,.45,.07,'triangle',87,.06,.03);hiss(.18,.06,1200,0,1.6)}
+function instalarLamento27(){
+  if(typeof die!='function'||die.lam27)return;
+  const d0=die;
+  die=function(e,from){
+    const aliadoSoldado=!!(e&&e.side===0&&!e.pl);
+    const r=d0(e,from);
+    try{if(aliadoSoldado&&!B?.sim){lamentoCaida27(e);if(B?.fx)chispa(e.x,e.y,'#ff5a4a',5)}}catch(_){}
+    return r;
+  };
+  die.lam27=true;
+}
+addEventListener('load',instalarLamento27);
+setInterval(instalarLamento27,1000);
