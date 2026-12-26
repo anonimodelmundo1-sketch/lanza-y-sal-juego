@@ -20,7 +20,7 @@
 - [x] En El Destierro, al elegir el camino, la fuerza de cada salida se ve con una palabra clara (leve, recio, duro, mortal) junto a los números.
 - [x] En El Destierro, al entrar en una casa vacía, mostrar en pantalla la vida que recuperarías al dormir antes de elegir.
 - [x] En las pesquisas, cuando ya están las cuatro pistas apuntadas, el Diario avisa de que se puede acusar hoy.
-- [ ] En El Destierro, al caer, mostrar el legado total acumulado además del ganado en esa partida.
+- [x] En El Destierro, al caer, mostrar el legado total acumulado además del ganado en esa partida.
 
 ## Notas
 - Pesquisas: el Diario y la lista de sospechosos muestran un resumen con las pistas apuntadas, las que faltan y si alguna de las encontradas es mentira (sin nombrar al culpable).
@@ -31,3 +31,4 @@
 - Pesquisas: al apuntar la cuarta pista se avisa de que la ciudad ya tiene las cuatro y la investigación se puede cerrar hoy.
 - Pesquisas: el Diario y la ciudad muestran los días que quedan antes de que se acabe el plazo de la pesquisa.
 - Pesquisas: cuando hay cuatro pistas apuntadas, el resumen del Diario avisa de que se puede acusar hoy.
+- El Destierro: al caer se muestra el legado ganado en esta partida y el legado total acumulado, guardado para siempre.

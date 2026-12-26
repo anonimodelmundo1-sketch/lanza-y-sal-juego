@@ -310,3 +310,4 @@
 - 26/12 06:50 · 14-linaje · kilo/nvidia/nemotron-3.5-lightning:free · Mejora prioritización de obras considerando coste: `mejora7()` ahora usa razón costo-beneficio para recomendar mejoras más prácticas.
 - 26/12 06:50 · 15-maestros · kilo/reflection/beam-contributor · Al aprender una técnica nueva, el sello lanza un destello dorado y muestra «+Técnica» un instante en batalla.
 - 26/12 06:50 · 16-coronas · kilo/nvidia/nemotron-3.5-super-vl:free · Al empezar La noche de los pozos de nuevo, sale una frase con el récord que hay que batir (medalla, barrios en pie, pozo, bajas, tiempo).
+- 26/12 06:50 · 17-cortes · kilo/kilo-auto/free · En El Destierro, al caer, mostrar el legado total acumulado además del ganado en esa partida.
