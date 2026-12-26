@@ -27,6 +27,9 @@
 - [x] Pasar el puntero o tocar un botón de barrio enciende en el terreno un aro dorado con el nombre del barrio.
 - [x] El botón del barrio más castigado lleva un contorno rojo intermitente para señalar dónde apretar primero.
 
+- [x] Sobre cada barrio atacado ondea en el terreno una barra de aguante con su nombre y su porcentaje, que se vacía y cambia de color conforme cae.
+- [ ] Cuando un barrio cae, en sus ruinas se alza una columna de humo negro y brasas que dura toda la batalla.
+
 ## Notas
 - Cartel al ordenar barrio: '¡Al X, escuadrón!' (cartel, solo al elegir destino nuevo); botón tachado y aviso 'X ha caído' cuando el barrio se pierde.
 - Flecha de orden en el terreno (color del bando, aro que se abre y se borra sola) al mandar, trazar frente o atacar.
@@ -42,3 +45,4 @@
 - Doble orden al mismo barrio: el escuadrón que ya iba acelera ×1,6 (marca n25prisa) y su línea de puntos pasa a naranja; se limpia al llegar.
 - Aro dorado con el nombre del barrio (n25hov / n25hovDibuja) en el terreno al pasar el puntero o tocar su botón; n25hov se actualiza con pointerover, pointerdown y pointerleave.
 - 29: barrio más castigado (menor v; desempate si está atacado) con clase .n25gol, contorno rojo intermitente en su botón, calculado en n25pinta (n25gol).
+- 30: n25barraDibuja (en hud3) pinta sobre cada barrio atacado una barra con su nombre y % (verde/ámbar/rojo, late si <30) a 3,3 de altura, latiendo con tg.v.

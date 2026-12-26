@@ -453,3 +453,4 @@
 - 26/12 13:15 · 22-motor · kilo/reflection/beam-contributor · Si en La noche de los pozos un grupo que huye pasa cerca del pozo, un mando cercano lo corta y lo mete de vuelta a la defensa con un grito breve.
 - 26/12 13:15 · 23-batalla-viva · kilo/particle-ai/particle-1:free · La noche de los pozos: las antorchas enemigas chisporrotean chispas y humo mientras avanzan y, al caer su portador, la antorcha queda ardiendo en el suelo unos instantes antes de apagarse con un penacho de humo (en calidad baja, menos chispas).
 - 26/12 13:15 · 24-heridas · kilo/upstage/solar-mini-4-5-free · Quejido del jugador: al herirte en cabeza, brazo o costado suena quejido, aparece «Jadeo: quédate quieto a respirar» y luego un quejido de alivio, 1,6 s. Comprobado RESULTADO BIEN.
+- 26/12 13:15 · 25-mando · kilo/particle-ai/particle-1:free · Sobre cada barrio atacado ondea en el terreno una barra de aguante con su nombre y su porcentaje, que se vacía y cambia de color conforme cae.
