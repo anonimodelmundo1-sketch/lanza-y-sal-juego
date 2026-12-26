@@ -19,6 +19,8 @@
 - [x] Cuando el pozo cae y Edelmira se va con los vecinos, un cartel cuenta qué barrios siguen en pie y cuántas oleadas faltan para el alba.
 - [x] En el panel de la casa, cada hijo dice cuántos días faltan para su próximo rasgo (a los 6 y a los 14 años).
 - [x] Al amanecer en la noche de los pozos, un aviso cuenta cuántos de los tuyos aguantaron junto a Edelmira.
+- [x] En el panel de la casa, botón para poner mesa por 60 doblas: sube el ánimo +5, da fama +2 y se cuenta en aviso y crónica; se puede repetir cada 12 días.
+- [ ] Cuando un hijo cumple seis años y eliges su crianza, un cartel grande cuenta en pantalla qué oficio ha tomado y qué le añade.
 
 ## Notas
 - Panel de casa: marca la obra más útil según defensa, capacidad y estado, con su motivo y coste.
@@ -34,3 +36,4 @@
 - Si el pozo cae, la salida de Edelmira ahora lleva un cartel con cuántos barrios quedan en pie y cuántas oleadas faltan hasta el alba (más un aviso de las oleadas que faltan).
 - Cada hijo del panel de casa muestra «a los 6 en N días» o «a los 14 en N días» según lo que le falte para su próximo rasgo.
 - Al amanecer en la noche de los pozos, un aviso cuenta cuántos de los tuyos aguantaron junto a Edelmira junto al brocal hasta el alba.
+- Poner mesa en la casa: por 60 doblas sube el ánimo +5 y la fama +2, con aviso en pantalla y crónica; cada 12 días como mucho.
