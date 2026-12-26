@@ -216,3 +216,4 @@
 - 26/12 03:17 · 05-automatico · kilo/stealth/glyph-cluster · La crónica dice quién derribó al Cabeza de la Balanza, con el nombre del que lo hizo.
 - 26/12 03:17 · 06-guerra · kilo/particle-ai/particle-1:free · En el panel de guerra, una tabla de fuerza de todos los bandos (soldados y plazas), ordenada de más a menos, con tu bandera marcada, para ver de un vistazo quién manda en la Cuenca.
 - 26/12 03:17 · 07-asedios · kilo/kilo-auto/free · Los campamentos de sitio, de día, dejan el suelo marcado y pisoteado alrededor de las tiendas.
+- 26/12 03:17 · 08-caudillo · kilo/stealth/glyph-cluster · Duelo del Cabeza: los tres golpes llevan su nombre sobre el aro y, al cambiar a torbellino, sus hombres golpean el suelo con las teas al ritmo.

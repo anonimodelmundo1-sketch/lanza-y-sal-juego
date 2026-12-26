@@ -169,8 +169,8 @@ function creaAviso08(){
 function pintaAviso08(c,m,k){
  if(!disc08||!B?.v3?.g)return;
  const kk=cl(k,0,1);
- const cx=m.aoe||!m.dash?c.x:(P&&!P.dead?P.x:c.x);
- const cy=m.aoe||!m.dash?c.y:(P&&!P.dead?P.y:c.y);
+ const o=centroAro08(c,m);
+ const cx=o.x,cy=o.y;
  const r=Math.max(30,m.r)/38*(1.28-.28*kk);
  const y=pY(cx,cy,3);
  disc08.position.set(pX(cx),y,pZ(cy));aro08.position.copy(disc08.position);
@@ -181,6 +181,7 @@ function pintaAviso08(c,m,k){
  disc08.visible=aro08.visible=true;
 }
 function apagaAviso08(){if(disc08)disc08.visible=false;if(aro08)aro08.visible=false}
+function centroAro08(c,m){return {x:m.aoe||!m.dash?c.x:(P&&!P.dead?P.x:c.x),y:m.aoe||!m.dash?c.y:(P&&!P.dead?P.y:c.y)}}
 function empiezaCap08(ns){
  creaAviso08();
  const c=ns.cap;
@@ -236,20 +237,35 @@ function tickCap08(dt){
  if(!ns||ns.id!='capitan'){apagaAviso08();return}
  const s=ns.cap08,c=ns.cap;
  if(!s||!c||s.hecho)return;
- if(!c.dead&&c.hp>0){
-  if(!s.f2&&c.hp<=c.max*.5){
-   s.f2=1;c.dmg*=1.28;c.spd*=1.14;c.reach+=12;c.arm+=2;c.cd=Math.min(c.cd,.2);
-   letra(c,'¡Cambio de baile!','#ffcf7a');
-   aviso('El Cabeza suelta el hacha: ahora gira y barre como un torbellino');
-   cartel('¡Cambio de baile!','Suelta el hacha y barre en torbellino: no te quedes en su aro.');
-   s.move=-1;s.cd=.7;apagaAviso08();
-  }
+  if(!c.dead&&c.hp>0){
+   if(!s.f2&&c.hp<=c.max*.5){
+    s.f2=1;c.dmg*=1.28;c.spd*=1.14;c.reach+=12;c.arm+=2;c.cd=Math.min(c.cd,.2);
+    letra(c,'¡Cambio de baile!','#ffcf7a');
+    aviso('El Cabeza suelta el hacha: ahora gira y barre como un torbellino');
+    cartel('¡Cambio de baile!','Suelta el hacha y barre en torbellino: no te quedes en su aro.');
+    s.ritmo=1.1;s.ritN=0;
+    s.move=-1;s.cd=.7;apagaAviso08();
+   }
+   if(s.ritmo>0){
+    s.ritmo-=dt;
+    if(s.ritmo<=0&&s.ritN<3){
+     s.ritN++;s.ritmo=.38;B.shake=Math.max(B.shake||0,3);
+     let n=0;
+     for(const u of B.u){
+      if(u.dead||u.side!=1||u===c||!u.corro08)continue;
+      u.howl=Math.max(u.howl||0,.35);
+      if(n<4){letra(u,'¡Thum!','#f7c766');if(typeof polvo3==='function')polvo3(u.x,u.y,2,.5,2)}
+      n++;
+     }
+     if(s.ritN>=3)s.ritmo=0;
+    }
+   }
   if(P&&!P.dead){c.tg=P;c.re=Math.max(c.re,.35)}
   if(s.move<0){
    s.cd-=dt;
    if(s.cd<=0){
     const i=eligeMov08(c,s);
-    if(i>=0){s.move=i;s.cast=MOV08[i].w;letra(c,MOV08[i].t,MOV08[i].col)}
+    if(i>=0){s.move=i;s.cast=MOV08[i].w;letra(c,MOV08[i].t,MOV08[i].col);const m=MOV08[i],o=centroAro08(c,m);B.fx.push({x:o.x+R(-10,10),y0:o.y,z0:18,y:o.y-72,vx:0,vy:-26,t:1.2,s:m.t,c:m.col=='#ffb37a'?'#ffd08a':m.col=='#ff9d86'?'#ffb6a8':'#ffe18a'})}
     else{s.cd=.35;apagaAviso08()}
    }
   }else{

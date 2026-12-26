@@ -15,7 +15,7 @@
 - [x] Antes de cada ronda del torneo, un cartel anuncia al rival que espera (con su retrato), su estilo de pelea y la paga.
 - [x] En la riña del foso, cada tres tumbados el público ruge y al llegar a catorce sale un cartel de gloria.
 - [x] El fanfarrón de la plaza: en las ciudades, un matón local te reta delante del público; si lo vences a solas sale un cartel de hombros y fama, y si caes te despluma.
-- [ ] Duelo del Cabeza: los tres golpes llevan su nombre sobre el aro y, al cambiar a torbellino, sus hombres golpean el suelo con las teas al ritmo.
+- [x] Duelo del Cabeza: los tres golpes llevan su nombre sobre el aro y, al cambiar a torbellino, sus hombres golpean el suelo con las teas al ritmo.
 
 ## Notas
 - El reto a duelo abre una ficha del rival con su retrato, su estilo de pelea y un consejo concreto antes de desenvainar.
@@ -27,3 +27,4 @@
 - Antes de cada ronda del torneo sale una ficha con el retrato del rival más peligroso, la lista de tropas que te esperan, su estilo y la paga de la ronda.
 - En la riña del foso, cada tres tumbados el público ruge (letrero y clamor) y al llegar a catorce sale el cartel de «¡Gloria en el foso!».
 - En cada ciudad, un fanfarrón con nombre propio reta delante del público: si lo vences a solas sale cartel de «¡A hombros por la plaza!» (+4 de fama) o «¡Venciste al fanfarrón!» (+2) y 25 doblas; si caes, te despluma y te deja medio molido.
+- En el duelo del Cabeza, al avisar cada golpe aparece su nombre sobre el aro (`¡La Balanza cae!`/`¡Quita de en medio!`/`¡Que nadie se acerque!`) y al cambiar a torbellino sus hombres marcan tres «¡Thum!» con golpe de tierra y sacudida.
