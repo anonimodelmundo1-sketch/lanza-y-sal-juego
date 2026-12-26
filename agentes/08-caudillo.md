@@ -26,7 +26,7 @@
 - [x] En el torneo, si ganas una ronda con más de la mitad de la vida, la plaza te despide con un cartel de «¡Sin un rasguño!» y el señor dobla la paga de esa ronda.
 
 
-- [ ] Si ganas una ronda del torneo por los pelos (con un cuarto de vida o menos), sale un cartel de «¡Por los pelos!» y la grada te tira 10 doblas.
+- [x] Si ganas una ronda del torneo por los pelos (con un cuarto de vida o menos), sale un cartel de «¡Por los pelos!» y la grada te tira 10 doblas.
 - [ ] Si pierdes una ronda del torneo pero dejas al rival más fuerte por debajo de un cuarto de vida, la grada abuchea al juez y el señor te devuelve 20 doblas por el coraje.
 
 - El reto a duelo abre una ficha del rival con su retrato, su estilo de pelea y un consejo concreto antes de desenvainar.
@@ -46,3 +46,6 @@
 - Al caer el Cabeza, su barra se vacía en rojo y se desvanece, sale el letrero rojo «¡El Cabeza ha caído!» y cada uno de los suyos levanta polvo al hincar la rodilla (`comprobar.sh` en BIEN).
 - En la riña del foso, una barra de «Clamor del público» sube con cada tumbo (más si enlazas) y se enfría si te lo piensas; desde sesenta la grada ruge, te arroja doblas con monedas y chispas en pantalla, y a noventa corea tu nombre (`comprobar.sh` en BIEN).
 - En el torneo, ganar una ronda con más de la mitad de la vida dispara el cartel «¡Sin un rasguño!», dobla la paga de esa ronda y lo refleja en el resumen y la entrega del señor (`src/23-vida-de-caudillo-campeones-duelos.js`, `comprobar.sh` en BIEN).
+
+## Notas
+- Por los pelos: al ganar una ronda del torneo con un cuarto de vida o menos, sale el cartel «¡Por los pelos!» y la grada tira 10 doblas al jugador (comprobado con `comprobar.sh`: RESULTADO BIEN).
