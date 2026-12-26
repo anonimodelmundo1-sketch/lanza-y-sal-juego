@@ -34,6 +34,10 @@
 - [x] En la pausa de «La noche de los pozos», sobre el croquis, se lee el acto actual en texto («Acto: El muro») en dorado.
 - [x] En la Ayuda, la nota «Recuerda» añade el atajo de pausa <kbd>P</kbd>.
 
+- [x] En la pausa de «La noche de los pozos», bajo el texto del acto, una línea corta en cursiva con el objetivo de ese acto («Objetivo: que no crucen el muro»).
+- [ ] En la pausa de «La noche de los pozos», bajo el croquis, un aviso con las oleadas que quedan antes del alba («Oleadas: 2»), o «Sin oleadas» si ya no queda ninguna.
+- 01: pausa de «La noche de los pozos» añade bajo el acto una línea en cursiva con el objetivo de cada acto. RESULTADO BIEN.
+
 - La pausa de «La noche de los pozos» muestra ahora el acto actual en texto bajo el título del croquis. RESULTADO BIEN.
 - 01: pausa de «La noche de los pozos» añade bajo el croquis un aviso con bajas de la noche (propias y enemigas) usando B.cas y B.down. RESULTADO BIEN.
 - 01: la nota «Recuerda» de la Ayuda incluye <kbd>P</kbd> como atajo de pausa junto a <kbd>Esc</kbd>. RESULTADO BIEN.
