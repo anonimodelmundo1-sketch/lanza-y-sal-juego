@@ -167,7 +167,8 @@ const MW=4200,MH=2800;
 function campana27(){if(!AC||!OPT.son)return;tone(880,.9,.13,'sine',880,0,.01);tone(1320,.7,.06,'sine',1320,.02);tone(660,.5,.05,'triangle',660,.04);hiss(.35,.1,2200,0,1.2)}
 function tambor27(){if(!AC||!OPT.son)return;let t=0;for(let i=0;i<6;i++){const w=t;tone(56+i*4,.22,.14+i*.03,'sine',40,w);hiss(.09,.1+i*.02,210,w,1.3);t+=.3-.035*i}}
 function pajaros27(){if(!AC||!OPT.son)return;for(let i=0;i<3;i++){const f=R(1900,3000),w=i*.18;tone(f,R(.06,.12),.035,'sine',f*R(1.2,1.4),w)}}
-addEventListener('load',()=>{if(typeof alActo!='function')return;alActo((id,ns)=>{if(!ns)return;const acts=['antorchas','muro','barrios','capitan','amanece'];const ix=acts.indexOf(id);if(ix>=0)nsTension27=ix/4;if(id=='antorchas'&&!ns._bell27){ns._bell27=1;campana27()}if(id=='muro'||id=='barrios'||id=='capitan'){if(!ns['_tambor'+id]){ns['_tambor'+id]=1;tambor27()}}if(id=='amanece'&&!ns._bird27){ns._bird27=1;pajaros27()}amanece27=(id=='amanece')})})
+function trueno27(){if(!AC||!OPT.son)return;tone(38,.9,.22,'sine',26,0,.05);hiss(.6,.18,180,0,.7);hiss(.25,.08,900,.15,1.4)}
+addEventListener('load',()=>{if(typeof alActo!='function')return;alActo((id,ns)=>{if(!ns)return;const acts=['antorchas','muro','barrios','capitan','amanece'];const ix=acts.indexOf(id);if(ix>=0)nsTension27=ix/4;if(id=='antorchas'&&!ns._bell27){ns._bell27=1;campana27()}if(id=='muro'||id=='barrios'||id=='capitan'){if(!ns['_tambor'+id]){ns['_tambor'+id]=1;tambor27()}if(!ns['_trueno'+id]){ns['_trueno'+id]=1;trueno27()}}if(id=='amanece'&&!ns._bird27){ns._bird27=1;pajaros27()}amanece27=(id=='amanece')})})
 
 /* impactos: escudo, malla o carne según el blanco; flecha que pasa cerca */
 function instalaSon27(){

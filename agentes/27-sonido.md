@@ -11,9 +11,11 @@
 - [x] Sonidos distintos para golpe en escudo, en malla y en carne, y para flecha que pasa cerca.
 - [x] Un toque de cuerno corto cuando empieza una carga de caballería cercana.
 - [x] Un chapoteo suave cuando una flecha cae al agua.
+- [x] Trueno lejano que retumba al cambiar de acto en la noche.
+- [ ] Pasos de marcha sincronizados cuando la línea avanza.
 
 ## Notas
 - Misión hecha: campana, tambores, tensión por acto y pájaros al amanecer en src/02.
 - Música: sube al chocar las líneas y baja al ganar o perder, sin cortes, envolviendo `music` y modulando la energía con el estado de la batalla en src/02.
 - Golpes: snd distingue escudo/malla/carne envolviendo `dmgTo` y silba una flecha que pasa cerca del jugador en src/02.
-- Chapoteo: detecta flechas que impactan en agua en 2D/3D dentro de battleTick y toca chapo27 con panorámica en src/02.
+- Trueno: suena trueno27 al cambiar de acto (muro, barrios, capitan) en src/02.

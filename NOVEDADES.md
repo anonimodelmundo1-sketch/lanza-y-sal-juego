@@ -207,3 +207,4 @@
 - 26/12 01:54 · 24-heridas · kilo/particle-ai/particle-1:free · Agua que cura: si entras en un río o vado mientras sangras, se te corta la hemorragia, suena un chapoteo y un letrero dice «El agua te lava la herida», y el HUD deja de mostrar «Sangras».
 - 26/12 01:58 · 25-mando · kilo/particle-ai/particle-1:free · Cuando un barrio cae, su botón se tacha como perdido y aparece un aviso («El Horno ha caído»).
 - 26/12 01:58 · 26-historia · kilo/particle-ai/particle-1:free · El vigía de Faro Seco: al llegar por primera vez al faro (cap.7), un vigía desertor de la Balanza sale al encuentro; se elige sobornarle (trabuquete listo), amenazarle (ariete listo) o dejarle marchar (se alista de arquero). Queda en `S.hist.faroDec26` y se recuerda en el epílogo.
+- 26/12 01:58 · 27-sonido · kilo/kilo-auto/free · Trueno lejano que retumba al cambiar de acto en la noche.
