@@ -410,3 +410,19 @@ addEventListener('load',()=>{
   const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.cantaro26&&!h.guardia26){escenaGuardia26();return true}return false};
   const d=dichoUlpiano;dichoUlpiano=function(){const t=guardiaEco26();return d()+(t?' '+t:'')};
 });
+
+/* ---------- El manantial del amanecer (capítulo 9, tras la guardia) ---------- */
+const manantialEco26=()=>({pozo:'En El Cruce han abierto un pozo nuevo junto al brocal; el agua del manantial corre para todo el que llega con sed.',cruz:'Junto al brocal de El Cruce se alza una cruz de piedra por los caídos de la noche, con un cántaro roto a sus pies.',odres:'Los odres del manantial de El Cruce marchan cada mañana hacia Pozo Hondo, cargados de agua limpia.'}[S?.hist?.manantial26]||'');
+function escenaManantial26(){
+  const h=S.hist,nino={n:'Tobías, mozo de El Cruce',r:()=>({s:40,h:0,piel:1,barba:'#3a2a1a',F:FF('libre')})};
+  const elige=(k,txt,fn)=>{h.manantial26=k;if(fn)fn();save();log('Manantial de El Cruce: '+txt);habla(nino,[txt],[['Seguir camino',closeP]])};
+  habla(nino,['Capitán, capitán, venid a ver lo que la noche dejó al descubierto.','Bajo las vigas caídas corre un manantial que nadie conocía. Tres cosas se pueden hacer con él, y solo una saldrá en los cantares.'],[
+    ['Cavar un pozo nuevo para el pueblo',()=>elige('pozo','Caváis un pozo nuevo junto al brocal, con su cuerda y su cubo. El agua es de todos y el pueblo no vuelve a temer la sed.',()=>{S.fama+=6;S.rel.libre=Math.min(100,(S.rel.libre||0)+10)})],
+    ['Alzar una cruz de piedra por los caídos',()=>elige('cruz','Una cruz de piedra preside el manantial con un cántaro roto a los pies. El que beba recordará a los que cavaron con las manos.',()=>{S.fama+=9;for(const f of NAC)S.rel[f]=Math.min(100,(S.rel[f]||0)+3)})],
+    ['Llenar odres y llevarlos a Pozo Hondo',()=>elige('odres','Una recua de odres llenos parte hacia Pozo Hondo. El agua del manantial viaja donde la noche dejó el pozo seco.',()=>{S.coin+=40;S.fama+=4;S.rel.libre=Math.min(100,(S.rel.libre||0)+4)})]
+  ]);
+}
+addEventListener('load',()=>{
+  const v=historiaLlegada;historiaLlegada=function(i){if(v(i))return true;const h=S?.hist;if(i==6&&h&&h.c>=9&&h.guardia26&&!h.manantial26){escenaManantial26();return true}return false};
+  const d=dichoUlpiano;dichoUlpiano=function(){const t=manantialEco26();return d()+(t?' '+t:'')};
+});
