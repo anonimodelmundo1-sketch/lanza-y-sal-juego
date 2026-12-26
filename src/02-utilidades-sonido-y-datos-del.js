@@ -229,3 +229,39 @@ function instalarMusica27(){
 instalarMusica27();
 addEventListener('load',instalarMusica27);
 setInterval(instalarMusica27,1000);
+let paso27={t:0};
+function marcha27(dt){
+  if(!B||B.over||!OPT.son||!AC){paso27.t=0;return}
+  paso27.t-=dt;if(paso27.t>0)return;
+  paso27.t=.44;
+  const u=B.u;if(!u)return;
+  let n=0;
+  for(let i=0;i<u.length;i++){
+    const o=u[i];if(!o||o.dead||o.rout||o.mur||o.m||o.hor)continue;
+    if(o.st=='wind'||o.st=='hit')continue;
+    const dir=o.side?-1:1,forward=(o.vx||0)*dir;
+    if(forward<14||hyp(o.vx||0,o.vy||0)<18)continue;
+    n++;if(n>=8)break;
+  }
+  if(n>=4){snd('paso',.16+Math.min(.1,n*.012));if(n>=7)snd('paso',.07)}
+}
+function instalarMarcha27(){
+  if(typeof battleTick!='function'||battleTick.ma27)return;
+  const b0=battleTick;
+  battleTick=function(dt){b0(dt);try{marcha27(dt)}catch(_e){}};
+  battleTick.ma27=true;
+}
+addEventListener('load',instalarMarcha27);
+setInterval(instalarMarcha27,1000);
+function tamborOrden27(){
+  if(typeof ACC=='undefined'||!ACC||!ACC.orden||ACC.orden.t27)return;
+  const o0=ACC.orden;
+  ACC.orden=function(v){
+    const r=o0.apply(this,arguments);
+    if(B&&!B.over&&OPT.son){tone(90,.09,.05,'saw',70,'t');setTimeout(()=>tone(120,.08,.04,'saw',90,'t'),70)}
+    return r;
+  };
+  ACC.orden.t27=true;
+}
+addEventListener('load',tamborOrden27);
+setInterval(tamborOrden27,1000);

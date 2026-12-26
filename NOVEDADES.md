@@ -235,3 +235,4 @@
 - 26/12 03:22 · 24-heridas · kilo/upstage/solar-mini-4-5-free · Heridos de noche: los que se arrastran en «La noche de los pozos» sueltan gotas de sangre en el suelo y gimen cada poco, para verlos en la oscuridad.
 - 26/12 03:22 · 25-mando · kilo/particle-ai/particle-1:free · Con Mayús y F1..F4 (o manteniendo pulsado un botón) marchan dos escuadrones al mismo barrio: sale una segunda línea de puntos dorada y el botón marca «×2».
 - 26/12 03:22 · 26-historia · kilo/particle-ai/particle-1:free · El juicio del agua: tras el epílogo, al volver a El Cruce, un pregón lee en voz alta las decisiones de la campaña (Yago, la noche, el faro) y el jugador elige qué versión se canta en la plaza; queda en `S.hist.pregon26`.
+- 26/12 03:22 · 27-sonido · kilo/stealth/glyph-cluster · Pasos de marcha sincronizados cuando la línea avanza.
