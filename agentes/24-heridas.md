@@ -14,7 +14,7 @@
 - [x] Agua que cura: si entras en un río o vado mientras sangras, se te corta la hemorragia, suena un chapoteo y un letrero dice «El agua te lava la herida», y el HUD deja de mostrar «Sangras».
 - [x] Heridos de noche: los que se arrastran en «La noche de los pozos» sueltan gotas de sangre en el suelo y gimen cada poco, para verlos en la oscuridad.
 - [x] Rastro de sangre: si sangras y te mueves, vas dejando gotas oscuras en el suelo mientras dura la batalla.
-- [ ] Costado herido: un golpe en el costado suena quejido, sacude la pantalla y avisa «Costado abierto: sangras».
+- [x] Costado herido: un golpe en el costado suena quejido, sacude la pantalla y avisa «Costado abierto: sangras».
 
 ## Notas
 - Acumulo herida de cabeza (her.c) y mantengo visión borrosa en bordes; HUD mH lista cojeas/brazo caído/visión borrosa.
