@@ -18,7 +18,7 @@
 - [x] En La noche de los pozos, al entregar ayuda el escudero suelta una chispa dorada visible sobre el jugador.
 - [x] En batalla normal, el escudero grita una frase cuando el jugador sube de nivel (letra sobre él).
 - [x] En batalla normal, al empezar, el escudero se presenta con una frase sobre él y un cuerno corto.
-- [ ] Si rompes un juramento en batalla, el escudero te echa en cara el voto roto con una frase sobre el jugador.
+- [x] Si rompes un juramento en batalla, el escudero te echa en cara el voto roto con una frase sobre el jugador.
 
 ## Notas
 - Aviso del escudero en batalla: una vez con menos del 30 % de vida («Venda o retírate») y una vez con menos de 12 de aliento («No esquives ni corras»), con letra sobre el jugador y cuerno.
@@ -29,4 +29,4 @@
 - Escudero en La noche de los pozos: al bajar el pozo del 50 % avisa con apuro y sale a socorrerte.
 - Escudero en La noche de los pozos: si el pozo se pierde, avisa y se queda guardándote en vez de volver al pozo.
 - Escudero en La noche de los pozos: al entregar ayuda suelta chispa dorada sobre el jugador.
-- Escudero en batalla normal: al empezar la batalla se presenta con una frase sobre él y un cuerno corto (una sola vez por batalla).
+- Escudero en batalla: al romper un juramento suelta frase sobre el jugador y cuerno.
