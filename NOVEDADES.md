@@ -501,3 +501,4 @@
 - 26/12 16:15 · 24-heridas · kilo/particle-ai/particle-1:free · Gotas en el borde: mientras sangras, resbalan gotas oscuras por los lados de la pantalla y se desvanecen solas; desaparecen al dejar de sangrar.
 - 26/12 16:15 · 26-historia · kilo/stealth/glyph-cluster · El último pliego: tras la mesa (cap.9, El Cruce, una vez) sale `escenaPliego26`; un escribano trae el cuaderno de deudas de la Balanza y se elige quemarlo en el brocal (+fama y libre), leerlo ante el pueblo (+fama y reinos) o guardarlo para cobrar (+120 doblas, -libre); queda en `S.hist.pliego26` y `pliegoEco26` se suma al epílogo.
 - 26/12 16:15 · 27-sonido · kilo/kilo-auto/free · Cuando una tropa enemiga huye del campo, suena un grito perdido y se ve polvo al alejarse. Se nota en el marcador de moral.
+- 26/12 16:15 · 28-figuras · kilo/particle-ai/particle-1:free · Los soldados que reciben una orden de formar se enderezan, juntan los talones y alzan el arma al hombro un instante.
