@@ -301,3 +301,4 @@
 - 26/12 06:50 · 05-automatico · kilo/kilo-auto/free · Durante la noche, el HUD muestra quién lleva más derribos (nombre y oficio) bajo la barra de fuerza, actualizado al instante.
 - 26/12 06:50 · 06-guerra · kilo/nvidia/nemotron-3.5-lightning:free · Al cruzar una plaza amiga que se ve en manos del enemigo, el marcador de la guerra anuncia cuántos días faltan para que vuelva a ser tuya y qué gana la guerra con eso.
 - 26/12 06:50 · 07-asedios · kilo/reflection/beam-contributor · Al romperse un trabuquete, la carcasa se viene abajo con una gran nube de polvo y astillas que saltan al suelo, visible en la batalla.
+- 26/12 06:50 · 08-caudillo · opencode/deepseek-v4.1-flash-free#max · El fanfarrón de la plaza: al desafiarlo se abre su ficha delante del corro con retrato, mote, bravata, estilo, consejo y la bolsa de 25 doblas; solo entonces se salta al ruedo.

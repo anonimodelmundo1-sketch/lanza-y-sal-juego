@@ -18,6 +18,8 @@
 - [x] Duelo del Cabeza: los tres golpes llevan su nombre sobre el aro y, al cambiar a torbellino, sus hombres golpean el suelo con las teas al ritmo.
 - [x] Cuando el duelo del capitán empieza y se cierra el corro, cada hombre de la Balanza lanza un aviso sobre su cabeza y el Cabeza espera en el centro; si el jugador lo tumba a solas, un letrero lo nombra tendido en el corro y los suyos se quedan de rodillas hasta el alba.
 - [x] Si el jugador tumba al Cabeza a solas, al amanecer sale un cartel que dice que El Cruce lo lleva en hombros y los suyos depositan las armas.
+- [x] El fanfarrón de la plaza: al desafiarlo se abre su ficha delante del corro con retrato, mote, bravata, estilo, consejo y la bolsa de 25 doblas; solo entonces se salta al ruedo.
+- [ ] El pregón del torneo: al ganar las cinco rondas, el señor te corona con laurel en pantalla, se lee un pregón con tu nombre de campeón y el premio de la armería, y el público corea tu nombre.
 
 ## Notas
 - El reto a duelo abre una ficha del rival con su retrato, su estilo de pelea y un consejo concreto antes de desenvainar.
@@ -32,3 +34,4 @@
 - En el duelo del Cabeza, al avisar cada golpe aparece su nombre sobre el aro (`¡La Balanza cae!`/`¡Quita de en medio!`/`¡Que nadie se acerque!`) y al cambiar a torbellino sus hombres marcan tres «¡Thum!» con golpe de tierra y sacudida.
 - En el corro del capitán, los hombres de la Balanza gritan su aviso al cerrarse el círculo y, al caer el Cabeza, un letrero lo nombra tendido en el centro (`src/23-vida-de-caudillo-campeones-duelos.js`).
 - Si el jugador tumba al Cabeza a solas, al llegar el acto `amanece` sale el cartel «El Cruce te lleva en hombros» con la Balanza depositando las armas; además, los gritos del corro ya no fallan si la batalla acaba antes (`comprobar.sh` en BIEN).
+- Desafiar al fanfarrón abre ahora su ficha con retrato, mote, bravata propia de su ciudad, estilo, consejo y la bolsa de 25 doblas; al pulsar «Salir al ruedo» empieza el duelo y «Dejarlo pasar» vuelve a la plaza (`comprobar.sh` en BIEN).

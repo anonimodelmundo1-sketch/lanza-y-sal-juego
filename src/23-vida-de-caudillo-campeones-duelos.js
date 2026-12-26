@@ -326,6 +326,21 @@ const ESTTOR08={infante:'Lanza y escudo: aguanta su primera embestida y contesta
 /* ---------- el fanfarrón de la plaza ---------- */
 T.fanfarron08=Object.assign({},T.infante,{n:'Fanfarrón de plaza',hp:124,dmg:25,dt:'c',arm:7,spd:106,reach:64,cd:.95,p:4,sal:5,cu:70,xp:45,es:130,bl:.45,con:'duelo',k:{t:'cuero',h:0,w:'espada',s:'redondo',capa:'#8a2b22'}});
 const FAN08=['Bruto de la Herradura','Tuerto Malasangre','El Rosco de la Taberna','Matasiete','Perro Viejo','Cara de Bronce','El Chulo del Mercado','Manos de Mantequilla'];
+const FAN08DIC=[
+ '«¿Este es el que dicen que mata dragones? ¡Traedme una silla, que me da la risa!»',
+ '«Con un ojo veo lo justo para tumbarte. El otro lo guardo para contar las doblas.»',
+ '«Me he tomado tres jarras. Mala cosa para ti: cuando bebo, pego más fuerte.»',
+ '«Siete hombres han pasado por mi espada esta semana. Tú serás el octavo.»',
+ '«Ya he enterrado a más chulos que tú. Anda, no me hagas esperar.»',
+ '«Ni una sola cicatriz me ha dejado nadie. Hoy estrenaré la primera contigo.»',
+ '«En este mercado nadie estornuda sin que yo diga salud. Tú menos que nadie.»',
+ '«Me llaman Manos de Mantequilla, pero mira qué firmes van a tus costillas.»'
+];
+function fichaFan08(i,n){
+ if(!TW[i]||TW[i].k!='c'||S.tw[i].o=='jugador'||(S.fan08||{})[i]==S.day)return;
+ const k='fanfarron08',[e,t]=estDuelo(k),d=FAN08DIC[i%FAN08DIC.length];
+ show(`Se jacta ${n}`,`Plaza de ${TW[i].n}, corro abierto`,`<div class="dlg"><canvas width="220" height="260" data-ic="u|${k}|${TW[i].f}"></canvas><div><p class="lead">${d}</p><p><b>Su estilo:</b> ${e}.</p><p><b>Consejo:</b> ${t}</p><p class="mute">La plaza apuesta por él. En juego: 25 doblas y tu fama. Si caes, te despluma delante de todos.</p></div></div><div class="acts">${bt('op','Salir al ruedo',opi(()=>dueloFan08(i,n)),0,'go')}${bt('volver','Dejarlo pasar')}</div>`,false);
+}
 function dueloFan08(i,n){
  if(!TW[i]||TW[i].k!='c'||S.tw[i].o=='jugador'||(S.fan08||{})[i]==S.day)return;
  const k=tDuelo('fanfarron08');
@@ -351,7 +366,7 @@ function dueloFan08(i,n){
   let h=v(i);
   if(TW[i].k=='c'&&S.tw[i].o!='jugador'){
    const ya=(S.fan08||{})[i]==S.day,n=FAN08[i%FAN08.length];
-   h+=ya?li('El fanfarrón de la plaza',`${n} te mira de reojo y no dice ni una palabra`,''):li(`Se jacta ${n}`,'Dice que aquí no hay hombre que le aguante tres golpes. Público delante.',bt('op','Desafiarlo a duelo',opi(()=>dueloFan08(i,n)),0,'go'));
+   h+=ya?li('El fanfarrón de la plaza',`${n} te mira de reojo y no dice ni una palabra`,''):li(`Se jacta ${n}`,'Dice que aquí no hay hombre que le aguante tres golpes. Público delante.',bt('op','Desafiarlo a duelo',opi(()=>fichaFan08(i,n)),0,'go'));
   }
   return h;
  };
