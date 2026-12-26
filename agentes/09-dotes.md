@@ -14,5 +14,7 @@
 - [x] Que los actos de «muro», «barrios» y «capitan» se cuenten (no solo el último acto), que el pozo siga en pie para hacer menores gestos y que la frase diga qué barrios están en pie.
 - [x] Que la noche de los pozos, cuando un barrio cae, diga al instante cuántos quedan y cuántos ha roto el jugador en ese acto, y que el pozo en pie lo nombre en una frase corta.
 - [x] Que en la primera gran prueba el jugador lea lo que ha pasado antes de continuar, en vez de solo el fraseo de un aviso.
+- [x] En el panel de dotes, cada camino enseña cuántas llevas («2 de 7») y las cerradas dicen cuántas aprendidas piden y cuántas tienes; las aprendidas se ven en verde.
+- [ ] En la forja, el poder del arma sube en verde también con el nombre del temple, y avisa en rojo si falta hierro o doblas.
 
-Notas: la noche de los pozos ahora premia también en muro, barrios y capitan; la frase dice qué barrios siguen en pie y el pozo en pie menciona que se puede apagar.
+Notas: la noche de los pozos ahora premia también en muro, barrios y capitan; la frase dice qué barrios siguen en pie y el pozo en pie menciona que se puede apagar. El panel de dotes muestra «m de n» por camino y las cerradas explican cuántas aprendidas piden y cuántas llevas.
