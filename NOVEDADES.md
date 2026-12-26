@@ -380,3 +380,4 @@
 - 26/12 09:36 · 31-noche · kilo/reflection/beam-contributor · Barra del alba: bajo el marcador, una franja que se va llenando acto a acto hasta el amanecer; visible en el menú de la noche y durante la batalla.
 - 26/12 10:46 · 01-ayuda · kilo/stealth/glyph-cluster · En la Ayuda, la nota «Recuerda» añade el atajo de pausa <kbd>P</kbd>.
 - 26/12 10:46 · 03-ciudades · kilo/kilo-auto/free · Al anochecer, las ventanas de las casas de la ciudad se encienden una a una con luz amarilla cálida y se reflejan en el pavimento.
+- 26/12 10:46 · 04-mercenarios · kilo/particle-ai/particle-1:free · En la ficha de cada compañía, comparar en una frase su precio y su fuerza con tu propia tropa. Código: `fraseCia()` en `src/18-companias-mercenarias-se-contratan-por.js:33` muestra «Por X dobblas los diez días suman Y de fuerza: Z % de tu tropa». Verificado en revisión de código.
